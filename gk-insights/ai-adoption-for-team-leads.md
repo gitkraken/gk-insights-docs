@@ -24,7 +24,7 @@ custom_fields:
 You run one team day-to-day. You want a pulse on flow, blockers, and review health. Use the weekly review below to check all three.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-flow-01-v6@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters and Export CSV, KPI cards for Throughput (6.1, a count of merged PRs and direct commits per dev per week), Cycle Time (median work start to merge), Review Speed, PR First Pass, WIP, CFR (7.8%, 5 failed / 64 releases) and AI Adoption, an AI Insight banner summarizing cycle time, throughput and change failure rate, and on the Flow tab the Cycle Time chart by Coding, Pickup and Review beside the Changes Volume by Dimension chart in Total view: Opened, Merged and Direct commits bars for each team (Platform, Payments, Growth, Mobile) under Avg Delivered 6.1 /dev/wk, 195 opened, 155 merged and 90 direct, each card with a Total / Trend switch and a more-options menu" />
+  <img src="/wp-content/uploads/gki-team-lead-flow-01-v7@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity and Filters controls, Export CSV, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and an AI Insight banner. Below the Flow, Team and Review tabs, the Flow tab shows the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with Opened, Merged and Direct commits bars per team, each card with a Totals / Trends switch and a more-options menu" />
   <figcaption>Team Lead Insights — flow KPI cards above the Cycle Time chart by phase and Changes Volume by Dimension, each with a Totals / Trends switch and a ⋯ menu.</figcaption>
 </figure>
 
@@ -60,7 +60,7 @@ The **Team** tab shows how each developer on your team is shipping and using AI:
 **Export CSV** on the page includes the developer activity rows.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-team-tab-01.png" class="help-center-img img-bordered" alt="The Team tab of Team Lead Insights: an Agent Adoption card showing the share of developers actively using AI and of code written with AI over a Power User, Regular, Explorer and Emerging tier bar, above the Developer Activity table listing each developer's AI Tier, Velocity (merged pull requests and direct commits), Opened PRs, Reviewed and a Trend arrow." />
+  <img src="/wp-content/uploads/gki-team-lead-team-tab-01-v2@2x.png" class="help-center-img img-bordered" alt="The Team tab of Team Lead Insights: an Agent Adoption card showing the share of developers actively using AI and of code written with AI over a Power User, Regular, Explorer and Emerging tier bar, above the Developer Activity table listing each developer's AI Tier, Velocity (merged pull requests and direct commits), Opened PRs, Reviewed and a Trend arrow." />
   <figcaption>The Team tab: Agent Adoption above the Developer Activity table.</figcaption>
 </figure>
 
@@ -71,7 +71,7 @@ The **Review** tab lists your team's **Open PRs**: non-draft pull requests opene
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-review-tab-01.png" class="help-center-img img-bordered" alt="The Review tab of Team Lead Insights: the Open PRs card with its open and stale (>3d) counts and a Columns menu, listing non-draft pull requests oldest first with their PR title and repository, Author, Age, Size, Status, Cycles, and Category, and a pager." />
+  <img src="/wp-content/uploads/gki-team-lead-review-tab-01-v2@2x.png" class="help-center-img img-bordered" alt="The Review tab of Team Lead Insights: the Open PRs card with its open and stale (>3d) counts and a Columns menu, listing non-draft pull requests oldest first with their PR title and repository, Author, Age, Size, Status, Cycles, and Category, and a pager." />
   <figcaption>The Review tab: open PRs, oldest first, with their review status.</figcaption>
 </figure>
 

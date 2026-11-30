@@ -32,7 +32,7 @@ In the Insights sidebar, under **Data**, click **Data Explorer**. The page fills
 Use **Timeframe** and **Teams** at the top to choose the period and the teams whose records you see. Then pick a tab: **Pull Requests**, **Direct Commits**, **Releases**, **Incidents**, **Issues**, **AI Events**, or **Repositories**. The selected tab shows how many rows match.
 
 <figure>
-  <img src="/wp-content/uploads/gki-data-explorer-01.png" class="help-center-img img-bordered" alt="The Data Explorer page on its Pull Requests tab, with Timeframe and Teams filters, tabs for the other record types, a Search across all columns box and a Columns button. Each column in the pull request table has a filter below its header." />
+  <img src="/wp-content/uploads/gki-data-explorer-01-v2@2x.png" class="help-center-img img-bordered" alt="The Data Explorer page on its Pull Requests tab, with Timeframe and Teams filters, tabs for the other record types, a Search across all columns box and a Columns button. Each column in the pull request table has a filter below its header." />
   <figcaption>Data Explorer on the Pull Requests tab.</figcaption>
 </figure>
 

@@ -30,7 +30,7 @@ An annotation marks an event on your charts, such as a tool rollout, a release, 
 In the Insights sidebar, under **Data**, click **Annotations**. The page lists every annotation with its **Title**, **Type**, **Description**, **Date**, **Created by**, **Last updated**, and **Visibility**. Use **Search** to find one.
 
 <figure>
-  <img src="/wp-content/uploads/gki-annotations-page-01.png" class="help-center-img img-bordered" alt="The Insights annotations page with a Search box and the Manage Types and Create annotation buttons above the list of annotations, showing each one's Title, Type, Description, Date (a single day or a date range), Created by, Last updated and Visibility, newest first." />
+  <img src="/wp-content/uploads/gki-annotations-page-01-v2@2x.png" class="help-center-img img-bordered" alt="The Insights annotations page with a Search box and the Manage Types and Create annotation buttons above the list of annotations, showing each one's Title, Type, Description, Date (a single day or a date range), Created by, Last updated and Visibility, newest first." />
   <figcaption>The Annotations page, with Manage Types and Create annotation above the list.</figcaption>
 </figure>
 

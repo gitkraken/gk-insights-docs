@@ -35,12 +35,12 @@ Every chart card in GitKraken Insights has a **⋯** (chart options) menu in its
 * **View** — on breakdown charts, picks the dimension the chart is split by, such as Team or Department. The **Totals / Trends** switch beside the menu toggles the same chart between totals and a trend over time.
 
 <figure>
-  <img src="/wp-content/uploads/gki-chart-options-menu-01-v3@2x.png" class="help-center-img img-bordered" alt="The Cycle Time chart card in GitKraken Insights, comparing the current and previous period in hours, with its more-options menu open listing Add annotation and Export graph data" />
+  <img src="/wp-content/uploads/gki-chart-options-menu-01-v4@2x.png" class="help-center-img img-bordered" alt="The Cycle Time chart card in GitKraken Insights, comparing the current and previous period in hours, with its more-options menu open listing Create alert, Add annotation and Export graph data" />
   <figcaption>The ⋯ menu on a chart card, with Create alert, Add annotation, and Export graph data.</figcaption>
 </figure>
 
 <figure>
-  <img src="/wp-content/uploads/gki-chart-menu-create-alert-01.png" class="help-center-img img-bordered" alt="The Change Lead Time chart card, comparing the current and previous period in hours, with a dashed alert threshold line and warning marker, and its more-options menu open listing Create alert, a checked Show alerts, Add annotation and Export graph data" />
+  <img src="/wp-content/uploads/gki-chart-menu-create-alert-01-v2@2x.png" class="help-center-img img-bordered" alt="The Change Lead Time chart card, comparing the current and previous period in hours, with a dashed alert threshold line and warning marker, and its more-options menu open listing Create alert, a checked Show alerts, Add annotation and Export graph data" />
   <figcaption>An alert's dashed threshold line on Change Lead Time, with Show alerts checked in the ⋯ menu.</figcaption>
 </figure>
 
@@ -51,6 +51,6 @@ The **Granularity** control beside the timeframe sets how charts group their dat
 When the last bar or point covers a period that is still in progress, the chart draws it hatched (bars) or dashed (lines) and adds **Current period (in progress)** to the legend, because its numbers are not final yet.
 
 <figure>
-  <img src="/wp-content/uploads/gki-granularity-control-01-v3@2x.png" class="help-center-img img-bordered" alt="The filter bar of an Insights page with the Granularity menu open, listing Auto (Weekly), Hourly, Daily, Weekly and Monthly under a search box, beside the Timeframe, Filters and Teams controls and Export CSV, over the top of the Cycle Time charts" />
+  <img src="/wp-content/uploads/gki-granularity-control-01-v4@2x.png" class="help-center-img img-bordered" alt="The filter bar of an Insights page with the Granularity menu open, listing Auto (Weekly), Hourly, Daily, Weekly and Monthly under a search box, beside the Timeframe and Filters controls and Export CSV, over the top of the Cycle Time charts" />
   <figcaption>The Granularity menu, open beside the timeframe.</figcaption>
 </figure>

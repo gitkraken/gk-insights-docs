@@ -71,7 +71,7 @@ For org-level WIP, watch the _trend_. Sudden spikes always tell a story. Slow dr
 * **/insights/flow-delivery** — Team Lead Insights: the **WIP** KPI card shows the count of open PRs and how many are older than three days, and the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) lists the open PRs, oldest first.
 
 <figure>
-  <img src="/wp-content/uploads/ai-adoption-wip-trend.png" class="help-center-img img-bordered" alt="Flow & Delivery board in GitKraken Insights showing KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR, and AI Adoption, with the WIP card displaying the count of open PRs and how many are older than three days" />
+  <img src="/wp-content/uploads/gki-ai-adoption-wip-trend-01-v2@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity and Filters controls and KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, the WIP card showing 31 open pull requests, 18 of them older than 3 days" />
   <figcaption>The WIP card on Team Lead Insights, beside the other flow KPI cards.</figcaption>
 </figure>
 

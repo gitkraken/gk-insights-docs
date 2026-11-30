@@ -30,7 +30,7 @@ An alert tells you when a metric crosses a threshold you set, such as change lea
 In the Insights sidebar, under **Data**, click **Alerts**. The page lists your alerts with each one's **Metric**, its **Threshold**, and an **Enabled** toggle. Under an alert's name, you see its description and the repositories or team it covers.
 
 <figure>
-  <img src="/wp-content/uploads/gki-alerts-page-01.png" class="help-center-img img-bordered" alt="The Alerts page in GitKraken Insights with a New alert button and a list of four alerts showing each alert's name, description and scope, its Metric, a Threshold pill, an Enabled toggle, and Edit and Delete buttons" />
+  <img src="/wp-content/uploads/gki-alerts-page-01-v2@2x.png" class="help-center-img img-bordered" alt="The Alerts page in GitKraken Insights with a New alert button and a list of four alerts showing each alert's name, description and scope, its Metric, a Threshold pill, an Enabled toggle, and Edit and Delete buttons" />
   <figcaption>The Alerts page, with an alert's metric, threshold, and Enabled toggle on each row.</figcaption>
 </figure>
 

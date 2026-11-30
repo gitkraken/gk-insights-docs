@@ -77,7 +77,7 @@ The total dollar number is also informative: divide by total developers and you 
 Click a bar on **AI Spend by Tier** to list that tier's developers and their spend in a drill-down named for the tier, such as **AI Spend · Power User (80-100)**. The list has the same columns as **AI Spend by Developer**, without **AI Tier**. If the tier includes developers hidden from lists, a note gives their combined spend.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-spend-tier-drilldown-01.png" class="help-center-img img-bordered" alt="The AI Spend · Power User (80-100) drill-down in GitKraken Insights, listing the tier's 5 developers with each one's team, spend, merged PRs and cost per PR" />
+  <img src="/wp-content/uploads/gki-ai-spend-tier-drilldown-01-v2@2x.png" class="help-center-img img-bordered" alt="The AI Spend · Power User (80-100) drill-down in GitKraken Insights, listing the tier's 5 developers with each one's team, spend, merged PRs and cost per PR" />
   <figcaption>The drill-down from a bar on AI Spend by Tier: that tier's developers and their spend.</figcaption>
 </figure>
 
@@ -86,7 +86,7 @@ The **AI Spend by Developer** card lists every developer with recorded AI spend 
 To scope the whole AI Impact report — both spend cards included — to specific people, open **Filters** and choose **Developer**. If none of the selected developers match the selected teams, the page shows **No matching developers**; clear the team or developer filter. If none of them are available in the report, clear the developer filter or pick someone else.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-spend-by-developer-card-01-v2@2x.png" class="help-center-img img-bordered" alt="The AI Spend by Developer card in GitKraken Insights, with an Adjusted badge beside its title and a Columns button, listing ten developers with their team, AI tier, spend, merged PRs and cost per PR, sorted by spend from $262.00 down to $143.00" />
+  <img src="/wp-content/uploads/gki-ai-spend-by-developer-card-01-v3@2x.png" class="help-center-img img-bordered" alt="The AI Spend by Developer card in GitKraken Insights, with an Adjusted badge beside its title and a Columns button, listing ten developers with their team, AI tier, spend, merged PRs and cost per PR, sorted by spend from $262.00 down to $143.00" />
   <figcaption>AI Spend by Developer — each developer's AI spend, merged PRs, and cost per merged PR for the period.</figcaption>
 </figure>
 
@@ -100,7 +100,7 @@ When a cost figure includes a custom AI cost rate for the selected period, it sh
 When an exported CSV includes adjusted costs, its header block has a **Note** row that names the providers, for example "Costs include your organization's custom AI cost rates for: Claude Code".
 
 <figure>
-  <img src="/wp-content/uploads/gki-cost-adjusted-badge-01-v3@2x.png" class="help-center-img img-bordered" alt="The AI Spend by Developer card on AI Impact in GitKraken Insights with its Adjusted badge hovered beside the card title, showing the tooltip Includes your organization's custom cost rate for Claude Code, above the first four developers' team, AI tier, spend, merged PRs and cost per PR" />
+  <img src="/wp-content/uploads/gki-cost-adjusted-badge-01-v4@2x.png" class="help-center-img img-bordered" alt="The AI Spend by Developer card on AI Impact in GitKraken Insights with its Adjusted badge hovered beside the card title, showing the tooltip Includes your organization's custom cost rate for Claude Code, above the first four developers' team, AI tier, spend, merged PRs and cost per PR" />
   <figcaption>The Adjusted badge names the providers whose custom cost rates are included in a figure.</figcaption>
 </figure>
 

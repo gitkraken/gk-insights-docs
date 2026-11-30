@@ -43,7 +43,7 @@ Everything on the page reflects those two filters.
 If you pick an option with no activity, a note under the filter bar reads **No matching code activity for** the options you picked **in the selected period with the current filters**. Cards and tables with nothing to show say **No activity for the selected filters**.
 
 <figure>
-  <img src="/wp-content/uploads/gki-filter-activity-groups-01-v3@2x.png" class="help-center-img img-bordered" alt="The Teams page filtered to the Platform and Growth teams and the example-org/platform-api repository, with the Filters menu's Team list open: Platform is listed under Matching code activity and Growth under No matching code activity, each under Product & Engineering and Engineering; beside the menu, a note reads No matching code activity for Growth in the selected period with the current filters" />
+  <img src="/wp-content/uploads/gki-filter-activity-groups-01-v4@2x.png" class="help-center-img img-bordered" alt="The Teams page filtered to the Platform and Growth teams and the example-org/platform-api repository, with the Filters menu's Team list open: Platform is listed under Matching code activity, and Growth, Mobile and Payments under No matching code activity; under the filter chips, a note reads No matching code activity for Growth in the selected period with the current filters" />
   <figcaption>The Team filter groups teams by whether they have code activity under the current filters.</figcaption>
 </figure>
 
@@ -54,7 +54,7 @@ If you pick an option with no activity, a note under the filter bar reads **No m
 While the **Linked to an issue: Yes** chip is on the bar, the **AI Insight** banner is hidden, and cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
 
 <figure>
-  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v2@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page's filter bar with the Filters menu open: Linked to an issue, Team, Org, Workspace, Repositories and Annotation Type, with Linked to an issue expanded to its single Linked to an issue option" />
+  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v3@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page's filter bar with the Filters menu open: Linked to an issue, a plain item with no submenu, above Team, Org, Workspace, Repositories and Annotation Type, each with a submenu arrow" />
   <figcaption>The Linked to an issue filter in the Filters menu on Throughput & Quality.</figcaption>
 </figure>
 
@@ -68,7 +68,7 @@ The main view is one row per team, under a strip of four KPI cards:
 * **% Power Teams** — the share of teams whose tier is Power User. Teams with every member on PTO are left out.
 
 <figure>
-  <img src="/wp-content/uploads/gki-teams-table-01-v5@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with its merged, direct and review-credit breakdown, Speed, Releases and Token Usage Value" />
+  <img src="/wp-content/uploads/gki-teams-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with its merged, direct and review-credit breakdown, Speed, Releases and Token Usage Value" />
   <figcaption>The Teams page: the KPI strip above the team table.</figcaption>
 </figure>
 

@@ -68,7 +68,7 @@ Three common patterns:
 **Throughput & Quality** (`/insights/throughput-quality`, under **Reporting** in the sidebar) brings this family's charts together with PR volume and change-failure trends. The filter bar at the top sets the timeframe, granularity, and scope for every card, and **Export CSV** exports the page. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 <figure>
-  <img src="/wp-content/uploads/gki-throughput-quality-page-01-v3@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters and Export CSV, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Total / Trend switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers" />
+  <img src="/wp-content/uploads/gki-throughput-quality-page-01-v4@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page in GitKraken Insights with Timeframe, Granularity and Filters controls and Export CSV, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Totals / Trends switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers" />
   <figcaption>The top of Throughput & Quality: the two Cycle Time cards and Issue Cycle Time.</figcaption>
 </figure>
 
@@ -97,7 +97,7 @@ Click a point on a Cycle Time or PR volume chart to open the PRs behind it, or a
 On **PR Review Count**, click a bar or pick a period under **View PRs by period** to list the PRs opened in that period. The list splits them into **Reviewed** and **Without review** tabs and shows each PR's reviews and reviewers. Click **N without review** in the header to open the PRs without a review for the whole window. On **Merged Without Review**, click the percentage, a bar, or a period under **View PRs by period** to list the PRs merged without an approval or change request.
 
 <figure>
-  <img src="/wp-content/uploads/gki-pr-review-count-drilldown-01.png" class="help-center-img img-bordered" alt="The Opened PRs drill-down for the Jun 8 – Jun 14, 2026 week of PR Review Count, with Reviewed (36) and Without review (2) tabs, a note that Review Count includes every review event, a search box, an All authors filter, Export CSV, and a table of Repo, PR, Reviews, Reviewers, Author and Opened" />
+  <img src="/wp-content/uploads/gki-pr-review-count-drilldown-01-v2@2x.png" class="help-center-img img-bordered" alt="The Opened PRs drill-down for the Jun 8 – Jun 14, 2026 week of PR Review Count, with Reviewed (36) and Without review (2) tabs, a note that Review Count includes every review event, a search box, an All authors filter, Export CSV, and a table of Repo, PR, Reviews, Reviewers, Author and Opened" />
   <figcaption>The PR Review Count drill-down, with reviewed PRs and PRs without review on separate tabs.</figcaption>
 </figure>
 

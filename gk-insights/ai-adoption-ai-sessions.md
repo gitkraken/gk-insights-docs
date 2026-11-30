@@ -61,7 +61,7 @@ A notice below the metric strip explains two things the figures cannot show on t
 To hide the notice, click its close button. Your browser remembers the choice.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-metric-strip-01-v2@2x.png" class="help-center-img img-bordered" alt="The AI Sessions metric strip: six cards for Sessions (599), Avg parallel sessions (1.4 concurrent), Autonomous run (37m), Skills / session (1.8), Cost / session ($3.20) and Total usage value ($1.9k), each with its change from the previous period. Below it, the coverage notice lists the AI tools that report sessions and says pull requests, commits and issues are linked from the point each developer connects their environment." />
+  <img src="/wp-content/uploads/gki-ai-sessions-metric-strip-01-v3@2x.png" class="help-center-img img-bordered" alt="The AI Sessions metric strip: six cards for Sessions (599), Avg parallel sessions (1.4, concurrent, peak 3 at once), Autonomous run (36m), Skills / session (1.8), Cost / session ($3.20) and Total usage value ($1.9k), each with its change from the previous period. Below it, the coverage notice lists the AI tools that report sessions, says delivery is linked from the point each developer connects their environment, and says Devin sessions are linked through the pull requests Devin opens." />
   <figcaption>The metric strip and the coverage notice on AI Sessions.</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ The tab holds these cards:
 If the cohort has no session activity in the period, the tab says so and keeps only the run distribution.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-overview-01-v5@2x.png" class="help-center-img img-bordered" alt="The Overview tab of AI Sessions, with a note that the figures cover only the AI tools that report skill activity, here Claude Code. Cards show the Token Value Trend, Cost per Output Score, a Breakdown by Model donut, Skills Invocation Trigger and Skill Source bars, Skills by Developers bars with a Source filter and a Search skills box, the Top Skills by Token Value table and the Autonomous Run Distribution histogram." />
+  <img src="/wp-content/uploads/gki-ai-sessions-overview-01-v6@2x.png" class="help-center-img img-bordered" alt="The Overview tab of AI Sessions, with a note that the figures cover only the AI tools that report skill activity, here Claude Code, and cards for the Token value trend, Cost per output score, Breakdown by model, Skills invocation trigger and Skill source. Below them, Skills by developers has the dependency-bump skill expanded into one row per repository, including Unknown repo, above the Top skills by token value table and the Autonomous run distribution histogram." />
   <figcaption>The Overview tab of AI Sessions, with one skill expanded by repository.</figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ To see where a skill ran, click the arrow beside it. One row per repository show
 To see who ran a skill, click its bar, or click a repository row to see only who ran it in that repository. A drawer lists the developers who ran that skill in the period, ordered by runs, with their **Runs**, **Sessions**, **Token value**, **Cost per run**, and **Last used**. To open a developer on the [Developers page](/gk-insights/ai-adoption-developers), click their name.
 
 <figure>
-  <img src="/wp-content/uploads/gki-skill-developers-drawer-01-v2@2x.png" class="help-center-img img-bordered" alt="The Skills by developers drawer for the code-review skill, tagged project, reading 10 of 10 developers for 6/1/2026 - 6/28/2026, with a table of each developer's name and email, Runs, Sessions, Token value, Cost per run and Last used, ordered by runs from Aisha Patel to Carlos Ruiz" />
+  <img src="/wp-content/uploads/gki-skill-developers-drawer-01-v3@2x.png" class="help-center-img img-bordered" alt="The Skills by developers drawer for the code-review skill, tagged project, reading 10 of 10 developers for 6/1/2026 - 6/28/2026, with a table of each developer's name and email, Runs, Sessions, Token value, Cost per run and Last used, ordered by runs from Aisha Patel to Carlos Ruiz." />
   <figcaption>The developers behind one skill, opened from Skills by developers.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ Below that, the **Session timeline by token value** lays the session out in time
 A **context compaction** marker shows when the session's context window filled and older turns were summarized. When git activity was not recorded for a session, the git lane says so. Sessions from AI tools that do not report skills have no timeline to open.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-session-detail-01-v2@2x.png" class="help-center-img img-bordered" alt="The Sessions tab of AI Sessions: the All sessions table, with its Skills filter, session search and Columns menu, and David Kim's session expanded above two collapsed rows and the pager. The detail shows the session's time span and token value, token usage value by model and by skill, three linked merged pull requests marked Authored, and the session timeline: a Work lane of skill and no-skill runs with their token value beside a Git lane of commits and pull requests in time order." />
+  <img src="/wp-content/uploads/gki-ai-sessions-session-detail-01-v3@2x.png" class="help-center-img img-bordered" alt="The Sessions tab of AI Sessions: the All sessions table, with its Skills filter, session search and Columns menu, and Elena Torres's session expanded above two collapsed rows and the pager. The detail shows the session's time span and token value, token usage value by model and by skill, three linked pull requests marked Authored, the session timeline with a Work lane of skill and no-skill runs beside a Git lane of commits and pull requests in time order, and its subagents." />
   <figcaption>An expanded session on the Sessions tab, with its two-lane timeline.</figcaption>
 </figure>
 
@@ -147,7 +147,7 @@ A pull request can be built by several sessions and developers, and a session ca
 To see the sessions behind a pull request, click its row. Each session shows its developer, top skill, start time, and the usage value allocated to this pull request. A **shared** badge marks a session that also worked on other pull requests.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-pull-requests-01-v2@2x.png" class="help-center-img img-bordered" alt="The Pull Requests tab of AI Sessions, under a Many-to-many note explaining that a pull request can be built by several sessions and that usage value is allocated per pull request by each session's commit share. The table lists pull requests with repository, contributors, state, sessions, commits, usage value and merge date, sorted by usage value, with an All states filter and a Columns menu." />
+  <img src="/wp-content/uploads/gki-ai-sessions-pull-requests-01-v3@2x.png" class="help-center-img img-bordered" alt="The Pull Requests tab of AI Sessions, under a Many-to-many note explaining that a pull request can be built by several sessions and that usage value is allocated per pull request by each session's commit share. The table lists pull requests with repository, contributors, state, sessions, commits, usage value and merge date, sorted by usage value, with an All states filter and a Columns menu." />
   <figcaption>The Pull Requests tab of AI Sessions.</figcaption>
 </figure>
 
@@ -160,7 +160,7 @@ An issue's usage value is the sum of its linked pull requests' allocated values.
 To see the pull requests and sessions behind an issue, click its row.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-issues-01-v2@2x.png" class="help-center-img img-bordered" alt="The Issues tab of AI Sessions, under a Two hops, still no double-counting note explaining that an issue's usage value is the sum of its linked pull requests' allocated values. The table lists issues with key, title, type, status, linked pull requests, sessions, developers and usage value, with an All statuses filter." />
+  <img src="/wp-content/uploads/gki-ai-sessions-issues-01-v3@2x.png" class="help-center-img img-bordered" alt="The Issues tab of AI Sessions, under a Two hops, still no double-counting note explaining that an issue's usage value is the sum of its linked pull requests' allocated values. The table lists issues with key, title, type, status, linked pull requests, sessions, developers and usage value, with an All statuses filter." />
   <figcaption>The Issues tab of AI Sessions.</figcaption>
 </figure>
 
