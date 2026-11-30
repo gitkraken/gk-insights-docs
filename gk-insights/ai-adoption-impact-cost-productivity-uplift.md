@@ -79,7 +79,7 @@ For the volume-speedup percentage:
 | **< 5%** | Limited — either rollout is shallow or measurement is masking real gains. |
 | **Empty state** | The baseline month had no delivery activity to compare against. Pick a different baseline period. |
 
-Do not quote the dollar value to 2 decimal places. "About $50K per week in annualized productivity gain" is defensible. "$2.43M per year" is not — the math does not support that precision.
+Do not quote the dollar value to 2 decimal places. "About $50K per week in productivity gain" is defensible. "$2.43M per year" is not — the math does not support that precision.
 
 ### Where it appears
 

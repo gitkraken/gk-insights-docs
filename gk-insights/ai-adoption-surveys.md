@@ -19,9 +19,9 @@ custom_fields:
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The **Surveys** page lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. This page doesn't cover writing your own questions: every survey starts from a library template.
+The **Surveys** page lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. You cannot write your own questions: every survey starts from a library template.
 
-> **Who can see it:** The Surveys page is available to **Owners**, **Admins**, and **Managers**. The people you send a survey to answer it from the link in their email.
+> **Who can see it:** The Surveys page is available to **Owners**, **Admins**, and **Leads**. The people you send a survey to answer it from the link in their email.
 
 ---
 
@@ -44,7 +44,7 @@ To send a survey:
 2. Optional: to rename the survey for this send, click the pencil next to its title, type the new title, and save it.
 3. Under **Shared with**, choose the teams and users who should receive the survey. Use **Select all teams** or **Select all users** to add everyone in one step. The counts beside **Teams** and **Users** show how many of each you've chosen.
 4. Under **Delivery Method**, choose **Send now** to send the survey immediately, or **Schedule for later** to pick a **Send date** and **Send time**.
-5. Under **Stop accepting responses**, choose **Never**, or **On** and a date. The end date defaults to 14 days after the send, and can't be before the send date.
+5. Under **Stop accepting responses**, choose **Never**, or **On** and a date. The end date defaults to 14 days after the send, and cannot be before the send date.
 6. Click **Send survey**, or **Schedule survey** if you scheduled it.
 
 Recipients receive the survey by email. When the survey goes out, a confirmation offers **Copy link**, so you can also share the survey link yourself.

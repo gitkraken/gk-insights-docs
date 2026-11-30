@@ -17,6 +17,8 @@ custom_fields:
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
 ---
+<kbd>Last updated: November 2026</kbd>
+
 ## Spend by Tier
 
 > _AI tooling cost allocated across AI Tiers. Where is the money going, and is it landing on the developers who are actually using it?_
@@ -72,6 +74,13 @@ The total dollar number is also informative: divide by total developers and you 
 
 * **/insights/ai-impact** — the **AI Spend by Tier** card alongside the cycle time and CFR by-tier charts, with the **AI Spend by Developer** card below it.
 
+Click a bar on **AI Spend by Tier** to list that tier's developers and their spend in a drill-down named for the tier, such as **AI Spend · Power User (80-100)**. The list has the same columns as **AI Spend by Developer**, without **AI Tier**. If the tier includes developers hidden from lists, a note gives their combined spend.
+
+<figure>
+  <img src="/wp-content/uploads/gki-ai-spend-tier-drilldown-01.png" class="help-center-img img-bordered" alt="The AI Spend · Power User (80-100) drill-down in GitKraken Insights, listing the tier's 5 developers with each one's team, spend, merged PRs and cost per PR" />
+  <figcaption>The drill-down from a bar on AI Spend by Tier: that tier's developers and their spend.</figcaption>
+</figure>
+
 The **AI Spend by Developer** card lists every developer with recorded AI spend in the period, sorted by spend, ten per page. Its columns are **Developer**, **Team**, **AI Tier**, **Spend**, **Merged PRs**, and **Cost / PR**; use **Columns** to hide the ones you do not need. Hover the info icon next to the title to see the total spend and how many developers it covers. Developers with no AI spend in the period are not listed, and **Cost / PR** shows a dash for a developer with no merged PRs. The AI Impact CSV export includes the same list as a **Spend by developer** section.
 
 To scope the whole AI Impact report — both spend cards included — to specific people, open **Filters** and choose **Developer**. If none of the selected developers match the selected teams, the page shows **No matching developers**; clear the team or developer filter. If none of them are available in the report, clear the developer filter or pick someone else.
@@ -84,7 +93,7 @@ To scope the whole AI Impact report — both spend cards included — to specifi
 ### Settings that affect it
 
 * [**AI cost rates**](/gk-insights/ai-adoption-settings#ai-cost-rates) (Settings → General) — a multiplier per provider that adjusts estimated AI costs to match what you pay, for example after a negotiated discount (0.8 for a 20% discount, 1 for no adjustment). Each rate has an effective-from date, so a past date recalculates that provider's cost figures from then on. Default 1× for every provider.
-* Cursor's cost is reported by Cursor; the other tools' costs are GitKraken estimates from their usage. Every tool's cost is then multiplied by its provider's AI cost rate.
+* Cursor's cost is reported by Cursor; the other tools' costs are GitKraken estimates from their usage. Every tool's cost is then multiplied by its provider's AI cost rate. To see the rates Insights uses for those estimates, select **Default rates** on the provider's row in [AI cost rates](/gk-insights/ai-adoption-settings#ai-cost-rates).
 
 When a cost figure includes a custom AI cost rate for the selected period, it shows an **Adjusted** badge. Every cost figure carries it: the **AI Spend by Tier** and **AI Spend by Developer** cards, AI Sessions, By Team, By AI Tool & Model, Data Explorer, a developer's expanded detail, and your personal page. In narrow table column headers, such as **Token Usage Value** and **$ / Output** on the Developers table, it is a small icon. Hover the badge to see which providers' custom rates are included, for example "Includes your organization's custom cost rate for Claude Code." The badge never shows the rate itself; see [AI cost rates](/gk-insights/ai-adoption-settings#ai-cost-rates) for that.
 
@@ -106,7 +115,7 @@ When an exported CSV includes adjusted costs, its header block has a **Note** ro
 
 * **Annual or quarterly license review.** Pull this chart before your AI tooling renewal conversation. Identify the Emerging cohort. Decide: re-engage them or remove their seats.
 * **Re-allocate seats from Emerging to Explorer.** If you are short on licenses, the most effective move is shifting seats from devs who are not using them to devs who are starting to.
-* **ROI framing for the CFO.** "We spend $X on AI tooling and our estimated productivity uplift is $Y, with Z% of spend on developers in Regular+ tiers." The framing alone makes most renewal conversations easy.
+* **ROI framing for the CFO.** "We spend $X on AI tooling and our estimated productivity uplift is $Y, with Z% of spend on developers in Regular+ tiers."
 
 ### Limitations and gotchas
 

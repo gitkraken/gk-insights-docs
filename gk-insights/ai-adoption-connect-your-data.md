@@ -72,9 +72,8 @@ A few business inputs let Insights translate engineering activity into ROI. Conf
 * Working Hours Per Week
 * Baseline Period
 * Maturity Factor, labeled **Company AI Readiness (%)**
-* Default Department
 
-For each setting, see the [Settings reference](/gk-insights/ai-adoption-settings).
+Owners and admins can also set a [Default Department](/gk-insights/ai-adoption-settings#default-department) in **Settings → Departments**. For each setting, see the [Settings reference](/gk-insights/ai-adoption-settings).
 
 ### Map developer identities
 
@@ -83,16 +82,18 @@ After your git provider has been processing for about 12 hours, open **Settings 
 * **Review suggested merges.** When several records look like the same person, Settings → Developers shows **N suggested merges · Review**, and owners and admins see a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. You cannot undo a merge.
 * **Dismiss the banner.** Click **×** on the suggested-merges banner to hide it. It comes back when more records become mergeable, and the count stays on Settings → Developers.
 * **Check visibility.** Each developer is **Included** (appears in lists and counts in metrics), **Hidden** (kept out of lists but still counts in metrics), or **Excluded** (dropped from both). The roster shows Included and Hidden developers by default. To find an excluded developer again, for example a bot you want to re-include, add **Excluded** to the **Visibility** filter.
-* **Spot bots.** The roster marks accounts that are not people with a **Bot** badge: a bot, AI agent, service account, or activity that could not be attributed to anyone. When the roster has any, a **Type** filter (**All**, **People**, **Bots**) appears beside **Visibility**. **Bots** shows bots of every visibility; set **Type** to **All** to filter by visibility again. Owners and admins can fix a wrong label with **Mark as a bot** or **Mark as not a bot** in the developer's row; automatic detection never changes a label you set. Marking an account as a bot does not exclude it, so exclude it too if its work should not count.
+* **Spot bots.** The roster marks accounts that are not people with a **Bot** badge: a bot, AI agent, service account, or AI tool activity that could not be attributed to anyone. When the roster has any, a **Type** filter (**All**, **People**, **Bots**) appears beside **Visibility**. **Bots** shows bots of every visibility; set **Type** to **All** to filter by visibility again. Owners and admins can fix a wrong label with **Mark as a bot** or **Mark as not a bot** in the developer's row; automatic detection never changes a label you set. Marking an account as a bot does not exclude it, so exclude it too if its work should not count.
 * **Merge bots and people separately.** A bot account cannot be merged with a person. If the bot account is really that person, mark it as not a bot first, then merge.
 
 For details, see [Suggested merges](/gk-insights/ai-adoption-settings#suggested-merges) and [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) in the Settings reference.
 
 ### Organize your teams
 
-Teams are how Insights groups developers for analysis. They power the **By Team** view, team cohorts in **By AI Tool & Model**, and the team filters across the dashboard. The **Default Department** setting pre-selects a department's teams in the filter bar when people first open the dashboard.
+Teams are how Insights groups developers for analysis. They power the **By Team** view, team cohorts in **By AI Tool & Model**, and the team filters across the dashboard. The default department, set in **Settings → Departments**, pre-selects its teams in the filter bar when people first open the dashboard.
 
 Open **Settings → Teams** and click **Add team**. Give the team a **Name** (for example, "Platform"), optionally choose or create a **Department** and add a team icon, pick its **Developers**, then click **Add team**. Repeat for each team — usually one per function or org unit. You can change membership any time from **Settings → Teams**.
+
+In the same window, **Issue tracker projects** assigns projects from your connected issue trackers, such as Jira projects or ClickUp spaces, to the team. Bugs from those projects count toward the team, whoever they are assigned to. A project belongs to one team at a time: picking a project another team has moves it to this team when you save.
 
 A developer can belong to more than one team. Adding developers to a team keeps their other team memberships.
 
@@ -130,7 +131,7 @@ Telemetry-based tools report as developers work, so nothing appears until they s
 | **GitHub Copilot** (API connection) | Usually within 4 hours | Up to the last 90 days, one day at a time, finished within 24 hours | Always two to three days behind |
 | **Devin** (available on request) | Usually within 4 hours | The last 90 days of session activity, counted by last activity, finished within 24 hours | Up to the present — no reporting delay |
 
-* **Telemetry needs a fresh session.** Claude Code picks up its OpenTelemetry config on the next full restart, not on its hourly settings poll. A Codex session that was already running when the config was added does not report. Restart VS Code after adding the Copilot settings. If developers have not started a fresh session, nothing is being sent yet — check that first. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
+* **Telemetry needs a fresh session.** Claude Code picks up its OpenTelemetry config on the next full restart. A Codex session that was already running when the config was added does not report. Restart VS Code after adding the Copilot settings. If developers have not started a fresh session, nothing is being sent yet — check that first. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 * **Copilot's lag is expected.** GitKraken waits for GitHub's daily usage report to settle before pulling it, so neither today nor yesterday appears. GitHub also returns no data for a day when the organization had fewer than **five members with active Copilot licenses** — those days are missing by design.
 * **Give it a full 24 hours** before treating an empty dashboard as a problem — a large first backfill can take that long, and for Copilot that's on top of the reporting lag. To check sooner, open the connection's **Status** on **Data Connections**: a rate limit or a failed sync shows there right away.
 * **Still nothing after 24 hours?** For telemetry, confirm developers have actively used the tool since restarting. For Cursor, confirm the key is a **team** key and has not been revoked. For Devin, confirm the API key belongs to a service user with the **Admin** role, and check the organization ID. For Copilot, re-check the usage-metrics policy, the token owner's permission to view Copilot metrics, SAML authorization if your organization uses SSO, and the organization slug. If everything looks right, contact your GitKraken account team.

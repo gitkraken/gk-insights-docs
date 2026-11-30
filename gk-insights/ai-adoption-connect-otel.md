@@ -345,7 +345,7 @@ GitHub Copilot has two separate connections, and you can connect either or both:
 | **Set up with** | A personal access token (classic, or fine-grained for an organization), in the **GitHub Copilot** tile | The Copilot config from the Agent OTel Data setup view, on each device or through managed settings |
 | **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI and VS Code, grouped into sessions |
 | **History** | Up to the last 90 days | None — starts with each developer's next session |
-| **Cost** | An estimated seat-level cost only, so no per-model Copilot spend is shown | Per-model cost for the usage it captures |
+| **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. For developers who report it, this cost replaces the API connection's estimate |
 | **[AI Sessions](/gk-insights/ai-adoption-ai-sessions)** | Not grouped into sessions, so its activity appears on the other Insights pages | Included |
 
 Both report as **GitHub Copilot** in Insights. To set up the API connection, see [GitHub Copilot](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) on the AI Coding Tools page.

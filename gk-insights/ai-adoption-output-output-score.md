@@ -158,7 +158,7 @@ If a developer has no authored changes in the period, the drill-down says the sc
 * [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — scales direct-commit contribution (default 0.5).
 * [**Review Weight**](/gk-insights/ai-adoption-settings#review-weight) — scales review-credit contribution (default 0.5). Set to 0 to disable the review-credit term.
 * [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — strips Chore effort from the sums (default on). Which categories count as Chore is set in [work categories](/gk-insights/ai-adoption-settings#work-categories).
-* [**Exclusion rules**](/gk-insights/ai-adoption-settings#exclusion-rules) — leave PRs that match a branch pattern (for example, release merges into `master`) out of Output Score entirely. Matching PRs add no effort, are left out of the org benchmark, and earn their reviewers no review credit; they still count toward the author's merged pull requests. No rules by default.
+* [**Exclusion rules**](/gk-insights/ai-adoption-settings#exclusion-rules) — leave PRs that match a branch, title, or author pattern (for example, release merges into `master`, or PRs from bot authors) out of Output Score entirely. Matching PRs add no effort, are left out of the org benchmark, and earn their reviewers no review credit; they still count toward the author's merged pull requests. No rules by default.
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — does _not_ affect raw Output Score, but does affect **Output Norm** (the variant that feeds into AI Tier).
 
 ### Related metrics
@@ -202,4 +202,4 @@ A: Three common causes: (1) the PR has not been given an effort score yet, (2) t
 A: Empirically, direct commits trend toward smaller, less-reviewed work, and a single review takes less effort than authoring the same PR. The 0.5 defaults reflect those averages. To change them, adjust [Direct Commit Weight](/gk-insights/ai-adoption-settings#direct-commit-weight) and [Review Weight](/gk-insights/ai-adoption-settings#review-weight).
 
 **Q: Can I see what effort score a specific PR got?**
-A: Yes. In **Data Explorer** (`/insights/data-explorer`), the PRs tab shows the Effort column for every PR, sortable.
+A: Yes. In [Data Explorer](/gk-insights/ai-adoption-data-explorer), the **Pull Requests** tab shows the **Effort** column for every PR. Click the column header to sort by it.

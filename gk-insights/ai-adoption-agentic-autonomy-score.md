@@ -17,11 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
+<kbd>Last updated: November 2026</kbd>
+
 ## Agent Autonomy Score
 
 > _A 0–100 measure of how often a developer runs AI through multi-step, tool-using sessions — sessions with 10+ tool calls._
 
-**Family:** Adoption & Agentic · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/ai-impact, /insights/executive
+**Family:** Adoption & Agentic · **Cadence:** Window-based · **Where it appears:** /insights/developers
 
 ### At a glance
 
@@ -76,8 +78,6 @@ A team average above 40 is a strong signal that agentic workflows have taken roo
 ### Where it appears
 
 * **/insights/developers** — the Agent Autonomy Score column on the [Developers](/gk-insights/ai-adoption-developers) table, next to Adoption; hover a score to see each tool's share. The expanded developer detail breaks down agentic activity by tool, session count, and tool diversity.
-* **/insights/ai-impact** — deep-dive autonomy analysis: tools-per-session distribution, top tools by usage, ranking of high-autonomy developers.
-* **/insights/executive** — trend line showing org agentic adoption over time.
 
 <figure>
   <img src="/wp-content/uploads/gki-developers-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters, KPI cards for Avg Adoption, Avg Autonomy, Avg Output (2.02 pts/wk) and % Power Users (+10.0 pp from 40.0%), each with its change from the previous period and the first three with their Org P90 scoring thresholds, a banner whose Opportunity block reads that everyone in view is at Regular adoption or above, beside Risers and Fallers, and the first five rows of the All Developers table, each name with a pts vs prev trend chip, with their Team, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with an opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output" />
@@ -95,7 +95,7 @@ A team average above 40 is a strong signal that agentic workflows have taken roo
 
 | Metric | Relationship |
 | --- | --- |
-| [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) | Parallel adoption measure. Adoption = consistency. Agentic = depth of autonomous use. |
+| [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) | Parallel adoption measure: Adoption is consistency, Agentic is depth of autonomous use. |
 | [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Agentic is one of three inputs into the composite Tier (default weight 0.2). See [How the metrics fit together](/gk-insights/ai-adoption-agentic-metrics#how-the-metrics-fit-together) for the canonical composite formula and per-org configuration story. |
 | [Productivity Uplift](/gk-insights/ai-adoption-impact-cost-productivity-uplift) | Most productivity gains correlate with rising Autonomy, not Adoption. |
 

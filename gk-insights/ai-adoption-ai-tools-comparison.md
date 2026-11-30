@@ -22,7 +22,7 @@ custom_fields:
 
 The **AI Tools Comparison** page groups your developers into cohorts by the AI tools or models they used, and compares adoption, autonomy, and delivery across those cohorts. The page fills in once your AI tools report to Insights. To connect them, see [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools) and [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 
-> **Who can see it:** The AI Tools Comparison page is available to **Owners**, **Admins**, and **Managers**.
+> **Who can see it:** The AI Tools Comparison page is available to **Owners**, **Admins**, and **Leads**.
 
 ---
 
@@ -33,9 +33,9 @@ In the Insights sidebar, under **Agent Leaderboard**, click **By AI Tool & Model
 * **AI Tools** compares cohorts of single tools and tool combinations. The page opens on this tab.
 * **AI Models** compares cohorts by each developer's primary model, or lists every model your developers used.
 
-The filter bar holds **Timeframe**, **Granularity**, **Filters**, and **Teams**. The filters apply to every card, chart, and table on the page.
+The filter bar holds **Timeframe**, **Granularity**, and **Filters**. The filters apply to every card, chart, and table on the page.
 
-When your organization has GitKraken AI features turned on, an **AI Insight** banner between the cohort cards and the charts gives a short AI-generated read of the comparison. It follows the tab you're on and the **Teams** filter.
+When your organization has GitKraken AI features turned on, an **AI Insight** banner between the cohort cards and the charts gives a short AI-generated read of the comparison. It follows the tab you're on and the teams you filter to.
 
 ## Understand the cohorts
 
@@ -82,7 +82,7 @@ Model cards on the **AI Models** tab add two rows:
 * **Tokens** — total output tokens from the model, across every developer who used it.
 * **Spend** — total cost of the model in the selected period, across every developer who used it.
 
-Both count every developer who used the model, not only developers whose main model it is. A dash means the tool does not report tokens or cost per model.
+Both count every developer who used the model, not only developers whose main model it is. A dash means the tool does not report tokens or cost per model. A value that starts with **≥** leaves out usage from a tool that does not report per model, such as GitHub Copilot, so the real total is at least that value.
 
 <figure>
   <img src="/wp-content/uploads/gki-ai-tools-comparison-by-model-01-v6@2x.png" class="help-center-img img-bordered" alt="The AI Models tab of AI Tools Comparison in its By primary model view, with the By primary and All models toggle on the right: cards for Claude Sonnet 5, Claude Fable 5 and GPT-5.4, each listing Developers, Adoption, Autonomy, Median Cycle Time, PRs / Dev / Week, Changes / Dev / Week, Tokens and Spend, above an AI Insight banner comparing the models' merged PRs per developer per week" />
@@ -100,17 +100,17 @@ Below the cards, four charts compare the cohorts:
 
 The trend charts follow the page's **Granularity**.
 
-To focus on one cohort, click it in a chart's legend. The other cohorts fade, and a **Clear focus** button appears. Click **Clear focus** to show every cohort again.
+Each chart opens focused on its first cohort, with the other cohorts faded. To focus on a different cohort, click it in the chart's legend. To show every cohort at full weight, click **Clear focus**.
 
 ### See the pull requests behind a point
 
-Hover a point or bar to see which cohort it belongs to; the tooltip ends with a hint such as **Click to see Claude Code PRs**. Click the point or bar to open a drill-down of the pull requests behind it, for that cohort. On **Total Changes / Developer**, the drill-down also lists direct commits. While a cohort is focused, a click opens that cohort.
+Hover a point or bar to see which cohort it belongs to; the tooltip ends with a hint such as **Click to see Claude Code PRs**. Click the point or bar to open a drill-down of the pull requests behind it, for that cohort. On **Total Changes / Developer**, the drill-down also lists direct commits. After you pick a cohort in the legend, a click opens that cohort.
 
 In the drill-down:
 
 * Use the **AI tool** or **AI model** picker to switch cohorts, or choose **All cohorts**, without closing the drill-down. Each option shows its count of pull requests.
 * Click the link that names the cohort, such as **See Claude Code users on Developers page**, to open the [Developers page](/gk-insights/ai-adoption-developers) narrowed to that cohort. For the **None** cohort, the link reads **See users with no AI tool on Developers page** or **See users with no AI model on Developers page**.
-* For a model cohort, **Developers in this list** names the authors of the listed pull requests.
+* For a model cohort, **Developers in this list** names the authors of the listed pull requests. Hidden developers share one **Hidden** badge, and their pull requests still count.
 
 <figure>
   <img src="/wp-content/uploads/gki-comparison-drilldown-01-v3@2x.png" class="help-center-img img-bordered" alt="The drill-down sheet opened from the Merged PRs / Developer chart on AI Tools Comparison for the week of Jun 8 to Jun 14, 2026, with the AI tool picker set to Claude + Codex (11 PRs), a See Claude + Codex users on Developers page link, a search box and Category filter, and the cohort's merged pull requests, ten to a page, listed with their author, state, category, size, effort, merge time, coding, pickup, review and unattributed hours, review cycles and total cycle time" />

@@ -39,8 +39,10 @@ AI-Assisted % = (lines changed in AI-assisted PRs + commits) / (total lines chan
   where AI-assisted = has AI co-author trailer OR
                       the commit's author had AI events or Cursor activity
                       within the correlation window of a commit
-                      (default 30 minutes; a PR counts when any of
-                      its commits qualifies)
+                      (default 30 minutes) OR
+                      the commit's author accepted or added GitHub Copilot
+                      code on the commit's UTC day
+                      (a PR counts when any of its commits qualifies)
 ```
 
 ### How GitKraken Insights calculates it
@@ -50,6 +52,7 @@ AI-Assisted % = (lines changed in AI-assisted PRs + commits) / (total lines chan
 1. **The commit has an AI co-author trailer**, or
 2. **The commit's author had AI events within the AI-to-commit correlation window of the commit.** The window defaults to 30 minutes and is configurable per org from 1 to 60 minutes — see [AI-to-Commit Correlation Window](/gk-insights/ai-adoption-settings#ai-to-commit-correlation-window). The window applies on either side of the commit. A PR is AI-assisted when this is true for any of its commits, each checked against that commit's author. AI activity elsewhere in the PR's life, away from its commits, does not count. AI events are prompts, tool results, and API requests (`user_prompt`, `tool_result`, and `api_request` in Data Explorer) from any connected AI tool that reports them, such as Claude Code or Codex.
 3. **The commit's author had Cursor activity in that same window.** Cursor activity near the commit, or near one of the pull request's commits, counts as its own reason, so teams that use only Cursor get AI-assisted changes too.
+4. **The commit's author accepted or added GitHub Copilot code on the commit's UTC day.** This comes from the [GitHub Copilot connection](/gk-insights/ai-adoption-connect-ai-tools#github-copilot)'s daily totals, so it is a same-day check: the correlation window does not apply. A PR counts when this is true for any of its commits.
 
 **Aggregation.** AI-Assisted % weights each change by its lines changed instead of counting changes. So a team that ships 100 small AI-assisted PRs and one big non-AI-assisted PR can show 50% AI-Assisted (by lines) even though 99% of count is AI-assisted.
 
@@ -78,7 +81,7 @@ The right target for your team depends on what you ship. Heavy infrastructure an
 
 * **AI Impact** — AI-Assisted Changes % card in the Productivity hero, which shows AI-assisted changed lines alongside total changed lines so you can see the ratio the percentage comes from. Also shows up in the AI Insight banner narrative.
 * **Executive View** — AI-Assisted % is one of the headline KPIs.
-* **PR drill-down tables** — each AI-assisted PR shows an **AI** badge. In Data Explorer's PR data, hover the **AI** badge to see the reason: an AI co-author in a commit message, AI tool activity near the commit or one of the PR's commits, or Cursor activity near the commit or one of the PR's commits. PRs that a coding agent created also carry an **Agent** badge next to the AI badge; hover it to see which agent, for example "Created by the Claude Code coding agent." A PR counts as agent-created when Copilot or Devin opened it on GitHub, or when its branch starts with `cursor/`, `claude/`, or `codex/` — then the author is the developer who ran the agent. The open pull requests table shows the same badge, and Data Explorer's PR data shows which agent created each PR. Devin is available on request — contact your GitKraken account team.
+* **PR drill-down tables** — each AI-assisted PR shows an **AI** badge. In [Data Explorer](/gk-insights/ai-adoption-data-explorer)'s PR data, hover the **AI** badge to see the reason: an AI co-author in a commit message, AI tool activity near the commit or one of the PR's commits, Cursor activity near the commit or one of the PR's commits, or GitHub Copilot code the author accepted or added on the same UTC day as the commit or one of the PR's commits. PRs that a coding agent created also carry an **Agent** badge next to the AI badge; hover it to see which agent, for example "Created by the Claude Code coding agent." A PR counts as agent-created when Copilot or Devin opened it on GitHub, or when its branch starts with `cursor/`, `claude/`, or `codex/` — then the author is the developer who ran the agent. The open pull requests table shows the same badge, and Data Explorer's PR data shows which agent created each PR. Devin is available on request — contact your GitKraken account team.
 
 ### Settings that affect it
 
@@ -104,14 +107,14 @@ The right target for your team depends on what you ship. Heavy infrastructure an
 
 * **The temporal heuristic produces false positives and false negatives.** At the default 30-minute window, a dev who left Claude open in another window while writing non-AI-assisted code still gets the AI-assisted flag, and a dev who used AI 2 hours before committing does not. The heuristic is the best practical balance, not a measurement. If it over-attributes for your team, tighten the [correlation window](/gk-insights/ai-adoption-settings#ai-to-commit-correlation-window).
 * **Very recent changes can take minutes to hours to be classified.** GitKraken Insights catches up continuously.
-* **Co-author trailer detection requires the trailer.** Devs using AI without the `Co-authored-by` trailer rely entirely on the temporal heuristic.
+* **Co-author trailer detection requires the trailer.** Devs using AI without the `Co-authored-by` trailer rely on the temporal heuristic, or on the GitHub Copilot same-day check.
 * **Work authored by Devin itself is not counted.** Pull requests and commits that Devin authors are flagged as AI-authored, but they are not counted in AI-Assisted %, which measures work by your developers. The Devin connection is available on request — contact your GitKraken account team.
 * **Line-weighted means one big PR can dominate the metric.** A team's 50% AI-Assisted week might be one 3,000-line non-AI-assisted migration plus many smaller AI-assisted PRs. Look at distribution, not just the headline.
 
 ### FAQ
 
 **Q: How is "AI-assisted" detected if the dev does not tag the commit?**
-A: GitKraken Insights looks for AI events (prompts, tool results, and API requests from any connected AI tool) or Cursor activity by the commit's author within the correlation window of the commit — 30 minutes by default. If they prompted Claude within that window of committing, the commit is marked AI-assisted, with AI tool activity as the reason; Cursor activity in the window marks it AI-assisted with Cursor activity as the reason. A PR is marked AI-assisted when any of its commits qualifies.
+A: GitKraken Insights looks for AI events (prompts, tool results, and API requests from any connected AI tool) or Cursor activity by the commit's author within the correlation window of the commit — 30 minutes by default. If they prompted Claude within that window of committing, the commit is marked AI-assisted, with AI tool activity as the reason; Cursor activity in the window marks it AI-assisted with Cursor activity as the reason. With the GitHub Copilot connection, Copilot code the author accepted or added on the commit's UTC day also marks it AI-assisted, whatever the window. A PR is marked AI-assisted when any of its commits qualifies.
 
 **Q: A PR has no AI badge, but I know the dev used Claude. Why?**
 A: Three usual causes: (1) the AI events happened further from every one of the PR's commits than the correlation window allows, for example while the PR was in review, (2) the developer's email or login does not match between the AI events and the PR, (3) the PR is very recent and GitKraken Insights has not classified it yet.

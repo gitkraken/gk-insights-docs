@@ -22,7 +22,7 @@ custom_fields:
 
 The **By Repository** page shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
 
-> **Who can see it:** By Repository is available to **Owners**, **Admins**, and **Managers**.
+> **Who can see it:** By Repository is available to **Owners**, **Admins**, and **Leads**.
 
 ---
 
@@ -32,7 +32,7 @@ In the Insights sidebar, under **Agent Leaderboard**, click **By Repository**. T
 
 ## Narrow the page with filters
 
-The filter bar holds **Timeframe**, **Filters**, and **Teams**, plus these repository filters:
+The filter bar holds **Timeframe** and **Filters** (pick teams under **Filters** → **Team**), plus these repository filters:
 
 * **Active**, **Idle**, or **All**, to keep repositories with or without activity in the window.
 * **Tier**, to keep repositories at the readiness tiers you choose. **Not scored** keeps repositories whose readiness checks are all turned off.
@@ -49,20 +49,22 @@ When any filter is active, **Clear filters** resets them, including these reposi
 Four cards summarize the repositories in the current scope:
 
 * **Repos tracked** — repositories with a readiness assessment. With filters active, the card reads **Showing N of M (filtered)**.
-* **Avg readiness score** — the mean readiness score, from 0 to 100.
-* **% Exemplary or Good** — the share of repositories at the Exemplary or Good tier.
+* **Avg readiness score** — the mean readiness score, from 0 to 100, with its change in points **vs 7 days ago**.
+* **% Exemplary or Good** — the share of repositories at the Exemplary or Good tier, with the change in the number of Exemplary repositories **vs 7 days ago**.
 * **% with AI activity** — the share of repositories where at least 20% of pull requests in the window were AI-assisted.
+
+The 7-day comparisons show only when no repository filter narrows the page beyond your team selection.
 
 ## Read the Repositories tab
 
 The **Repositories** tab opens with the **Readiness × AI activity** chart. Each dot is a repository: its readiness score runs along the horizontal axis, and the AI-assisted share of its activity up the vertical axis. Dot size grows with activity volume, and the color shows the primary team. Repositories with no activity in the window, and repositories with every check turned off, are left out. The chart has four quadrants:
 
-* **WORKING** — high readiness and high AI activity.
+* **PAYING OFF** — high readiness and high AI activity.
 * **AT RISK** — high AI activity in a repository that is not set up for it.
-* **WASTED PREP** — a ready repository that sees little AI activity.
+* **UNTAPPED** — a ready repository that sees little AI activity.
 * **COLD** — low readiness and little AI activity.
 
-Below the chart, the **All repos** table lists every repository. Use **Filter by repo** to find one by name, and **Columns** to show, hide, or resize columns. The table has these columns:
+Below the chart, the **All repos** table lists every repository, 25 per page. Use **Filter by repo** to find one by name, and **Columns** to show, hide, or resize columns. The table has these columns:
 
 | Column | What it shows |
 | --- | --- |
@@ -70,7 +72,7 @@ Below the chart, the **All repos** table lists every repository. Use **Filter by
 | **Provider** | Where the repository is hosted: GitHub, GitLab, Bitbucket, or Azure DevOps, cloud or self-hosted. A dash means the provider is not known. |
 | **Lang** | The primary programming language. |
 | **Team** | Every team the repository belongs to. See [Which teams a repository belongs to](#which-teams-a-repository-belongs-to). |
-| **Repo Tier** | The readiness tier: **Exemplary**, **Good**, **Basic**, or **Not Ready**. Hover the cell for the score of each check group. |
+| **Repo Tier** | The readiness tier (**Exemplary**, **Good**, **Basic**, or **Not Ready**), with an arrow for how its score moved over the past 7 days. Hover the cell for the score of each check group. |
 | **Assessment** | One badge per readiness check, passing or missing. Hover a badge for what the check verifies and how to fix it. |
 | **AI activity** | The share of the repository's pull requests and direct commits in the window that were AI-assisted, leaving out activity by excluded developers (most bot accounts are excluded automatically), with the volume underneath. Hover for the split by pull requests and direct commits. |
 | **Last active** | The most recent pull request or direct commit on the default branch in the window. |
@@ -84,9 +86,9 @@ The readiness tier comes from a readiness score from 0 to 100: Exemplary at 80 a
 
 ### Which teams a repository belongs to
 
-A repository can belong to several teams. The **Team** column lists every one. Teams that an organization admin assigns in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team whose developers contributed the most pull requests and direct commits over the past 90 days. That team is worked out at sync time and does not follow the dashboard's date picker. A repository with no team shows a dash.
+A repository can belong to several teams. The **Team** column lists every one. Teams that an organization admin assigns in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team whose developers contributed the most pull requests and direct commits over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
 
-The **Team** filter and the page's **Teams** filter match every team a repository belongs to, so a shared repository appears under each of its teams.
+The **Team** filter and the team selection under **Filters** match every team a repository belongs to, so a shared repository appears under each of its teams.
 
 ## Check a repository's readiness
 

@@ -23,7 +23,7 @@ custom_fields:
 
 > _Number of pull requests currently open. The backlog of unmerged work._
 
-**Family:** Flow & Cycle Time · **Cadence:** Point-in-time snapshot, trended over the window · **Where it appears:** /insights/ai-impact
+**Family:** Flow & Cycle Time · **Cadence:** Point-in-time snapshot, trended over the window · **Where it appears:** /insights/flow-delivery
 
 ### At a glance
 
@@ -68,11 +68,11 @@ For org-level WIP, watch the _trend_. Sudden spikes always tell a story. Slow dr
 
 ### Where it appears
 
-* **/insights/ai-impact** — WIP trend chart available as a breakdown view.
+* **/insights/flow-delivery** — Team Lead Insights: the **WIP** KPI card shows the count of open PRs and how many are older than three days, and the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) lists the open PRs, oldest first.
 
 <figure>
   <img src="/wp-content/uploads/ai-adoption-wip-trend.png" class="help-center-img img-bordered" alt="Flow & Delivery board in GitKraken Insights showing KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR, and AI Adoption, with the WIP card displaying the count of open PRs and how many are older than three days" />
-  <figcaption>WIP alongside other PR flow charts.</figcaption>
+  <figcaption>The WIP card on Team Lead Insights, beside the other flow KPI cards.</figcaption>
 </figure>
 
 ### Settings that affect it
@@ -89,7 +89,7 @@ None. WIP is a raw count.
 
 ### How to improve it
 
-* **Run a weekly review-clearing ritual.** 15 minutes on Monday. Walk through the oldest open PRs in your repo. Ship, deadline, or close each one.
+* **Run a weekly review-clearing ritual.** Spend 15 minutes on Monday. Walk through the oldest open PRs in your repo. Ship, deadline, or close each one.
 * **Set a team WIP limit.** "No more than 12 open PRs at once." When you hit the limit, no one opens a new PR until one merges. Forces the team to clear the queue.
 * **Reviewer rotation.** A team with one designated reviewer accumulates WIP fast. Rotate or spread the review load.
 * **Close abandoned PRs.** Some PRs in WIP are dead — the author moved on, the work was descoped, the approach changed. Closing them clarifies the actual backlog.
@@ -110,4 +110,4 @@ A: Yes — every open PR counts. If your team uses stacking heavily, your WIP ru
 A: Almost certainly yes. PRs older than \~30 days are vanishingly likely to merge. They distort WIP and waste reviewer mental bandwidth.
 
 **Q: How do I see _which_ PRs are in WIP?**
-A: Open PRs are visible in your repo's PR list and in the underlying data on /insights/data-explorer. The dashboard surfaces WIP as a count and trend.
+A: Open the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) of Team Lead Insights. Its **Open PRs** table lists the non-draft PRs opened in the selected window, oldest first, with each PR's age and review status. For PRs opened before the window, use your repo's PR list or the [Data Explorer](/gk-insights/ai-adoption-data-explorer).

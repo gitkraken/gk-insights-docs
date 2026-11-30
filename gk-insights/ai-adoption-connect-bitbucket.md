@@ -31,10 +31,10 @@ Connect Bitbucket if your repositories live in a Bitbucket workspace. Like GitHu
 
 1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
 2. Under **Add data source**, click **+** next to **Bitbucket**.
-3. In the **Connect Bitbucket** modal, optionally give the connection a **Name**, then enter your **Atlassian account email** and a **Bitbucket API token** (see scopes below).
+3. In the **Connect Bitbucket** modal, optionally give the connection a **Name**, then enter your **Atlassian account email** and a **Bitbucket API token** (see scopes below). The **Create a token** link beside the token field opens Atlassian's API tokens page.
 4. Click **Validate**. Insights lists the workspaces the token can see.
 5. Under **Workspaces to sync**, select the ones to sync. If a workspace is not listed, type its slug to add it.
-6. Optionally add **Repositories to skip (optional)**. Insights suggests repositories from the first workspace you selected; to skip one from another workspace, type its full path, such as `workspace/repo`. Skipped repositories are excluded from sync and PR classification.
+6. Optionally, under **Repository selection**, choose **Include only these repositories** to sync only the repositories you list, or **Skip these repositories** to sync every other repository, including ones created later. Skipped repositories are excluded from sync and PR classification. Insights suggests repositories from the first workspace you selected. To add one from another workspace, type its full path, such as `workspace/repo`. If a repository stops syncing, Insights keeps the data it already collected from it.
 7. Click **Connect**.
 
 <figure>
@@ -77,7 +77,8 @@ Connect Bitbucket Data Center to sync activity from a Bitbucket instance you run
 2. Optionally name the connection, then enter the **Server URL** — for example `https://bitbucket.yourcompany.com`.
 3. Paste the **Bitbucket HTTP access token** and click **Validate**.
 4. Under **Projects to sync**, select the projects to include. If a project is not listed, type its key to add it.
-5. Optionally add **Repositories to skip (optional)**, then click **Connect**. Insights suggests repositories from the first project you selected; to skip one from another project, type its full path, such as `PROJECT/repo`. Skipped repositories are excluded from sync and PR classification.
+5. Optionally, under **Repository selection**, choose **Include only these repositories** or **Skip these repositories**, as for Bitbucket Cloud. Insights suggests repositories from the first project you selected. To add one from another project, type its full path, such as `PROJECT/repo`.
+6. Click **Connect**.
 
 As with Bitbucket Cloud, the connection only sees the projects and repositories the token's account can access.
 

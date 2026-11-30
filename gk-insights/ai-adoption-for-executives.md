@@ -44,7 +44,7 @@ Percent of your active developers at Explorer tier or above (score ≥ 25). This
 
 Percent of _changes_ (PRs + direct commits, weighted by lines changed) where the developer used AI in or around the change. Different from Adoption %: a developer can have AI installed (counts toward Adoption) without using it on a given change (does not count toward AI-Assisted).
 
-> **How this is detected — and why it can read low.** AI-Assisted is inferred by _association_: a change counts when it carries an AI co-author trailer **or** the developer had AI activity within the [AI Correlation Window](/gk-insights/ai-adoption-settings#ai-to-commit-correlation-window) of the commit, or of one of the PR's commits. Teams whose developers use AI without the `Co-authored-by` trailer — or whose AI tool is not connected as a provider — will see AI-Assisted read lower than reality.
+> **How this is detected — and why it can read low.** AI-Assisted is inferred by _association_: a change counts when it carries an AI co-author trailer **or** the developer had AI activity within the [AI Correlation Window](/gk-insights/ai-adoption-settings#ai-to-commit-correlation-window) of the commit, or of one of the PR's commits. With GitHub Copilot connected, a change also counts when its author accepted or added Copilot code on the commit's UTC day. Teams whose developers use AI without the `Co-authored-by` trailer (or whose AI tool is not connected as a provider) will see AI-Assisted read lower than reality.
 
 **Read it as:** a behavioral indicator. The closer this gets to AI Adoption %, the more thoroughly AI is integrated into actual work.
 

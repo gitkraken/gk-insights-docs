@@ -22,7 +22,7 @@ custom_fields:
 
 The **AI Sessions** page shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
 
-> **Who can see it:** AI Sessions is available to **Owners**, **Admins**, and **Managers**. Other members see their own sessions in the AI Sessions view of [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
+> **Who can see it:** AI Sessions is available to **Owners**, **Admins**, and **Leads**. Other members see their own sessions in the AI Sessions view of [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
 
 ---
 
@@ -54,7 +54,7 @@ Not every AI tool reports every metric. When a card covers fewer tools than the 
 A notice below the metric strip explains two things the figures cannot show on their own:
 
 * **Which AI tools report sessions.** Sessions cover Claude Code, Codex, Devin, OpenCode, Gemini, and GitHub Copilot through OpenTelemetry. Cursor, and GitHub Copilot connected without OpenTelemetry, report usage that is not grouped into sessions. Their activity appears on the other Insights pages instead.
-* **When delivery is linked.** Pull requests, commits, and issues are linked to a session from the point each developer connects their environment onward. A session that ran before that point shows no delivery activity.
+* **When delivery is linked.** Pull requests, commits, and issues are linked to a session from the point each developer connects their environment onward. A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, contact your GitKraken account team.
 
@@ -84,12 +84,14 @@ If the cohort has no session activity in the period, the tab says so and keeps o
 
 <figure>
   <img src="/wp-content/uploads/gki-ai-sessions-overview-01-v5@2x.png" class="help-center-img img-bordered" alt="The Overview tab of AI Sessions, with a note that the figures cover only the AI tools that report skill activity, here Claude Code. Cards show the Token Value Trend, Cost per Output Score, a Breakdown by Model donut, Skills Invocation Trigger and Skill Source bars, Skills by Developers bars with a Source filter and a Search skills box, the Top Skills by Token Value table and the Autonomous Run Distribution histogram." />
-  <figcaption>The Overview tab of AI Sessions.</figcaption>
+  <figcaption>The Overview tab of AI Sessions, with one skill expanded by repository.</figcaption>
 </figure>
 
 In **Skills by developers**, each bar shows the skill's source, such as **project** or **plugin**. To narrow the list, pick a **Source** or type in **Search skills…**. The card shows 10 skills at a time, with a count such as **Showing 10 of 13**; to see the rest, click **Show all**. Personal skills are unique to each developer, so they get no bar; a line below the chart counts the developers who used them.
 
-To see who ran a skill, click its bar. A drawer lists the developers who ran that skill in the period, ordered by runs, with their **Runs**, **Sessions**, **Token value**, **Cost per run**, and **Last used**. To open a developer on the [Developers page](/gk-insights/ai-adoption-developers), click their name.
+To see where a skill ran, click the arrow beside it. One row per repository shows how many developers ran the skill there, and runs Insights cannot tie to a repository show as **Unknown repo**. A developer who ran the skill in several repositories counts in each, so the rows can add up to more than the skill's total.
+
+To see who ran a skill, click its bar, or click a repository row to see only who ran it in that repository. A drawer lists the developers who ran that skill in the period, ordered by runs, with their **Runs**, **Sessions**, **Token value**, **Cost per run**, and **Last used**. To open a developer on the [Developers page](/gk-insights/ai-adoption-developers), click their name.
 
 <figure>
   <img src="/wp-content/uploads/gki-skill-developers-drawer-01-v2@2x.png" class="help-center-img img-bordered" alt="The Skills by developers drawer for the code-review skill, tagged project, reading 10 of 10 developers for 6/1/2026 - 6/28/2026, with a table of each developer's name and email, Runs, Sessions, Token value, Cost per run and Last used, ordered by runs from Aisha Patel to Carlos Ruiz" />

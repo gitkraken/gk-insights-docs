@@ -35,7 +35,7 @@ Connect Azure DevOps if your repositories live in an Azure DevOps organization. 
 4. In gitkraken.dev, open **Insights → Settings → Data Connections** and, under **Add data source**, click **+** next to **Azure DevOps**.
 5. Optionally give the connection a **Name**, enter the **Host domain** — your organization URL, for example `https://dev.azure.com/yourOrgName` — paste the **Azure API token**, and click **Validate**. The **View all your organizations** link next to Host domain lists the organizations your Azure DevOps account belongs to.
 6. Optionally choose **Projects (optional)**. Leave it empty to include every project.
-7. Optionally add **Repositories to skip** — type a full `<org>/<project>/<repo>` path or pick from the list. Skipped repositories are excluded from sync and PR classification.
+7. Optionally, under **Repository selection**, choose **Include only these repositories** to sync only the repositories you list (repositories created later are not added), or **Skip these repositories** to sync every other repository, including new ones. Type a full `<org>/<project>/<repo>` path or pick from the list. Skipped repositories are excluded from sync and PR classification. If a repository stops syncing, Insights keeps the data it already collected from it.
 8. Optionally turn on work-item sync — see [Sync work items from Azure Boards](#sync-work-items-from-azure-boards) — then click **Connect**.
 
 <figure>
@@ -45,7 +45,7 @@ Connect Azure DevOps if your repositories live in an Azure DevOps organization. 
 
 > Legacy `https://yourOrgName.visualstudio.com` URLs are also accepted as the host domain.
 
-> **Note — Projects (optional) does not change what syncs.** Leave it empty to include every project. Projects you add there filter the repository list you browse under **Repositories to skip**; if you sync work items, they scope the work-item sync instead. Either way, they do not change which repositories are synced. Use **Repositories to skip** for that.
+> **Note — Projects (optional) does not change what syncs.** Leave it empty to include every project. Projects you add there filter the repository list you browse under **Repository selection**; if you sync work items, they scope the work-item sync instead. Either way, they do not change which repositories are synced. Use **Repository selection** for that.
 
 > **Tip — change the project scope later.** Edit the connection to add or remove projects. If you do not validate a new token, type each project name and press Enter. The connection's row on **Data Connections** lists its projects after the organization.
 
@@ -72,7 +72,7 @@ Connect Azure DevOps Server to pull activity from a self-hosted collection.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://azuredevops.yourcompany.com`.
 3. Enter the **Collection** — `DefaultCollection` unless your server uses a different one.
 4. Paste the **Azure API token** and click **Validate**.
-5. Optionally choose **Projects (optional)** and add **Repositories to skip**. They work the same way as for Azure DevOps above, and skipped repositories are excluded from sync and PR classification.
+5. Optionally choose **Projects (optional)** and set **Repository selection**. They work the same way as for Azure DevOps above.
 6. Optionally turn on work-item sync — see [Sync work items from Azure Boards](#sync-work-items-from-azure-boards) — then click **Connect**.
 
 ---

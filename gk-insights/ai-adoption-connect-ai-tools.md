@@ -149,7 +149,8 @@ Classic tokens start with `ghp_…`.
 4. Enter the last field for your level:
    - **GitHub Organization name** — the org slug as it appears in URLs (`my-org` for `github.com/my-org`), not the display name.
    - **GitHub Enterprise slug** — your enterprise slug, for example `my-enterprise`.
-5. Click **Connect**.
+5. In **Copilot plan**, keep **Auto** to read each developer's Copilot plan from GitHub, or choose **Business** or **Enterprise**. **Auto** needs a token that belongs to an organization owner, enterprise owner, or billing manager. Insights uses the plan you choose to price Copilot spend for developers whose plan GitHub does not return.
+6. Click **Connect**.
 
 Each connection covers one organization or one enterprise; add another GitHub Copilot connection for each additional target. An enterprise connection covers every organization in the enterprise, so connecting one of its member organizations separately adds nothing — each developer is counted once per day either way.
 
@@ -161,6 +162,8 @@ Each connection covers one organization or one enterprise; add another GitHub Co
 > **GitHub suppresses data for small teams.** GitHub only returns Copilot usage for a given day if the team had **5 or more members with active Copilot licenses** on that day, evaluated at the end of the day. Teams below that threshold see gaps however the connection is configured.
 
 > **Copilot data runs 2 to 3 days behind.** GitKraken waits for GitHub's daily usage report to settle before pulling it, so neither today nor yesterday appears — a new connection showing nothing for today is working correctly. The first sync pulls up to the last 90 days. See [When your AI tool data appears](/gk-insights/ai-adoption-connect-your-data#when-your-ai-tool-data-appears).
+
+**Copilot and AI-Assisted %.** A commit or pull request counts as AI-assisted when the commit author accepted or added GitHub Copilot code on the commit's UTC day, as reported by this connection. The AI correlation window does not apply to this same-day check. See [AI-Assisted %](/gk-insights/ai-adoption-impact-cost-ai-assisted-percentage).
 
 **Where Copilot AI credits appear.** When Copilot is connected and GitHub reports credit data, the **By Developer** and **By Team** tables add an **AI Credits Used** column: the premium-model credits consumed through Copilot in the selected window, as reported by GitHub, with input and output token counts when GitHub provides them. A team's value is the sum of its members. The same figure appears under **AI Credits Used** on an expanded developer's **Developer Environment** tab. See [By Developer](/gk-insights/ai-adoption-developers).
 

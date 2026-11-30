@@ -28,7 +28,6 @@ For product-wide administration — loading the developer roster, defining teams
 
 * **Scoring baseline** — Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal, Cycle Time Unit of Work, AI Correlation Window (minutes), and Ignore reviews from bot accounts
 * **Benchmarks**
-* **Defaults** — Default Department
 * **Output score** — Merged PR Weight, Direct Commit Weight, Review Weight, Exclude Chore from Output Score, and Exclusion rules
 * **Access to Insights**
 * **Tier and provider weights**
@@ -36,8 +35,8 @@ For product-wide administration — loading the developer roster, defining teams
 
 The rest are on other Settings tabs:
 
-* **Settings → Developers** — per-developer hourly rates, developer visibility, and suggested merges
-* **Settings → Departments** — your organization structure
+* **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, and unmatched names
+* **Settings → Departments** — your organization structure and the default department
 * **Settings → Categorization** — work categories
 * **Settings → Repositories** — repository teams and readiness checks
 
@@ -66,7 +65,7 @@ Labeled **"Company AI Readiness (%)"** in the General tab, under **Scoring basel
 
 **What it does.** Scales every P90-based score (Adoption, Agentic, Output Norm). The value is the maximum possible score: a "perfect" developer scores this percentage, not 100. At the default 100%, a developer at the org's 90th percentile scores 100. At 75%, the same developer scores 75 — leaving headroom for the org to grow into the Power User band. Enter at least 1%: a value below 1% is not valid, and scores fall back to the 100% default.
 
-**Why you'd raise or lower it.**
+#### Why you'd raise or lower it
 
 * **Lower (50% to 70%):** Early in your AI rollout. You want every developer to see room to grow. Few or no Power Users yet.
 * **Middle (around 75%):** Active rollout. The tier ceiling pushes the top 10% to keep improving.
@@ -94,7 +93,7 @@ Three weights that say how much Adoption, Agentic, and Output each count toward 
 
 **What it does.** The three weights compete for the 100% budget. The tier-badge tooltip in the app shows the live percentages for every developer.
 
-**How to think about tuning.**
+#### How to think about tuning
 
 * **Adoption-heavy** (for example, 0.7 / 0.1 / 0.2): "We care that everyone is _trying_ AI. Output will follow."
 * **Output-heavy** (for example, 0.3 / 0.1 / 0.6): "We've moved past the rollout phase — now we care about delivery."
@@ -201,7 +200,7 @@ Output Score = MergedPRWeight × SUM(PR effort) + DirectCommitWeight × SUM(DC e
 * **0.5** (default) — a direct commit counts half as much as a PR of equivalent effort (at the default Merged PR Weight of 1)
 * **1.0** — direct commits count at their full effort
 
-**When to change it.**
+#### When to change it
 
 * Lower it toward 0 if your team uses direct commits mainly for trivial maintenance and you do not want them inflating Output Score.
 * Raise it toward 1 if your team uses direct commits for substantive work (for example, a trunk-based development workflow).
@@ -230,7 +229,7 @@ Output Score = MergedPRWeight × SUM(PR effort) + DirectCommitWeight × SUM(DC e
 * **0.5** (default) — a reviewed PR counts half its effort
 * **1.0** — a reviewed PR counts its full effort
 
-**When to change it.**
+#### When to change it
 
 * Lower it toward 0 if you do not want review activity contributing to Output Score.
 * Raise it toward 1 if review is a first-class deliverable on your team and you want senior reviewers' work reflected at full weight.
@@ -271,16 +270,18 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 
 **What it does.** Leaves matching pull requests out of the [Output Score](/gk-insights/ai-adoption-output-output-score) — for example, release merges into `master`. A matching PR adds no effort to Output Score and is left out of the org benchmark, and its reviewers get no review credit for it. It still counts toward its author's merged pull requests, and metrics outside Output Score are unaffected.
 
-**How to add a rule.** Click **Add rule**, then fill in:
+**How to add a rule.** Click **Add rule** and choose **Blank rule**, or start from a preset: **GitFlow release PRs**, **Back-merge PRs**, or **Bot authors**. A preset fills in the form for you to adjust. Then fill in:
 
 * **Name** — up to 100 characters (for example, "Release merges").
 * **Repositories** — **All repositories**, or **Selected repositories** to pick specific ones.
 * **Target branch** — the branch the PR merges into (for example, `master`).
 * **Source branch** — the branch the PR comes from (for example, `release/*`).
+* **Title** — the PR's title (for example, `Release *`).
+* **Author** — the login of the PR's author on any of their git provider accounts (for example, `svc-*`).
 
-Enter a target branch, a source branch, or both; a branch left empty matches any branch. Use `*` to match any characters. As you fill in the rule, the form shows which pull requests it matches. Click **Save rule**.
+Enter at least one branch, title, or author; a field left empty matches anything. Use `*` to match any characters. As you fill in the rule, the form shows which pull requests it matches. Click **Save rule**.
 
-**Managing rules.** The rules table lists each rule's name, source → target branches, repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
+**Managing rules.** The rules table lists each rule's name, its **Conditions** (branches, title, and author), repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
 
@@ -300,9 +301,9 @@ _In Settings UI: yes._
 
 Labeled **"AI Correlation Window (minutes)"** in the General tab, under **Scoring baseline**.
 
-**What it does.** Sets how close an AI coding session must be to a commit for that work to count as AI-assisted. A direct commit is flagged AI-assisted when its author had AI activity within this window of the commit. A PR is flagged when the author of any of its commits had AI activity within this window of that commit; AI activity elsewhere in the PR's life does not count. A wider window links more activity to AI; a narrower one is stricter. Co-author-trailer detection is separate and is not affected by this setting.
+**What it does.** Sets how close an AI coding session must be to a commit for that work to count as AI-assisted. A direct commit is flagged AI-assisted when its author had AI activity within this window of the commit. A PR is flagged when the author of any of its commits had AI activity within this window of that commit; AI activity elsewhere in the PR's life does not count. A wider window links more activity to AI; a narrower one is stricter. Two signals ignore this window: an AI co-author trailer, and GitHub Copilot code (from the GitHub Copilot connection) that the author accepted or added on the commit's UTC day.
 
-**Why you'd raise or lower it.**
+#### Why you'd raise or lower it
 
 * **Narrower (under 30 minutes):** Your team finds the default over-attributes — developers who happened to have an AI session open get credited for changes they wrote without AI.
 * **Default (30 minutes):** A practical middle ground for most teams.
@@ -453,23 +454,6 @@ Breakdowns, drill-downs, and scores always use pull requests, whichever unit you
 
 ---
 
-### Default Department
-
-_In Settings UI: yes._ Settings → General, under **Defaults**.
-
-|  |  |
-| --- | --- |
-| **Default** | None (admin picks) |
-| **Type** | Dropdown |
-
-**What it does.** Pre-selects the teams in this department the first time a user opens the dashboard. After a user picks a different team selection, their own selection applies instead.
-
-**When to set it.** Use this to anchor the dashboard to the largest, most-watched department in your org. Engineering leadership usually picks "Engineering" or the equivalent rolled-up group.
-
-**Affects:** The initial view on **By Team**, **By Developer**, **Executive View**, and every page with a team filter.
-
----
-
 ### GitKraken Insights for Developers
 
 _In Settings UI: yes._ Settings → General, under **Access to Insights**.
@@ -508,6 +492,8 @@ _In Settings UI: yes._ Settings → General, under **AI cost rates**. Shown only
 
 Click **Save rate**. The change saves immediately — no **Save changes** click needed. If you pick a date in the past, the form warns you that the provider's cost figures from that date onward (or up to the next rate change) will be recalculated with the new multiplier.
 
+**Default rates.** Click **Default rates** on a provider's row to see the rates Insights uses to estimate that provider's cost before your multiplier applies, with model prices in USD per 1M tokens. For Copilot, the list includes Business seat and Enterprise seat prices; the [GitHub Copilot connection](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) sets which plan applies to developers whose plan GitHub does not return. For a tool whose provider reports the cost, the dialog says that no rates are applied.
+
 **History and reset.** **History** lists every rate change for a provider, with when it was made, and lets you delete one. Each multiplier applies from its date until the next change. Deleting a change recalculates the cost figures it covered with the previous multiplier, or with 1 if there's no earlier change. **Reset to default** sets the provider back to 1× from today.
 
 **How to spot an adjusted figure.** A cost figure that includes a custom rate for the selected period shows an **Adjusted** badge, or a small icon in narrow table column headers. Hover it to see which providers' custom rates the figure includes. The badge names the providers, never the rate. When an exported CSV includes an adjusted cost, its header rows include a **Note** row: "Costs include your organization's custom AI cost rates for:" followed by the providers.
@@ -518,7 +504,7 @@ Click **Save rate**. The change saves immediately — no **Save changes** click 
 
 ## Developers settings
 
-On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, and review suggested merges.
+On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, and map unmatched names.
 
 ### Per-developer hourly rate
 
@@ -550,10 +536,12 @@ _In Settings UI: yes._ Settings → Developers, in the **Visibility** column —
 **What it does.** Controls whether a developer appears in lists and counts in metrics:
 
 * **Included** — the developer appears in lists and counts in metrics.
-* **Hidden** — the developer is kept out of lists but still counts in metrics.
+* **Hidden** — the developer is kept out of lists but still counts in metrics. In drill-downs, their pull requests and commits still appear, with the author shown as **Hidden**.
 * **Excluded** — the developer is dropped from both lists and metrics. Use it for accounts that are not people, such as AI code-review bots.
 
-**Bot accounts.** Most bot accounts are excluded automatically. In the roster, a **Bot** badge marks each account that is not a person: a bot, AI agent, service account, or activity that cannot be attributed to anyone. If a bot account has no badge and you do not want its work to count, exclude it yourself.
+**Bot accounts.** Most bot accounts are excluded automatically. In the roster, a **Bot** badge marks each account that is not a person: a bot, AI agent, service account, or AI tool activity that cannot be attributed to anyone. If a bot account has no badge and you do not want its work to count, exclude it yourself.
+
+**Unknown authors.** Pull requests and commits whose author cannot be identified, such as a deleted user's, are grouped under **Unknown authors**. It starts excluded, so its work does not count, and it has no **Bot** badge. To see it, add **Excluded** to the **Visibility** filter.
 
 **Marking bots.** Owners and admins can correct the **Bot** badge. In a developer's row, select **Mark as a bot**, or **Mark as not a bot** for an account that is really a person. To relabel several at once, select them and use **Mark as a bot N** or **Mark as not a bot N**. Automatic detection never changes a label an admin set. Marking an account as a bot does not exclude it: bots still count in metrics until you exclude them, so the message that confirms the change offers **Exclude**.
 
@@ -580,11 +568,26 @@ Each suggestion shows the evidence for it, such as the same email, the same logi
 
 **Bots and people cannot be merged.** When you merge a bot account with a person, Insights stops the merge and tells you why. When the bot account is really that person, select **Mark as not a bot** on it first (see [Developer visibility](#developer-visibility)), then merge.
 
-**Finding more matches.** Click **Find merges** (or **Find more merges** when suggestions are already listed) to use GitKraken AI to process your developer records and look for more possible merges. GitKraken AI cannot search for more merges on every roster — the sheet tells you when it cannot.
+**Finding more matches.** Click **Find merges** (or **Find more merges** when suggestions are already listed) to use GitKraken AI to process your developer records and look for more possible merges. Finding more merges is available only when your organization has AI features enabled. GitKraken AI cannot search for more merges on every roster — the sheet tells you when it cannot.
 
 **The suggested-merges banner.** When suggestions are waiting, owners and admins also see a banner on other Insights pages that opens the same review. To dismiss the banner, click its close button. The banner comes back when more records become mergeable, or after a while if suggestions are still waiting. The count stays available on the Developers settings page either way.
 
 **Affects:** The developer roster. A merge combines the selected records into one developer.
+
+---
+
+### Unmatched names
+
+_In Settings UI: yes._ Settings → Developers, above the roster. Shown to users who can manage Insights data with access to the whole organization, and only when there are names to map.
+
+Some names from your connected sources match no developer on your roster. Settings → Developers lists them in two collapsed cards:
+
+* **Unmatched issue tracker assignees (N)** — issue tracker assignee emails, each with an example issue. Map one to a developer so its bugs count toward that developer's team in quality reports such as [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
+* **Unmatched time-off names (N)** — names from your time-off calendar. Map one to a developer so that person's time off counts toward their availability.
+
+**How to map a name.** Expand the card, pick the developer in **Search developers…** on the name's row, and click **Map**. To ignore a name instead, choose **Dismiss** in the same picker, then click **Dismiss**. A dismissed name is hidden for good: a dismissed assignee's bugs never match a developer automatically, even one added later, and a dismissed calendar name's time off is ignored. You cannot undo a dismissal on this page.
+
+**Affects:** Which team a customer bug counts toward in [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) and the other quality reports, and which developers are marked on time off.
 
 ---
 
@@ -608,12 +611,30 @@ A department groups teams. The **Departments** column lists the departments in t
 * **Create one.** Click **New department**, name it, and optionally choose its teams. You can create an empty department and add teams later.
 * **Move one to another business unit.** Use the department's menu and choose a **Business unit**, or choose **No business unit**.
 * **Rename or delete one.** Use the department's menu. Deleting a department deletes no teams; its teams become unassigned (**No department**).
+* **Make one the default.** Owners and admins can choose **Set as default** in the department's menu. See [Default Department](#default-department).
 
 ### Teams in a department
 
 Select a department to see its teams. Click **Add teams** to add more, or remove a team from the department. Removing a team from a department does not delete the team; it moves to **No department**. To create or edit the teams themselves, use Settings → Teams.
 
 **Affects:** How teams are grouped in the Team filter, and which teams the [Default Department](#default-department) setting selects.
+
+### Default Department
+
+_In Settings UI: yes._ Settings → Departments, in a department's menu. Owners and admins only.
+
+|  |  |
+| --- | --- |
+| **Default** | None |
+| **Type** | One department, marked **Default** |
+
+**What it does.** Pre-selects the teams in this department in the filter bar the first time a user opens the dashboard. After a user picks a different team selection, their own selection applies instead.
+
+**How to set it.** Open the department's menu and choose **Set as default**. The department shows a **Default** badge. To clear it, choose **Remove as default** in the same menu.
+
+**When to set it.** Use this to anchor the dashboard to the largest, most-watched department in your org. Engineering leadership usually picks "Engineering" or the equivalent rolled-up group.
+
+**Affects:** The initial view on **By Team**, **By Developer**, **Executive View**, and every page with a team filter.
 
 ---
 
@@ -629,7 +650,7 @@ _In Settings UI: yes._ Settings → Categorization. The tab appears only for use
 | --- | --- |
 | **Default** | Feature, Enhancement, Bug Fix, Refactor, Chore |
 | **Range** | Up to 20 categories |
-| **Type** | Ordered list of categories |
+| **Type** | List of categories |
 
 **What it does.** Defines the categories GitKraken Insights sorts every PR and direct commit into. Each category has a **name** (up to 50 characters), a **description** (up to 2,000 characters) that says what belongs in it, and three flags:
 
@@ -639,7 +660,7 @@ _In Settings UI: yes._ Settings → Categorization. The tab appears only for use
 
 In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is flagged Chore.
 
-**Changing the list.** Rename, reorder, or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
+**Changing the list.** Rename or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
 
 **Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the tab shows how many items are still being re-classified, and charts update as items finish.
 
@@ -653,7 +674,7 @@ Settings → Repositories lists every repository GitKraken Insights syncs, with 
 
 <figure>
   <img src="/wp-content/uploads/gki-settings-repositories-team-assignment-01-v3@2x.png" class="help-center-img img-bordered" alt="The Repositories tab of Insights Settings, with a Search repositories box and a list of example-org repositories showing their Team (each marked Assigned), Readiness and Score, and the Team assignment panel for example-org/analytics-pipeline with the Growth and Platform teams chosen, a Delivery attribution picker set to Growth with its explanation, and Cancel and Apply buttons" />
-  <figcaption>Settings → Repositories — assigning a repository to two teams, with Delivery attribution set to one of them.</figcaption>
+  <figcaption>Settings → Repositories — assigning a repository to two teams, with one of them as its Defect owner.</figcaption>
 </figure>
 
 ### Team assignment
@@ -665,17 +686,17 @@ _In Settings UI: yes._ Settings → Repositories — select a repository to open
 | **Default** | No team assigned (the team is inferred from contributions) |
 | **Type** | One or more teams per repository |
 
-**What it does.** Says which teams a repository belongs to. With no team assigned, GitKraken Insights infers the team from who contributed to the repository over the last 90 days, and the **Team** column marks it **Inferred**. Assigning a team replaces the contribution-based one, and the column marks it **Assigned**. The assigned teams drive the Team column and the team filters on the [Repositories](/gk-insights/ai-adoption-repositories) page.
+**What it does.** Says which teams a repository belongs to. With no team assigned, GitKraken Insights infers the team from who contributed to the repository over the last 90 days, and the **Team** column marks it **Inferred**. Assigning a team replaces the contribution-based one, and the column marks it **Assigned**. The assigned teams drive the Team column and the team filters on the [Repositories](/gk-insights/ai-adoption-repositories) page. Team filters and team breakdowns across Insights count the repository's pull requests and commits for every assigned team, as well as for each author's own teams.
 
 **How to assign teams.** Select a repository, choose one or more **Teams**, and click **Apply**. To change several repositories at once, select them, use **Bulk edit** (**Bulk assign teams** if you can only assign teams), choose **Add** or **Remove** as the **Action**, choose the teams, and click **Apply**. Bulk **Add** and **Remove** change only the teams you choose, and leave each repository's other teams in place.
 
 If the repository currently appears under a team only because of contribution history, the assignment removes it from that team's repository, readiness, and coverage views. Insights asks you to confirm with **Assign anyway**. To go back to the inferred team, remove every assignment; contribution inference takes over again.
 
-**Delivery attribution.** When a repository is assigned to more than one team, one of them has to own its delivery metrics. Pick that team in **Delivery attribution**. Releases, change failure rate, and bug escape rate count toward the team you pick, and only that team. Ownership, readiness, and coverage still count for every assigned team. Leave it on **No override — use contribution** to let contributions decide.
+**Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects logged manually for the repository are recorded under that team. Everything else counts for every assigned team: pull requests, commits, cycle time, releases, change failure rate, bug escape rate, ownership, readiness, and coverage. Leave it on **No override — use contribution** to let contributions decide.
 
 **Who can assign teams.** Anyone who can manage Insights data, including team leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
 
-**Affects:** Which team each repository counts toward on the [Repositories](/gk-insights/ai-adoption-repositories) page and in team views, and — through Delivery attribution — which team a shared repository's releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) count toward.
+**Affects:** Which teams each repository counts toward in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 
 ---
 

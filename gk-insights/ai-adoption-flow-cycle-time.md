@@ -106,16 +106,16 @@ Median industry numbers for typical web and services engineering teams:
 * **/insights/flow-delivery** — Team Lead Insights: Cycle Time as a KPI card, and the Cycle Time chart by phase on the Flow tab.
 * **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card.
 * **/insights/board-metrics** — the Cycle Time trend card. Its header shows the median and the PR count; select the PR count to open every PR behind the chart.
-* **/insights/ai-impact** — the Cycle-Time-by-AI-Tier view.
+* **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the trend with phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
-* **PR drill-down** — click a point on a Cycle Time chart to open the PRs behind it: a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. When the chart shows the previous period, a previous-period point opens that period's PRs.
+* **PR drill-down** — click a point on a Cycle Time chart to open the PRs behind it: a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed.
 
-On the breakdown cards, the **Total / Trend** switch in the card header toggles between totals and a trend over time. To change what the card breaks Cycle Time down by, open the card's **⋯** menu and choose **View**. Besides Team, Department, Business Unit, Change Size, Author, Repo, and Category, the picker offers **By Day Opened**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, so you can compare Cycle Time across AI adoption levels.
+On the breakdown cards, the **Totals / Trends** switch in the card header toggles between totals and a trend over time. To change what the card breaks Cycle Time down by, open the card's **⋯** menu and choose **View**. Besides Team, Department, Business Unit, Change Size, Author, Repo, and Category, the picker offers **By Day Opened**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, so you can compare Cycle Time across AI adoption levels.
 
 <figure>
   <img src="/wp-content/uploads/gki-team-lead-flow-01-v6@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters and Export CSV, KPI cards for Throughput (6.1, a count of merged PRs and direct commits per dev per week), Cycle Time (median work start to merge), Review Speed, PR First Pass, WIP, CFR (7.8%, 5 failed / 64 releases) and AI Adoption, an AI Insight banner summarizing cycle time, throughput and change failure rate, and on the Flow tab the Cycle Time chart by Coding, Pickup and Review beside the Changes Volume by Dimension chart in Total view: Opened, Merged and Direct commits bars for each team (Platform, Payments, Growth, Mobile) under Avg Delivered 6.1 /dev/wk, 195 opened, 155 merged and 90 direct, each card with a Total / Trend switch and a more-options menu" />
-  <figcaption>Team Lead Insights — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Total / Trend switch.</figcaption>
+  <figcaption>Team Lead Insights — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Totals / Trends switch.</figcaption>
 </figure>
 
 ### Settings that affect it

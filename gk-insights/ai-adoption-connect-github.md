@@ -44,20 +44,20 @@ The App is installed on the GitHub organization itself, and it only ever request
 ### If you're an owner of the GitHub organization
 
 1. In the **Connect GitHub** dialog, choose **GitHub App**.
-2. GitHub asks you to authorize GitKraken Insights on your own GitHub account. This only verifies who you are and which organizations you can access — it doesn't grant repository access. Click **Authorize**.
-3. If the App isn't installed on any of your organizations yet, GitKraken shows **Install the GitKraken Insights app** — click **Install on an organization**. (If it's already installed somewhere, pick the organization under **Choose an organization**, or click **Install on another organization**.)
+2. GitHub asks you to authorize GitKraken Insights on your own GitHub account. This only verifies who you are and which organizations you can access — it does not grant repository access. Click **Authorize**.
+3. If the App is not installed on any of your organizations yet, GitKraken shows **Install the GitKraken Insights app** — click **Install on an organization**. (If it's already installed somewhere, pick the organization under **Choose an organization**, or click **Install on another organization**.)
 4. On GitHub, select the organization whose activity you want in Insights.
 5. Choose **All repositories** (recommended — it covers future repositories automatically) or **Only select repositories**, review the read-only permissions, and click **Install & Authorize**.
 6. Back in GitKraken, select the organization under **Choose an organization** if you're asked to. GitKraken confirms **GitHub App connected** and starts ingesting data.
 
 ### If you're not an owner of the GitHub organization
 
-1. Follow steps 1–5 above. Instead of **Install & Authorize**, GitHub shows **Authorize & Request** — click it. GitHub records a request rather than installing the App.
+1. Follow steps 1 to 5 above. Instead of **Install & Authorize**, GitHub shows **Authorize & Request** — click it. GitHub records a request rather than installing the App.
 2. GitKraken tells you GitHub is waiting for an organization owner to approve the installation. This is expected — click **Close** and let an owner know.
 3. **Owner:** GitHub emails the organization's owners about the request. Open the review link in that email, adjust the repository selection if needed, and click **Approve, Install, & Authorize**. GitHub returns you to GitKraken, which confirms **GitHub App installed**.
 4. **Requester:** back in **Data Connections**, click **+** next to **GitHub** again, choose **GitHub App**, and select your organization under **Choose an organization**.
 
-> **If an owner rejects the request,** the App can't be connected for that organization. Ask an owner to install it, or use the [personal access token](#connect-with-a-personal-access-token) option instead.
+> **If an owner rejects the request,** the App cannot be connected for that organization. Ask an owner to install it, or use the [personal access token](#connect-with-a-personal-access-token) option instead.
 
 Reference: [GitHub — Requesting a GitHub App from your organization owner](https://docs.github.com/en/apps/using-github-apps/requesting-a-github-app-from-your-organization-owner).
 
@@ -65,7 +65,8 @@ Reference: [GitHub — Requesting a GitHub App from your organization owner](htt
 
 The organization appears in your connections as **GitHub App**, with the status **Not yet synced** until the first sync completes. Your dashboards fill in automatically once it's ready.
 
-- **Exclude repositories:** click **Edit** on the connection. **Skip repositories** excludes repositories from sync; **Skip PR classification** excludes them from PR classification only, while still syncing them. The organization is fixed by the installation and can't be changed here.
+- **Choose which repositories sync:** click **Edit** on the connection. Under **Repository selection**, choose **Include only these repositories** to sync only the ones you list (repositories created later are not added), or **Skip these repositories** to sync every other repository, including new ones. If a repository stops syncing, Insights keeps the data it already collected from it. The organization is fixed by the installation and cannot be changed here.
+- **Leave a repository's PRs unclassified:** in the same form, add the repository to **Skip PR classification**. It keeps syncing.
 - **Change which repositories the App can access:** do this on GitHub, not in GitKraken — **Organization settings → Third-party Access → GitHub Apps → GitKraken Insights → Configure**.
 - **Nothing to rotate:** the App holds its own credentials, so nothing expires the way a personal access token does.
 - **Uninstalling the App on GitHub stops syncing.** To resume, install it again and reconnect the organization.
@@ -80,7 +81,7 @@ Reference: [GitHub — Reviewing and modifying installed GitHub Apps](https://do
 2. Create a token (see the permissions below). The **Create a token** link above the token field opens GitHub's token form with the required permissions already filled in, for whichever token type is selected under **Required scopes**.
 3. Paste the token into **GitHub personal access token** and click **Validate**.
 4. Under **Organizations to sync**, choose the organizations to include. With a fine-grained token, type each organization name exactly as it appears on GitHub and press Enter.
-5. Optionally, expand **Advanced** and add **Skip repositories** — they're excluded from sync and PR classification. Then click **Connect**.
+5. Optionally, expand **Advanced** and, under **Repository selection**, choose **Include only these repositories** or **Skip these repositories** and list them. Skipped repositories are excluded from sync and PR classification. Then click **Connect**.
 
 ### Fine-grained vs. classic token
 
@@ -88,10 +89,10 @@ Either works. The tradeoffs:
 
 | | Fine-grained PAT | Classic PAT |
 | --- | --- | --- |
-| **Org selection** | We can't auto-fetch your orgs — you'll type the org name in manually | We can list your orgs in a dropdown |
+| **Org selection** | Insights cannot list your orgs, so you type the org name | Insights lists your orgs in a dropdown |
 | **Best for** | Tightly-scoped, single-org setups | Multi-org setups, or excluding specific orgs |
 
-We generally recommend a **fine-grained token scoped to your organization**.
+GitKraken recommends a **fine-grained token scoped to your organization**.
 
 ### Required permissions (read-only)
 
@@ -110,11 +111,11 @@ If your organization requires approval for fine-grained tokens, an owner must ap
 <!-- FLAG FOR HUMAN REVIEW: the GitHub PAT form's scopes panel does not list the Members organization permission below; neither does the credential-security source doc. Kept from the existing page — confirm it is still recommended. -->
 **Recommended — Organization permissions (Read-only):**
 
-- **Members** — *Read* — lets us match GitHub identities to people on your roster, which makes [identity mapping](/gk-insights/ai-adoption-connect-your-data#map-developer-identities) far smoother.
+- **Members** — *Read* — lets Insights match GitHub identities to people on your roster, which makes [identity mapping](/gk-insights/ai-adoption-connect-your-data#map-developer-identities) far smoother.
 
 > If you use a **classic** token instead, select the **`repo`** and **`read:org`** scopes.
 
-> **You can edit a token's scopes after creating it** — you don't need to regenerate it if you missed one. (Note: GitHub does *not* let you change a token's expiration after creation, so set a comfortably long expiry up front.)
+> **You can edit a token's scopes after creating it** — you do not need to regenerate it if you missed one. (Note: GitHub does *not* let you change a token's expiration after creation, so set a comfortably long expiry up front.)
 
 Once connected, GitHub data begins syncing in the background and continues over the next several hours.
 
@@ -131,7 +132,9 @@ Connect GitHub Enterprise Server to sync activity from a self-hosted GitHub inst
 
 1. In **Data Connections**, click **+** next to **GitHub Enterprise Server**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://github.yourcompany.com`.
-3. Paste the **GitHub Enterprise token** and click **Validate**, then **Connect**.
+3. Paste the **GitHub Enterprise token** and click **Validate**.
+4. Under **Organizations to sync**, choose the organizations to include.
+5. Optionally, under **Repository selection**, choose **Include only these repositories** or **Skip these repositories** and list them, then click **Connect**.
 
 ---
 
@@ -139,14 +142,14 @@ Connect GitHub Enterprise Server to sync activity from a self-hosted GitHub inst
 
 | Symptom | What's happening | Fix |
 | --- | --- | --- |
-| **GitHub token validates, then "Connect" won't enable** | Occasional UI hiccup where re-validating clears the token | Refresh the browser, paste the token once, then Validate → Connect |
-| **No orgs to select after connecting GitHub** | Expected with a **fine-grained** token — we can't auto-fetch orgs | Type your GitHub org name in manually |
-| **GitHub App: "GitHub is waiting for an organization owner to approve this installation"** | You aren't an owner of the GitHub organization, so your install became a request | Ask an owner to approve it from GitHub's email, then connect again — see [Connect with the GitHub App](#connect-with-the-github-app) |
+| **GitHub token validates, then "Connect" does not enable** | Occasional UI hiccup where re-validating clears the token | Refresh the browser, paste the token once, then Validate → Connect |
+| **No orgs to select after connecting GitHub** | Expected with a **fine-grained** token, because Insights cannot list its orgs | Type your GitHub org name in manually |
+| **GitHub App: "GitHub is waiting for an organization owner to approve this installation"** | You are not an owner of the GitHub organization, so your install became a request | Ask an owner to approve it from GitHub's email, then connect again — see [Connect with the GitHub App](#connect-with-the-github-app) |
 | **GitHub App connection stopped syncing** | The App was uninstalled from the organization on GitHub | Install the App again and reconnect the organization |
 | **GitHub App doesn't see a repository** | The installation is limited to selected repositories | On GitHub, open **Organization settings → Third-party Access → GitHub Apps → GitKraken Insights → Configure** and add the repository |
-| **Saving a fine-grained token fails: the token can only see public repositories** | The token is still waiting for an organization owner's approval, its **Resource owner** isn't the organization, or its repository access doesn't include private repositories | Have an owner approve the token in the organization's **Settings → Personal access tokens → Pending requests**, check the **Resource owner** and repository access, then save again. If the organization only has public repositories, click **Connect anyway (this organization only has public repositories)**, in Data Connections or the setup wizard |
-| **The GitHub connection shows Error and data stops updating** | The personal access token was revoked or has expired | Create a new token with the same permissions, then edit the connection and paste the new token |
-| **GitHub Enterprise Server won't validate** | GitKraken can't reach it, or its certificate isn't publicly trusted | Confirm the **Server URL** is reachable over `https` from outside your network with a publicly-trusted certificate — self-signed and internal CAs won't work |
+| **Saving a fine-grained token fails: the token can only see public repositories** | The token is still waiting for an organization owner's approval, its **Resource owner** is not the organization, or its repository access does not include private repositories | Have an owner approve the token in the organization's **Settings → Personal access tokens → Pending requests**, check the **Resource owner** and repository access, then save again. If the organization only has public repositories, click **Connect anyway (this organization only has public repositories)**, in Data Connections or the setup wizard |
+| **The GitHub connection shows Error and data stops updating** | The personal access token was revoked or has expired | Create a new token with the same permissions. Edit the connection, paste the new token, click **Validate**, and choose your organizations under **Organizations to sync** again, because a new token clears them |
+| **GitHub Enterprise Server does not validate** | GitKraken cannot reach it, or its certificate is not publicly trusted | Confirm the **Server URL** is reachable over `https` from outside your network with a publicly-trusted certificate — self-signed and internal CAs do not work |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
 

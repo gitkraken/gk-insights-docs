@@ -71,7 +71,7 @@ tierScore = (0.5 × Agent Adoption) + (0.2 × Agent Autonomy) + (0.3 × Output N
 
 Each weight is read from `analytics.app_settings` per organization (keys: `tier_weight_adoption`, `tier_weight_agentic`, `tier_weight_output`) and renormalized to sum to 1.0. The tier-badge tooltip in the app renders the live values for every developer so the breakdown is always transparent.
 
-**What admins can change in Settings → General:** Maturity Factor (Company AI Readiness), Developer Hourly Rate, Baseline Period, and Default Department, plus the tier composite weights (`tier_weight_*`), Provider Weights, Benchmarks targets, and the Output Score sub-weights (Merged PR Weight, `direct_commit_weight`, `review_weight`, `output_score_exclude_chore`). All are per-org settings stored in `app_settings` and editable directly in the settings form. See the [Settings reference](/gk-insights/ai-adoption-settings) for every setting, including the ones that affect cost, ROI, and cycle-time metrics.
+**What admins can change in Settings → General:** Maturity Factor (Company AI Readiness), Developer Hourly Rate, and Baseline Period, plus the tier composite weights (`tier_weight_*`), Provider Weights, Benchmarks targets, and the Output Score sub-weights (Merged PR Weight, `direct_commit_weight`, `review_weight`, `output_score_exclude_chore`). All are per-org settings stored in `app_settings` and editable directly in the settings form. See the [Settings reference](/gk-insights/ai-adoption-settings) for every setting, including the ones that affect cost, ROI, and cycle-time metrics.
 
 ---
 
@@ -93,5 +93,5 @@ See [How to read scores fairly](/gk-insights/ai-adoption-for-engineering-leaders
 * **/insights/teams** — team averages for each score, plus a team **Tier** from the average of its members' composite tier scores (members on PTO left out).
 * **/insights/ai-tools-comparison** — cohort comparisons (e.g. team A vs. team B, or Claude vs. Codex users).
 * **/insights/executive** — hero KPI ("AI Adoption %") and trend lines.
-* **/insights/ai-impact** — autonomy deep dive and Business Impact / ROI.
+* **/insights/ai-impact** — ROI of AI adoption, with cycle time, change volume, customer bugs, and AI spend broken down by AI Tier.
 * Adjacent surfaces in the same nav family: **/insights/board-metrics**, **/insights/capex**, **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.

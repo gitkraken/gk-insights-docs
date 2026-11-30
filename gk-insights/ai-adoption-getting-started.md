@@ -32,7 +32,7 @@ It connects your git provider, your AI coding tool telemetry, your Jira customer
 
 * It does not rank or compare individual developers against each other for performance reviews. The scoring framework is designed for _trend reading_ and _cohort comparison_, not for slotting people on a curve.
 * It does not replace your standup, your retro, or your one-on-ones. It surfaces patterns that should become conversations.
-* It does not produce real-time alerts. The numbers refresh on a window (default 14 days) and are designed for weekly / monthly / quarterly review.
+* It does not produce real-time alerts. The numbers refresh on a window (default 14 days) and are designed for weekly / monthly / quarterly review. To hear when a metric crosses a threshold, set an [alert](/gk-insights/ai-adoption-alerts). Insights checks alerts every hour and emails a daily digest.
 
 ## Three pages that matter most
 
@@ -53,7 +53,7 @@ The **Agent Leaderboard** pages in the sidebar each look at AI adoption from one
 | [By AI Tool & Model](/gk-insights/ai-adoption-ai-tools-comparison) | Side-by-side cohorts of developers by AI tool and by model. |
 | [By AI Sessions](/gk-insights/ai-adoption-ai-sessions) | Every AI coding session, and how sessions roll up into pull requests and issues. |
 
-[Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
+[Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
 
 ## Adjust table columns
 

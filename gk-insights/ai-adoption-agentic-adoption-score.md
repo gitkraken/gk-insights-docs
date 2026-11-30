@@ -17,9 +17,11 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
+<kbd>Last updated: November 2026</kbd>
+
 ## Agent Adoption Score
 
-> _A 0–100 measure of how consistently and how deeply a developer is using AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
+> _A 0 to 100 measure of how consistently and how deeply a developer is using AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
 
 **Family:** Adoption & Agentic · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
 
@@ -42,8 +44,8 @@ Adoption Score = min(Σ(tool score × tool weight), 100) × Company AI readiness
 
 The four factors per provider, and their default weights in the 100-point scale, are:
 
-* **Daily Regularity (35%)** — weekdays with ≥1 prompt ÷ effective weekdays. This factor is a straight share of your working days — it is _not_ normalized to the org P90.
-* **Hourly Spread (25%)** — avg distinct hours per active day with ≥2 prompts ÷ org P90 spread
+* **Daily Regularity (35%)** — weekdays with at least one AI interaction (a prompt or an agent turn) ÷ effective weekdays. This factor is a straight share of your working days — it is _not_ normalized to the org P90.
+* **Hourly Spread (25%)** — avg active hours per active weekday ÷ org P90. An active hour is an hour with an AI interaction, counted the same way as the activity heatmap.
 * **Prompt Depth (25%)** — prompts per active weekday ÷ org P90 prompts
 * **Token Output (15%)** — output tokens per active weekday ÷ org P90 tokens
 
@@ -51,14 +53,14 @@ The four factors per provider, and their default weights in the 100-point scale,
 
 **Step 1 — Per-provider scoring.** For each provider (Claude Code, Codex, Cursor, OpenCode, and Gemini CLI), Insights computes four normalized factors. GitHub Copilot is scored from one source per developer. When its activity comes through [Agent OTel Data](/gk-insights/ai-adoption-connect-otel#github-copilot-opentelemetry), it gets the same four factors as the other tools. Otherwise it's scored from the [GitHub Copilot connection's](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) own signals (active days, interactions, and lines added), each measured against your org's 90th percentile for that signal. The score hover and breakdown label which Copilot source was used: **OTEL** or **PAT**. OpenCode is available on request — contact your GitKraken account team.
 
-* **Daily Regularity:** the fraction of effective weekdays in the window where the developer sent at least one prompt. Effective weekdays subtracts weekdays before the provider was instrumented (Claude Code data starts March 5, 2026) and subtracts PTO weekdays. Unlike the other three factors, this is a raw fraction of working days — it is not benchmarked against the org P90.
-* **Hourly Spread:** the average number of distinct hours per active weekday where the developer ran ≥2 prompts. Captures "AI is integrated into their workday" vs. "AI is one batch at the end of the day."
+* **Daily Regularity:** the fraction of effective weekdays in the window where the developer had at least one AI interaction (a prompt or an agent turn). Effective weekdays subtracts weekdays before the provider was instrumented (Claude Code data starts March 5, 2026) and subtracts PTO weekdays. Unlike the other three factors, this is a raw fraction of working days — it is not benchmarked against the org P90.
+* **Hourly Spread:** the average number of distinct hours with an AI interaction per active weekday, counted the same way as the activity heatmap on the Developers page. Captures "AI is integrated into their workday" vs. "AI is one batch at the end of the day."
 * **Prompt Depth:** total prompts divided by active weekdays.
 * **Token Output:** total output tokens divided by active weekdays. A proxy for the _depth_ of each AI interaction.
 
-The last three factors are each divided by the corresponding **org P90 cap** (the 90th-percentile value across all active developers in the window) and capped at 1.0, so a developer at or above the org's 90th percentile on a factor scores the max contribution for it. If an admin has set a target for that factor under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks), the target replaces the org P90. (Daily Regularity is already a 0–1 share of working days, so it is not P90-normalized.)
+The last three factors are each divided by the corresponding **org P90 cap** (the 90th-percentile value across all active developers in the window) and capped at 1.0, so a developer at or above the org's 90th percentile on a factor scores the max contribution for it. If an admin has set a target for that factor under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks), the target replaces the org P90. (Daily Regularity is already a 0 to 1 share of working days, so it is not P90-normalized.)
 
-The four normalized factors are then weighted — Daily Regularity 35%, Hourly Spread 25%, Prompt Depth 25%, Token Output 15% — and summed to a 0–100 provider score.
+The four normalized factors are then weighted — Daily Regularity 35%, Hourly Spread 25%, Prompt Depth 25%, Token Output 15% — and summed to a 0 to 100 provider score.
 
 **Step 2 — Weight each provider score.** Each provider's score is multiplied by that provider's [Provider Weight](/gk-insights/ai-adoption-agentic-cursor-boost) (default 1.0). Insights does not average providers: a developer using Claude Code and Codex gets credit from both, so using multiple tools is not penalized.
 
@@ -70,7 +72,7 @@ The four normalized factors are then weighted — Daily Regularity 35%, Hourly S
 
 ### Why it matters
 
-Adoption is the leading indicator of an AI rollout. Output follows adoption with a 4–12 week lag — first developers have to integrate the tool, then they have to get good at it, _then_ they ship faster. Reading the Adoption Score in isolation tells you whether your rollout is moving. Reading it alongside Output Score over time tells you whether the rollout is _paying off_.
+Adoption is the leading indicator of an AI rollout. Output follows adoption with a 4 to 12 week lag — first developers have to integrate the tool, then they have to get good at it, _then_ they ship faster. Reading the Adoption Score in isolation tells you whether your rollout is moving. Reading it alongside Output Score over time tells you whether the rollout is _paying off_.
 
 The score is **descriptive, not evaluative**. A senior developer working on a quarter-long migration may show as Emerging because the work does not suit AI tooling. A junior on UI changes may be a Power User. Neither is a judgment of skill. The aggregated score across a team or a cohort is the more useful read.
 
@@ -78,20 +80,20 @@ The score is **descriptive, not evaluative**. A senior developer working on a qu
 
 | Range | Read it as |
 | --- | --- |
-| **80–100** | Power User — AI is integrated into daily work, used across multiple sessions per day |
-| **55–79** | Regular — solid, consistent adoption; AI is a routine part of their workflow |
-| **25–54** | Explorer — using AI but not yet daily, or shallow integration |
-| **0–24** | Emerging — minimal or no AI usage in the window |
+| **80 to 100** | Power User — AI is integrated into daily work, used across multiple sessions per day |
+| **55 to 79** | Regular — solid, consistent adoption; AI is a routine part of their workflow |
+| **25 to 54** | Explorer — using AI but not yet daily, or shallow integration |
+| **0 to 24** | Emerging — minimal or no AI usage in the window |
 
 These tier bands are fixed reference points — they do **not** move with the Maturity Factor. What moves is the _score_: the Maturity Factor sets the ceiling (Maturity Factor × 100). At the default 100% the highest achievable score is 100. Set it below 80% and the highest achievable score falls below the Power User band (≥ 80) — at 75% the ceiling is 75, the top of Regular — until you raise it again. See [Maturity Factor](/gk-insights/ai-adoption-agentic-maturity-factor) for how to size it.
 
-A team average of 50–65 means a healthy mix with most developers in Explorer/Regular. A team average approaching the ceiling (100 at the default, or Maturity Factor × 100 if you've lowered it) means broad, deep adoption across the team. A team average below 30 is your "rollout has stalled" signal.
+A team average of 50 to 65 means a healthy mix with most developers in Explorer/Regular. A team average approaching the ceiling (100 at the default, or Maturity Factor × 100 if you've lowered it) means broad, deep adoption across the team. A team average below 30 is your "rollout has stalled" signal.
 
 ### Where it appears
 
 * **/insights/developers** — primary surface. The Agent Adoption Score column on the [Developers](/gk-insights/ai-adoption-developers) table; hover a score to see each tool's contribution. Expand a developer to see the four-factor breakdown and the per-provider contribution. The **Agent Adoption** tab shows one activity-trend card per AI tool, benchmarked against the org's developers who use that same tool.
 * **/insights/teams** — the Agent Adoption Score column shows the team average; expand a team to see per-developer scores. The team **Tier** blends Adoption with Autonomy and Output — see [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
-* **/insights/ai-tools-comparison** — distribution by cohort (e.g. by team, by AI tool, by primary model).
+* **/insights/ai-tools-comparison** — distribution by cohort (for example, by team, by AI tool, by primary model).
 * **/insights/executive** — hero KPI card "AI Adoption %" (percentage of devs at score ≥ 25) and a trend line.
 * **/insights/ai-impact** — used as the cohort dimension for the productivity uplift analysis.
 
@@ -103,7 +105,7 @@ A team average of 50–65 means a healthy mix with most developers in Explorer/R
 ### Settings that affect it
 
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — labeled **Company AI Readiness (%)** in Settings → General (default 100%). Multiplies the final score. Lowering it lowers the tier ceiling for everyone.
-* [**Provider Weights**](/gk-insights/ai-adoption-settings#provider-weights) — how much each connected provider counts relative to the others (0–1, default 1.0). Editable in Settings → General.
+* [**Provider Weights**](/gk-insights/ai-adoption-settings#provider-weights) — how much each connected provider counts relative to the others (0 to 1, default 1.0). Editable in Settings → General.
 * [**Benchmarks**](/gk-insights/ai-adoption-settings#benchmarks) — optional admin-set targets for Hourly Spread, Prompt Depth, and Token Output that replace the org P90 for those factors.
 
 The four-factor weights (Daily Regularity 35%, Hourly Spread 25%, Prompt Depth 25%, Token Output 15%) are fixed defaults and are not editable in Settings. The "How is the Agent Adoption Score calculated?" card on /insights/developers shows them.

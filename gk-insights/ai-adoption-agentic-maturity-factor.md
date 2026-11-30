@@ -60,7 +60,7 @@ It is the dial that prevents premature "everyone is a Power User!" inflation in 
 
 | Value | What you are saying about your org |
 | --- | --- |
-| **0.50 – 0.65** | "We are early. Most of our team is still adopting. The Power User band should be hard to reach." |
+| **0.50 – 0.65** | "We are early, and most of our team is still adopting. The Power User band should be hard to reach." |
 | **0.70 – 0.80** | "We are in active rollout. The top tier is achievable but should require real effort." |
 | **0.80 – 0.90** | "We are mature. Our top 10% genuinely are world-class AI users." |
 | **0.95 – 1.00** | "We have fully internalized AI. The Power User band is the working baseline." |

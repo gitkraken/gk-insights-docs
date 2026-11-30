@@ -38,9 +38,9 @@ Insights encrypts every connection's credential before storing it, using industr
 
 ## Who can view Insights
 
-The org-wide Insights pages, which show data for every team, developer, and repository, are available to the **Owners**, **Admins**, and **Managers** of your GitKraken organization. Other members cannot open them.
+The org-wide Insights pages, which show data for every team, developer, and repository, are available to the **Owners**, **Admins**, and **Leads** of your GitKraken organization. Other members cannot open them.
 
-When an owner or admin turns on [GitKraken Insights for Developers](/gk-insights/ai-adoption-settings#gitkraken-insights-for-developers), members without org-wide access land on their own [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page instead. That page shows only the member's own data. Owners, Admins, and Managers do not get the personal page, because they already see everyone's data on the org-wide pages.
+When an owner or admin turns on [GitKraken Insights for Developers](/gk-insights/ai-adoption-settings#gitkraken-insights-for-developers), members without org-wide access land on their own [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page instead. That page shows only the member's own data. Owners, Admins, and Leads do not get the personal page, because they already see everyone's data on the org-wide pages.
 
 If part of a page needs access that your role does not include, that part shows a message saying so, and asks you to have an organization admin update your access.
 
@@ -58,14 +58,14 @@ Insights stores the minimum it needs to run each integration:
 
 | Integration | Credential | Non-secret settings |
 | --- | --- | --- |
-| **GitHub — GitHub App** | None you provide — the App holds its own credentials on GitHub | The organization, and any repositories to skip |
-| **GitHub — personal access token** | Personal access token | Organizations to sync, repositories to skip |
-| **GitHub Enterprise Server** | Personal access token | Server URL, organizations to sync, repositories to skip |
+| **GitHub — GitHub App** | None you provide — the App holds its own credentials on GitHub | The organization, repositories to include or skip, and any repositories to skip for PR classification |
+| **GitHub — personal access token** | Personal access token | Organizations to sync, repositories to include or skip |
+| **GitHub Enterprise Server** | Personal access token | Server URL, organizations to sync, repositories to include or skip |
 | **GitHub Copilot** | Personal access token (classic, or fine-grained for an organization) | The organization name or enterprise slug |
-| **GitLab / GitLab Self-Managed** | Personal access token (legacy or fine-grained) | Server URL (Self-Managed), groups to sync, repositories to skip |
-| **Bitbucket** | Atlassian API token and account email | Workspaces to sync, repositories to skip |
-| **Bitbucket Data Center** | HTTP access token | Server URL, projects to sync, repositories to skip |
-| **Azure DevOps / Azure DevOps Server** | Personal access token | Host domain or server URL and collection, projects, repositories to skip |
+| **GitLab / GitLab Self-Managed** | Personal access token (legacy or fine-grained) | Server URL (Self-Managed), groups to sync, repositories to include or skip |
+| **Bitbucket** | Atlassian API token and account email | Workspaces to sync, repositories to include or skip |
+| **Bitbucket Data Center** | HTTP access token | Server URL, projects to sync, repositories to include or skip |
+| **Azure DevOps / Azure DevOps Server** | Personal access token | Host domain or server URL and collection, projects, repositories to include or skip |
 | **Jira Cloud** | API token and account email | Jira instance and project settings |
 | **Jira Data Center** | Personal access token | Server URL and project settings |
 | **Linear** | Personal API key | Workspace URL, team keys to sync and to skip, and defect detection settings |
