@@ -17,7 +17,7 @@ custom_fields:
     nav_order: 20
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 > _You're launching (or accelerating) Claude Code, Codex, or Cursor across your org. Use this playbook to run that rollout from the dashboard._
 
@@ -55,14 +55,14 @@ Work through the months in order.
 **Goal:** Get the pilot cohort from Emerging to Explorer+.
 
 1. **Set up the weekly Emerging review.** Every Friday, open /insights/developers filtered to the pilot teams, sorted by Adoption ascending. Walk the bottom 10. For each: do they need a tooling fix, a pairing session, or a usage-pattern intro?
-2. **Run an AI office hour.** 30 minutes weekly. Open invitation. Show patterns. It is the most effective intervention in weeks 2–4.
+2. **Run an AI office hour.** Hold it for 30 minutes weekly. Open invitation. Show patterns. It is the most effective intervention in weeks 2–4.
 3. **Pair a Power User with an Emerging developer.** One hour of paired work. Watch the Emerging developer's score climb in the next 2-week window.
 
 ### Month 3 — Pilot review, expand the cohort
 
 **Goal:** Pilot retro + expand to next cohort.
 
-1. **Pull the month 1 baseline.** Compare to today's numbers. Honest read: did the pilot work? Pilot team's Adoption % (target: 60%+ at Explorer+), pilot team's tier mix (target: ≥20% in Regular), pilot team's Output Score trend (target: flat or up — Output usually lags Adoption by 1-2 months).
+1. **Pull the month 1 baseline.** Compare to today's numbers. Honest read: did the pilot work? Pilot team's Adoption % (target: 60%+ at Explorer+), pilot team's tier mix (target: ≥20% in Regular), pilot team's Output Score trend (target: flat or up — Output usually lags Adoption by 1–2 months).
 2. **Document what worked.** Office hours, pairing, internal Slack channel — whatever the pilot proved. Codify it as the rollout SOP.
 3. **Expand to the next cohort.** Apply the same playbook to 2–3 more teams.
 
@@ -86,7 +86,7 @@ Work through the months in order.
 **Goal:** Decide what's next.
 
 1. **Pull the 6-month report.** Org Adoption %, Power User %, Productivity Uplift, AI-Assisted %. Compare to month 1 baseline.
-2. **If the rollout worked:** Consider shifting Tier Weights toward Output (e.g. 0.4 / 0.2 / 0.4). You're now in the Maturing phase. (Tier Weights are configured in `app_settings` per-org and editable in Settings → General.)
+2. **If the rollout worked:** Consider shifting Tier Weights toward Output (for example, 0.4 / 0.2 / 0.4). You're now in the Maturing phase. To change them, edit **Tier Weights** under **Tier and provider weights** in Settings → General.
 3. **If parts did not work:** Identify the laggard teams. They usually share a root cause (one team lead who's skeptical, one repo with bad CI, one process gap). Address structurally rather than per-developer.
 4. **Plan the next quarter:** Is the focus broadening adoption (still teams to onboard), deepening adoption (Power User % to grow), or extracting value (Output Score / Productivity Uplift to push)?
 
@@ -110,9 +110,9 @@ If your trajectory has _Adoption climbing but Uplift flat at month 4+_, your rol
 ## Common mistakes
 
 * **Org-wide on day 1.** Spreads adoption too thin to track. Pilot, prove, then expand.
-* **Ignoring the trajectory in favor of the snapshot.** Adoption % at 30% is a great number if it was 5% three months ago. It's a bad number if it's been 30% for six months.
+* **Ignoring the trajectory in favor of the snapshot.** Adoption % at 30% is a great number if it was 5% 3 months ago. It's a bad number if it's been 30% for 6 months.
 * **Treating tier as a performance metric.** Read [How to read scores fairly](/gk-insights/ai-adoption-for-engineering-leaders#how-to-read-scores-fairly) before any 1:1 about a developer's tier.
-* **Not adjusting Maturity Factor with the rollout.** The default of 100% applies no scaling. In month 1, lower it. As the rollout matures, raise it back toward 100%. It's a knob for a reason.
+* **Not adjusting Maturity Factor with the rollout.** The default of 100% applies no scaling. In month 1, lower it. As the rollout matures, raise it back toward 100%.
 * **Picking AI adoption as the only metric to watch.** Pair it with Cycle Time and CFR. If you ship faster but break more things, you have not won.
 
 ## Related pages

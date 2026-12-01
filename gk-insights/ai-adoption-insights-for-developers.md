@@ -20,13 +20,13 @@ custom_fields:
 ---
 <kbd>Last updated: November 2026</kbd>
 
-**GitKraken Insights for Developers** is a personal page for each member of your organization. It shows where your AI spend goes, the AI sessions and models you use, and how ready the repositories you work in are for agents. For the org-wide pages that Owners, Admins, and Managers use, start with [Reading Your First Dashboard](/gk-insights/ai-adoption-first-dashboard).
+**GitKraken Insights for Developers** is a personal page for each member of your organization. It shows where your AI spend goes, the AI sessions and models you use, and how ready the repositories you work in are for agents. For the org-wide pages that Owners, Admins, and Leads use, start with [Reading Your First Dashboard](/gk-insights/ai-adoption-first-dashboard).
 
 ---
 
 ## Who gets the page
 
-The page is for members of your organization who do not have org-wide access to Insights. Owners, Admins, and Managers already see everyone's data on the org-wide pages, so the personal page is not offered to them.
+The page is for members of your organization who do not have org-wide access to Insights. Owners, Admins, and Leads already see everyone's data on the org-wide pages, so the personal page is not offered to them.
 
 The page is available only when an Owner or Admin turns on **GitKraken Insights for Developers** for the organization. When the setting is off, the page is not available to anyone. Turning it on lets each person see their own data; it does not give anyone access to another person's data.
 
@@ -65,7 +65,7 @@ The **Overview** shows where your AI spend goes, and how ready the repositories 
 
 **Top skills by token value** and **Latest sessions** are measured from Claude Code, GitHub Copilot, and OpenCode sessions. **Model choices** covers every connected AI tool, so the two do not always add up to the same total.
 
-GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. A GitHub Copilot connection through a personal access token reports only an estimated seat-level cost, so it has no per-model breakdown.
+GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. Copilot spend from the GitHub Copilot connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. The estimate has no per-model breakdown. When your Copilot reports through Agent OTel Data, that reported cost replaces the estimate.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, your organization's admin can contact your GitKraken account team.
 
@@ -83,7 +83,7 @@ Each sidebar item opens a focused view of your own data:
 
 ### Read your delivery charts
 
-The **Delivery** view counts your pull requests, but it does not open lists of pull requests. Those lists draw on organization-wide data that only Owners, Admins, and Managers can open. If a list is refused, it reads **These pull requests are not available**.
+The **Delivery** view counts your pull requests, but it does not open lists of pull requests. Those lists draw on organization-wide data that only Owners, Admins, and Leads can open. If a list is refused, it reads **These pull requests are not available**.
 
 ### Read your AI sessions
 
@@ -91,7 +91,7 @@ The **AI Sessions** view shows the same metric strip and the same **Overview**, 
 
 * Sessions cover Claude Code, Codex, Devin, OpenCode, Gemini, and GitHub Copilot through OpenTelemetry.
 * Cursor, and GitHub Copilot connected without OpenTelemetry, report usage that is not grouped into sessions. Their activity appears in **Agent Adoption** instead.
-* Pull requests, commits, and issues are linked to a session from the point you connect your environment onward. A session that ran before that point shows no delivery activity.
+* Pull requests, commits, and issues are linked to a session from the point you connect your environment onward. A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
 
 For what each card, tab, and column means, see [AI Sessions](/gk-insights/ai-adoption-ai-sessions).
 

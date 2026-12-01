@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 60
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Jira and BambooHR are optional. Insights shows data without them, and each one adds detail: Jira adds cycle-time start signals and customer-bug data, and BambooHR adds time off. You can connect them now or any time later.
 
@@ -44,7 +44,7 @@ To connect Jira Cloud:
 5. To sync another Atlassian site with the same token, click **Add Jira instance** and enter its URL. Each instance has its own **Advanced** project filters and defect detection.
 6. Click **Connect**. GitKraken checks the credentials against each site, confirms that the listed projects are visible, and test-runs any defect rules before it saves the connection.
 
-> **Each Jira instance can belong to only one Jira connection.** Add a second Jira connection for a different site, not to split one site's projects. Leaving **Only include these projects** blank includes every project on that instance.
+> **Each Jira instance can belong to only one Jira connection.** Add a second Jira connection for a different site, not to split one site's projects. Leaving **Only include these projects** blank includes every project on that instance. You cannot change an instance's URL after you save the connection. To sync a different site, add a Jira instance or create a new connection.
 
 > **Scoped tokens are not supported yet.** Jira's newer "API token with scopes" option does not work. Use the plain **Create API token** option. The link in step 1 opens the Atlassian token page directly.
 
@@ -67,19 +67,17 @@ To change the connection later, open it and click **Save changes**. To keep the 
 
 ### Link issues to pull requests
 
-Insights links a Jira issue to a pull request when the issue key, for example `PROJ-123`, appears in the pull request's title or branch name. Write the key in uppercase, as Jira shows it. You do not need to set anything up in Jira. The [AI Sessions Issues tab](/gk-insights/ai-adoption-ai-sessions#see-cost-by-issue-on-the-issues-tab) uses these links to roll sessions up into issues.
+Insights links a Jira issue to a pull request when the issue key, for example `PROJ-123`, appears in the pull request's title or branch name. Write the key in uppercase, as Jira shows it. You do not need to set anything up in Jira. The [AI Sessions Issues tab](/gk-insights/ai-adoption-ai-sessions#see-cost-by-issue-on-the-issues-tab) uses these links to group sessions by issue.
 
 ### Configure Change Failure Rate (CFR)
 
-Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on Throughput & Quality, Board Metrics, Executive, and AI Impact.
+Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on Throughput & Quality, Board Metrics, and Executive, and the **Customer Bugs by AI Tier** chart on AI Impact.
 
 CFR can read customer bugs from any connected issue tracker with defect detection turned on: Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure Boards (an Azure DevOps connection with work-item sync). One configured tracker is enough. For the other trackers, see [Connect Linear and YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack), [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup), and [Sync work items from Azure Boards](/gk-insights/ai-adoption-connect-azure-devops#sync-work-items-from-azure-boards).
 
 CFR needs two pieces of configuration. Until both are set, those cards show zeros even when Jira is connected and healthy.
 
-**1. Tell Insights which Jira issues are customer bugs.**
-
-**Where the setting is:** Insights → **Settings → Data Connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
+**1. Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data Connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
 
 1. Select **Enable defect detection**.
 2. Under **Match by**, choose how GitKraken identifies Jira issues that count as customer-impacting defects:
@@ -102,7 +100,7 @@ If you have more than one Jira instance, each one has its own defect detection s
 - **GitHub** repos: **GitHub releases**, **Git tags**, **Workflow file** (a GitHub Actions workflow, for example `cd.yaml`), or **Release branch merge**.
 - **Azure DevOps** repos: **Git tags**, **Azure pipeline** (a pipeline definition), or **Release branch merge**.
 - **GitLab** repos: **GitLab releases**, **Git tags**, **GitLab job** (the job that deploys, for example `deploy`), **GitLab pipeline** (a pipeline name; a GitLab pipeline only has a name when `.gitlab-ci.yml` sets `workflow:name`), or **Release branch merge**.
-- **Bitbucket** repos: **Git tags**, **Bitbucket Pipelines** (Bitbucket Cloud only), or **Release branch merge**.
+- **Bitbucket** repos: **Git tags**, **Bitbucket Pipelines** (Bitbucket Cloud only), **Bitbucket Deployments (Production)** (Bitbucket Cloud only; counts each successful deployment to a Production-type environment), or **Release branch merge**.
 - **Skip** — do not track releases for that repo.
 
 > **Release branch merge** needs a **base branch** per repository, so the bulk action does not offer it. Set it one repo at a time.
@@ -117,7 +115,7 @@ Changes to release detection apply from the next sync. After syncing completes, 
 
 **Verify it's working:** on the Jira connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on **Throughput & Quality**, or the CFR tile on **Board Metrics**. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
 
-> **CFR is a lagging metric and syncs hourly.** New customer bugs take time to appear, and a bug reported weeks after a release lands in the week it's reported — not the week it shipped.
+> **CFR is a lagging metric.** A customer bug created in the last hour may not be counted yet, and a bug reported weeks after a release lands in the week it's reported — not the week it shipped.
 
 ---
 
@@ -140,7 +138,7 @@ BambooHR syncs your team's paid time off so analytics exclude vacation days. Ins
 
 BambooHR notes that changes can take up to 24 hours to appear in external calendar feeds, so the newest PTO entries may lag. If you do not see the **iCal Feeds** option at all, your BambooHR administrator controls that access — ask them to enable it or generate the feed for you. Reference: [BambooHR — Create an iCalendar Feed](https://help.bamboohr.com/s/article/587318).
 
-After you connect, time off feeds into the metrics described in [For Admins](/gk-insights/ai-adoption-for-admins).
+After you connect, time off feeds into the metrics described in [For Admins](/gk-insights/ai-adoption-for-admins). If a name in the calendar matches no developer, it appears under **Unmatched time-off names** in [Settings → Developers](/gk-insights/ai-adoption-settings#unmatched-names), where an admin can map it to a developer.
 
 ### Mark time off by hand
 

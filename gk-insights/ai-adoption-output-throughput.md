@@ -17,11 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-output-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## Throughput
 
 > _Merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
 
-**Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
+**Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
 
 ### At a glance
 
@@ -34,17 +36,17 @@ Throughput (per active dev per week) = (merged PRs + direct commits) / active de
 Throughput (team total)              = SUM(merged PRs + direct commits in window)
 ```
 
-Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out. The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", and its sparkline and the PR Volume card's per-developer figure use the same formula.
+Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out. The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", and its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
 
 ### How GitKraken Insights calculates it
 
-**Step 1.** Count merged PRs in the window. A PR is "in the window" if its `merged_at` timestamp falls within `[from, to)`. Leave out drafts and PRs by excluded developers. Add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
+**Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. Add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
 
 **Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate.
 
-**Step 3.** Per-developer Throughput is the raw count of that developer's merged PRs in the window. The /insights/developers cell shows it as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
+**Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
 
-**Who counts as "active."** An active developer for the window has `is_active = true`, was not fully on PTO across the window, and contributed at least one merged PR, direct commit, or formal review.
+**Who counts as "active."** An active developer for the window is not [excluded](/gk-insights/ai-adoption-settings#developer-visibility), was not fully on PTO across the window, and contributed at least one merged PR, direct commit, or formal review.
 
 ### Why it matters
 
@@ -57,18 +59,20 @@ Throughput tells you 2 things that Output Score does not:
 
 | Per active dev per week | Read it as |
 | --- | --- |
-| **≥ 4** | High — typical for teams shipping many small focused PRs |
-| **2 – 3.9** | Solid — typical mainstream pattern |
-| **1 – 1.9** | Low — investigation worthwhile (big PRs in flight? review bottleneck? infra work?) |
-| **< 1** | Minimal — probably either a stalled team or a deep-work team that is mid-feature |
+| **Above 3** | High — typical for teams shipping many small focused PRs |
+| **2 – 3** | Solid — typical mainstream pattern |
+| **Below 2** | Low — investigation worthwhile (big PRs in flight? review bottleneck? infra work?). Below 1 often means a stalled team or a deep-work team that is mid-feature. |
+
+The **Throughput** card on Team Lead Insights and the Executive View's **Throughput** tile use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.
 
 The "right" number depends on PR size discipline. A team shipping 0.5-effort PRs comfortably runs at 4 per dev per week. A team shipping 0.9-effort PRs may live at 1 per dev per week and be just as effective.
 
 ### Where it appears
 
-* **/insights/executive** — Throughput as one of the headline trend lines.
-* **/insights/ai-tools-comparison** — cohort comparisons display Throughput alongside Output Score.
-* **/insights/ai-impact** — PR Volume trends in the System Metrics view.
+* **/insights/flow-delivery** (Team Lead Insights) — the **Throughput** KPI card, with the change from the previous period and a weekly sparkline.
+* **/insights/executive** — the **Throughput** tile, one of the headline trend lines.
+* **/insights/ai-tools-comparison** — **Changes / Dev / Week** on each cohort card, and the **Total Changes / Developer** chart (merged PRs plus direct commits) by cohort over time.
+* **/insights/ai-impact** — the **Changes Volume by AI Tier** chart shows opened and merged PRs for each AI tier, with a total that includes direct commits.
 
 ### Settings that affect it
 

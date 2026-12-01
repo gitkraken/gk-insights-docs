@@ -30,7 +30,7 @@ In about 10 minutes, learn what every column on the Teams page (`/insights/teams
 Before you read anything, set two filters at the top of the page:
 
 1. **Date range.** Default is the last 7 days. For a two-week review, switch to 14 days. For a quarter-end review, switch to 90 days. Sub-7-day windows force some rates to zero, so do not pick "yesterday" expecting full data. Rolling ranges such as **Last 14 days** end on the last day your data has fully synced and keep their length, so a range can end a day or two before today. When that happens, an info icon beside the date picker shows the **Data through** date.
-2. **Department or team.** Open **Filters** → **Team** and pick the slice of the org you care about. A filter shows on the bar as a chip only once it's set. If you have a **Default Department** set in Settings → General, this comes pre-filled.
+2. **Department or team.** Open **Filters** → **Team** and pick the slice of the org you care about. A filter shows on the bar as a chip only once it's set. If an owner or admin has set a default department in Settings → Departments, its teams come pre-filled on your first visit.
 
 Everything on the page reflects those two filters.
 
@@ -43,18 +43,18 @@ Everything on the page reflects those two filters.
 If you pick an option with no activity, a note under the filter bar reads **No matching code activity for** the options you picked **in the selected period with the current filters**. Cards and tables with nothing to show say **No activity for the selected filters**.
 
 <figure>
-  <img src="/wp-content/uploads/gki-filter-activity-groups-01-v3@2x.png" class="help-center-img img-bordered" alt="The Teams page filtered to the Platform and Growth teams and the example-org/platform-api repository, with the Filters menu's Team list open: Platform is listed under Matching code activity and Growth under No matching code activity, each under Product & Engineering and Engineering; beside the menu, a note reads No matching code activity for Growth in the selected period with the current filters" />
+  <img src="/wp-content/uploads/gki-filter-activity-groups-01-v4@2x.png" class="help-center-img img-bordered" alt="The Teams page filtered to the Platform and Growth teams and the example-org/platform-api repository, with the Filters menu's Team list open: Platform is listed under Matching code activity, and Growth, Mobile and Payments under No matching code activity; under the filter chips, a note reads No matching code activity for Growth in the selected period with the current filters" />
   <figcaption>The Team filter groups teams by whether they have code activity under the current filters.</figcaption>
 </figure>
 
 **Claude filter (Claude Cowork orgs).** Once your organization's Claude Code telemetry includes Claude Cowork activity ([connect Cowork](/gk-insights/ai-adoption-connect-otel#claude-cowork)), the **Filters** menu on the Teams and Developers pages also lists **Claude**, with **Claude Code** and **Cowork**. It narrows the expanded developer detail, including its Agent Adoption, Agent Autonomy, and tier scores. Output and the team and developer tables always include all activity. Clear the **Claude** chip to return to all activity.
 
-**Linked to an issue filter (Reporting pages).** On Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality, the **Filters** menu also lists **Linked to an issue**. Select it to count only pull requests linked to an issue. Direct commits drop out, so Throughput reads **Count of merged PRs linked to an issue per dev per week**, and the **Direct commits** series leaves the PR volume charts.
+**Linked to an issue filter (Reporting pages).** On Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality, the **Filters** menu also lists **Linked to an issue**. Select it to count only pull requests linked to an issue, and select it again to turn it off. On GitHub, a pull request that closes a GitHub issue, for example with `Fixes #123` in its description, also counts as linked. Direct commits drop out, so Throughput reads **Count of merged PRs linked to an issue per dev per week**, and the **Direct commits** series leaves the PR volume charts.
 
 While the **Linked to an issue: Yes** chip is on the bar, the **AI Insight** banner is hidden, and cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
 
 <figure>
-  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v2@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page's filter bar with the Filters menu open: Linked to an issue, Team, Org, Workspace, Repositories and Annotation Type, with Linked to an issue expanded to its single Linked to an issue option" />
+  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v3@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page's filter bar with the Filters menu open: Linked to an issue, a plain item with no submenu, above Team, Org, Workspace, Repositories and Annotation Type, each with a submenu arrow" />
   <figcaption>The Linked to an issue filter in the Filters menu on Throughput & Quality.</figcaption>
 </figure>
 
@@ -68,7 +68,7 @@ The main view is one row per team, under a strip of four KPI cards:
 * **% Power Teams** — the share of teams whose tier is Power User. Teams with every member on PTO are left out.
 
 <figure>
-  <img src="/wp-content/uploads/gki-teams-table-01-v5@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with its merged, direct and review-credit breakdown, Speed, Releases and Token Usage Value" />
+  <img src="/wp-content/uploads/gki-teams-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with its merged, direct and review-credit breakdown, Speed, Releases and Token Usage Value" />
   <figcaption>The Teams page: the KPI strip above the team table.</figcaption>
 </figure>
 
@@ -126,7 +126,7 @@ Releases from the team's repositories or pull requests in the selected window. A
 
 #### Token Usage Value
 
-AI API spend across your connected AI coding tools over the selected window.
+AI API spend across your connected AI coding tools over the selected window. For GitHub Copilot connected with a personal access token, the spend is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. Copilot OpenTelemetry cost replaces the estimate for developers who report it.
 
 #### AI Credits Used
 
@@ -148,7 +148,7 @@ Below the card, the row has four tabs:
 
 Per-repo readiness, with each repository's score, readiness tier, and assessment checks.
 
-**Which repositories belong to a team.** A repository belongs to the teams an organization admin assigned it to. With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams. When a shared repository's releases, change failure rate, and bug escape rate count toward another team, the Repos tab marks it **Attributed to** that team; it still counts as one of this team's repositories for ownership, readiness, and coverage. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
+**Which repositories belong to a team.** A repository belongs to the teams an organization admin assigned it to. With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams, and it counts for each of them. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
 
 #### Developers
 
@@ -156,7 +156,7 @@ The full developer roster for that team with individual Adoption Scores, Output 
 
 #### System Metrics
 
-Cycle Time and PR Volume trends for the team. Use the dimension dropdown to break either chart down by author, AI tier, or PR category.
+**Cycle Time** and **Average Changes per Developer** charts for the team. Use the dimension dropdown to break both charts down by author, AI tier, or PR category.
 
 #### Releases
 

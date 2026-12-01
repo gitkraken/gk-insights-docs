@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-dora-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Lead Time for Changes
 
@@ -36,15 +36,14 @@ It is the DORA metric most often confused with Cycle Time. The difference matter
 ```
 Lead Time (hours) = release time − work start  (clamped at 0)
 
-  release    = the earliest non-prerelease release on the same repo
-               at or after the PR's merge (branch- and SHA-aware matching)
+  release    = the release that delivered the PR's change to production
   work start = set by the Cycle Time Start Signal setting
                (the first commit while the setting is not set)
 ```
 
 ### How GitKraken Insights calculates it
 
-**The PR-to-release match.** For each merged PR, GitKraken Insights finds the earliest non-prerelease release on the same repo at or after the PR's merge. Branch- and SHA-aware matching prefers the release whose target commit matches the PR's merge SHA; it falls back to base-branch matching when SHA data is not available.
+**The PR-to-release match.** For each merged PR, GitKraken Insights finds the release on the same repo that delivered it to production. Pre-releases do not count. A PR that has merged but is not released yet has no Lead Time until that release happens.
 
 **Lead Time per PR.** Once the delivering release is identified, Lead Time is the hours between work start and the release, clamped at 0. The [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting decides when work starts, for Lead Time and Cycle Time alike. While the setting is not set, Lead Time starts at the PR's first commit.
 
@@ -82,7 +81,7 @@ For most product engineering teams, High is the target. Elite requires fully aut
 ### Where it appears
 
 * **/insights/board-metrics** — the Change Lead Time tile and chart. Select a point on the chart to see the changes behind that period's median, with each change's title and PR, repo, first commit, merge and release dates, and lead time. A change merged in the period but not yet released carries a **Not released** badge and is not part of the median. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases delivered in that period instead.
-* **/insights/ai-impact** — implicit in the Cycle Time breakdown when a delivering release is present.
+* **/insights/ai-impact** — the **Lead time** column in the pull request list that opens from the **Changes Volume by AI Tier** chart.
 
 ### Settings that affect it
 
@@ -106,7 +105,7 @@ For most product engineering teams, High is the target. Elite requires fully aut
 ### Limitations and gotchas
 
 * **Release detection required.** Repos without release events contribute nothing to Lead Time. The fix is configuration, not data.
-* **Monorepo over-attribution.** When one repo holds multiple services and one service's release ships, that release is attributed to PRs touching _any_ service in the repo. Median aggregation mitigates this somewhat; per-service attribution would require commit-in-release data that Insights does not have.
+* **Monorepo over-attribution.** When one repo holds multiple services and one service's release ships, that release is attributed to PRs touching _any_ service in the repo. The median reduces the effect, but Insights cannot attribute a release to one service.
 * **Release branch and hotfix attribution.** A release cut from a commit older than the merge can attach to the PR retroactively. This is expected behavior, not a bug.
 * **Recent periods can read low.** Changes that are slow to release have not been delivered yet, so the most recent periods may understate the median until those releases happen.
 

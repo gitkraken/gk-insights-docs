@@ -17,11 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## Maturity Factor
 
 > _An org-wide scaling knob (labeled Company AI Readiness (%) in Settings, default 100%) that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
 
-**Family:** Adoption & Agentic (org-level setting) · **Where it appears:** Settings → General; affects every score on /insights/developers, /insights/teams, /insights/executive
+**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on /insights/developers, /insights/teams, /insights/executive
 
 ### At a glance
 
@@ -32,21 +34,21 @@ It is the single most consequential admin setting in the product. Changing it sh
 ### Formula
 
 ```
-ScoreAfterMaturity = ScoreBeforeMaturity × MaturityFactor
+Final score = score before scaling × Maturity Factor
 
 Applied to:
-  Adoption    = min(Σ(tool score × tool weight), 100) × MaturityFactor
-  Agentic     = min(Σ(tool autonomy score × tool weight), 100) × MaturityFactor
-  OutputNorm  = min(devRate / OrgP90Rate, 1.0) × 100 × MaturityFactor
+  Adoption     = min(Σ(tool score × tool weight), 100) × Maturity Factor
+  Autonomy     = min(Σ(tool autonomy score × tool weight), 100) × Maturity Factor
+  Output Norm  = min(Output Score ÷ org P90 Output Score, 1.0) × 100 × Maturity Factor
 ```
 
 ### How GitKraken Insights applies it
 
-It is not calculated — it is set. Admins choose a value in Settings → General under the label **"Company AI Readiness (%)"**, as a whole-number percentage from 1 to 100.
+Admins set it in Settings → General, in the **Scoring baseline** section, as **Company AI Readiness (%)**: a whole-number percentage from 1 to 100.
 
-The setting is stored in the `app_settings` table as `maturity_factor`. The backend reads it dynamically and threads it through every score computation. If the setting is absent or invalid (outside \[0.01, 1.0\] — that is, below 1% or above 100%), the default 1.0 (100%) is used. Enter at least 1% — a lower value behaves like 100%.
+If the setting is empty or outside 1% to 100%, the default of 100% is used. Enter at least 1%: a value of 0 behaves like 100%.
 
-There is no per-team, per-developer, or per-page override. It is one value, applied uniformly.
+Each organization sets one value, and every score uses it. There is no per-team, per-developer, or per-page override.
 
 ### Why it matters
 
@@ -60,7 +62,7 @@ It is the dial that prevents premature "everyone is a Power User!" inflation in 
 
 | Value | What you are saying about your org |
 | --- | --- |
-| **0.50 – 0.65** | "We are early. Most of our team is still adopting. The Power User band should be hard to reach." |
+| **0.50 – 0.65** | "We are early, and most of our team is still adopting. The Power User band should be hard to reach." |
 | **0.70 – 0.80** | "We are in active rollout. The top tier is achievable but should require real effort." |
 | **0.80 – 0.90** | "We are mature. Our top 10% genuinely are world-class AI users." |
 | **0.95 – 1.00** | "We have fully internalized AI. The Power User band is the working baseline." |
@@ -70,10 +72,10 @@ Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.
 ### Where it appears
 
 * **Settings → General → Scoring baseline → "Company AI Readiness (%)"** — the input that controls it. The value you enter is the maximum possible score: a "perfect" developer scores this percentage, not 100.
-* **Affects every page that displays Adoption, Agentic, or Output Norm scores.** Including /insights/developers, /insights/teams, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact.
+* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** Including /insights/developers, /insights/teams, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact.
 
 <figure>
-  <img src="/wp-content/uploads/gki-settings-general-01-v2@2x.png" class="help-center-img img-bordered" alt="The General tab of Settings in GitKraken Insights, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), and Ignore reviews from bot accounts" />
+  <img src="/wp-content/uploads/gki-settings-general-01-v3@2x.png" class="help-center-img img-bordered" alt="The General tab of Settings in GitKraken Insights, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), and Ignore reviews from bot accounts" />
   <figcaption>Settings → General — the Scoring baseline group, with Maturity Factor (Company AI Readiness %), Developer Hourly Rate, Baseline Period, and the Cycle Time Start Signal and Cycle Time Unit of Work settings.</figcaption>
 </figure>
 

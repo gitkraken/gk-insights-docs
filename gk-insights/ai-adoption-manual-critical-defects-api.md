@@ -17,10 +17,9 @@ custom_fields:
     card_color: ""
     card_description: ""
 ---
-<!-- FLAG FOR HUMAN REVIEW: API key creation (gkDotDevApiKeys) is not confirmed released to all customers; unhide by moving into the admin nav once confirmed. -->
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
-The Manual Critical Defects API lets you record critical defects in GitKraken Insights that aren't captured automatically from your issue tracker — for example, incidents tracked in a system GitKraken doesn't read, defects reported directly by customers, or historical defects you want to backfill.
+The Manual Critical Defects API lets you record critical defects in GitKraken Insights that are not captured automatically from your issue tracker — for example, incidents tracked in a system GitKraken does not read, defects reported directly by customers, or historical defects you want to backfill.
 
 Manual critical defects appear alongside defects synced from your issue tracker, and contribute to quality metrics such as [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) and [Mean Time to Recovery](/gk-insights/ai-adoption-dora-mttr).
 
@@ -75,16 +74,16 @@ Content type: `application/json`
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `defectKey` | string | Yes | Defect identifier, unique among manual defects in the organization. 1–128 characters; letters, digits, dots, underscores, and hyphens only, starting with a letter or digit. |
+| `defectKey` | string | Yes | Defect identifier, unique among manual defects in the organization. 1 to 128 characters; letters, digits, dots, underscores, and hyphens only, starting with a letter or digit. |
 | `repo` | string | Yes | Repository the defect is attributed to, in `owner/name` form. Must already exist in your organization for the given `gitProvider`. |
 | `gitProvider` | string | Yes | Git provider. One of: `github`, `githubEnterprise`, `gitlab`, `gitlabSelfHosted`, `bitbucket`, `bitbucketServer`, `azure`, `azureDevopsServer`. |
-| `severity` | string | Yes | Defect severity. `Highest`, `Critical`, `High`, `Medium`, `Low`, and `Lowest` map onto the standard priority bands. Any other value is matched against your organization's configured priority scale, and is grouped under "other" only if it isn't found there. |
+| `severity` | string | Yes | Defect severity. `Highest`, `Critical`, `High`, `Medium`, `Low`, and `Lowest` map onto the standard priority bands. Any other value is matched against your organization's configured priority scale, and is grouped under "other" only if it is not found there. |
 | `detectedAt` | string (date-time) | Yes | When the defect was detected, in RFC 3339 format, e.g. `2026-07-09T14:30:00Z`. |
 | `description` | string | No | Short summary of the defect. |
 | `category` | string | No | Free-form category label, e.g. `regression`. |
 | `fixAppliedAt` | string (date-time) | No | When the fix was applied, in RFC 3339 format. Must be on or after `detectedAt`. |
-| `fixReleasedAt` | string (date-time) | No | When the fix reached production, in RFC 3339 format. Must be on or after `detectedAt`, and on or after `fixAppliedAt` when that's supplied. This is the defect's resolution time — omit it and the defect is treated as unresolved and doesn't contribute to MTTR. |
-| `fixReleasedSha` | string | No | Commit SHA of the fix, 7–40 hexadecimal characters. |
+| `fixReleasedAt` | string (date-time) | No | When the fix reached production, in RFC 3339 format. Must be on or after `detectedAt`, and on or after `fixAppliedAt` when that's supplied. This is the defect's resolution time — omit it and the defect is treated as unresolved and does not contribute to MTTR. |
+| `fixReleasedSha` | string | No | Commit SHA of the fix, 7 to 40 hexadecimal characters. |
 | `fixReleasedRepoPath` | string | No | Repository the fix landed in, in `owner/name` form, if different from `repo`. |
 
 ### Example request
@@ -111,7 +110,7 @@ curl -i -X POST https://api.gitkraken.dev/v1/insights/analytics/critical-defects
 | Status | Meaning |
 | --- | --- |
 | `201` | Defect created. The response body is an empty JSON object. |
-| `400` | Bad request — a required field is missing or malformed, the `defectKey` already exists in this organization, the `repo` isn't known for the given `gitProvider`, or the repository is assigned to several teams with no designated attribution team. |
+| `400` | Bad request — a required field is missing or malformed, the `defectKey` already exists in this organization, the `repo` is not known for the given `gitProvider`, or the repository is assigned to several teams with no designated attribution team. |
 | `401` | Unauthenticated — the API key is missing, malformed, or expired. |
 | `403` | Unauthorized — the key lacks Insights write permission for this organization. |
 | `500` | Internal server error. |
@@ -124,7 +123,7 @@ curl -i -X POST https://api.gitkraken.dev/v1/insights/analytics/critical-defects
 DELETE /v1/insights/analytics/critical-defects/{defectKey}
 ```
 
-Deletes a manual critical defect. Only manual defects can be deleted — defects synced automatically from your issue tracker aren't removable through this endpoint.
+Deletes a manual critical defect. Only manual defects can be deleted — defects synced automatically from your issue tracker are not removable through this endpoint.
 
 Unlike manual releases, no `repo` or `gitProvider` query parameters are needed: `defectKey` is unique across your whole organization, so the key alone identifies the defect.
 
@@ -162,9 +161,9 @@ Manual defects are counted the same way as defects synced from your issue tracke
 
 **Mean Time to Recovery.** A defect contributes only when `fixReleasedAt` is set. The resolution time is measured from `detectedAt` to `fixReleasedAt`.
 
-**Repository team assignment matters.** Attribution runs through the team that owns the repository you name. If that repository has no team, the defect is attributed to releases of repositories that also have no team, so it can still affect Change Failure Rate; it isn't attributed to releases of repositories that belong to a team. Assigning the team afterwards doesn't update existing defects — delete the defect and create it again so the team is resolved.
+**Repository team assignment matters.** Attribution runs through the team that owns the repository you name. If that repository has no team, the defect is attributed to releases of repositories that also have no team, so it can still affect Change Failure Rate; it is not attributed to releases of repositories that belong to a team. Assigning the team afterwards does not update existing defects — delete the defect and create it again so the team is resolved.
 
-**Reporting windows.** Because a defect attaches to the release that was current when it was detected, a report window that starts after that release began won't show the attribution. Widen the date range to include the release that was live at `detectedAt`.
+**Reporting windows.** Because a defect attaches to the release that was current when it was detected, a report window that starts after that release began does not show the attribution. Widen the date range to include the release that was live at `detectedAt`.
 
 ---
 

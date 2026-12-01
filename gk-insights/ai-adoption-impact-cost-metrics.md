@@ -40,7 +40,10 @@ These numbers are _estimates_, not measurements. A figure such as "$1.2M in annu
 | [**CapEx / OpEx Split**](/gk-insights/ai-adoption-impact-cost-capex-opex) | Software capitalization breakdown. Which work counts as capitalizable engineering investment? |
 | [**Spend by Tier**](/gk-insights/ai-adoption-impact-cost-spend-by-tier) | AI tooling cost allocated across AI Tiers. Where is the money going, and is it landing on Power Users? |
 
-For AI cost per developer, the Developers table on /insights/developers adds two columns. **Token Usage Value** (labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot) is a developer's AI API spend across your connected AI coding tools in the selected window. **$ / Output** is AI API spend per point of output the developer shipped in that window: lower means more shipped effort per AI dollar, and $0.00 means the output shipped without billed AI usage. A dash means there's no scored output to divide by — for example, for a developer on PTO for the whole window. The developers CSV export includes **$ / Output** too.
+For AI cost per developer, the Developers table on /insights/developers adds two columns:
+
+* **Token Usage Value** (labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot) is a developer's AI API spend across your connected AI coding tools in the selected window. GitHub Copilot spend from the personal access token connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. For developers who report Copilot cost through OpenTelemetry, that cost replaces the estimate.
+* **$ / Output** is AI API spend per point of output the developer shipped in that window. Lower means more shipped effort per AI dollar, and $0.00 means the output shipped without billed AI usage. A dash means there is no scored output to divide by, for example for a developer on PTO for the whole window. The developers CSV export includes **$ / Output** too.
 
 ---
 
@@ -66,12 +69,12 @@ Three rules:
 
 ## Where this family shows up
 
-* **/insights/ai-impact** — the dedicated home for this family. Productivity hero cards, AI Insight banner, Cycle Time and PR Volume by AI Tier, AI Spend by Tier, AI Spend by Developer, CFR by AI Tier. Open **Filters** and choose **Developer** to scope the whole page to specific people. AI Impact measures productivity from pull requests and commits, so it needs a connected git provider; without one, the page shows **No git provider connected** instead of its charts.
+* **/insights/ai-impact** — the dedicated home for this family. Productivity hero cards, the AI Insight banner, and the **Cycle Time by Dimension**, **Changes Volume by AI Tier**, **AI Spend by Tier**, **AI Spend by Developer**, and **Customer Bugs by AI Tier** charts. Click a bar on **AI Spend by Tier** to list that tier's developers and their spend. Open **Filters** and choose **Developer** to scope the whole page to specific people. AI Impact measures productivity from pull requests and commits, so it needs a connected git provider; without one, the page shows **No git provider connected** instead of its charts.
 * **/insights/executive** — Productivity Uplift in the hero KPI strip and the **AI Insight** banner. The banner appears only when your organization has AI features enabled.
 * **/insights/capex** — CapEx / OpEx split as the primary surface.
 * **/insights/teams**, **/insights/developers** — AI-Assisted % appears in trend lines and breakdowns.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-spend-by-developer-card-01-v2@2x.png" class="help-center-img img-bordered" alt="The AI Spend by Developer card in GitKraken Insights, with an Adjusted badge beside its title and a Columns button, listing ten developers with their team, AI tier, spend, merged PRs and cost per PR, sorted by spend from $262.00 down to $143.00" />
+  <img src="/wp-content/uploads/gki-ai-spend-by-developer-card-01-v3@2x.png" class="help-center-img img-bordered" alt="The AI Spend by Developer card in GitKraken Insights, with an Adjusted badge beside its title and a Columns button, listing ten developers with their team, AI tier, spend, merged PRs and cost per PR, sorted by spend from $262.00 down to $143.00" />
   <figcaption>AI Spend by Developer on /insights/ai-impact — each developer's AI spend, merged PRs, and cost per merged PR.</figcaption>
 </figure>

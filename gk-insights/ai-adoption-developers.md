@@ -22,9 +22,9 @@ custom_fields:
 
 The **Developers** page shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. Read it from the table down to the detail you see when you expand a developer. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
 
-> **Who can see it:** The Developers page is available to **Owners**, **Admins**, and **Managers**. Other members see their own figures on [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
+> **Who can see it:** The Developers page is available to **Owners**, **Admins**, and **Leads**. Other members see their own figures on [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
 
-The Developers page is a coaching view, not a ranking. Use it to find who needs help forming an AI habit and who is ready for bigger agent tasks, not to rank people against each other.
+The Developers page is a coaching view. Use it to find who needs help forming an AI habit and who is ready for bigger agent tasks, not to rank people against each other.
 
 ---
 
@@ -33,13 +33,13 @@ The Developers page is a coaching view, not a ranking. Use it to find who needs 
 In the Insights sidebar, under **Agent Leaderboard**, click **By Developer**. The page opens with a filter bar, four KPI cards, an insight banner, and the **All Developers** table. Below the table, three explainer cards describe the scores: **Score Tiers**, **How is the Agent Adoption Score calculated?**, and **What is the Agent Autonomy Score?**
 
 <figure>
-  <img src="/wp-content/uploads/gki-developers-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters, KPI cards for Avg Adoption, Avg Autonomy, Avg Output (2.02 pts/wk) and % Power Users (+10.0 pp from 40.0%), each with its change from the previous period and the first three with their Org P90 scoring thresholds, a banner whose Opportunity block reads that everyone in view is at Regular adoption or above, beside Risers and Fallers, and the first five rows of the All Developers table, each name with a pts vs prev trend chip, with their Team, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with an opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output" />
+  <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />
   <figcaption>The Developers page: filter bar, KPI cards, insight banner, and the All Developers table.</figcaption>
 </figure>
 
 ## Narrow the page with filters
 
-The filter bar sets the scope for everything on the page. It holds **Timeframe**, **Granularity**, **Filters**, and **Teams**, plus **Export CSV**, which downloads the developer rows you're viewing. When any filter is active, **Clear filters** resets them and keeps the timeframe.
+The filter bar sets the scope for everything on the page. It holds **Timeframe**, **Granularity**, and **Filters**, plus **Export CSV**, which downloads the developer rows you're viewing. Each filter you add shows below the bar as a chip, such as the teams you picked. When any filter is active, **Clear filters** resets them and keeps the timeframe.
 
 Open **Filters** to add a filter. The menu lists these filters:
 
@@ -50,7 +50,7 @@ Open **Filters** to add a filter. The menu lists these filters:
 * **AI Model**, which keeps a developer when they used any of the models you select in the window, not only their main model. **None** keeps developers with no model data.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developers-filters-01-v3@2x.png" class="help-center-img img-bordered" alt="The Filters dropdown on the Developers page open below the filter bar, listing Team (checked), Org, Workspace, Repositories, Developer, AI Tier, AI Tool and AI Model, beside the Timeframe, Granularity and Teams filters" />
+  <img src="/wp-content/uploads/gki-developers-filters-01-v4@2x.png" class="help-center-img img-bordered" alt="The Filters dropdown on the Developers page open below the filter bar, listing Team, Org, Workspace, Repositories, Developer, AI Tier, AI Tool and AI Model, beside the Timeframe and Granularity filters." />
   <figcaption>The Filters menu on the Developers page.</figcaption>
 </figure>
 
@@ -98,7 +98,7 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
 | **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
-| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window. When all of your organization's AI spend is GitHub Copilot, the column reads **Copilot Usage**. |
+| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. Copilot spend from the GitHub Copilot connection is estimated from the seat price and AI credits, and Copilot cost reported through Agent OTel Data replaces that estimate. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
 
@@ -113,7 +113,7 @@ Read **$ / Output** as cost efficiency: a lower figure means more shipped effort
 Click **Columns** above the table to choose which columns to show. The menu reads **Visible columns** with a count, and a checkbox for each column you can hide. After you hide a column, **Show all** brings every column back, and **Reset widths** restores the default widths. To resize a column, drag the edge of its header. Your browser remembers the visible columns and widths for this table. On narrow screens, columns cannot be hidden or resized.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developers-columns-01-v4@2x.png" class="help-center-img img-bordered" alt="The Columns menu open over the All Developers table, showing Visible columns 7 of 7 with checked boxes for Team, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value and $ / Output (the longer names truncated), above the table header and the first three developer rows" />
+  <img src="/wp-content/uploads/gki-developers-columns-01-v5@2x.png" class="help-center-img img-bordered" alt="The Columns menu open over the All Developers table, showing Visible columns 7 of 7 with checked boxes for Team, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value and $ / Output (the longer names truncated), above the table header and the first three developer rows." />
   <figcaption>The Columns menu above the All Developers table.</figcaption>
 </figure>
 
@@ -124,7 +124,7 @@ Click a developer's row to expand it. The expanded detail has up to five tabs:
 1. **Overview** — the developer's scorecard. Always shown.
 2. **Agent Adoption** — activity trends for each AI tool. Shown when at least one tool has trend data in the window.
 3. **AI Sessions** — the developer's AI coding sessions and skill use. Always shown.
-4. **Developer Environment** — how each AI tool is set up on the developer's machines. Shown when environment data exists.
+4. **Developer Environment** — how each AI tool is set up on the developer's machines, and the usage some tools report. Shown when environment or usage data exists.
 5. **System Metrics** — pull request cycle time and volume. Always shown.
 
 The detail opens on **Overview**. If the tab you're on disappears after you change the timeframe, the detail returns to **Overview**. The same expanded detail opens when you expand a developer from a team's **Developers** tab on the [Teams page](/gk-insights/ai-adoption-first-dashboard).
@@ -137,8 +137,8 @@ The **Overview** tab is a coaching scorecard. It opens with the **Agent Adoption
 
 Below the insight card, the tab shows these panels:
 
-* **Activity heatmap.** One cell per day, shaded by activity. The heading names the span the data covers: **Activity (last N days)** when the data reaches today, or a date range when the latest sync trails behind. Days off show as **Day off**.
-* **Cost Breakdown.** The developer's total spend for the window, split by model under **By Model**. The total matches the developer's **Token Usage Value** in the table. Spend that a tool reports without a per-model split appears as **Other**. Only tools with spend in the window appear. GitHub Copilot connected through a personal access token reports only an estimated seat-level cost, so it adds to the Copilot total without a per-model split. Copilot cost appears only when your organization has a GitHub Copilot or Agent OTel Data connection.
+* **Activity heatmap.** One cell per day, shaded by the number of hours with AI activity. The heading names the span the data covers: **Activity (last N days)** when the data reaches today, or a date range when the latest sync trails behind. Days off show as **Day off**.
+* **Cost Breakdown.** The developer's total spend for the window, split by model under **By Model**. The total matches the developer's **Token Usage Value** in the table. With the **Claude** filter set, the total covers only that surface, so it can be lower than **Token Usage Value**. Spend that a tool reports without a per-model split appears as **Other**. Only tools with spend in the window appear. Copilot spend from the GitHub Copilot connection is an estimate from the seat price and AI credits, plus CLI token usage on days GitHub reports no credits. It adds to the Copilot total without a per-model split. Copilot cost appears only when your organization has a GitHub Copilot or Agent OTel Data connection.
 * **Agent Adoption**, **Agent Autonomy**, and **Output** cards, each with its share of the tier score and a short explanation of what it measures.
 * **Tier** and the score list. The **Tier** row shows the developer's tier and score out of 100. Below it, **Agent Adoption**, **Agent Autonomy**, and **Output /wk** each show a short verdict and a tick for the org's 90th percentile (P90). Click any score to see the method behind it.
 
@@ -151,7 +151,7 @@ The detail pane changes with the score you click:
 A developer on time off for the whole window shows **Fully on PTO for the selected window — scores are paused** instead of scores. **Key terms in the math** explains the terms the panels use, such as tool weight, org P90, Company AI readiness, deep session, and working weeks.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developer-overview-01-v3@2x.png" class="help-center-img img-bordered" alt="Sarah Chen's row expanded on the Developers page with the Overview tab selected: an Activity (Jun 1 - Jun 28) heatmap with 22 active days, a Cost Breakdown of $262.00 total spend, marked Adjusted, split between claude-sonnet-5 and claude-haiku-5, Agent Adoption, Agent Autonomy and Output cards with their share of the tier, a Tier panel showing Power User 96/100, and the Composite Tier breakdown of each score times its weight with the output rate scaled against the org-wide benchmark" />
+  <img src="/wp-content/uploads/gki-developer-overview-01-v4@2x.png" class="help-center-img img-bordered" alt="Sarah Chen's row expanded on the Developers page with the Overview tab selected: an Activity (Jun 1 - Jun 28) heatmap with 22 active days, a Cost Breakdown of $262.00 total spend, marked Adjusted, split between claude-sonnet-5 and claude-haiku-5, Agent Adoption, Agent Autonomy and Output cards with their share of the tier, a Tier panel showing Power User 96/100, and the Composite Tier breakdown of each score times its weight with the output rate scaled against the org-wide benchmark." />
   <figcaption>The Overview tab of an expanded developer.</figcaption>
 </figure>
 
@@ -168,13 +168,13 @@ Each card groups its charts into up to five sections:
 * **Engagement** — how often the developer engages with the tool, whether or not the interaction produced code.
 * **Activity & Volume** — how much the developer leans on AI day to day, such as sessions, prompts, requests, and output tokens.
 * **Agentic Intensity** — how autonomously they work: tools per prompt, subagent calls, and context compactions.
-* **Quality & Impact** — per-use effectiveness, such as completion and chat accept rates and lines per agent edit.
+* **Quality & Impact** — per-use effectiveness, such as completion and chat accept rates, and lines per agent edit.
 * **Reliability & Health** — diagnostic signals: cache hit rate, tool failures, rate-limit episodes, and provider outages.
 
 Where a tool has benchmarks, each line is drawn against the org's developers who use the same tool. **Median (p50)** marks the middle of that group, **Top 10% (p90)** the level only 10% exceed, and the **Middle 50%** band (p25 to p75) where the middle half sit. Landing inside the band is typical. Charts without enough org data to benchmark, such as the Copilot (PAT) charts, show the developer's line alone. The charts follow the page's **Granularity**.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developer-agent-adoption-01-v3@2x.png" class="help-center-img img-bordered" alt="Aisha Patel's row expanded on the Developers page with the Agent Adoption tab selected: a Claude Code card with weekly Sessions, Prompts and Output Tokens, Tools / Prompt, Subagent Calls and Context Compactions, and Cache Hit % and Tool Failures % charts, and a Cursor card with Active Hours, Requests and Output Tokens per week, each line drawn against the org's Median (p50), Top 10% (p90) and Middle 50% (p25-p75) bands" />
+  <img src="/wp-content/uploads/gki-developer-agent-adoption-01-v4@2x.png" class="help-center-img img-bordered" alt="Aisha Patel's row expanded on the Developers page with the Agent Adoption tab selected: a Claude Code card with weekly Sessions, Prompts and Output Tokens, Tools / Prompt, Subagent Calls and Context Compactions, and Cache Hit % and Tool Failures % charts, and a Cursor card with Active Hours, Requests and Output Tokens per week, each line drawn against the org's Median (p50), Top 10% (p90) and Middle 50% (p25-p75) bands." />
   <figcaption>The Agent Adoption tab, with one card per AI tool.</figcaption>
 </figure>
 
@@ -192,7 +192,7 @@ The top of the tab shows four panels:
 The trends follow the page's **Granularity**.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developer-ai-sessions-01-v3@2x.png" class="help-center-img img-bordered" alt="Sarah Chen's row expanded on the Developers page with the AI Sessions tab selected, under the note &quot;Measured from Claude Code, GitHub Copilot and OpenCode sessions&quot;: a Token Value Trend chart ($262.00 overall, $166.60 skills), a Cost per Delivery bar chart with its trend line, the Selected Period panel ($166.60 on skills, 157 skill uses, 8 distinct skills, $0.81 token value per run, 20 merged PRs, 10 direct commits, 8 reviewed PRs, 10.2 pts delivered effort) and a Breakdown by Model donut of $262.00 split 87% claude-sonnet-5 and 13% claude-haiku-5" />
+  <img src="/wp-content/uploads/gki-developer-ai-sessions-01-v4@2x.png" class="help-center-img img-bordered" alt="Sarah Chen's row expanded on the Developers page with the AI Sessions tab selected, under the note &quot;Measured from Claude Code, GitHub Copilot and OpenCode sessions&quot;. It shows a Token value trend chart ($262.00 overall, $185.91 skills), a Cost per Delivery bar chart with its trend line, the Selected period panel ($185.91 on skills, 164 skill uses, 8 distinct skills, 20 merged PRs) and a Breakdown by model donut split 80% claude-sonnet-5 and 20% claude-haiku-5." />
   <figcaption>The top of the AI Sessions tab for one developer.</figcaption>
 </figure>
 
@@ -216,7 +216,7 @@ When a session's git activity was not recorded, the timeline says so and shows t
 Sessions that spawned subagents list them under **Subagents**, grouped by agent type, with each type's cost and main model. The segment detail also shows **Subagents spawned**, with the share of requests they made. Click a subagent type to open its **Agent detail**: token value, requests, tool calls, tokens, cache hit rate, and models. A subagent always reads as **Autonomous**, because it takes no prompts of its own.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developer-session-timeline-01-v2@2x.png" class="help-center-img img-bordered" alt="The first session in Sarah Chen's All sessions table (Session, Top Skill, Skills, Models, Runs, Started and Token Value columns) expanded on the Developers page AI Sessions tab: Jun 5, 1:45 PM - 2:46 PM, $11.88 session token value, a banner for merged, authored PR #552 &quot;Add CODEOWNERS for mobile&quot; git-linked via its feature/add-codeowners-for-mobile branch, and the Session Timeline by Token Value with the work lane (No skill and /schema-diff bars with their cost and model) beside the git lane (branch switch, two commits and PR #552 opened, by time), a per-skill cost legend, and the Explore and test-runner subagents" />
+  <img src="/wp-content/uploads/gki-developer-session-timeline-01-v4@2x.png" class="help-center-img img-bordered" alt="An expanded session on Jun 19, 3:18 PM to 4:58 PM, with a $4.44 session token value and three linked pull requests marked Authored, each resolved via PR author and git-linked via its branch. Below, the Session timeline by token value sets a work lane of /code-review and /test-writer bars beside a git lane of a branch switch, three commits and three pull requests opened, and Subagents lists the Explore subagent spawned in code-review." />
   <figcaption>An expanded session with its two-lane timeline.</figcaption>
 </figure>
 
@@ -231,10 +231,12 @@ The **Developer Environment** tab shows one card per AI tool the developer used,
 
 GitHub Copilot can have two cards. The card marked **OTEL** comes from Agent OTel Data and follows the same layout. The card marked **PAT** comes from the GitHub Copilot connection and shows **Clients**, **Models**, **Languages**, **Latest plugin version**, and **AI Credits Used**. **Clients** names the editors the developer launched Copilot from, such as VS Code, Visual Studio, JetBrains, or Xcode. Usage GitHub reports without a named editor is grouped under **Unknown client**.
 
+If you see your whole organization's data, some cards add a **Usage** section with what the provider reports for the developer in the window. The Cursor card shows **Input tokens**, **Output tokens**, and **Cost**, and its header shows when the developer was last seen. Devin has a card of its own with **Sessions**, **Agent compute units**, **PRs**, and **Cost**. Devin is available on request. To enable it, contact your GitKraken account team.
+
 Click the bulb on the **Environment Insight** card to generate an AI-written read of the developer's environment: the pattern, anything worth flagging, and one suggestion. Like the Agent Adoption Insight, it appears only when your organization has AI features enabled.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developer-environment-01-v3@2x.png" class="help-center-img img-bordered" alt="Aisha Patel's row expanded on the Developers page with the Developer Environment tab selected: a Claude Code card with 7,280 events showing OS / arch Darwin 25.1.0 arm64, the ghostty editor, Top Tools from Read (1,007) to TodoWrite (203) and the claude-sonnet-5 and claude-haiku-5 models, and a Cursor card with 2,511 events showing an Unknown OS, the cursor editor, no top tools and the claude-sonnet-5 and cursor-small models" />
+  <img src="/wp-content/uploads/gki-developer-environment-01-v4@2x.png" class="help-center-img img-bordered" alt="Aisha Patel's row expanded on the Developers page with the Developer Environment tab selected, showing a Claude Code card (7,708 events) with its OS / arch, editor, top tools and models. Below it, a Cursor card (2,511 events, last seen Jun 27) adds a Usage section with input tokens, output tokens and a cost of $33.60." />
   <figcaption>The Developer Environment tab, with one card per AI tool.</figcaption>
 </figure>
 
@@ -245,7 +247,7 @@ The **System Metrics** tab shows the developer's pull request activity from your
 * **Cycle Time** — median cycle time broken into coding, pickup, and review. See [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time).
 * **PR Volume** — pull requests the developer opened and merged.
 
-Dashed lines show the org-wide P50 and P90 for context. Use the dimension picker to break either chart down. The picker offers only the dimensions that make sense for one developer: **Trend**, **By Repo**, **By Size**, **By Day Opened**, **By Category**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**.
+Dashed lines show the org-wide P50 and P90 for context. Use the dimension picker to break either chart down. The picker offers only the dimensions that make sense for one developer: **Trends**, **By Repo**, **By Size**, **By Day Opened**, **By Category**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**.
 
 ## Related pages
 

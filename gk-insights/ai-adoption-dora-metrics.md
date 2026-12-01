@@ -78,24 +78,24 @@ If Deployment Frequency rises while CFR also rises, AI is enabling faster but wo
 
 ## Board Metrics page
 
-Board Metrics (**Reporting → Board Metrics** in the sidebar, `/insights/board-metrics`) collects engineering health indicators for leadership reporting on one page. Set **Timeframe**, **Granularity**, **Filters**, and **Teams** at the top, or select **Export CSV** to download the figures. **Filters** → **Linked to an issue** counts only pull requests linked to an issue and leaves direct commits out; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+Board Metrics (**Reporting → Board Metrics** in the sidebar, `/insights/board-metrics`) collects engineering health indicators for leadership reporting on one page. Set **Timeframe**, **Granularity**, and **Filters** (including **Team**) at the top, or select **Export CSV** to download the figures. **Filters** → **Linked to an issue** counts only pull requests linked to an issue and leaves direct commits out; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 The KPI tiles across the top show **Cycle Time**, **Change Lead Time**, **Deployment Frequency**, **CFR** (with "N failed / M releases"), **Agent Adoption**, and **PRs / Dev / Week**, each against the previous period. Several tiles open the data behind them: select the **Deployment Frequency** value to list every release in the period, the **CFR** value to list the failed releases, or the **Agent Adoption** subtitle to list the developers actively using AI.
 
 The charts below show:
 
 * **Cycle Time** — median cycle time, summing the coding, pickup, and review phases. The header shows the median and the PR count; select the PR count, or a point on the chart, to open the PRs behind it. A previous-period point opens that period's PRs.
-* **Change Lead Time** — median time from a change's work start to the release that delivered it. Select a point to see the changes behind it, with each change's merge and release dates and lead time. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases behind it instead.
-* **Deployment Frequency** — production releases per week, against the previous period. To list a week's releases, hide **Previous Period** in the legend, then select that week's bar.
+* **Deployment Frequency** — production releases per week, against the previous period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
 * **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). On Board Metrics this card always shows all defect definitions, so it matches the CFR tile. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
 * **Avg Changes / Developer** — average merged PRs plus direct commits per active developer per week, compared against the previous period. With **Linked to an issue** on, it counts only merged PRs linked to an issue. Select the merged and direct count in the header, or a bar, to open the changes behind it.
 * **Agent Adoption** — how many developers fall in each AI tier. Select a tier to open **Developers by adoption tier**, which lists the developers in that tier and links on to By Developer.
+* **Change Lead Time** — the full-width chart at the bottom of the page. It shows the median time from a change's work start to the release that delivered it. Select a point to see the changes behind it, with each change's merge and release dates and lead time. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases behind it instead.
 
 MTTR is not on Board Metrics.
 
 <figure>
-  <img src="/wp-content/uploads/gki-board-metrics-page-01-v4@2x.png" class="help-center-img img-bordered" alt="The Board Metrics page in GitKraken Insights with Timeframe, Granularity, Filters and Teams filters and Export CSV, KPI tiles for Cycle Time, Change Lead Time, Deployment Frequency, CFR (7.8%, 5 failed / 64 releases), Agent Adoption and PRs / Dev / Week, charts for Cycle Time and Change Lead Time and Deployment Frequency against the previous period, the Customer Bugs & Change Failure Rate card with its Customer Bugs by Priority section of Highest, High, Medium, Low and Other pills above weekly bars and a priority legend, the Avg Changes / Developer chart, and an Agent Adoption card splitting developers into 5 Power User and 5 Regular; the Cycle Time and Avg Changes / Developer cards read Click to drill down" />
-  <figcaption>Board Metrics — KPI tiles, then the Cycle Time, Change Lead Time, Deployment Frequency, Customer Bugs & Change Failure Rate, Avg Changes / Developer, and Agent Adoption charts.</figcaption>
+  <img src="/wp-content/uploads/gki-board-metrics-page-01-v5@2x.png" class="help-center-img img-bordered" alt="The Board Metrics page in GitKraken Insights with Timeframe, Granularity and Filters controls and Export CSV, KPI tiles for Cycle Time, Change Lead Time, Deployment Frequency, CFR (7.8%, 5 failed / 64 releases), Agent Adoption and PRs / Dev / Week, the Cycle Time and Deployment Frequency charts side by side, then the Customer Bugs & Change Failure Rate card, the Avg Changes / Developer chart and an Agent Adoption card splitting developers into 5 Power User and 5 Regular, and a full-width Change Lead Time chart at the bottom with a dashed alert threshold line" />
+  <figcaption>Board Metrics — KPI tiles, then the Cycle Time, Deployment Frequency, Customer Bugs & Change Failure Rate, Avg Changes / Developer, and Agent Adoption charts, with Change Lead Time at the bottom.</figcaption>
 </figure>
 
 ---

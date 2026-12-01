@@ -17,22 +17,26 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## AI Tier
 
 > _The composite category — Power User, Regular, Explorer, Emerging, or On PTO — that every developer is sorted into. Blends adoption consistency, autonomous use, and effort-weighted shipping into a single tier._
 
-**Family:** Adoption & Agentic · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/executive, /insights/ai-impact, /insights/ai-tools-comparison
+**Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/executive, /insights/ai-impact, /insights/ai-tools-comparison
 
 ### At a glance
 
-The AI Tier is the dashboard's headline classification — every active developer lands in one of five tiers each window. It's a deliberate composite of three signals: how _consistently_ the developer is using AI (Adoption), how _autonomously_ (Agentic), and how _productively_ (Output Norm). The weights are configurable per-org in Settings → General (defaults 0.5 / 0.2 / 0.3). See **The weighted blend**.
+The AI Tier is the dashboard's headline classification — every active developer lands in one of five tiers each window. It's a composite of three signals: how _consistently_ the developer is using AI (Adoption), how _autonomously_ (Autonomy), and how _productively_ (Output Norm). The weights are configurable per-org in Settings → General (defaults 0.5 / 0.2 / 0.3). See **The weighted blend**.
 
 The tier is what drives the Top 10 widget, the executive ranking, the breakdown charts that bucket by AI Tier, and the team Tier on /insights/teams, which averages its members' composite tier scores. If you only learn one composite metric in the dashboard, learn this one.
 
 ### Formula
 
 ```
-composite = wAdoption × Adoption + wAgentic × Agentic + wOutput × OutputNorm
+composite = Adoption weight × Agent Adoption Score
+          + Autonomy weight × Agent Autonomy Score
+          + Output weight × Output Norm
 
 where weights are renormalized to sum to 1.0
 defaults: 0.5 / 0.2 / 0.3
@@ -47,27 +51,27 @@ Tier:
 
 ### How GitKraken Insights calculates it
 
-**The three inputs.**
+**The three inputs.** The tier blends three scores:
 
-1. **Adoption** — the developer's [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), 0–100.
-2. **Agentic** — the developer's [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), 0–100 (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, and Gemini CLI, each at its Provider Weight; OpenCode is available on request — contact your GitKraken account team).
-3. **Output Norm** — a normalized version of the developer's Output Score. Computed as `min(devRate / OrgP90Rate, 1.0) × 100 × MaturityFactor`, where `devRate` is the developer's Output Score — their effort points per working week (pts/wk), PTO excluded. Capped at 1.0 before scaling so outlier shippers do not go past 100. If an admin has set an **Output Rate Target** under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks), it replaces `OrgP90Rate`.
+1. **Adoption** — the developer's [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), 0 to 100.
+2. **Autonomy** — the developer's [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), 0 to 100 (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, and Gemini CLI, each at its Provider Weight; OpenCode is available on request — contact your GitKraken account team).
+3. **Output Norm** — a normalized version of the developer's Output Score. Computed as min(Output Score ÷ org P90 Output Score, 1.0) × 100 × Maturity Factor, where Output Score is the developer's effort points per working week (pts/wk), PTO excluded. The ratio is capped at 1.0 before scaling so outlier shippers do not go past 100. If an admin has set an **Output Rate Target (per week)** under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks), it replaces the org P90.
 
-All three are already on the same 0–100 scale, and all three are already scaled by the Maturity Factor. They're directly comparable.
+All three are already on the same 0 to 100 scale, and all three are already scaled by the Maturity Factor. They're directly comparable.
 
-**The weighted blend.** The three weights — Adoption / Agentic / Output — are stored per-organization in `analytics.app_settings` under the keys `tier_weight_adoption`, `tier_weight_agentic`, and `tier_weight_output`. Defaults are 0.5 / 0.2 / 0.3. They're stored **raw**, then renormalized to sum to 1.0 on every read. So 0.5 / 0.2 / 0.3 renormalizes to 0.5 / 0.2 / 0.3 (already sums to 1); 1.0 / 0.5 / 0.5 renormalizes to 0.5 / 0.25 / 0.25.
+**The weighted blend.** Each organization sets its own three weights: Adoption / Autonomy / Output. Defaults are 0.5 / 0.2 / 0.3. Insights scales the weights you enter so they sum to 1.0. So 0.5 / 0.2 / 0.3 stays 0.5 / 0.2 / 0.3 (already sums to 1); 1.0 / 0.5 / 0.5 becomes 0.5 / 0.25 / 0.25.
 
-**Where to change them.** The Settings → General form exposes tier weights alongside `maturity_factor`, `developer_hourly_rate`, `baseline_period_start`, and `default_department`. Edit the `tier_weight_*` values there and the change takes effect on the next read.
+**Where to change them.** In Settings → General, edit **Tier Weights** under **Tier and provider weights**. The form labels the three weights **Adoption**, **Autonomy**, and **Output**.
 
 Output must be greater than 0 (the Settings form rejects 0, negatives, and non-numbers for it). Adoption and Autonomy can be set to 0 — setting both bases tiers on Output alone.
 
-**Classification.** Once the composite score is computed, it's mapped to a tier: 80+ = **Power User**, 55–79 = **Regular**, 25–54 = **Explorer**, <25 = **Emerging**. The Emerging label is used consistently across the backend enum, the UI badge, and the Top-10 widget.
+**Classification.** Once the composite score is computed, it's mapped to a tier: 80+ = **Power User**, 55 to 79 = **Regular**, 25 to 54 = **Explorer**, <25 = **Emerging**. The tier badge and the Top 10 widget use the same labels.
 
-**The PTO override.** If a developer was on PTO for _every_ weekday in the selected window, they're forced to the **On PTO** tier regardless of underlying scores. PTO override is checked first — if `ptoFlag` is true, Insights returns `(0, OnPTO)` immediately and skips the composite math. Time off comes from [BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr#bamboohr), or an admin can mark a day off by hand on the developer's activity heatmap on the [Developers](/gk-insights/ai-adoption-developers) page.
+**The PTO override.** If a developer was on PTO for _every_ weekday in the selected window, they're forced to the **On PTO** tier regardless of underlying scores. The PTO check comes first: an On PTO developer's scores are paused, and no composite is calculated. Time off comes from [BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr#bamboohr), or an admin can mark a day off by hand on the developer's activity heatmap on the [Developers](/gk-insights/ai-adoption-developers) page.
 
 **Window length matters.** If the selected window is shorter than 7 days, the Output benchmark is taken from the trailing 7 days, so Output still counts toward the tier, and the tier tooltip says so. If no one in the org has output to benchmark against, Output drops out and the tier blends Adoption and Autonomy only.
 
-**The Output benchmark ignores team filters.** Just like Adoption and Agentic, the Output Norm benchmark is not narrowed to the team you're filtering to, so a developer's tier does not change when you toggle team filters. Filtering by **Repositories** or **Organizations** is different: the Output benchmark is then computed for just the selected repositories or organizations, so Output Norm and tiers can shift. The Adoption and Agentic benchmarks stay org-wide.
+**The Output benchmark follows your filters.** Without a team filter, Output Norm is measured against the org P90. Filter to a team and the benchmark becomes that team's P90, which the Output Score tooltip labels **Team P90**, so Output Norm and tiers can shift when you toggle team filters. Filtering by **Repositories** or **Organizations** works the same way: the Output benchmark is computed for just the selected repositories or organizations. An **Output Rate Target (per week)** set by an admin replaces the P90 in every case. The Adoption and Autonomy benchmarks stay org-wide.
 
 ### Why it matters
 
@@ -85,10 +89,10 @@ The tier _mix_ — what percent of your population is in each tier — is more i
 
 | Tier | Healthy range |
 | --- | --- |
-| **Power User** | 10–25% |
-| **Regular** | 30–50% |
-| **Explorer** | 20–35% |
-| **Emerging** | 10–20% |
+| **Power User** | 10 to 25% |
+| **Regular** | 30 to 50% |
+| **Explorer** | 20 to 35% |
+| **Emerging** | 10 to 20% |
 | **On PTO** | <5% typical, up to 15% in heavy-vacation months |
 
 If your **Power User % is below 5%**, your rollout has stalled or your org is genuinely early — check whether Maturity Factor is appropriate.
@@ -106,16 +110,16 @@ If **On PTO % is unusually high** (>15%), check whether your BambooHR sync is wo
 * **/insights/ai-impact** — productivity analysis uses tier as the primary cohort dimension. The **Stretch Goal** banner compares Power Users' output with everyone else's and estimates the uplift if every developer adopted Power User habits.
 
 <figure>
-  <img src="/wp-content/uploads/gki-executive-view-01-v6@2x.png" class="help-center-img img-bordered" alt="Executive View in GitKraken Insights with KPI cards for Cycle Time (median work start to merge), Throughput (a count of merged PRs and direct commits per dev per week), Deploy Freq, AI Adoption and AI-Assisted %, an AI Insight banner summarizing AI-assisted work and delivery, and the Cycle Time trend beside PR Volume by Dimension by team" />
+  <img src="/wp-content/uploads/gki-executive-view-01-v7@2x.png" class="help-center-img img-bordered" alt="Executive View in GitKraken Insights with KPI cards for Cycle Time (median work start to merge), Throughput (a count of merged PRs and direct commits per dev per week), Deploy Freq, AI Adoption and AI-Assisted %, an AI Insight banner summarizing AI-assisted work and delivery, and the Cycle Time trend beside PR Volume by Dimension by team." />
   <figcaption>Executive View — the KPI cards, the AI Insight banner and the Cycle Time and PR Volume charts. The adoption tier bar is further down the page, below these charts.</figcaption>
 </figure>
 
 ### Settings that affect it
 
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — scales all three inputs, so it shifts the entire population up or down the tier ladder. _Configurable in Settings → General._
-* [**Tier Weights**](/gk-insights/ai-adoption-settings#tier-weights) — controls how much Adoption / Agentic / Output each contribute. Defaults 0.5 / 0.2 / 0.3. _Per-org in_ `app_settings`_; editable in Settings → General._
-* [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — affects Output Score, which feeds into Output Norm. _Per-org in_ `app_settings`_; editable in Settings → General._
-* [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — same path through Output. _Per-org in_ `app_settings`_; editable in Settings → General._
+* [**Tier Weights**](/gk-insights/ai-adoption-settings#tier-weights) — controls how much Adoption / Autonomy / Output each contribute. Defaults 0.5 / 0.2 / 0.3. _Configurable in Settings → General (**Tier and provider weights**)._
+* [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — affects Output Score, which feeds into Output Norm. _Configurable in Settings → General (**Output score**)._
+* [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — same path through Output. _Configurable in Settings → General (**Output score**)._
 
 ### Related metrics
 
@@ -129,7 +133,7 @@ If **On PTO % is unusually high** (>15%), check whether your BambooHR sync is wo
 ### How to improve it
 
 * **To move developers from Emerging → Explorer**, focus on Adoption. See [Playbook — Roll out AI tooling with the Adoption Score](/gk-insights/ai-adoption-playbook-ai-rollout).
-* **To move developers from Regular → Power User**, focus on Agentic _and_ Output together. The top tier requires both depth of AI use and shipping at the org's top rate.
+* **To move developers from Regular → Power User**, focus on Autonomy _and_ Output together. The top tier requires both depth of AI use and shipping at the org's top rate.
 * **To shift the org-level tier mix without retraining anyone**, tune the Tier Weights. Moving the weights toward Output emphasizes shippers; moving them toward Adoption emphasizes consistent users. (Editable in Settings → General.)
 * **To grade fairly across teams of different sizes**, look at _tier mix percentage_ rather than absolute counts.
 
@@ -137,20 +141,20 @@ If **On PTO % is unusually high** (>15%), check whether your BambooHR sync is wo
 
 * **Org P90 moves.** A developer with steady absolute numbers can drop a tier when the rest of the org catches up.
 * **Sub-7-day windows.** Output is benchmarked against the trailing 7 days, not the window itself, so a 5-day tier compares the developer's rate with a full week of org output.
-* **Composite hides imbalance.** A developer at Adoption=90 / Agentic=30 / OutputNorm=30 has the same composite (\~60, Regular) as one at 50/50/50. Always look at the expanded breakdown.
-* **PTO override is binary.** Partial-PTO developers (e.g. 2 weeks of a 4-week window) get _no_ override.
+* **Composite hides imbalance.** A developer at Adoption 90 / Autonomy 30 / Output Norm 30 has the same composite (\~60, Regular) as one at 50/50/50. Always look at the expanded breakdown.
+* **PTO override is binary.** Partial-PTO developers (for example, 2 weeks of a 4-week window) get _no_ override.
 * **Tier thresholds are fixed.** The 25/55/80 cutoffs do not move when you change Maturity Factor — only the inputs do.
 
 ### FAQ
 
-**Q: Why a weighted composite instead of just averaging Adoption + Agentic + Output?**
+**Q: Why a weighted composite instead of just averaging Adoption + Autonomy + Output?**
 A: Different orgs value different signals. An early-stage rollout cares mostly about Adoption. A mature org cares mostly about Output. The weighted composite lets you tune which signal drives the Tier.
 
 **Q: What does "On PTO" do to team averages?**
 A: On-PTO developers are excluded from average score, Power User %, active-adoption %, and the Top 10. They're still in the roster, just not in those aggregates.
 
 **Q: Can a single developer's tier change just because the org changed?**
-A: Yes. Tier is normalized to the org P90 for Output, and the P90 caps for Adoption / Agentic are also org-wide. Team filters never move those benchmarks, but filtering by Repositories or Organizations computes the Output benchmark for just that scope, so a tier can change under those filters.
+A: Yes. Tier is normalized to the org P90 for Output, and the P90 caps for Adoption / Autonomy are also org-wide. Filtering by a team, Repositories, or Organizations computes the Output benchmark for just that scope (a team filter shows it as **Team P90**), so a tier can also change under those filters. Filters never move the Adoption and Autonomy benchmarks.
 
-**Q: I set Tier Weights to 0.7 / 0.0 / 0.3 — what happens to Agentic?**
-A: Agentic is silently weighted at 0 in the composite. Renormalization still works. Agentic Score still displays separately on the developer detail panel.
+**Q: I set Tier Weights to 0.7 / 0.0 / 0.3 — what happens to Autonomy?**
+A: Autonomy is silently weighted at 0 in the composite. Renormalization still works. The Agent Autonomy Score still displays separately on the developer detail panel.

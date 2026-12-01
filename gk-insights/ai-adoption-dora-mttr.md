@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-dora-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Mean Time to Recovery (MTTR)
 
@@ -34,7 +34,7 @@ A team with high CFR but low MTTR is shipping bugs but fixing them fast — unco
 ### Formula
 
 ```
-MTTR (hours) = median(resolved_at − opened_at) for customer-bug
+MTTR (hours) = median(time resolved − time opened) for customer-bug
                 incidents resolved in the window
 ```
 
@@ -50,7 +50,7 @@ MTTR (hours) = median(resolved_at − opened_at) for customer-bug
 
 MTTR is the metric that distinguishes "we ship bugs" from "we ship bugs and they bleed into our quarter." A team with elite MTTR can take risks on shipping speed because they know they can recover fast. A team with poor MTTR has to be more conservative because every bug becomes a slow drag.
 
-For AI adoption: AI tools sometimes help MTTR (faster debugging with Claude / Codex), and sometimes hurt (autonomous AI-assisted commits introducing subtle bugs that take longer to debug). Watch it alongside CFR by AI Tier.
+For AI adoption: AI tools sometimes help MTTR (faster debugging with Claude / Codex), and sometimes hurt (autonomous AI-assisted commits introducing subtle bugs that take longer to debug). To see how AI use relates to quality, watch the **Customer Bugs by AI Tier** chart on /insights/ai-impact.
 
 ### How to read it
 
@@ -71,7 +71,7 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to five named rules per connection, each with its own **Match by**.
+* **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
 
 ### Related metrics
 
@@ -85,7 +85,7 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 * **Invest in observability.** Most MTTR is dominated by "how long it took to find the problem." Better dashboards, alerts, and tracing usually move MTTR more than faster fixes do.
 * **Write runbooks.** A team that knows what to do when a specific alert fires recovers faster than one that has to figure it out each time.
 * **Practice incident response.** Game days, recovery drills, and post-mortem rituals all reduce real-incident MTTR.
-* **Use AI-assisted debugging.** A real win — Claude and Codex can walk through stack traces and recent changes faster than humans on the first pass. Practice using AI as the first debugging step.
+* **Use AI-assisted debugging.** Claude and Codex can walk through stack traces and recent changes faster than humans on the first pass. Practice using AI as the first debugging step.
 
 ### Limitations and gotchas
 
@@ -100,4 +100,4 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 A: MTTR includes everything from the bug being opened to closed in your tracker. If your tracker workflow distinguishes "acknowledged" from "open," you would need a custom view, and the dashboard does not offer one.
 
 **Q: Where can I see MTTR?**
-A: MTTR is not currently shown on the standard Insights pages — not on Board Metrics, Throughput & Quality, or AI Impact. CFR, the broader stability metric most leaders watch, is on all three.
+A: MTTR is not currently shown on the standard Insights pages — not on Board Metrics, Throughput & Quality, or AI Impact. CFR, the broader stability metric most leaders watch, is on Board Metrics, Throughput & Quality, and Team Lead Insights. AI Impact shows **Customer Bugs by AI Tier** instead.

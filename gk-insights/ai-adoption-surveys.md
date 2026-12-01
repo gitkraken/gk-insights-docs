@@ -19,9 +19,9 @@ custom_fields:
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The **Surveys** page lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. This page doesn't cover writing your own questions: every survey starts from a library template.
+The **Surveys** page lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. You cannot write your own questions: every survey starts from a library template.
 
-> **Who can see it:** The Surveys page is available to **Owners**, **Admins**, and **Managers**. The people you send a survey to answer it from the link in their email.
+> **Who can see it:** The Surveys page is available to **Owners**, **Admins**, and **Leads**. The people you send a survey to answer it from the link in their email.
 
 ---
 
@@ -44,7 +44,7 @@ To send a survey:
 2. Optional: to rename the survey for this send, click the pencil next to its title, type the new title, and save it.
 3. Under **Shared with**, choose the teams and users who should receive the survey. Use **Select all teams** or **Select all users** to add everyone in one step. The counts beside **Teams** and **Users** show how many of each you've chosen.
 4. Under **Delivery Method**, choose **Send now** to send the survey immediately, or **Schedule for later** to pick a **Send date** and **Send time**.
-5. Under **Stop accepting responses**, choose **Never**, or **On** and a date. The end date defaults to 14 days after the send, and can't be before the send date.
+5. Under **Stop accepting responses**, choose **Never**, or **On** and a date. The end date defaults to 14 days after the send, and cannot be before the send date.
 6. Click **Send survey**, or **Schedule survey** if you scheduled it.
 
 Recipients receive the survey by email. When the survey goes out, a confirmation offers **Copy link**, so you can also share the survey link yourself.
@@ -62,7 +62,7 @@ The **Survey Results** tab lists every survey your organization has sent, with t
 * **Actions** — **Open results**, with a menu of more actions.
 
 <figure>
-  <img src="/wp-content/uploads/gki-surveys-results-list-01-v3@2x.png" class="help-center-img img-bordered" alt="The Survey Results tab, beside Survey Library, on the Surveys page in GitKraken Insights, with All Surveys, AI Adoption, Satisfaction & Sentiment and Workflows and Processes filters and a table of three surveys, Code Review Process, AI Tools Adoption and Developer Experience Pulse, showing Status, Recipients, Response rate, Schedule, Sent on, and an Open results action for each" />
+  <img src="/wp-content/uploads/gki-surveys-results-list-01-v4@2x.png" class="help-center-img img-bordered" alt="The Survey Results tab, beside Survey Library, on the Surveys page in GitKraken Insights, with All Surveys, AI Adoption, Satisfaction & Sentiment and Workflows and Processes filters and a table of three surveys, Code Review Process, AI Tools Adoption and Developer Experience Pulse, showing Status, Recipients, Response rate, Schedule, Sent on, and an Open results action for each" />
   <figcaption>The Survey Results tab on the Surveys page.</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ Click **Open results** to see a survey's results. Four tiles sit at the top:
 Below the tiles, each question has its own card. A rated question shows how many people answered, the average score, and the share of answers at each point from 1 to 5. A choice question shows the share of answers for each choice. A question with written answers lists the responses.
 
 <figure>
-  <img src="/wp-content/uploads/gki-survey-results-one-off-01-v2@2x.png" class="help-center-img img-bordered" alt="Results of the AI Tools Adoption survey in GitKraken Insights, with tiles for Overall score 3.9, Response rate 80%, Response rate trend and Average score, an Export menu, and four question cards each showing 8 responses, the question's average and the share of 1 to 5 answers" />
+  <img src="/wp-content/uploads/gki-survey-results-one-off-01-v3@2x.png" class="help-center-img img-bordered" alt="Results of the AI Tools Adoption survey in GitKraken Insights, with tiles for Overall score 3.9, Response rate 80%, Response rate trend and Average score, an Export menu, and four question cards each showing 8 responses, the question's average and the share of 1 to 5 answers" />
   <figcaption>The results of a survey, one card per question.</figcaption>
 </figure>
 

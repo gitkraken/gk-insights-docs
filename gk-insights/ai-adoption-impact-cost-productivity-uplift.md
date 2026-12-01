@@ -17,18 +17,20 @@ custom_fields:
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## Productivity Uplift
 
-> _Estimated productivity gain attributable to AI adoption. Computed three ways: volume speedup vs. a baseline period, per-developer uplift comparing active to other developers, and Power-User uplift comparing top-tier developers to the rest._
+> _Estimated productivity gain attributable to AI adoption. Computed three ways: volume speedup vs. a baseline period, per-developer uplift comparing Regular+ adopters to developers below Regular, and Power-User uplift comparing top-tier developers to the rest._
 
 **Family:** AI Impact & Cost · **Cadence:** Window vs. baseline comparison · **Where it appears:** /insights/ai-impact, /insights/executive
 
 ### At a glance
 
-Productivity Uplift is the dashboard's attempt to answer the question every CFO asks: "what is AI actually doing for us?" The dashboard computes three related comparisons and surfaces them on the Productivity hero cards:
+Productivity Uplift is the dashboard's attempt to answer the question every CFO asks: "what is AI actually doing for us?" The dashboard computes three related comparisons. The Productivity hero cards show the first, and the banner below them shows the other two:
 
 1. **Volume speedup** — current Output Score per developer per working week vs. the baseline month.
-2. **Per-developer uplift** — active developers vs. other developers, within the current window.
+2. **Per-developer uplift** — Regular+ adopters vs. developers below Regular, within the current window.
 3. **Power-User uplift** — top-tier developers vs. the rest, within the current window.
 
 All three are **estimates**, built from rate comparisons that each carry uncertainty. Use these numbers for storytelling and order-of-magnitude framing — not for finance reconciliation.
@@ -36,13 +38,13 @@ All three are **estimates**, built from rate comparisons that each carry uncerta
 ### Formulas
 
 ```
-VolumeSpeedupFactor          = Output Score per dev per working week (now) / Output Score per dev per working week (baseline month)
-EstimatedHoursSavedPerDevWeek = (VolumeSpeedupFactor − 1) × Working Hours Per Week (default 40)
-EstimatedValueSaved          = EstimatedHoursSavedPerDevWeek × sum of developer hourly rates
+Speedup factor         = Output Score per dev per working week (now) / Output Score per dev per working week (baseline month)
+Additional Hours / Dev = (Speedup factor − 1) × Working Hours Per Week (default 40)
+Additional $ / Week    = Additional Hours / Dev × sum of developer hourly rates
 
-PerDevUpliftPct        = (ActiveAvgChangesPerDev − OtherAvgChangesPerDev) / OtherAvgChangesPerDev × 100
-PowerUserPerDevUpliftPct = (PowerUserAvgChangesPerDev − BelowPowerAvgChangesPerDev) / BelowPowerAvgChangesPerDev × 100
-PotentialUpliftPct     = additional org-wide changes if all developers moved to Active tier, as % of current total
+Per-developer uplift % = (Regular+ changes per dev − below-Regular changes per dev) / below-Regular changes per dev × 100
+Power User uplift %    = (Power User changes per dev − below-Power-User changes per dev) / below-Power-User changes per dev × 100
+Opportunity %          = additional org-wide changes if all developers below Regular moved to Regular+, as % of current total
 ```
 
 ### How GitKraken Insights calculates it
@@ -51,9 +53,9 @@ PotentialUpliftPct     = additional org-wide changes if all developers moved to 
 
 **Step 2 — Compute the volume speedup.** Insights compares the average [Output Score](/gk-insights/ai-adoption-output-output-score) per developer per working week in the current window against the same rate in the baseline month, averaged across active (non-PTO) developers. Output Score is each developer's effort-weighted work shipped per working week: PR effort, direct-commit effort, and review effort, each multiplied by its weight in Settings, divided by working weeks excluding PTO. The ratio of the two rates is the volume speedup factor, which the **Change in Productivity** card shows as a percentage. A factor of 1.5 means developers are shipping 50% more effort-weighted work per week than in the baseline month.
 
-**Step 3 — Estimate hours and dollars saved.** When the current rate is above the baseline rate, multiply `(VolumeSpeedupFactor − 1)` by your org's [Working Hours Per Week](/gk-insights/ai-adoption-settings#working-hours-per-week) (default 40) to get hours saved per dev per week. Multiply that by the sum of the developers' hourly rates to get the dollar figure — each developer counts at their own [hourly rate](/gk-insights/ai-adoption-settings#per-developer-hourly-rate) if one is set, and at the org's [Developer Hourly Rate](/gk-insights/ai-adoption-settings#developer-hourly-rate) otherwise. When the current rate is at or below the baseline rate, the hours and dollar cards show zero.
+**Step 3 — Estimate hours and dollars saved.** When the current rate is above the baseline rate, multiply (speedup factor − 1) by your org's [Working Hours Per Week](/gk-insights/ai-adoption-settings#working-hours-per-week) (default 40) to get hours saved per dev per week. Multiply that by the sum of the developers' hourly rates to get the dollar figure — each developer counts at their own [hourly rate](/gk-insights/ai-adoption-settings#per-developer-hourly-rate) if one is set, and at the org's [Developer Hourly Rate](/gk-insights/ai-adoption-settings#developer-hourly-rate) otherwise. When the current rate is at or below the baseline rate, the hours and dollar cards show zero.
 
-**Step 4 — Compute the within-window comparisons.** Independently of the baseline comparison, Insights computes uplift percentages within the current window: active developers vs. other developers, and Power Users vs. the rest. These do not require baseline data and answer slightly different questions.
+**Step 4 — Compute the within-window comparisons.** Independently of the baseline comparison, Insights computes uplift percentages within the current window: Regular+ adopters vs. developers below Regular, and Power Users vs. the rest. These do not require baseline data and answer slightly different questions. On AI Impact, the banner below the Productivity hero shows them under **Opportunity** and **Stretch Goal**.
 
 **See the calculation.** Select the **?** next to the **Change in Productivity** label to see how the figure was calculated: the Output Score formula with your organization's weights, the current and baseline-month rates per developer per week, and the change as a multiple of the baseline rate.
 
@@ -79,15 +81,15 @@ For the volume-speedup percentage:
 | **< 5%** | Limited — either rollout is shallow or measurement is masking real gains. |
 | **Empty state** | The baseline month had no delivery activity to compare against. Pick a different baseline period. |
 
-Do not quote the dollar value to 2 decimal places. "About $50K per week in annualized productivity gain" is defensible. "$2.43M per year" is not — the math does not support that precision.
+Do not quote the dollar value to 2 decimal places. "About $50K per week in productivity gain" is defensible. "$2.43M per year" is not — the math does not support that precision.
 
 ### Where it appears
 
-* **/insights/ai-impact** — the Productivity hero (4 cards: **Change in Productivity**, **Additional Hours / Dev**, **Additional $ / Week**, **AI-Assisted Changes**), plus the AI Insight banner narrating the org-level uplift.
+* **/insights/ai-impact** — the Productivity hero (4 cards: **Change in Productivity**, **Additional Hours / Dev**, **Additional $ / Week**, **AI-Assisted Changes**), plus a banner below it with the **Opportunity** and **Stretch Goal** comparisons.
 * **/insights/executive** — Productivity Uplift is one of the executive view's headline indicators and shows up in the AI-generated **AI Insight** banner, which appears only when your organization has AI features enabled.
 
 <figure>
-  <img src="/wp-content/uploads/gki-productivity-hero-01-v4@2x.png" class="help-center-img img-bordered" alt="The Change in Productivity calculation breakdown for Jun 1–28, 2026: the Output Score formula (PR effort x 1.0, plus direct-commit effort x 0.5, plus review effort x 0.5, divided by working weeks excluding PTO), the current rate of 2.3 pts/wk against 1.8 pts/wk in Jan 2026, and a change of +30%, 1.30x the Jan 2026 rate" />
+  <img src="/wp-content/uploads/gki-productivity-hero-01-v5@2x.png" class="help-center-img img-bordered" alt="The Change in Productivity calculation breakdown for Jun 1–28, 2026: the Output Score formula (PR effort x 1.0, plus direct-commit effort x 0.5, plus review effort x 0.5, divided by working weeks excluding PTO), the current rate of 2.3 pts/wk against 1.8 pts/wk in Jan 2026, and a change of +30%, 1.30x the Jan 2026 rate" />
   <figcaption>Change in Productivity on /insights/ai-impact — the calculation breakdown, with the current and baseline-month rates in effort points per week.</figcaption>
 </figure>
 
@@ -98,7 +100,7 @@ Do not quote the dollar value to 2 decimal places. "About $50K per week in annua
 * [**Per-developer hourly rate**](/gk-insights/ai-adoption-settings#per-developer-hourly-rate) (Settings → Developers) — overrides the org rate for individual developers.
 * [**Working Hours Per Week**](/gk-insights/ai-adoption-settings#working-hours-per-week) — the work week used to turn the speedup into hours saved. Default 40.
 * [**AI cost rates**](/gk-insights/ai-adoption-settings#ai-cost-rates) — scale the AI spend that the ROI figure divides by.
-* [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — indirectly, by shifting the underlying Adoption / Output baselines that feed the active vs. other comparison.
+* [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — indirectly, by shifting the underlying Adoption / Output baselines that feed the Regular+ vs. below-Regular comparison.
 
 ### Related metrics
 

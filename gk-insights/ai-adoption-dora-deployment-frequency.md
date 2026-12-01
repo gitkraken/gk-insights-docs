@@ -17,17 +17,17 @@ custom_fields:
     nav_parent: ai-adoption-dora-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Deployment Frequency
 
 > _How often your team ships to production. One of the two DORA velocity metrics._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** /insights/board-metrics, /insights/executive, /insights/ai-impact
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** /insights/board-metrics, /insights/executive
 
 ### At a glance
 
-Deployment Frequency is "how often does new code reach production?" It is the simplest of the DORA metrics and the one most teams already track informally. The dashboard counts deployments as _release events_ per window — whatever [release signal](#release-signals-by-provider) is set for each repo (a published release, a Git tag, a CI/pipeline run, or a release-branch merge), plus any releases pushed with the Manual Releases API.
+Deployment Frequency is "how often does new code reach production?" It is the simplest of the DORA metrics and the one most teams already track informally. The dashboard counts deployments as _release events_ per window — whatever [release signal](#release-signals-by-provider) is set for each repo (a published release, a Git tag, a CI/pipeline run, a deployment, or a release-branch merge), plus any releases pushed with the Manual Releases API.
 
 The metric is most useful as a trend line and as a cohort comparison (team A vs. team B), not as an absolute target. "Three deploys per week" does not mean much without context.
 
@@ -38,14 +38,14 @@ Deployment Frequency = count(releases in window) / time-unit
 
   where a release = the configured release signal for the repo
                     (published release, Git tag, CI/pipeline run,
-                    or release-branch merge)
+                    deployment, or release-branch merge)
 ```
 
 Expressed as deploys per day, week, or month depending on cadence and team activity.
 
 ### How GitKraken Insights calculates it
 
-**Source.** The backend reads release events from `analytics.github_releases` (the canonical metric name is `release_count`). A repo must have release detection configured for its deployments to appear; without it the metric shows an empty state for that repo.
+**Source.** Insights counts the release events it detects for each repo. A repo must have release detection configured for its deployments to appear; without it the metric shows an empty state for that repo.
 
 **What counts as a release.** A tagged release, a GitHub Release, any other release event Insights captures for the repo, or a release pushed to Insights with the Manual Releases API. Pre-releases are excluded.
 
@@ -60,10 +60,11 @@ Release detection is set per repository in **Settings → Releases**. Leave it o
 | **GitHub** | GitHub releases · Git tags · Workflow file (e.g. `cd.yaml`) · Release branch merge |
 | **Azure DevOps** | Git tags · Azure pipeline (a pipeline definition) · Release branch merge |
 | **GitLab** | GitLab releases · Git tags · GitLab job (the job that deploys) · GitLab pipeline (a pipeline name) · Release branch merge |
-| **Bitbucket Cloud** | Git tags · Bitbucket Pipelines · Release branch merge |
+| **Bitbucket Cloud** | Git tags · Bitbucket Pipelines · Bitbucket Deployments (Production) · Release branch merge |
 | **Bitbucket Data Center** | Git tags · Release branch merge |
 
 - For **Workflow file**, **Azure pipeline**, **GitLab job**, and **GitLab pipeline**, pick one of the repository's CI workflows, jobs, or pipelines from the list, or type a name. A GitLab pipeline only has a name when `.gitlab-ci.yml` sets `workflow:name`. If yours does not, choose **GitLab job** and enter the name of the job that deploys.
+- **Bitbucket Pipelines** and **Bitbucket Deployments (Production)** need no workflow entry. Pipelines counts every successful run on the default branch; Deployments (Production) counts every successful deployment to a Production-type environment.
 - **Git tags** can be narrowed with an optional tag pattern. **Release branch merge** needs a base branch and is set one repo at a time.
 - **Branch pattern (regex)** optionally narrows **Release branch merge** to merges whose source branch matches a case-sensitive regular expression, not a wildcard. The pattern matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. If a pattern looks like a wildcard or is not anchored, the field warns you and offers a corrected pattern.
 - After you change release detection, new matches are counted on the next sync.
@@ -92,9 +93,8 @@ Read the trend, not the band. A team that moved from Medium to High in six month
 
 ### Where it appears
 
-* **/insights/board-metrics** — primary surface for DORA. The Deployment Frequency tile and chart, against the previous period. Select the tile's value to list every release in the period. To list one week's releases from the chart, hide **Previous Period** in the legend, then select that week's bar.
-* **/insights/executive** — the Deploy Frequency card, by team or repository as bars, or as a trend line. Select the card's value to list every release in the period, or select a bar or a point on the overall trend line to see the releases behind it. While the previous period is showing, hide **Previous Period** first.
-* **/insights/ai-impact** — can be broken down by repo, team, or AI Tier.
+* **/insights/board-metrics** — primary surface for DORA. The Deployment Frequency tile and chart, against the previous period. Select the tile's value to list every release in the period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
+* **/insights/executive** — the Deploy Frequency card, by team or repository as bars, or as a trend line. Select the card's value to list every release in the period, or select a bar or a point on the overall trend line to see the releases behind it. While the previous period is showing, select a **Previous Period** point to list that earlier period's releases.
 * **Release list** — the drill-down shows each release's **Repo**, **Triggering rule** (the release type, with the source and workflow name that detected it), **Deployed at** time, and **Tag / Branch**.
 
 ### Settings that affect it

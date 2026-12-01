@@ -56,8 +56,9 @@ To connect ClickUp:
 4. In **Workspace**, enter the workspace name. Insights matches it exactly, including case.
 5. In **Spaces**, list the spaces to pull, separated by commas, for example `Engineering, Design`. Insights pulls only these spaces and matches their names exactly, including case.
 6. Optionally, in **Skip lists**, list the lists to leave out, even inside the spaces above, for example `Archive, Scratch`.
-7. Optionally, set up [defect detection](#detect-defects-for-change-failure-rate).
-8. Click **Connect**. GitKraken checks the token and confirms that it can see the workspace and every listed space. If it cannot, the form names the workspace or space so you can fix the spelling or remove it.
+7. Optionally, in **Sprint folders**, list the folders Insights reads sprints from, separated by commas, for example `Sprints, Iterations`. Leave it empty to use the folders named `Sprints` and `Sprint Folder`. If you list your own folders and still use those two, list them as well.
+8. Optionally, set up [defect detection](#detect-defects-for-change-failure-rate).
+9. Click **Connect**. GitKraken checks the token and confirms that it can see the workspace and every listed space. If it cannot, the form names the workspace or space so you can fix the spelling or remove it.
 
 The connection sees only the spaces, lists, and tasks that the token's account can access.
 
@@ -80,7 +81,17 @@ Each **Match by** option takes these values:
 | **List** | The lists whose tasks are defects, for example `Bugs` |
 | **Custom field value** | The **Custom field** name as it appears in ClickUp, for example `Type`, and the values that mark a defect, for example `Bug, Defect` |
 
-To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same tasks.
+Each rule matches by one option. To recognize defects more than one way, click **Add defect rule** and add one rule for each way your team files bugs, for example one rule for **Task type** `Bug` and one for **Tag** `bug`. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same tasks.
+
+On CFR's priority charts, ClickUp priorities map to the priority bands as **Urgent** → **Highest**, **High** → **High**, **Normal** → **Medium**, and **Low** → **Low**. Bugs with no priority show under **Other**.
+
+## Link tasks to pull requests
+
+Insights links a ClickUp task to a pull request when the task's ID, for example `CU-1abc2de` or `#1abc2de`, appears in the pull request's title or branch name. `CU-1abc2de` in the pull request's description also links. A custom task ID alone, such as `DEV-27`, does not link, so include the task's ClickUp ID. You do not need to set anything up in ClickUp. The [AI Sessions Issues tab](/gk-insights/ai-adoption-ai-sessions#see-cost-by-issue-on-the-issues-tab) uses these links to group sessions by task.
+
+## When a task counts as started
+
+ClickUp does not record when a task changes status. Insights counts a task as started the first time it sees the task leave its not-started status, such as **to do**, so move tasks to an in-progress status when work begins. For tasks from before you connected, Insights uses ClickUp's Time in Status where your ClickUp plan includes it. This start time feeds [Issue Cycle Time](/gk-insights/ai-adoption-flow-cycle-time#issue-cycle-time).
 
 ## Verify the connection
 
@@ -99,6 +110,7 @@ If the connection fails or CFR stays empty, find the symptom below:
 | **"ClickUp didn't accept this token."** | The token is wrong, or it was regenerated in ClickUp | Check the token, or create a new one and paste it in |
 | **"This token can't see a workspace named …"** | The workspace name does not match ClickUp exactly, or the token's account is not in that workspace | Check the spelling and case of the workspace name |
 | **"This token can't see a space named …"** | The space name does not match ClickUp exactly, or the token's account cannot see that space | Check the spelling and case, or remove the space from **Spaces** |
+| **"There's no folder named … in the spaces above."** | A name in **Sprint folders** does not match a folder in the listed spaces | Check the spelling, or remove the folder from **Sprint folders** |
 | **CFR shows zeros or "Not configured"** | Defect detection is off, the match values do not match any task, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.

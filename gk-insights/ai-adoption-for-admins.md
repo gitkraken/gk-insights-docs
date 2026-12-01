@@ -17,7 +17,7 @@ custom_fields:
     nav_order: 50
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## For admins
 
@@ -40,30 +40,35 @@ The checklist has these steps, in order. The first 5 are required; you can dismi
 After you finish the checklist, check these too:
 
 - [ ] **Teams are grouped.** Settings → Departments places teams in departments, and departments in business units, so the Team filter groups them. See [Departments settings](/gk-insights/ai-adoption-settings#departments-settings).
-- [ ] **Default Department is set.** Settings → General → "Default Department". This pre-selects the right view for first-time visitors.
-- [ ] **AI provider data is flowing.** Open **Data Explorer**, select **AI Events**, filter the event name to `user_prompt`, and confirm rows for the last 24 hours.
+- [ ] **Default Department is set.** In Settings → Departments, open a department's menu and choose **Set as default**. This pre-selects the right view for first-time visitors. See [Default Department](/gk-insights/ai-adoption-settings#default-department).
+- [ ] **AI provider data is flowing.** Open [Data Explorer](/gk-insights/ai-adoption-data-explorer), select the **AI Events** tab, filter the **Event** column to `user_prompt`, and confirm rows for the last 24 hours.
 - [ ] **Maturity Factor is sized for your org.** Set as **Company AI Readiness (%)** in Settings → General; the default is 100% (no scaling). If you are early in rollout, consider 60%. If you are in active rollout, consider 75% to 85%.
 
 ### The data freshness chain
 
-Every metric on the dashboard is downstream of one of these syncs. If a number looks wrong, the first thing to check is which sync is stale.
+Every metric on the dashboard comes from one of these data sources. If a number looks wrong, the first thing to check is whether that source's data is up to date.
 
-| Sync | Source | Interval | Owns |
+| Data | Source | New data appears | Feeds |
 | --- | --- | --- | --- |
-| **Git provider sync** | GitHub, Bitbucket, Azure DevOps, or GitLab token — including the self-hosted GitHub Enterprise Server, Azure DevOps Server, and GitLab Self-Managed connections | Every few minutes | PRs, direct commits, reviews |
-| **AI events sync** | [Agent OTel Data](/gk-insights/ai-adoption-connect-otel) — OpenTelemetry export from your AI tools (Claude Code / Codex / GitHub Copilot / OpenCode) | Every 5 min, with 12 h safety lag | Adoption, agentic, AI-assisted detection |
-| **Cursor sync** | Cursor API | Every 5 min, with 12 h safety lag | Cursor adoption |
-| **CFR sync** | Jira | Every hour | Customer bugs, CFR %, MTTR |
-| **Release sync** | GitHub Releases / configured release event / releases pushed with the manual releases API | Every few minutes | Deployment Frequency, Lead Time |
-| **PTO sync** | BambooHR iCal | Every 6 hours | On-PTO tier, effective weekdays |
-| **PR classification** | AI classification of your PRs and commits | Continuous | Category, auto-category, CapEx / OpEx, Effort Score |
-| **AI-assisted detection** | Your git and AI tool data | Continuous, rechecked every 24 h | AI-assisted status of PRs and commits |
+| **Pull requests and commits** | GitHub, Bitbucket, Azure DevOps, or GitLab token — including the self-hosted GitHub Enterprise Server, Azure DevOps Server, and GitLab Self-Managed connections | Within minutes | PRs, direct commits, reviews |
+| **AI events** | [Agent OTel Data](/gk-insights/ai-adoption-connect-otel) — OpenTelemetry export from your AI tools (Claude Code / Codex / GitHub Copilot / OpenCode) | Within minutes; late events can shift the last 24 hours | Agent Adoption Score, Agent Autonomy Score, AI-assisted status |
+| **Cursor usage** | Cursor API | Within minutes; late events can shift the last 24 hours | Cursor adoption |
+| **Customer bugs** | Your issue tracker: Jira, Linear, YouTrack, Azure Boards, or ClickUp | Within about an hour for Jira | Customer bugs, CFR %, MTTR |
+| **Releases** | GitHub Releases / configured release event / releases pushed with the manual releases API | Within minutes | Deployment Frequency, Lead Time |
+| **Time off** | BambooHR iCal | Within about 6 hours | On-PTO tier, effective weekdays |
+| **PR classification** | AI classification of your PRs and commits | Shortly after a PR or commit arrives | Category, CapEx / OpEx, Effort Score |
+| **AI-assisted status** | Your git and AI tool data | Shortly after a PR or commit arrives; can still change within 24 hours | AI-assisted status of PRs and commits |
 
-The 12-hour **safety lag** on AI events sync catches events that your AI tools report late, into time ranges that were already synced, so no data is missed. Expect counts to shift slightly within a 24-hour-old window.
+AI tools can report events late, and Insights adds them to time ranges it has already loaded so no data is missed. Expect counts to shift slightly within a 24-hour-old window.
 
 ### Bugs assigned to unmatched Jira assignees
 
-Customer bugs assigned to someone GitKraken Insights cannot match to a roster developer cannot be tied to a release, so they are not counted in Change Failure Rate. The CFR readouts show how many, with a note such as "3 bugs not attributed to a team", and **Status** on the Jira connection (Settings → Data Connections) shows the number of unmatched assignees.
+A customer bug counts toward the team its issue tracker project is assigned to, whoever the bug is assigned to. Outside an assigned project, a bug assigned to someone GitKraken Insights cannot match to a roster developer cannot be tied to a release, so it is not counted in Change Failure Rate. The CFR readouts show how many, with a note such as "3 bugs not attributed to a team", and **Status** on the Jira connection (Settings → Data Connections) shows the number of unmatched assignees.
+
+To get these bugs counted, do one of the following:
+
+* Assign the bugs' projects to teams: in Settings → Teams, edit a team and add the projects under **Issue tracker projects**. See [Organize your teams](/gk-insights/ai-adoption-connect-your-data#organize-your-teams).
+* Map the assignees to developers in Settings → Developers, under **Unmatched issue tracker assignees**. Time-off calendar names that match no developer are listed there too, under **Unmatched time-off names**. See [Unmatched names](/gk-insights/ai-adoption-settings#unmatched-names).
 
 ### Roster hygiene
 
@@ -84,7 +89,7 @@ Roster drift causes more "this number looks weird" tickets than anything else. C
 | **Baseline Period** | Detected automatically where possible (about 90 days before your first repository connection) | Settings → General (month picker) | When you launch a new AI tool and want uplift relative to a specific pre-launch month |
 | **Cycle Time Max Days** | 30 | Settings → General (input, 1 to 365) | When long-running PRs are being dropped from Cycle Time that you want counted, or outliers still dominate |
 | **AI cost rates** | 1× per provider | Settings → General → **AI cost rates** | When your negotiated AI pricing changes |
-| **Default Department** | None | Settings → General (dropdown) | When your org structure shifts |
+| **Default Department** | None | Settings → Departments → department menu → **Set as default** (owners and admins only) | When your org structure shifts |
 | **GitKraken Insights for Developers** | Off | Settings → General → **Access to Insights** (checkbox; owners and admins only) | When you want members without org-wide access to see their own [personal page](/gk-insights/ai-adoption-insights-for-developers) |
 | **Tier Weights** | 0.5 / 0.2 / 0.3 | Settings → General | When you move from "rolling out" to "extracting value" — see the [Set tier weights playbook](/gk-insights/ai-adoption-playbook-tier-weights) |
 | **Direct Commit Weight** | 0.5 | Settings → General | When your team's direct-commit workflow changes (for example, moving to trunk-based development) |
@@ -97,7 +102,7 @@ Work through these questions in order:
 
 1. **Is the date range right?** Most "this is missing" tickets are sub-7-day windows where rate-normalized metrics widen the benchmark scope or fall back to defaults.
 2. **Is the user being filtered?** Inactive developers, alias-only developers, and on-PTO developers do not show in all views.
-3. **Is the sync stale?** Open **Data Explorer**, filter by event type, and check the most recent timestamp.
+3. **Is the data stale?** Open [Data Explorer](/gk-insights/ai-adoption-data-explorer), select the **AI Events** tab, filter the **Event** column, and check the most recent timestamp.
 4. **Is the developer mapped?** In Settings → Developers, check the developer's **Visibility** and git-provider login.
 5. **Are aliases set?** A developer with multiple emails will appear split across rows in P90 cohorts until aliases are mapped.
 

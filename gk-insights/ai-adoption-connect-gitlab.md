@@ -31,7 +31,10 @@ Connect GitLab to pull activity for your GitLab groups. It connects with a **per
 
 1. In **Data Connections**, click **+** next to **GitLab**.
 2. Optionally name the connection, then create the token — the modal's **Create a token** link opens GitLab's token form for you.
-3. Paste the **GitLab personal access token** and click **Validate**, then **Connect**.
+3. Paste the **GitLab personal access token** and click **Validate**.
+4. Under **Groups to sync**, select the groups to sync. If a group is not listed, type its full path to add it.
+5. Optionally, under **Repository selection**, choose **Include only these repositories** to sync only the projects you list (projects created later are not added), or **Skip these repositories** to sync every other project, including new ones. Skipped projects are excluded from sync and PR classification. To add a project from another group, type its full path, such as `group/project`. If a project stops syncing, Insights keeps the data it already collected from it.
+6. Click **Connect**.
 
 GitLab personal access tokens start with `glpat-…`. The connection only sees the groups and projects the token's account can access.
 
@@ -65,7 +68,8 @@ Connect GitLab Self-Managed to sync activity from a GitLab instance you run your
 
 1. In **Data Connections**, click **+** next to **GitLab Self-Managed**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://gitlab.yourcompany.com`.
-3. Paste the **GitLab personal access token** and click **Validate**, then **Connect**.
+3. Paste the **GitLab personal access token** and click **Validate**.
+4. Select the groups under **Groups to sync**, optionally set **Repository selection** as for GitLab Cloud, then click **Connect**.
 
 As with GitLab Cloud, the connection only sees the groups and projects the token's account can access.
 
