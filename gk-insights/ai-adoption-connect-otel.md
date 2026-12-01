@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 55
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report usage to GitKraken Insights through OpenTelemetry (OTel), and so does [OpenCode](#opencode) where it's enabled on request. They all share one connection — **Agent OTel Data** — with one collector endpoint and one organization auth token. GitKraken generates a ready-to-paste config for each agent; you roll it out once, and usage flows in as developers work.
 
@@ -40,7 +40,6 @@ The setup view has 3 parts:
 - **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, or **Gemini CLI** (plus **OpenCode**, if it's enabled for your organization) to see its config. Each card also shows that agent's sync status.
 - **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method — pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
 
-<!-- FLAG FOR HUMAN REVIEW: claude-code-codex-setup.png predates the Agent OTel Data setup view (it shows the older "Claude Code & Codex" page with one config field per tool, not the Choose your agent cards). It was also captured against the dev collector, so its Collector endpoint reads otel-devex-dev.gitkraken.com. Retake against production. -->
 <figure>
   <img src="/wp-content/uploads/claude-code-codex-setup.png" class="help-center-img img-bordered" alt="The Claude Code and Codex setup page in GitKraken Insights, showing the shared org auth token with its Collector endpoint and masked Authentication token, followed by a masked Claude Code config field and a masked OpenAI Codex config field, each with reveal and copy buttons" />
   <figcaption>The setup page — one org auth token, plus a ready-to-copy config for each agent.</figcaption>

@@ -17,13 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-dora-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Change Failure Rate (CFR)
 
 > _The percent of releases that produce a customer-reported bug. The DORA stability metric._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, Executive View, AI Impact
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, Executive View (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
 
 ### At a glance
 
@@ -42,7 +42,7 @@ CFR = count(releases with ≥1 customer bug) / count(releases in window) × 100%
 
 ### How GitKraken Insights calculates it
 
-**Customer bugs.** GitKraken Insights reads issues from each connected tracker that has defect detection turned on — Jira, Linear, YouTrack, Azure Boards, or ClickUp — and keeps the ones that match the connection's defect rules. For Jira it checks hourly, and it keeps each bug's priority, assignee, and created and resolved times. One tracker with defect detection is enough for CFR.
+**Customer bugs.** GitKraken Insights reads issues from each connected tracker that has defect detection turned on — Jira, Linear, YouTrack, Azure Boards, or ClickUp — and keeps the ones that match the connection's defect rules. It keeps each bug's priority, assignee, and created and resolved times. One tracker with defect detection is enough for CFR.
 
 **The integration requires defect detection.** On the tracker connection in **Settings → Data Connections**, select **Enable defect detection** and choose how to **Match by**. Without it, CFR is not measured: the CFR cards show "Change Failure Rate isn't measured yet" and a **Configure defect detection** button that opens that connection's defect-detection settings.
 
@@ -122,7 +122,7 @@ When more than one defect rule is set up, a **Definition** picker on the Through
 * **No automatic severity assessment.** Priority comes from your tracker directly. If your assignees set priority inconsistently (everyone's bug is "High"), the priority breakdown is misleading.
 * **Customer-only.** Internal bugs caught in QA do not count. This is deliberate — but it means CFR does not measure all quality, just user-visible quality.
 * **Lagging by issue-creation latency.** A bug that ships today but is not reported by a customer for six weeks does not appear in this week's CFR. CFR lags in a way Deployment Frequency does not.
-* **Sync runs every hour.** Bugs created in the last hour may not be in CFR yet.
+* **New bugs take a while to appear.** A bug created in your tracker in the last hour may not be in CFR yet.
 
 ### FAQ
 

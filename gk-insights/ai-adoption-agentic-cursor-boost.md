@@ -17,17 +17,20 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
+
+<kbd>Last updated: December 2026</kbd>
+
 ## Provider Weights
 
 > _A per-tool weight (0–1, default 1.0) that sets how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Replaces the fixed 25% Cursor Boost._
 
-**Family:** Adoption & Agentic · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, /insights/executive
+**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, /insights/executive
 
 ### At a glance
 
 GitKraken Insights scores each AI tool a developer uses on its own, then adds the tool scores together to produce the headline score. Provider Weights decide how much each tool's score counts in that sum. Every tool starts at a weight of 1.0 (full weight); an admin can lower a tool's weight to de-emphasize it, or set it to 0 to leave that tool out of the score entirely.
 
-This replaces the earlier **Cursor Boost** model, where Claude Code and Codex were merged into one "primary" score and Cursor was added on top at a fixed 25% rate. Today no tool is treated as secondary by default: Claude Code, Codex, Cursor, Copilot, Devin, OpenCode, and Gemini CLI each contribute their own score at their own weight. Devin and OpenCode are available on request — contact your GitKraken account team.
+This replaces the earlier **Cursor Boost** model, where Claude Code and Codex were merged into one "primary" score and Cursor was added on top at a fixed 25% rate. Today no tool is treated as secondary by default: Claude Code, Codex, Cursor, Copilot, Devin, OpenCode, and Gemini CLI each contribute their own score at their own weight. Devin and OpenCode are available on request. To enable them, contact your GitKraken account team.
 
 One weight per tool applies to both the [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) and the [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score).
 
@@ -39,19 +42,19 @@ headline = min(Σ(tool score × tool weight), 100) × Company AI readiness
   tool weight = Provider Weight for that tool (0–1, default 1.0)
 ```
 
-If a developer has no activity in a tool, that tool's score is 0 and it adds nothing — no activity, no contribution.
+If a developer has no activity in a tool, that tool's score is 0 and it adds nothing.
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — Score each tool on its own.** For the Adoption Score, Claude Code, Codex, Cursor, OpenCode, and Gemini CLI are each scored on the four factors (Daily Regularity, Hourly Spread, Prompt Depth, Token Output). Copilot is scored from one source per developer: through Agent OTel Data on the same four factors, or from the GitHub Copilot connection's own signals (active days, interactions, and lines added), each measured against your org's 90th percentile. See [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) for the mechanics. For the Autonomy Score, each tool contributes its own 0–100 autonomy score — see [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score).
+**Step 1: Score each tool on its own.** For the Adoption Score, Claude Code, Codex, Cursor, OpenCode, and Gemini CLI are each scored on the four factors (Daily Regularity, Hourly Spread, Prompt Depth, Token Output). Copilot is scored from one source per developer: through Agent OTel Data on the same four factors, or from the GitHub Copilot connection's own signals (active days, interactions, and lines added), each measured against your org's 90th percentile. See [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) for the mechanics. For the Autonomy Score, each tool contributes its own 0–100 autonomy score. See [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score).
 
-**Step 2 — Weight each tool score.** Each tool score is multiplied by that tool's Provider Weight. At the default 1.0, a Cursor score of 60 contributes 60 points; at 0.5 it contributes 30.
+**Step 2: Weight each tool score.** Each tool score is multiplied by that tool's Provider Weight. At the default 1.0, a Cursor score of 60 contributes 60 points; at 0.5 it contributes 30.
 
-**Step 3 — Add and cap.** The weighted tool scores are added together and the sum is capped at 100.
+**Step 3: Add and cap.** The weighted tool scores are added together and the sum is capped at 100.
 
-**Step 4 — Scale by Company AI readiness.** The capped sum is multiplied by the org's [Maturity Factor](/gk-insights/ai-adoption-agentic-maturity-factor) (labeled **Company AI Readiness (%)** in Settings, default 100%).
+**Step 4: Scale by Company AI readiness.** The capped sum is multiplied by the org's [Maturity Factor](/gk-insights/ai-adoption-agentic-maturity-factor) (labeled **Company AI Readiness (%)** in Settings, default 100%).
 
-**Edge case: one tool only.** A developer who uses only Cursor gets their Cursor score at Cursor's weight as their whole score. At default settings, a Cursor-only developer with a Cursor score of 60 scores 60 — the same as a Claude Code-only developer with a Claude Code score of 60.
+**Edge case: one tool only.** A developer who uses only Cursor gets their Cursor score at Cursor's weight as their whole score. At default settings, a Cursor-only developer with a Cursor score of 60 scores 60, the same as a Claude Code-only developer with a Claude Code score of 60.
 
 ### Why it matters
 
@@ -59,13 +62,13 @@ Different orgs standardize on different tools. Because every tool is scored on i
 
 ### How to read it
 
-You do not typically read Provider Weights in isolation. What you read is the breakdown on a developer's expanded detail panel, which lists each tool's contribution. At default settings (every weight 1.0, Company AI Readiness 100%):
+You see Provider Weights at work in the breakdown on a developer's expanded detail panel, which lists each tool's contribution. At default settings (every weight 1.0, Company AI Readiness 100%):
 
 * A developer with Claude Code = 50 and Cursor = 30 scores 50 + 30 = 80.
 * The same developer with Cursor's weight set to 0.5 scores 50 + 15 = 65.
 * A developer with Claude Code = 70 and Cursor = 50 reaches 120 before the cap, so they score 100.
 
-The difference between the first two cases (15 points) is what the Cursor weight change is doing in that developer's case.
+The 15-point difference between the first two cases is the effect of the Cursor weight change.
 
 ### Where it appears
 
@@ -79,7 +82,7 @@ The difference between the first two cases (15 points) is what the Cursor weight
 
 ### Settings that affect it
 
-* [**Provider Weights**](/gk-insights/ai-adoption-settings#provider-weights) — Settings → General → **Tier and provider weights**. One weight per tool, range 0–1, default 1.0. Applies to both the Adoption and Autonomy Scores. The form lists a row for each of **Claude**, **Codex**, **Cursor**, **Copilot**, **Devin**, **OpenCode**, and **Gemini** for every organization. The [Devin](/gk-insights/ai-adoption-connect-ai-tools#devin) and [OpenCode](/gk-insights/ai-adoption-connect-otel#opencode) connections are available on request — contact your GitKraken account team. Until a tool is connected and has activity, its weight has no effect.
+* [**Provider Weights**](/gk-insights/ai-adoption-settings#provider-weights) — Settings → General → **Tier and provider weights**. One weight per tool, range 0–1, default 1.0. Applies to both the Adoption and Autonomy Scores. The form lists a row for each of **Claude**, **Codex**, **Cursor**, **Copilot**, **Devin**, **OpenCode**, and **Gemini** for every organization. The [Devin](/gk-insights/ai-adoption-connect-ai-tools#devin) and [OpenCode](/gk-insights/ai-adoption-connect-otel#opencode) connections are available on request from your GitKraken account team. Until a tool is connected and has activity, its weight has no effect.
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — labeled **Company AI Readiness (%)**. Scales the weighted, capped sum.
 
 ### Related metrics
@@ -88,7 +91,7 @@ The difference between the first two cases (15 points) is what the Cursor weight
 | --- | --- |
 | [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) | Provider Weights set how each tool's adoption score combines into the headline Adoption Score. |
 | [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score) | The same weights set how each tool's autonomy score combines into the headline Autonomy Score. |
-| [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Indirectly — through Adoption and Autonomy. |
+| [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Indirectly, through Adoption and Autonomy. |
 
 ### How to use it
 
@@ -98,7 +101,7 @@ Cases where you might want to change a tool's weight:
 * **You trust one tool's signal less.** Lower its weight (for example, to 0.5) so heavy use of that tool alone cannot carry a developer to the top of the scale.
 * **Your developers use several tools side by side and scores are hitting the cap.** Because weighted tool scores are added together, a developer active in two tools can reach 100 quickly. Lowering the weights of overlapping tools spreads the scores back out.
 
-In most orgs, the default 1.0 for every tool is the right answer. Change a weight only when your provider mix has genuinely shifted.
+Keep the default 1.0 for every tool unless your provider mix has changed.
 
 ### Limitations and gotchas
 
@@ -110,7 +113,7 @@ In most orgs, the default 1.0 for every tool is the right answer. Change a weigh
 ### FAQ
 
 **Q: What happened to the Cursor Boost?**
-A: It was replaced by Provider Weights. Cursor is no longer added on top of a combined Claude Code + Codex score at a fixed 25% rate. Every tool — Cursor included — is scored on its own and counts at its own weight, which defaults to 1.0.
+A: It was replaced by Provider Weights. Cursor is no longer added on top of a combined Claude Code + Codex score at a fixed 25% rate. Every tool, Cursor included, is scored on its own and counts at its own weight, which defaults to 1.0.
 
 **Q: A developer uses Cursor exclusively. Why did their score go up?**
 A: Under the old Cursor Boost, a Cursor-only developer's score was discounted to 25% of their Cursor score. With Provider Weights at the default 1.0, Cursor counts at full weight, so the same activity now produces a higher score. Lower Cursor's weight if you want the old discount back.

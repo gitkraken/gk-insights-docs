@@ -17,13 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Agent Adoption Score
 
 > _A 0 to 100 measure of how consistently and how deeply a developer is using AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
 
-**Family:** Adoption & Agentic · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
+**Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
 
 ### At a glance
 
@@ -44,7 +44,7 @@ Adoption Score = min(Σ(tool score × tool weight), 100) × Company AI readiness
 
 The four factors per provider, and their default weights in the 100-point scale, are:
 
-* **Daily Regularity (35%)** — weekdays with at least one AI interaction (a prompt or an agent turn) ÷ effective weekdays. This factor is a straight share of your working days — it is _not_ normalized to the org P90.
+* **Daily Regularity (35%)** — weekdays with at least one AI interaction (a prompt or an agent turn) ÷ effective weekdays. This factor is a straight share of your working days; it is _not_ normalized to the org P90.
 * **Hourly Spread (25%)** — avg active hours per active weekday ÷ org P90. An active hour is an hour with an AI interaction, counted the same way as the activity heatmap.
 * **Prompt Depth (25%)** — prompts per active weekday ÷ org P90 prompts
 * **Token Output (15%)** — output tokens per active weekday ÷ org P90 tokens
@@ -53,7 +53,7 @@ The four factors per provider, and their default weights in the 100-point scale,
 
 **Step 1 — Per-provider scoring.** For each provider (Claude Code, Codex, Cursor, OpenCode, and Gemini CLI), Insights computes four normalized factors. GitHub Copilot is scored from one source per developer. When its activity comes through [Agent OTel Data](/gk-insights/ai-adoption-connect-otel#github-copilot-opentelemetry), it gets the same four factors as the other tools. Otherwise it's scored from the [GitHub Copilot connection's](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) own signals (active days, interactions, and lines added), each measured against your org's 90th percentile for that signal. The score hover and breakdown label which Copilot source was used: **OTEL** or **PAT**. OpenCode is available on request — contact your GitKraken account team.
 
-* **Daily Regularity:** the fraction of effective weekdays in the window where the developer had at least one AI interaction (a prompt or an agent turn). Effective weekdays subtracts weekdays before the provider was instrumented (Claude Code data starts March 5, 2026) and subtracts PTO weekdays. Unlike the other three factors, this is a raw fraction of working days — it is not benchmarked against the org P90.
+* **Daily Regularity:** the fraction of effective weekdays in the window where the developer had at least one AI interaction (a prompt or an agent turn). Effective weekdays subtracts weekdays before the provider was instrumented (Claude Code data starts March 5, 2026) and subtracts PTO weekdays. Unlike the other three factors, this is a raw fraction of working days; it is not benchmarked against the org P90.
 * **Hourly Spread:** the average number of distinct hours with an AI interaction per active weekday, counted the same way as the activity heatmap on the Developers page. Captures "AI is integrated into their workday" vs. "AI is one batch at the end of the day."
 * **Prompt Depth:** total prompts divided by active weekdays.
 * **Token Output:** total output tokens divided by active weekdays. A proxy for the _depth_ of each AI interaction.
@@ -130,7 +130,7 @@ The four-factor weights (Daily Regularity 35%, Hourly Spread 25%, Prompt Depth 2
 
 ### Limitations and gotchas
 
-* **The score lags reality by hours, not days.** Events sync every few minutes but with a 12-hour safety lag to absorb late-arriving OTEL backfill.
+* **The score lags reality by hours, not days.** Recent AI activity can take up to 12 hours to show up in the score.
 * **Pre-2026-03-05 Claude Code data does not exist.** Effective Weekdays adjusts for this automatically.
 * **Cursor data depends on the Cursor API being reachable.** If your Cursor sync is broken, devs who only use Cursor will show as Emerging.
 * **The org P90 ceiling moves with the cohort.** Hire a wave of Power Users and the bar rises for everyone. This is intentional but counter-intuitive.
@@ -142,10 +142,10 @@ The four-factor weights (Daily Regularity 35%, Hourly Spread 25%, Prompt Depth 2
 A: Because averaging penalizes developers who use multiple tools. Each tool is scored on its own and the weighted scores are added (capped at 100), so a developer who uses Claude in the morning and Codex in the afternoon gets credit from both.
 
 **Q: A developer shows score 0 but I know they're using Claude. What happened?**
-A: Check (1) the developer's `is_active` flag, (2) whether their email aliases are mapped if they have multiple work emails, and (3) whether the date range pre-dates the provider's data start (March 5, 2026 for Claude). One of those almost always explains it.
+A: Check (1) the developer's [visibility](/gk-insights/ai-adoption-settings#developer-visibility) in Settings → Developers: an **Excluded** developer's work is dropped from metrics, while a **Hidden** developer's work still counts, (2) whether their email aliases are mapped if they have multiple work emails, and (3) whether the date range pre-dates the provider's data start (March 5, 2026 for Claude). One of those almost always explains it.
 
 **Q: Does Cursor count for less than Claude Code or Codex?**
 A: Not by default. Every tool's Provider Weight defaults to 1.0, so Cursor counts at full weight. An admin can lower any tool's weight in Settings → General → **Tier and provider weights**. See [Provider Weights](/gk-insights/ai-adoption-agentic-cursor-boost).
 
 **Q: Can I see the four-factor breakdown for a single developer?**
-A: Yes. Click any developer on /insights/developers to expand them. The agentic panel shows Daily Regularity, Hourly Spread, Prompt Depth, and Token Output as bars with the developer's value and, for the three P90-normalized factors, the org P90 cap.
+A: Yes. Click any developer on /insights/developers to expand them. The score breakdown shows Daily Regularity, Hourly Spread, Prompt Depth, and Token Output as bars with the developer's value and, for the three P90-normalized factors, the org P90 cap.

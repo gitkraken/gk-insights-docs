@@ -1,6 +1,6 @@
 ---
 title: "Set Tier Weights for Your Org’s Maturity"
-description: How to calibrate Adoption, Output, and Agentic weights as your organization moves through AI maturity phases.
+description: How to calibrate Adoption, Output, and Autonomy weights as your organization moves through AI maturity phases.
 product: GitKraken Insights
 content_type: how-to
 audience: engineering-leader
@@ -74,7 +74,7 @@ If you lowered the **Maturity Factor** earlier, also consider raising it to 85% 
 
 ### If you are Mature
 
-**Consider setting 0.3 / 0.2 / 0.5 in Settings → General.** In a mature org, adoption is the baseline assumption. The differentiator between developers is output and depth. Weighting Output most heavily emphasizes "who is actually delivering with this." The 0.2 Autonomy weight stays unchanged — agentic adoption is harder to push deep and most orgs cap out around 0.3 agentic mean.
+**Consider setting 0.3 / 0.2 / 0.5 in Settings → General.** In a mature org, adoption is the baseline assumption. The differentiator between developers is output and depth. Weighting Output most heavily emphasizes "who is actually delivering with this." The 0.2 Autonomy weight stays unchanged — agentic adoption is harder to push deep.
 
 Maturity Factor at 95–100% (100% is the default) reflects that you have earned the top of the scale.
 
@@ -85,7 +85,7 @@ Maturity Factor at 95–100% (100% is the default) reflects that you have earned
 | "Drive AI adoption — this is a strategic priority" | 0.7 / 0.2 / 0.1 |
 | "Encourage autonomous AI workflows specifically" | 0.3 / 0.5 / 0.2 |
 | "Reward shippers" | 0.3 / 0.1 / 0.6 |
-| "Balanced" | 0.4 / 0.3 / 0.3 |
+| "Keep the three weights closer to even" | 0.4 / 0.3 / 0.3 |
 
 Do not optimize for one of these unless you have actually decided that is the org's strategic focus this quarter. Most orgs benefit from the defaults plus minor tweaks.
 

@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-dora-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Deployment Frequency
 
@@ -45,7 +45,7 @@ Expressed as deploys per day, week, or month depending on cadence and team activ
 
 ### How GitKraken Insights calculates it
 
-**Source.** The backend reads release events from `analytics.github_releases` (the canonical metric name is `release_count`). A repo must have release detection configured for its deployments to appear; without it the metric shows an empty state for that repo.
+**Source.** Insights counts the release events it detects for each repo. A repo must have release detection configured for its deployments to appear; without it the metric shows an empty state for that repo.
 
 **What counts as a release.** A tagged release, a GitHub Release, any other release event Insights captures for the repo, or a release pushed to Insights with the Manual Releases API. Pre-releases are excluded.
 

@@ -17,7 +17,7 @@ custom_fields:
     nav_order: 40
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## For team leads
 
@@ -81,8 +81,8 @@ The metrics that matter most for a team lead, in priority order:
 
 | Metric | Where | Why you care |
 | --- | --- | --- |
-| **Cycle Time phase breakdown** | /insights/teams (expanded) or /insights/ai-impact | Tells you _which_ phase is your bottleneck. Almost always more useful than the total. |
-| **Review Cycles** | The **Review Cycles** column in PR drill-downs | More PRs with 2 or more cycles means PRs are getting too big or specs are too thin. |
+| **Cycle Time phase breakdown** | /insights/teams (expanded) or /insights/flow-delivery (**Flow** tab) | Tells you _which_ phase is your bottleneck. Almost always more useful than the total. |
+| **Review Cycles** | The **Cycles** column in PR drill-downs | More PRs with 2 or more cycles means PRs are getting too big or specs are too thin. |
 | **First-Pass Rate** | /insights/flow-delivery (**PR First Pass** card) | The clean-merge percentage. A rising number is a strong code-quality signal. |
 | **WIP** | /insights/flow-delivery (**WIP** card) | If WIP is rising while Throughput stays flat, your review queue is the constraint. |
 | **AI Adoption** | /insights/teams (per-team) and /insights/developers (per-person) | Compare to peer teams of similar size and maturity, not to an absolute number. |

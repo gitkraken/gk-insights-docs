@@ -53,7 +53,7 @@ It outputs one of the 5 tier values. When the rubric is updated, Insights reclas
 
 **The effort pass is independent of categorization.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
 
-**Retry behavior.** The effort classifier retries up to three times per PR on transient failures. If all three fail, the PR is left without an effort score until the next refresh sweep.
+**Unscored items.** If the classifier cannot score a PR, the PR stays unscored until Insights scores it on a later pass.
 
 ### Why it matters
 
@@ -84,14 +84,14 @@ None. There are no admin-configurable settings for Effort Score and no per-item 
 
 * **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by effort score, highest first. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
 * **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1–0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
-* **Do not treat it as a target.** The defaults are calibrated; if your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
+* **Do not treat it as a target.** If your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
 
 ### Limitations and gotchas
 
-* **It is an LLM estimate, not a measurement.** Expect 70–80% directional accuracy; the rest is rubric-edge cases.
+* **It is an LLM estimate, not a measurement.** Read it as a directional signal; work that sits on the edge between two tiers can land in either.
 * **The classifier does not see review feedback.** A PR that _looked_ like 0.3 work but actually exposed an architectural issue during review still scores 0.3. The effort is the work as merged, not the discussion that produced it.
 * **Bot PRs are not classified.** They are excluded from Output Score anyway.
-* **Rubric versioning means old PRs may rescore.** When the rubric is bumped (rare), a refresh sweep reclassifies recent PRs.
+* **Rubric versioning means old PRs may rescore.** When the rubric is updated (rare), Insights reclassifies recent PRs.
 
 ### FAQ
 
@@ -105,4 +105,4 @@ A: Discrete tiers reduce noise (the LLM can pick between 5 buckets more consiste
 A: 0.9 is the maximum tier. The cap sits there because the linear sum (Output Score) becomes too sensitive to individual high-effort outliers above that.
 
 **Q: Why ignore LOC?**
-A: Lines changed correlates poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change. Including LOC in the rubric made the score worse, not better, in GitKraken's calibration.
+A: Lines changed correlates poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change.

@@ -17,13 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Agent Autonomy Score
 
 > _A 0–100 measure of how often a developer runs AI through multi-step, tool-using sessions — sessions with 10+ tool calls._
 
-**Family:** Adoption & Agentic · **Cadence:** Window-based · **Where it appears:** /insights/developers
+**Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers
 
 ### At a glance
 
@@ -32,10 +32,10 @@ Where the [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score
 ### Formula
 
 ```
-Agentic Score = min(Σ(tool autonomy score × tool weight), 100) × Company AI readiness
+Agent Autonomy Score = min(Σ(tool autonomy score × tool weight), 100) × Company AI readiness
 
   Claude Code, Codex, OpenCode, Gemini CLI:
-                      min(intensity / OrgP90Intensity, 1.0) × 100
+                      min(intensity ÷ org P90 intensity, 1.0) × 100
   Cursor:             Agent-mode usage score (0–100)
   Copilot:            agentic sessions (Agent OTel Data), or its
                       connection's agent signals vs org P90 (0–100)
@@ -89,14 +89,14 @@ A team average above 40 is a strong signal that agentic workflows have taken roo
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — labeled **Company AI Readiness (%)**; multiplies the final score (default 100%).
 * [**Provider Weights**](/gk-insights/ai-adoption-settings#provider-weights) — how much each tool's autonomy score counts (0–1, default 1.0). The same weights apply to the Adoption Score.
 * [**Benchmarks**](/gk-insights/ai-adoption-settings#benchmarks) — an optional **Agentic Intensity Target (per week)** that replaces the org P90 intensity.
-* The **agentic threshold** (10 tools per session) is not currently configurable. Ask your account manager if you need it tunable.
+* The **agentic threshold** (10 tools per session) is not currently configurable. If you need it tunable, contact your GitKraken account team.
 
 ### Related metrics
 
 | Metric | Relationship |
 | --- | --- |
-| [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) | Parallel adoption measure: Adoption is consistency, Agentic is depth of autonomous use. |
-| [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Agentic is one of three inputs into the composite Tier (default weight 0.2). See [How the metrics fit together](/gk-insights/ai-adoption-agentic-metrics#how-the-metrics-fit-together) for the canonical composite formula and per-org configuration story. |
+| [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score) | Parallel adoption measure: Adoption is consistency, Autonomy is depth of autonomous use. |
+| [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Autonomy is one of three inputs into the composite Tier (default weight 0.2). See [How the metrics fit together](/gk-insights/ai-adoption-agentic-metrics#how-the-metrics-fit-together) for the canonical composite formula and per-org configuration story. |
 | [Productivity Uplift](/gk-insights/ai-adoption-impact-cost-productivity-uplift) | Most productivity gains correlate with rising Autonomy, not Adoption. |
 
 ### How to improve it
@@ -116,10 +116,10 @@ A team average above 40 is a strong signal that agentic workflows have taken roo
 ### FAQ
 
 **Q: Why 10 tools as the agentic threshold? Why not 5 or 20?**
-A: 10 is the empirical knee in the distribution — at 10+ tools, sessions are reliably "AI doing real multi-step work" rather than "AI calling one tool to answer a question."
+A: At 10 or more tool calls, sessions are reliably "AI doing real multi-step work" rather than "AI calling one tool to answer a question."
 
 **Q: A developer has high Adoption but low Autonomy. Is that a problem?**
 A: Not necessarily. They're using AI consistently but mostly as a Q&A tool. Whether that's a problem depends on the work.
 
 **Q: Why is this not counted toward Adoption?**
-A: Insights separates "is the developer using AI?" (Adoption) from "is the developer using AI as an autonomous collaborator?" (Agentic). Combining them loses information.
+A: Insights separates "is the developer using AI?" (Adoption) from "is the developer using AI as an autonomous collaborator?" (Autonomy). Combining them loses information.

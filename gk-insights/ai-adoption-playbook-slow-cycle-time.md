@@ -17,7 +17,7 @@ custom_fields:
     nav_order: 30
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 > _Your team's [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) just crept past your tolerance. This playbook walks you from "something's wrong" to "I know which lever to pull" in about 30 minutes._
 
@@ -31,9 +31,9 @@ Three views, in order:
 
 ### Step 1 — Phase breakdown (5 min)
 
-Open `/insights/ai-impact`. Set the date range to the period that triggered the concern (typically the last 14 days).
+Open **Team Lead Insights** (`/insights/flow-delivery`). Set the timeframe to the period that triggered the concern (typically the last 14 days).
 
-The Cycle Time card has a dimension dropdown. Set it to **Phase** (the default). You will see Cycle Time decomposed into Coding, Pickup, Review, and Deploy (if release detection is configured for your repos).
+On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**. To see the Deploy phase too, use the Cycle Time trend card on **Throughput & Quality** (`/insights/throughput-quality`), which adds Deploy when release detection is configured for your repos.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 
@@ -48,22 +48,22 @@ If two phases are roughly tied, both need attention — but tackle the biggest o
 
 ### Step 2 — Trend (3 min)
 
-Switch the same chart to **Trends** mode. Pick **By Phase** as the trend type. Each phase now shows as a separate line over time.
+Stay on the same chart, with its **Totals / Trends** switch on **Trends**. With **By Phase**, each phase shows as its own band over time.
 
-**The question is: when did this start?**
+**The question:** when did this start?
 
 * If one phase has been climbing for 4+ weeks, you have a slow-drift problem (process drift, attrition, gradual scope creep). Address it as a process issue.
 * If one phase spiked in the last 1–2 weeks, you have an acute problem (someone on PTO, a release embargo, a specific stalled PR). Address it tactically.
 
 ### Step 3 — Drill into the PRs (15 min)
 
-Select a high point on the trend chart. The drill-down table opens below with every PR in that time bucket. Sort by **Cycle Time descending**.
+Select a high point on the trend chart. The drill-down opens with every PR in that time bucket. Sort by **Total**, longest first.
 
 **Look at the top 5–10 PRs.** Patterns to spot:
 
 * **Same author repeatedly?** That developer either has a quality problem causing many cycles, or they are working on hard problems that take longer. Talk to them.
 * **Same repo repeatedly?** That repo has a process problem — maybe a slow reviewer, maybe brittle CI, maybe an over-zealous required-reviewer policy.
-* **High Review Cycles on the slow PRs?** The PRs are too big or the spec was unclear. Look at PR descriptions and effort scores.
+* **High counts in the Cycles column on the slow PRs?** The PRs are too big or the spec was unclear. Look at PR descriptions and effort scores.
 * **All slow PRs opened around the same time?** A reviewer was out or a release embargo hit. Often resolves itself.
 * **One huge outlier PR that has been open for weeks?** That PR is the metric. Decide: merge it, split it, or close it.
 
@@ -73,7 +73,7 @@ Pick **one** intervention from the most likely cause. Do not try to fix everythi
 
 ### If Pickup dominates
 
-* **Establish a weekly review-clearing ritual.** 15 minutes on Monday morning. Walk through the oldest open PRs in your repo or PR queue. Decide: ship, give a deadline, or close each one. This single habit fixes Pickup on most teams within 2–4 weeks.
+* **Establish a weekly review-clearing ritual.** Spend 15 minutes on Monday morning. Walk through the oldest open PRs in your repo or PR queue. Decide: ship, give a deadline, or close each one. This single habit fixes Pickup on most teams within 2–4 weeks.
 * **Add a reviewer rotation.** If one developer is doing most of the reviewing, distribute it.
 * **Set a Pickup SLO.** "PRs get first review within four business hours." Make it visible.
 

@@ -34,7 +34,7 @@ A team with high CFR but low MTTR is shipping bugs but fixing them fast — unco
 ### Formula
 
 ```
-MTTR (hours) = median(resolved_at − opened_at) for customer-bug
+MTTR (hours) = median(time resolved − time opened) for customer-bug
                 incidents resolved in the window
 ```
 

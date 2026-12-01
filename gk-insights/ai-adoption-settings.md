@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 10
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Use the admin settings to change how GitKraken Insights calculates scores and metrics. For each setting, find where it is in Settings, what it changes, and the metrics it affects.
 
@@ -63,7 +63,7 @@ Labeled **"Company AI Readiness (%)"** in the General tab, under **Scoring basel
 | **Range** | 1% to 100% |
 | **Type** | Whole-number percentage |
 
-**What it does.** Scales every P90-based score (Adoption, Agentic, Output Norm). The value is the maximum possible score: a "perfect" developer scores this percentage, not 100. At the default 100%, a developer at the org's 90th percentile scores 100. At 75%, the same developer scores 75 — leaving headroom for the org to grow into the Power User band. Enter at least 1%: a value below 1% is not valid, and scores fall back to the 100% default.
+**What it does.** Scales every P90-based score (Adoption, Autonomy, Output Norm). The value is the maximum possible score: a "perfect" developer scores this percentage, not 100. At the default 100%, a developer at the org's 90th percentile scores 100. At 75%, the same developer scores 75 — leaving headroom for the org to grow into the Power User band. Enter at least 1%: a value below 1% is not valid, and scores fall back to the 100% default.
 
 #### Why you'd raise or lower it
 
@@ -81,15 +81,15 @@ Increase the setting as your org's AI maturity grows.
 
 ### Tier Weights
 
-Three weights that say how much Adoption, Agentic, and Output each count toward the [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) composite. _In Settings UI: yes._ Settings → General, under **Tier and provider weights**.
+Three weights that say how much Adoption, Autonomy, and Output each count toward the [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) composite. _In Settings UI: yes._ Settings → General, under **Tier and provider weights**.
 
 | Weight | Default | What it emphasizes |
 | --- | --- | --- |
 | **Adoption** | 0.5 | Daily, consistent AI use |
-| **Agentic** | 0.2 | Autonomous multi-step AI work |
+| **Autonomy** | 0.2 | Autonomous multi-step AI work |
 | **Output** | 0.3 | Effort-weighted shipping rate |
 
-**Range:** Adoption and Agentic (labeled **Autonomy** in Settings) accept 0 or more; Output must be greater than 0. GitKraken Insights scales the weights you enter so they add up to 100%, and the form shows a live preview of the resulting percentages.
+**Range:** Adoption and Autonomy accept 0 or more; Output must be greater than 0. GitKraken Insights scales the weights you enter so they add up to 100%, and the form shows a live preview of the resulting percentages.
 
 **What it does.** The three weights compete for the 100% budget. The tier-badge tooltip in the app shows the live percentages for every developer.
 
@@ -170,7 +170,7 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 **What it does.** Scales the effort from PRs the developer authored and merged in the [Output Score](/gk-insights/ai-adoption-output-output-score) formula:
 
 ```
-Output Score = MergedPRWeight × SUM(PR effort) + DirectCommitWeight × SUM(DC effort) + ReviewWeight × SUM(reviewed-PR effort)
+Output Score = Merged PR Weight × SUM(PR effort) + Direct Commit Weight × SUM(direct commit effort) + Review Weight × SUM(reviewed-PR effort)
 ```
 
 * **0.0** — authored PRs are ignored; the score is built from direct commits and reviews only
@@ -193,7 +193,7 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 **What it does.** Scales direct commits (pushes straight to a default branch with no PR) relative to merged PRs in the [Output Score](/gk-insights/ai-adoption-output-output-score) formula:
 
 ```
-Output Score = MergedPRWeight × SUM(PR effort) + DirectCommitWeight × SUM(DC effort) + ReviewWeight × SUM(reviewed-PR effort)
+Output Score = Merged PR Weight × SUM(PR effort) + Direct Commit Weight × SUM(direct commit effort) + Review Weight × SUM(reviewed-PR effort)
 ```
 
 * **0.0** — direct commits are ignored entirely
@@ -222,7 +222,7 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 **What it does.** Scales review-credit — effort from PRs a developer formally reviewed by approving them or requesting changes — relative to authored PRs in the [Output Score](/gk-insights/ai-adoption-output-output-score) formula:
 
 ```
-Output Score = MergedPRWeight × SUM(PR effort) + DirectCommitWeight × SUM(DC effort) + ReviewWeight × SUM(reviewed-PR effort)
+Output Score = Merged PR Weight × SUM(PR effort) + Direct Commit Weight × SUM(direct commit effort) + Review Weight × SUM(reviewed-PR effort)
 ```
 
 * **0.0** — review work is ignored entirely (the review-credit term disappears from the score)

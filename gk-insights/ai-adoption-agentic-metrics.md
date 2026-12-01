@@ -1,6 +1,6 @@
 ---
-title: Adoption & Agentic Metrics in GitKraken Insights
-description: Learn about Adoption & Agentic metrics in GitKraken Insights, including Agent Adoption Score, Agent Autonomy Score, AI Tier, Maturity Factor, and Provider Weights.
+title: Adoption & Autonomy Metrics in GitKraken Insights
+description: Learn about Adoption & Autonomy metrics in GitKraken Insights, including Agent Adoption Score, Agent Autonomy Score, AI Tier, Maturity Factor, and Provider Weights.
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -14,7 +14,7 @@ custom_fields:
     card_description: Adoption Score, Autonomy, AI Tier, Maturity Factor, Provider Weights
     card_icon: user-check
     nav_category: metrics
-    nav_label: Adoption & Agentic
+    nav_label: Adoption & Autonomy
     nav_order: 10
     nav_parent: ai-adoption-metrics
     page_type: index
@@ -34,7 +34,7 @@ Use these metrics to follow an AI rollout: are people picking up the tools, are 
 | --- | --- |
 | [**Agent Adoption Score**](/gk-insights/ai-adoption-agentic-adoption-score) | 0–100 per developer. Combines daily consistency, hourly spread, prompt volume, and token output across Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, and Gemini CLI, each tool at its Provider Weight. The headline number on /insights/developers. |
 | [**Agent Autonomy Score**](/gk-insights/ai-adoption-agentic-autonomy-score) | 0–100 per developer. Measures depth of _autonomous_ AI use — sessions with 10+ tool calls in Claude Code, Codex, OpenCode, and Gemini CLI, plus Cursor Agent-mode usage and Copilot autonomy. Separates "asking AI a question" from "letting AI do real work." |
-| [**AI Tier**](/gk-insights/ai-adoption-agentic-ai-tier) | Power User / Regular / Explorer / Emerging / On PTO. The composite category. Computed by weighting Adoption, Agentic, and Output Norm together (defaults 0.5 / 0.2 / 0.3). |
+| [**AI Tier**](/gk-insights/ai-adoption-agentic-ai-tier) | Power User / Regular / Explorer / Emerging / On PTO. The composite category. Computed by weighting Adoption, Autonomy, and Output Norm together (defaults 0.5 / 0.2 / 0.3). |
 | [**Maturity Factor**](/gk-insights/ai-adoption-agentic-maturity-factor) | Org-wide ceiling knob, set in Settings as **Company AI Readiness (%)** (1–100%, default 100%). Adjusts all P90 scores so the tier ceiling fits your org's actual maturity. |
 | [**Provider Weights**](/gk-insights/ai-adoption-agentic-cursor-boost) | 0–1 per AI tool, default 1.0. How much each tool's score counts toward the headline Adoption and Autonomy Scores. Replaces the earlier Cursor Boost. |
 
@@ -61,15 +61,15 @@ Final headline  = min(Σ(tool score × tool weight), 100) × Company AI readines
 
 > **Note — OpenCode is available on request.** To enable OpenCode telemetry for your organization, contact your GitKraken account team. See [OpenCode](/gk-insights/ai-adoption-connect-otel#opencode).
 
-Agentic is a separate, parallel measurement: Claude Code, Codex, OpenCode, and Gemini CLI are scored from agentic sessions (10+ tool calls), Cursor from its Agent-mode usage, and Copilot from agentic sessions when its activity comes through Agent OTel Data or otherwise from its connection's agent activity against the org P90, combined with the same Provider Weights. Agentic does not roll into Adoption. Both feed into the **AI Tier** composite alongside Output Norm.
+The Agent Autonomy Score is a separate, parallel measurement: Claude Code, Codex, OpenCode, and Gemini CLI are scored from agentic sessions (10+ tool calls), Cursor from its Agent-mode usage, and Copilot from agentic sessions when its activity comes through Agent OTel Data or otherwise from its connection's agent activity against the org P90, combined with the same Provider Weights. Autonomy does not roll into Adoption. Both feed into the **AI Tier** composite alongside Output Norm.
 
 ### Tier composite (default; org-configurable)
 
 ```
-tierScore = (0.5 × Agent Adoption) + (0.2 × Agent Autonomy) + (0.3 × Output Norm)
+Composite tier score = (0.5 × Agent Adoption) + (0.2 × Agent Autonomy) + (0.3 × Output Norm)
 ```
 
-Each organization sets its own weights in Settings → General (**Tier Weights**), and Insights scales them to sum to 1.0. The tier-badge tooltip in the app renders the live values for every developer so the breakdown is always transparent.
+Each organization sets its own weights in Settings → General (**Tier Weights**), and Insights scales them to sum to 1.0. The tier-badge tooltip in the app shows the live values for every developer.
 
 **What admins can change in Settings → General:** Maturity Factor (Company AI Readiness), Developer Hourly Rate, and Baseline Period, plus **Tier Weights**, **Provider Weights**, the **Benchmarks** targets, and the **Output score** settings (**Merged PR Weight**, **Direct Commit Weight**, **Review Weight**, and **Exclude Chore from Output Score**). Each organization sets its own values. See the [Settings reference](/gk-insights/ai-adoption-settings) for every setting, including the ones that affect cost, ROI, and cycle-time metrics.
 

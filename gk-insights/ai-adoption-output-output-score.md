@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-output-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Output Score
 
@@ -33,9 +33,9 @@ Output Score replaces the older "Velocity" count on the developer table with a m
 
 ```
 Output Score (per developer, per working week)
-  = ( MergedPRWeight × SUM(PR effort)
-    + DCWeight       × SUM(DC effort)
-    + ReviewWeight   × SUM(reviewed-PR effort) )
+  = ( Merged PR Weight     × SUM(PR effort)
+    + Direct Commit Weight × SUM(direct commit effort)
+    + Review Weight        × SUM(reviewed-PR effort) )
     ÷ working weeks
 
 Output Score (per team, per working week)
@@ -46,12 +46,12 @@ Where:
 
 * **Working weeks** = the weeks in the window minus the developer's PTO weeks.
 
-* **PR effort** = the effort score of each PR the developer authored and merged in the window, summed (a manual override if one is set, otherwise the automatic score, otherwise 0). A merged PR's effort is shared among the developers who authored its commits.
-* **DC effort** = the same effort score, summed over direct commits the developer authored in the window.
+* **PR effort** = the effort score of each PR the developer authored and merged in the window, summed. A PR that has not been scored yet adds nothing. A merged PR's effort is shared among the developers who authored its commits.
+* **Direct commit effort** = the same effort score, summed over direct commits the developer authored in the window.
 * **Reviewed-PR effort** = the same effort score, summed over PRs where the developer left a formal review (**Approve** or **Request changes**). Each PR counts once per reviewer.
-* **MergedPRWeight** = Merged PR Weight setting (default 1; range 0 to 1). Set to 0 to score on direct commits and reviews only.
-* **DCWeight** = Direct Commit Weight setting (default 0.5; range 0 to 1).
-* **ReviewWeight** = Review Weight setting (default 0.5; range 0 to 1). Set to 0 to turn off the review-credit term entirely.
+* **Merged PR Weight** = the Merged PR Weight setting (default 1; range 0 to 1). Set to 0 to score on direct commits and reviews only.
+* **Direct Commit Weight** = the Direct Commit Weight setting (default 0.5; range 0 to 1).
+* **Review Weight** = the Review Weight setting (default 0.5; range 0 to 1). Set to 0 to turn off the review-credit term entirely.
 * **Chore filtering** — when "Exclude Chore from Output Score" is on (default), Chore-category items drop out of the effort sums (but not the displayed counts).
 
 ### How GitKraken Insights calculates it
@@ -66,7 +66,7 @@ Where:
 | 0.7 | Substantial | Multi-component feature, non-trivial design |
 | 0.9 | Deep | Architectural change, major migration |
 
-An AI model assigns each effort score automatically, and the score can be overridden manually. When an item has a manual override, Insights shows and uses that value.
+An AI model assigns each effort score automatically. Scores are read-only: Data Explorer and the drill-downs show them, and they cannot be edited.
 
 **Per-developer rate.** For each developer in the window:
 
@@ -85,7 +85,7 @@ Hover a developer's Output Score on the Developers table to see this calculation
 
 **The Chore asymmetry.** When the "Exclude Chore" toggle is on (default), Chore-category items are excluded from the **effort sums** — but the **counts shown in the cell stay raw**. So a developer who shipped 5 PRs and 12 direct commits will always show "5 merged · 12 direct" in the breakdown, even if half were chores. Because the counts stay raw, a developer whose window was mostly chores still appears in the developer table.
 
-**Sub-week windows.** For windows shorter than 7 days, each developer's working weeks have a minimum, and the org P90 benchmark widens to the trailing 7 days so the rate keeps meaningful resolution. Output Score is already a per-week rate; the widened benchmark applies to its normalized variant (**Output Norm**, used by AI Tier). The benchmark is never narrowed by the team filter, but filtering by Repositories or Organizations computes it for just that scope.
+**Sub-week windows.** For windows shorter than 7 days, each developer's working weeks have a minimum, and the org P90 benchmark widens to the trailing 7 days so the rate keeps meaningful resolution. Output Score is already a per-week rate; the widened benchmark applies to its normalized variant (**Output Norm**, used by AI Tier). The benchmark follows your filters: a team filter makes it that team's P90 (the Output Score tooltip labels it **Team P90**), and filtering by Repositories or Organizations computes it for just that scope.
 
 ### Why it matters
 
@@ -174,14 +174,14 @@ If a developer has no authored changes in the period, the drill-down says the sc
 ### How to improve it
 
 * **Right-size PRs.** A team consistently shipping 0.1 to 0.3 effort PRs is over-fragmenting.
-* **Calibrate effort scores.** If the automatic effort scores are consistently wrong for your team's domain, have a senior engineer override the most miscategorized PRs.
+* **Spot-check effort scores.** If the automatic effort scores look consistently wrong for your team's domain, keep that in mind when you compare Output Scores.
 * **Audit Chore exclusion behavior.** On most teams the default reflects the right definition of "real output." For an SRE team where dependency upgrades _are_ the job, turn it off.
 * **Track Output trajectory, not the absolute number.** Output Score that climbed from 4 → 8 per dev over a quarter is a stronger signal than a static 9 from a team that has been at 9 for a year.
 * **Pair Output review with WIP review.** A team with low Output may have a lot of work _in progress_ that has not merged.
 
 ### Limitations and gotchas
 
-* **Effort is an LLM estimate, not a measurement.** Manual overrides exist for the most miscategorized cases.
+* **Effort is an LLM estimate, not a measurement.** Scores cannot be edited, so a miscategorized PR keeps its score.
 * **The score is a weekly rate, so short windows are noisy.** A 14-day and a 90-day Output Score are on the same per-week scale, but a short window rests on fewer weeks of work, so one large PR moves it more.
 * **Chore filtering changes the score, not the counts.** This is intentional but trips people up.
 * **Merged PR Weight, Direct Commit Weight, or Review Weight at 0 hides that term entirely from the score.**

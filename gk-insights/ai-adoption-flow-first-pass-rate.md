@@ -17,13 +17,13 @@ custom_fields:
     nav_parent: ai-adoption-flow-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## First-Pass Rate
 
 > _Percent of PRs merged with zero "changes requested" reviews. The clean-merge rate._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** /insights/ai-impact
+**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** /insights/flow-delivery
 
 ### At a glance
 
@@ -37,7 +37,7 @@ First-Pass Rate = count(merged PRs with 0 review cycles) / count(merged PRs in w
 
 ### How GitKraken Insights calculates it
 
-The backend counts merged PRs in the window. For each, it checks whether `review_cycles = 0` (no CHANGES_REQUESTED reviews before merge). The count of zero-cycle PRs is divided by the total and expressed as a percentage.
+Insights counts merged PRs in the window. For each, it checks whether the PR had zero review cycles (no **Changes requested** reviews before merge). The count of zero-cycle PRs is divided by the total and expressed as a percentage.
 
 Drafts and PRs by excluded developers are left out (most bot accounts are excluded automatically). Direct commits are excluded because they do not go through formal review.
 
@@ -51,16 +51,17 @@ It is especially valuable as a leading indicator for AI adoption ROI. When teams
 
 | Rate | Read it as |
 | --- | --- |
-| **75 – 100%** | Strong — most PRs ship clean. Code quality and review fit are aligned. |
-| **55 – 74%** | Healthy — typical for high-functioning engineering teams. |
-| **35 – 54%** | Fair — every other PR needs a revision round. Investigate PR size and spec clarity. |
-| **< 35%** | Needs attention — review is doing the heavy lifting of design or spec work. |
+| **Above 80%** | Strong — most PRs ship clean. Code quality and review fit are aligned. |
+| **60 – 80%** | Healthy — typical for high-functioning engineering teams. |
+| **Below 60%** | Needs attention — many PRs need a revision round, and review may be doing design or spec work. Investigate PR size and spec clarity. |
+
+The **PR First Pass** card on Team Lead Insights uses the same bands: the value is green above 80%, amber from 60% to 80%, and red below 60%.
 
 **One nuance:** rates above \~85% can also signal _rubber-stamping_. If a team's First-Pass Rate is 95% _and_ CFR is rising, your reviewers may not be looking hard enough. Read First-Pass Rate alongside [CFR](/gk-insights/ai-adoption-dora-change-failure-rate).
 
 ### Where it appears
 
-* **/insights/ai-impact** — available as a breakdown dimension on PR Volume charts.
+* **/insights/flow-delivery** (Team Lead Insights) — the **PR First Pass** KPI card.
 
 ### Settings that affect it
 
@@ -90,10 +91,10 @@ None. First-Pass Rate is a measurement.
 ### FAQ
 
 **Q: Is 100% First-Pass Rate a good thing?**
-A: Only if your CFR is also low. A team that _never_ requests changes is a team that is either preternaturally good or not reviewing. Probably the latter, statistically.
+A: Only if your CFR is also low. A team that _never_ requests changes is more likely not reviewing than exceptionally good.
 
 **Q: A developer has 30% First-Pass Rate. Is that a performance issue?**
 A: Not on its own. They may be working on harder problems, more contested code areas, or under tighter spec ambiguity. Use it as a conversation starter, not a verdict.
 
 **Q: Does this include PRs where someone leaves a comment but does not formally request changes?**
-A: No. Comments without a CHANGES_REQUESTED state do not reduce First-Pass Rate. Only formal change requests count.
+A: No. Comments that do not request changes do not reduce First-Pass Rate. Only formal change requests count.

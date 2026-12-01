@@ -17,6 +17,8 @@ custom_fields:
     nav_parent: ai-adoption-output-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## Direct Commits
 
 > _Commits pushed straight to a default branch without a PR. Counted alongside merged PRs as shipped work, with a configurable weight._
@@ -32,19 +34,19 @@ Each direct commit carries an Effort Score (0.1 to 0.9) just like a PR. It is ad
 ### Formula
 
 ```
-Direct Commit contribution to Output Score = DCWeight × SUM(DC effort)
+Direct Commit contribution to Output Score = Direct Commit Weight × SUM(direct commit effort)
 
-  DC effort = COALESCE(effort_score, auto_effort_score, 0) per commit
-  DCWeight  = Direct Commit Weight setting (default 0.5)
+  direct commit effort = the commit's Effort Score (0 until it is scored)
+  Direct Commit Weight = the Direct Commit Weight setting (default 0.5)
 ```
 
 ### How GitKraken Insights calculates it
 
 **What counts as a direct commit.** A commit pushed to a default branch (`main`, `master`, or the repo's configured default) whose **author** is one of your roster developers and is not an [excluded developer](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically). Empty commits are excluded.
 
-**Effort Score.** Every direct commit gets an Effort Score from the LLM classifier (`auto_effort_score`) using the same five-tier rubric as PRs. Manual overrides are supported (`effort_score`). The displayed value is `COALESCE(effort_score, auto_effort_score, 0)`.
+**Effort Score.** Every direct commit gets an Effort Score from the LLM classifier, using the same five-tier rubric as PRs. The score is read-only, and a commit that has not been scored yet contributes 0.
 
-**Aggregation.** Per-developer direct-commit effort sums separately from PR effort. The two sums are then combined in the Output Score formula with DCWeight applied to the DC sum.
+**Aggregation.** Per-developer direct-commit effort sums separately from PR effort. The two sums are then combined in the Output Score formula, with the **Direct Commit Weight** applied to the direct-commit sum.
 
 **Chore handling.** If the "Exclude Chore from Output Score" toggle is on (default), Chore-category direct commits are removed from the effort sum but their count is preserved in the displayed breakdown.
 
@@ -82,7 +84,7 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 
 | Metric | Relationship |
 | --- | --- |
-| [Output Score](/gk-insights/ai-adoption-output-output-score) | Direct commits are the DC term of the formula. |
+| [Output Score](/gk-insights/ai-adoption-output-output-score) | Direct commits are the direct-commit term of the formula, scaled by **Direct Commit Weight**. |
 | [Effort Score](/gk-insights/ai-adoption-output-effort-score) | Each direct commit gets one. |
 | [Throughput](/gk-insights/ai-adoption-output-throughput) | Throughput counts merged PRs plus direct commits per active developer per week, so every direct commit adds to it at full count, without effort weighting. |
 
@@ -105,7 +107,7 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 A: Most direct commits are smaller and less-reviewed than typical PRs. The 0.5 default reflects that. If your team's direct-commit work is substantive, raise the weight.
 
 **Q: A developer's commits are not showing up. Why?**
-A: Most likely their `is_active` is false, or their git-provider login on the roster does not match the actual commit author. Check Settings → Developers.
+A: Most likely their **Visibility** is **Excluded**, or their git-provider login on the roster does not match the actual commit author. Check Settings → Developers; excluded developers are listed only when you add **Excluded** to the **Visibility** filter.
 
 **Q: Do reverts count as direct commits?**
 A: Yes — they are commits pushed to the default branch, so they appear in the count. The Effort Score classifier usually labels them low-effort.

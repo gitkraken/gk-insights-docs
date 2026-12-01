@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 75
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 The **AI Tools Comparison** page groups your developers into cohorts by the AI tools or models they used, and compares adoption, autonomy, and delivery across those cohorts. The page fills in once your AI tools report to Insights. To connect them, see [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools) and [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 
@@ -100,11 +100,11 @@ Below the cards, four charts compare the cohorts:
 
 The trend charts follow the page's **Granularity**.
 
-Each chart opens focused on its first cohort, with the other cohorts faded. To focus on a different cohort, click it in the chart's legend. To show every cohort at full weight, click **Clear focus**.
+Each chart opens focused on its first cohort, with the other cohorts faded. To focus on a different cohort, click it in the chart's legend. To stop fading the other cohorts, click **Clear focus**.
 
 ### See the pull requests behind a point
 
-Hover a point or bar to see which cohort it belongs to; the tooltip ends with a hint such as **Click to see Claude Code PRs**. Click the point or bar to open a drill-down of the pull requests behind it, for that cohort. On **Total Changes / Developer**, the drill-down also lists direct commits. After you pick a cohort in the legend, a click opens that cohort.
+Hover a point or bar to see which cohort it belongs to; the tooltip ends with a hint such as **Click to see Claude Code PRs**. Click the point or bar to open a drill-down of the pull requests behind it, for that cohort. On **Total Changes / Developer**, the drill-down also lists direct commits. After you pick a cohort in the legend, clicking any point or bar opens that cohort.
 
 In the drill-down:
 
@@ -137,5 +137,5 @@ Read the comparison as a starting point for a conversation, not a verdict on a t
 | Page | What it covers |
 | --- | --- |
 | [By Developer](/gk-insights/ai-adoption-developers) | Each developer's scores, spend, and AI tool activity |
-| [Adoption & Agentic Metrics](/gk-insights/ai-adoption-agentic-metrics) | The adoption and autonomy scores the cards average |
+| [Adoption & Autonomy Metrics](/gk-insights/ai-adoption-agentic-metrics) | The adoption and autonomy scores the cards average |
 | [Roll Out AI Tooling with the Adoption Score](/gk-insights/ai-adoption-playbook-ai-rollout) | Using cohort comparisons during a rollout |

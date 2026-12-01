@@ -17,7 +17,7 @@ custom_fields:
     nav_order: 50
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## For admins
 
@@ -41,25 +41,25 @@ After you finish the checklist, check these too:
 
 - [ ] **Teams are grouped.** Settings → Departments places teams in departments, and departments in business units, so the Team filter groups them. See [Departments settings](/gk-insights/ai-adoption-settings#departments-settings).
 - [ ] **Default Department is set.** In Settings → Departments, open a department's menu and choose **Set as default**. This pre-selects the right view for first-time visitors. See [Default Department](/gk-insights/ai-adoption-settings#default-department).
-- [ ] **AI provider data is flowing.** Open [Data Explorer](/gk-insights/ai-adoption-data-explorer), select **AI Events**, filter the event name to `user_prompt`, and confirm rows for the last 24 hours.
+- [ ] **AI provider data is flowing.** Open [Data Explorer](/gk-insights/ai-adoption-data-explorer), select the **AI Events** tab, filter the **Event** column to `user_prompt`, and confirm rows for the last 24 hours.
 - [ ] **Maturity Factor is sized for your org.** Set as **Company AI Readiness (%)** in Settings → General; the default is 100% (no scaling). If you are early in rollout, consider 60%. If you are in active rollout, consider 75% to 85%.
 
 ### The data freshness chain
 
-Every metric on the dashboard is downstream of one of these syncs. If a number looks wrong, the first thing to check is which sync is stale.
+Every metric on the dashboard comes from one of these data sources. If a number looks wrong, the first thing to check is whether that source's data is up to date.
 
-| Sync | Source | Interval | Owns |
+| Data | Source | New data appears | Feeds |
 | --- | --- | --- | --- |
-| **Git provider sync** | GitHub, Bitbucket, Azure DevOps, or GitLab token — including the self-hosted GitHub Enterprise Server, Azure DevOps Server, and GitLab Self-Managed connections | Every few minutes | PRs, direct commits, reviews |
-| **AI events sync** | [Agent OTel Data](/gk-insights/ai-adoption-connect-otel) — OpenTelemetry export from your AI tools (Claude Code / Codex / GitHub Copilot / OpenCode) | Every 5 min, with 12 h safety lag | Adoption, agentic, AI-assisted detection |
-| **Cursor sync** | Cursor API | Every 5 min, with 12 h safety lag | Cursor adoption |
-| **CFR sync** | Jira | Every hour | Customer bugs, CFR %, MTTR |
-| **Release sync** | GitHub Releases / configured release event / releases pushed with the manual releases API | Every few minutes | Deployment Frequency, Lead Time |
-| **PTO sync** | BambooHR iCal | Every 6 hours | On-PTO tier, effective weekdays |
-| **PR classification** | AI classification of your PRs and commits | Continuous | Category, auto-category, CapEx / OpEx, Effort Score |
-| **AI-assisted detection** | Your git and AI tool data | Continuous, rechecked every 24 h | AI-assisted status of PRs and commits |
+| **Pull requests and commits** | GitHub, Bitbucket, Azure DevOps, or GitLab token — including the self-hosted GitHub Enterprise Server, Azure DevOps Server, and GitLab Self-Managed connections | Within minutes | PRs, direct commits, reviews |
+| **AI events** | [Agent OTel Data](/gk-insights/ai-adoption-connect-otel) — OpenTelemetry export from your AI tools (Claude Code / Codex / GitHub Copilot / OpenCode) | Within minutes; late events can shift the last 24 hours | Agent Adoption Score, Agent Autonomy Score, AI-assisted status |
+| **Cursor usage** | Cursor API | Within minutes; late events can shift the last 24 hours | Cursor adoption |
+| **Customer bugs** | Your issue tracker: Jira, Linear, YouTrack, Azure Boards, or ClickUp | Within about an hour for Jira | Customer bugs, CFR %, MTTR |
+| **Releases** | GitHub Releases / configured release event / releases pushed with the manual releases API | Within minutes | Deployment Frequency, Lead Time |
+| **Time off** | BambooHR iCal | Within about 6 hours | On-PTO tier, effective weekdays |
+| **PR classification** | AI classification of your PRs and commits | Shortly after a PR or commit arrives | Category, CapEx / OpEx, Effort Score |
+| **AI-assisted status** | Your git and AI tool data | Shortly after a PR or commit arrives; can still change within 24 hours | AI-assisted status of PRs and commits |
 
-The 12-hour **safety lag** on AI events sync catches events that your AI tools report late, into time ranges that were already synced, so no data is missed. Expect counts to shift slightly within a 24-hour-old window.
+AI tools can report events late, and Insights adds them to time ranges it has already loaded so no data is missed. Expect counts to shift slightly within a 24-hour-old window.
 
 ### Bugs assigned to unmatched Jira assignees
 
@@ -102,7 +102,7 @@ Work through these questions in order:
 
 1. **Is the date range right?** Most "this is missing" tickets are sub-7-day windows where rate-normalized metrics widen the benchmark scope or fall back to defaults.
 2. **Is the user being filtered?** Inactive developers, alias-only developers, and on-PTO developers do not show in all views.
-3. **Is the sync stale?** Open [Data Explorer](/gk-insights/ai-adoption-data-explorer), filter by event type, and check the most recent timestamp.
+3. **Is the data stale?** Open [Data Explorer](/gk-insights/ai-adoption-data-explorer), select the **AI Events** tab, filter the **Event** column, and check the most recent timestamp.
 4. **Is the developer mapped?** In Settings → Developers, check the developer's **Visibility** and git-provider login.
 5. **Are aliases set?** A developer with multiple emails will appear split across rows in P90 cohorts until aliases are mapped.
 

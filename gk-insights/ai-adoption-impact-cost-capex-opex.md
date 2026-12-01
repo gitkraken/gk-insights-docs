@@ -119,7 +119,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 ### FAQ
 
 **Q: Can finance trust these numbers for our audit?**
-A: As a starting point, yes — the per-PR audit trail is the strongest feature. The auto-categorization should be sampled and reviewed by your accounting team before booking, especially the first time. Most teams find ~85% accuracy out of the box; manual overrides on the remaining 15% take an hour or two per month.
+A: As a starting point, yes — the per-PR audit trail is the strongest feature. Have your accounting team sample and review the auto-categorization before booking, especially the first time, and correct the PRs it gets wrong with manual overrides.
 
 **Q: We want to track CapEx by project, not by developer. Is that possible?**
 A: Currently the grid is per-developer per-month. Project-level rollup is not directly supported — filter by team (if your projects map to teams) or use the CSV export and re-pivot. A developer on more than one team appears once under each team, so totals summed across teams count that developer's work more than once.

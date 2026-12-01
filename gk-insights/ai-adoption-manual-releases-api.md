@@ -18,8 +18,7 @@ custom_fields:
     nav_order: 20
     page_type: content
 ---
-<!-- FLAG FOR HUMAN REVIEW: API key creation (gkDotDevApiKeys) is treated as not widely available (Viz, 2026-10-15). The page stays visible with an available-on-request note; revisit once availability is clarified. -->
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Use the Manual Releases API to record releases in GitKraken Insights that your git provider does not capture automatically. For example, record releases cut by an external CI/CD system, deploys to a platform GitKraken does not read, or historical releases you want to backfill.
 

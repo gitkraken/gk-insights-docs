@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 60
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Jira and BambooHR are optional. Insights shows data without them, and each one adds detail: Jira adds cycle-time start signals and customer-bug data, and BambooHR adds time off. You can connect them now or any time later.
 
@@ -71,7 +71,7 @@ Insights links a Jira issue to a pull request when the issue key, for example `P
 
 ### Configure Change Failure Rate (CFR)
 
-Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on Throughput & Quality, Board Metrics, Executive, and AI Impact.
+Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on Throughput & Quality, Board Metrics, and Executive, and the **Customer Bugs by AI Tier** chart on AI Impact.
 
 CFR can read customer bugs from any connected issue tracker with defect detection turned on: Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure Boards (an Azure DevOps connection with work-item sync). One configured tracker is enough. For the other trackers, see [Connect Linear and YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack), [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup), and [Sync work items from Azure Boards](/gk-insights/ai-adoption-connect-azure-devops#sync-work-items-from-azure-boards).
 
@@ -115,7 +115,7 @@ Changes to release detection apply from the next sync. After syncing completes, 
 
 **Verify it's working:** on the Jira connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on **Throughput & Quality**, or the CFR tile on **Board Metrics**. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
 
-> **CFR is a lagging metric and syncs hourly.** New customer bugs take time to appear, and a bug reported weeks after a release lands in the week it's reported — not the week it shipped.
+> **CFR is a lagging metric.** A customer bug created in the last hour may not be counted yet, and a bug reported weeks after a release lands in the week it's reported — not the week it shipped.
 
 ---
 

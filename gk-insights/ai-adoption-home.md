@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 0
     page_type: main-index
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. The AI Adoption section measures how much your team uses AI, how autonomously, and what AI delivers — in time and dollars.
 
@@ -64,7 +64,7 @@ A private view for each developer of their own AI sessions, model choices, and s
 
 ## Where AI Adoption shows up in the product
 
-* **/insights/developers** — primary surface. Each row has Adoption, Agentic, Tier, and a heatmap.
+* **/insights/developers** — primary surface. Each row has Tier, Agent Adoption Score, Agent Autonomy Score, and Output Score; expand a row for the developer's activity heatmap.
 * **/insights/teams** — team tiers and team averages for adoption, autonomy, and output.
 * **/insights/ai-tools-comparison** — cohort comparisons (e.g. team A vs. team B, or Claude vs. Codex users).
 * **/insights/sessions** — every AI coding session, rolled up into pull requests and issues. See [AI Sessions](/gk-insights/ai-adoption-ai-sessions).

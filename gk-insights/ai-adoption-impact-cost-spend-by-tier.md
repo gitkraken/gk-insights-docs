@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Spend by Tier
 
@@ -129,7 +129,7 @@ When an exported CSV includes adjusted costs, its header block has a **Note** ro
 A: Probably not as a first move. Most Emerging cohorts respond to re-engagement (training, pairing, office hours) faster and cheaper than license churn. Cut only after re-engagement has been tried.
 
 **Q: How do I see the cost behind each AI event?**
-A: /insights/data-explorer → AI Events tab → filter by event type. `api_request` events carry `cost_usd`, which includes your organization's custom cost rate for the provider when one is set. To see spend per person rather than per event, use the **AI Spend by Developer** card on /insights/ai-impact.
+A: Open /insights/data-explorer, select the **AI Events** tab, and filter the **Event** column to `api_request`. Those events show their cost in the **Cost** column, which includes your organization's custom cost rate for the provider when one is set. To see spend per person rather than per event, use the **AI Spend by Developer** card on /insights/ai-impact.
 
 **Q: We do not pay per-developer for Claude; we pay enterprise. Does this work?**
 A: Yes, but you'll need to manually allocate the enterprise cost back to developers (e.g. divide by headcount). If your effective price differs from the estimated costs, set that provider's [AI cost rate](/gk-insights/ai-adoption-settings#ai-cost-rates) multiplier in Settings → General so the dollar figures match what you pay.
