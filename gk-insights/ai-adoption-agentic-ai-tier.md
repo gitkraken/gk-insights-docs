@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## AI Tier
 
@@ -59,7 +59,7 @@ All three are already on the same 0 to 100 scale, and all three are already scal
 
 **The weighted blend.** Each organization sets its own three weights: Adoption / Agentic / Output. Defaults are 0.5 / 0.2 / 0.3. Insights scales the weights you enter so they sum to 1.0. So 0.5 / 0.2 / 0.3 stays 0.5 / 0.2 / 0.3 (already sums to 1); 1.0 / 0.5 / 0.5 becomes 0.5 / 0.25 / 0.25.
 
-**Where to change them.** In Settings → General, edit **Tier Weights** under **Tier and provider weights**.
+**Where to change them.** In Settings → General, edit **Tier Weights** under **Tier and provider weights**. The form labels the three weights **Adoption**, **Autonomy** (the Agentic input), and **Output**.
 
 Output must be greater than 0 (the Settings form rejects 0, negatives, and non-numbers for it). Adoption and Autonomy can be set to 0 — setting both bases tiers on Output alone.
 
@@ -115,9 +115,9 @@ If **On PTO % is unusually high** (>15%), check whether your BambooHR sync is wo
 ### Settings that affect it
 
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — scales all three inputs, so it shifts the entire population up or down the tier ladder. _Configurable in Settings → General._
-* [**Tier Weights**](/gk-insights/ai-adoption-settings#tier-weights) — controls how much Adoption / Agentic / Output each contribute. Defaults 0.5 / 0.2 / 0.3. _Per-org in_ `app_settings`_; editable in Settings → General._
-* [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — affects Output Score, which feeds into Output Norm. _Per-org in_ `app_settings`_; editable in Settings → General._
-* [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — same path through Output. _Per-org in_ `app_settings`_; editable in Settings → General._
+* [**Tier Weights**](/gk-insights/ai-adoption-settings#tier-weights) — controls how much Adoption / Autonomy / Output each contribute. Defaults 0.5 / 0.2 / 0.3. _Configurable in Settings → General (**Tier and provider weights**)._
+* [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — affects Output Score, which feeds into Output Norm. _Configurable in Settings → General (**Output score**)._
+* [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — same path through Output. _Configurable in Settings → General (**Output score**)._
 
 ### Related metrics
 

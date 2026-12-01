@@ -17,25 +17,25 @@ custom_fields:
     nav_order: 10
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
-> _The default Tier Weights (0.5 Adoption / 0.2 Agentic / 0.3 Output) are tuned for orgs in active AI rollout. Use this playbook to decide whether to keep them or change them._
+> _The default Tier Weights (0.5 Adoption / 0.2 Autonomy / 0.3 Output) are tuned for orgs in active AI rollout. Use this playbook to decide whether to keep them or change them._
 
-**How to change Tier Weights.** Tier Weights are stored per-org in `analytics.app_settings` as the keys `tier_weight_adoption`, `tier_weight_agentic`, and `tier_weight_output`. The Settings → General form exposes them as user-editable fields. Set the new values there; the change takes effect immediately for the current window.
+**How to change Tier Weights.** In Settings → General, edit **Tier Weights** under **Tier and provider weights**: one field each for **Adoption**, **Autonomy**, and **Output**. The weights apply to your whole organization, and a change takes effect immediately for the current window.
 
 ## The problem
 
-You are setting up Insights (or you are six months in and reviewing your config) and you are wondering whether the default Tier Weights are right for your org. The defaults assume "we are rolling out AI and we care that everyone is trying it." That is right for most orgs in the first year. It is wrong for orgs further along.
+You are setting up Insights (or you are 6 months in and reviewing your config) and you are wondering whether the default Tier Weights are right for your org. The defaults assume "we are rolling out AI and we care that everyone is trying it." That is right for most orgs in the first year. It is wrong for orgs further along.
 
 Pick a weighting that reflects where your org actually is in its AI rollout.
 
 ## Where to look
 
-Start by placing your org in one of four rollout states.
+Start by placing your org in one of 4 rollout states.
 
 ### Step 1 — Diagnose your current state (10 min)
 
-Open `/insights/executive`. Look at three numbers:
+Open `/insights/executive`. Look at 3 numbers:
 
 | Number | What it tells you |
 | --- | --- |
@@ -45,7 +45,7 @@ Open `/insights/executive`. Look at three numbers:
 
 Also open `/insights/ai-impact` and look at **AI-Assisted % of changes**.
 
-The four numbers together place your org in one of four states:
+Together, these 4 numbers place your org in one of 4 states:
 
 | Adoption % | Power User % | AI-Assisted % | Uplift % | State |
 | --- | --- | --- | --- | --- |
@@ -62,25 +62,19 @@ Find your state below and apply its weights.
 
 ### If you are in Early or Active rollout
 
-**Keep the defaults: 0.5 / 0.2 / 0.3.**
-
-The defaults emphasize Adoption (50%), which is right for early rollouts. The signal you want from the dashboard is "are people picking up the tools?" — and Adoption is what answers that. Output matters but follows adoption with a 4–12 week lag, so weighting it heavily early biases the tier composite against the right early signal.
+**Keep the defaults: 0.5 / 0.2 / 0.3.** The defaults emphasize Adoption (50%), which is right for early rollouts. The signal you want from the dashboard is "are people picking up the tools?" — and Adoption is what answers that. Output matters but follows adoption with a 4–12 week lag, so weighting it heavily early biases the tier composite against the right early signal.
 
 If anything, consider lowering the **Maturity Factor** from its 100% default to 60% or 65% (this _is_ settable in Settings → General as **Company AI Readiness (%)**) to leave more headroom for developers to feel like they are progressing. Do not change tier weights yet.
 
 ### If you are Maturing
 
-**Consider setting 0.4 / 0.2 / 0.4 in Settings → General.**
-
-You have established broad adoption. The next question is whether adoption is converting to output. Balancing Adoption and Output equally surfaces the developers who are doing both. The 0.2 Agentic stays unchanged — agentic depth is still emerging.
+**Consider setting 0.4 / 0.2 / 0.4 in Settings → General.** You have established broad adoption. The next question is whether adoption is converting to output. Balancing Adoption and Output equally surfaces the developers who are doing both. The 0.2 Autonomy weight stays unchanged — agentic depth is still emerging.
 
 If you lowered the **Maturity Factor** earlier, also consider raising it to 85% (**Company AI Readiness (%)** in Settings → General) to reflect that your org's P90 should now mean something close to "Power User territory."
 
 ### If you are Mature
 
-**Consider setting 0.3 / 0.2 / 0.5 in Settings → General.**
-
-In a mature org, adoption is the baseline assumption. The differentiator between developers is output and depth. Weighting Output most heavily emphasizes "who is actually delivering with this." The 0.2 Agentic stays unchanged — agentic adoption is harder to push deep and most orgs cap out around 0.3 agentic mean.
+**Consider setting 0.3 / 0.2 / 0.5 in Settings → General.** In a mature org, adoption is the baseline assumption. The differentiator between developers is output and depth. Weighting Output most heavily emphasizes "who is actually delivering with this." The 0.2 Autonomy weight stays unchanged — agentic adoption is harder to push deep and most orgs cap out around 0.3 agentic mean.
 
 Maturity Factor at 95–100% (100% is the default) reflects that you have earned the top of the scale.
 
@@ -97,9 +91,9 @@ Do not optimize for one of these unless you have actually decided that is the or
 
 ## Things to know before you change weights
 
-1. **Weights are renormalized to sum to 1.0 on every read.** So setting 1.0 / 0.5 / 0.5 yields effective 0.5 / 0.25 / 0.25. Most people find it clearer to choose values that already sum to 1.
+1. **Insights scales the weights to sum to 1.0.** So setting 1.0 / 0.5 / 0.5 yields effective 0.5 / 0.25 / 0.25. Most people find it clearer to choose values that already sum to 1.
 2. **Output must be greater than 0; Adoption and Autonomy can be 0.** The Settings form rejects a zero, negative, or non-numeric Output weight. Setting Adoption and Autonomy both to 0 bases tiers on Output alone — rarely what you want (see the pitfalls below).
-3. **Changes affect every developer immediately.** No retroactive recomputation of historical snapshots, but the _current_ window updates as soon as the keys are set. Plan an announcement.
+3. **Changes affect every developer immediately.** No retroactive recomputation of historical snapshots, but the _current_ window updates as soon as you save the new weights. Plan an announcement.
 4. **The tier thresholds (25 / 55 / 80) do not move.** Changing weights _will_ re-tier some developers. Some will move up, some down.
 
 ## How to roll out a weight change
@@ -107,7 +101,7 @@ Do not optimize for one of these unless you have actually decided that is the or
 A practical sequence:
 
 1. **Note the current weights.** Hover any tier badge on /insights/developers — the tier-score tooltip shows the live weights for that developer's composite. Write the values down.
-2. **Set the three new values** in Settings → General. Note the reason for the change for your own records ("we are Maturing and want to balance Adoption and Output equally").
+2. **Set the 3 new values** in Settings → General. Note the reason for the change for your own records ("we are Maturing and want to balance Adoption and Output equally").
 3. **Sanity check the new distribution.** After saving the change, open /insights/developers and verify the tier distribution looks roughly as expected. If half your Regulars dropped to Explorer, the change was bigger than intended.
 4. **Announce the change** to your team via the channel you would use for any process change. Frame it as "we are shifting emphasis toward \[X\] to reflect \[Y\]." Reassure people that tier movement is by design, not a personal regression.
 5. **Do not change them again for at least a quarter.** Tier weights are strategic settings, not tactical knobs. Frequent changes erode trust in the dashboard.

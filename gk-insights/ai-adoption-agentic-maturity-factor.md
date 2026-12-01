@@ -17,6 +17,8 @@ custom_fields:
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## Maturity Factor
 
 > _An org-wide scaling knob (labeled Company AI Readiness (%) in Settings, default 100%) that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
@@ -42,11 +44,11 @@ Applied to:
 
 ### How GitKraken Insights applies it
 
-It is not calculated — it is set. Admins choose a value in Settings → General under the label **"Company AI Readiness (%)"**, as a whole-number percentage from 1 to 100.
+Admins set it in Settings → General, in the **Scoring baseline** section, as **Company AI Readiness (%)**: a whole-number percentage from 1 to 100.
 
-The setting is stored in the `app_settings` table as `maturity_factor`. The backend reads it dynamically and threads it through every score computation. If the setting is absent or invalid (outside \[0.01, 1.0\] — that is, below 1% or above 100%), the default 1.0 (100%) is used. Enter at least 1% — a lower value behaves like 100%.
+If the setting is absent or invalid (outside \[0.01, 1.0\] — that is, below 1% or above 100%), the default 1.0 (100%) is used. Enter at least 1% — a lower value behaves like 100%.
 
-There is no per-team, per-developer, or per-page override. It is one value, applied uniformly.
+Each organization sets one value, and every score uses it. There is no per-team, per-developer, or per-page override.
 
 ### Why it matters
 

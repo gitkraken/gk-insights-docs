@@ -19,7 +19,7 @@ custom_fields:
     nav_parent: ai-adoption-metrics
     page_type: index
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 
 This family answers a single question: **how much is your team actually using AI, and how deeply?**
@@ -69,9 +69,9 @@ Agentic is a separate, parallel measurement: Claude Code, Codex, OpenCode, and G
 tierScore = (0.5 × Agent Adoption) + (0.2 × Agent Autonomy) + (0.3 × Output Norm)
 ```
 
-Each weight is read from `analytics.app_settings` per organization (keys: `tier_weight_adoption`, `tier_weight_agentic`, `tier_weight_output`) and renormalized to sum to 1.0. The tier-badge tooltip in the app renders the live values for every developer so the breakdown is always transparent.
+Each organization sets its own weights in Settings → General (**Tier Weights**), and Insights scales them to sum to 1.0. The tier-badge tooltip in the app renders the live values for every developer so the breakdown is always transparent.
 
-**What admins can change in Settings → General:** Maturity Factor (Company AI Readiness), Developer Hourly Rate, and Baseline Period, plus the tier composite weights (`tier_weight_*`), Provider Weights, Benchmarks targets, and the Output Score sub-weights (Merged PR Weight, `direct_commit_weight`, `review_weight`, `output_score_exclude_chore`). All are per-org settings stored in `app_settings` and editable directly in the settings form. See the [Settings reference](/gk-insights/ai-adoption-settings) for every setting, including the ones that affect cost, ROI, and cycle-time metrics.
+**What admins can change in Settings → General:** Maturity Factor (Company AI Readiness), Developer Hourly Rate, and Baseline Period, plus **Tier Weights**, **Provider Weights**, the **Benchmarks** targets, and the **Output score** settings (**Merged PR Weight**, **Direct Commit Weight**, **Review Weight**, and **Exclude Chore from Output Score**). Each organization sets its own values. See the [Settings reference](/gk-insights/ai-adoption-settings) for every setting, including the ones that affect cost, ROI, and cycle-time metrics.
 
 ---
 
@@ -91,7 +91,7 @@ See [How to read scores fairly](/gk-insights/ai-adoption-for-engineering-leaders
 
 * **/insights/developers** — primary surface. Each row on the [Developers](/gk-insights/ai-adoption-developers) table shows Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value, and $ / Output. **$ / Output** is AI API spend per point of output the developer shipped in the window: lower means more shipped effort per AI dollar, $0.00 means the output shipped without billed AI usage, and a dash means there's no scored output. Expand a developer for the scorecard, the activity heatmap, and one activity-trend card per AI tool on the **Agent Adoption** tab.
 * **/insights/teams** — team averages for each score, plus a team **Tier** from the average of its members' composite tier scores (members on PTO left out).
-* **/insights/ai-tools-comparison** — cohort comparisons (e.g. team A vs. team B, or Claude vs. Codex users).
+* **/insights/ai-tools-comparison** — cohort comparisons (for example, team A vs. team B, or Claude vs. Codex users).
 * **/insights/executive** — hero KPI ("AI Adoption %") and trend lines.
 * **/insights/ai-impact** — ROI of AI adoption, with cycle time, change volume, customer bugs, and AI spend broken down by AI Tier.
 * Adjacent surfaces in the same nav family: **/insights/board-metrics**, **/insights/capex**, **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.

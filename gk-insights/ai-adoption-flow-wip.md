@@ -17,40 +17,39 @@ custom_fields:
     nav_parent: ai-adoption-flow-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Work In Progress (WIP)
 
-> _Number of pull requests currently open. The backlog of unmerged work._
+> _Number of non-draft pull requests opened in the selected window that are still open. The backlog of unmerged work._
 
-**Family:** Flow & Cycle Time · **Cadence:** Point-in-time snapshot, trended over the window · **Where it appears:** /insights/flow-delivery
+**Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** /insights/flow-delivery
 
 ### At a glance
 
-WIP is the simplest metric in the dashboard. It is the count of open PRs — a snapshot of how much work is in flight at any moment. Despite being simple, it is one of the most operationally useful: a rising WIP almost always means a problem (reviewers overloaded, PRs stalled, big-bang releases incoming), and a flat low WIP almost always means a healthy flow.
+WIP is the simplest metric in the dashboard. It is the count of open PRs: how much of the work opened in the selected window is still in flight. Despite being simple, it is one of the most operationally useful. A high WIP, or many PRs older than 3 days, usually means a problem (reviewers overloaded, PRs stalled, big-bang releases incoming). A low WIP with no stale PRs usually means a healthy flow.
 
 It is the metric every team lead should glance at every Monday morning.
 
 ### Formula
 
 ```
-WIP = count(open PRs at snapshot time)
+WIP   = count(non-draft PRs opened in the selected window that are still open)
+Stale = WIP PRs open longer than 3 days
 ```
-
-For trend lines, the count is sampled at fixed intervals across the window and plotted.
 
 ### How GitKraken Insights calculates it
 
-A PR is in WIP if its `state = 'open'` and it is not a draft. PRs by excluded developers are left out (most bot accounts are excluded automatically).
+A PR is in WIP if it was opened in the selected window, is still open, and is not a draft. PRs by excluded developers are left out (most bot accounts are excluded automatically). PRs opened before the window do not count, even if they are still open.
 
-For the trend view, the backend samples the count at a daily cadence (or whatever the chart granularity is set to) and plots it.
+The **WIP** card shows the count, with how many of those PRs are older than 3 days underneath (or **No stale PRs**). It's a single current count, not a trend.
 
 ### Why it matters
 
 WIP is the metric that links your team's review process to your team's flow:
 
-* **High WIP relative to team size = review bottleneck.** Rule of thumb: WIP should be 1.5–2× the number of active developers. A team of six with 25 open PRs has too much in flight.
-* **Rising WIP over time = problem brewing.** Even if absolute WIP is moderate, a trend up is a leading indicator that something is broken.
+* **High WIP relative to team size = review bottleneck.** Rule of thumb: WIP should be 1.5–2× the number of active developers. A team of 6 with 25 open PRs has too much in flight.
+* **Many stale PRs = problem brewing.** Even if absolute WIP is moderate, a growing share of PRs older than 3 days is a leading indicator that something is broken.
 * **WIP suddenly dropping is suspicious.** Usually it is a release week clearing the queue, but occasionally it is "we gave up on a chunk of work" — worth investigating either way.
 
 ### How to read it
@@ -64,11 +63,11 @@ For per-team WIP, rule-of-thumb thresholds:
 | **2.5× – 4×** | High — review queue likely backed up |
 | **> 4×** | Stuck — major flow problem, action needed |
 
-For org-level WIP, watch the _trend_. Sudden spikes always tell a story. Slow drifts upward over weeks usually indicate review process drift.
+For org-level WIP, check the card at the same point each week and compare. Sudden spikes always tell a story, and a stale count that keeps climbing usually indicates review process drift.
 
 ### Where it appears
 
-* **/insights/flow-delivery** — Team Lead Insights: the **WIP** KPI card shows the count of open PRs and how many are older than three days, and the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) lists the open PRs, oldest first.
+* **/insights/flow-delivery** — Team Lead Insights: the **WIP** KPI card shows how many PRs opened in the selected window are still open and how many of them are older than 3 days, and the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) lists the open PRs, oldest first.
 
 <figure>
   <img src="/wp-content/uploads/gki-ai-adoption-wip-trend-01-v2@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity and Filters controls and KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, the WIP card showing 31 open pull requests, 18 of them older than 3 days" />
@@ -96,7 +95,8 @@ None. WIP is a raw count.
 
 ### Limitations and gotchas
 
-* **A snapshot, not an average.** WIP varies through the week (highest Thursday afternoon, lowest after weekend merges). One snapshot can mislead; trend tells the story.
+* **A current count, not an average.** WIP varies through the week (highest Thursday afternoon, lowest after weekend merges). One reading can mislead, so compare readings taken at the same point each week.
+* **Only PRs opened in the window count.** A long-running PR opened before the selected window is left out. Widen the timeframe to include it.
 * **Drafts are excluded.** A team that uses drafts heavily has WIP that under-counts the actual work in flight.
 * **Bots are mostly excluded.** Most bot accounts are excluded automatically, so their PRs do not count toward WIP. A bot an admin includes in the roster counts like any other developer.
 * **No size weighting.** WIP counts the same whether those 25 open PRs are all 0.1-effort dep bumps or all 0.9-effort migrations.
@@ -106,7 +106,7 @@ None. WIP is a raw count.
 **Q: We use stacked PRs (PR2 depends on PR1). Does that inflate WIP?**
 A: Yes — every open PR counts. If your team uses stacking heavily, your WIP rule-of-thumb threshold should be higher (closer to 3× active devs).
 
-**Q: A specific old PR has been open for six months. Should I close it?**
+**Q: A specific old PR has been open for 6 months. Should I close it?**
 A: Almost certainly yes. PRs older than \~30 days are vanishingly likely to merge. They distort WIP and waste reviewer mental bandwidth.
 
 **Q: How do I see _which_ PRs are in WIP?**

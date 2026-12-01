@@ -17,17 +17,19 @@ custom_fields:
     nav_parent: ai-adoption-output-metrics
     page_type: content
 ---
+<kbd>Last updated: December 2026</kbd>
+
 ## Effort Score (Complexity)
 
-> _A 0.1–0.9 estimate of how complex each PR and direct commit is. Five tiers, LLM-generated, manually overrideable. Powers Output Score._
+> _A 0.1–0.9 estimate of how complex each PR and direct commit is. Five tiers, LLM-generated. Powers Output Score._
 
 **Family:** Output & Throughput · **Cadence:** Per PR / per commit, continuously classified · **Where it appears:** /insights/data-explorer, drill-down tables, /insights/developers (via Output Score)
 
 ### At a glance
 
-Every merged PR and every direct commit in GitKraken Insights carries an Effort Score — a number between 0.1 and 0.9 representing the change's apparent complexity. There are five discrete tiers (Trivial / Light / Moderate / Substantial / Deep). The score is assigned by an LLM classifier that reads the diff, the title, and the PR description; it ignores raw line count.
+Every merged PR and every direct commit in GitKraken Insights carries an Effort Score — a number between 0.1 and 0.9 representing the change's apparent complexity. There are 5 discrete tiers (Trivial / Light / Moderate / Substantial / Deep). The score is assigned by an LLM classifier that reads the diff, the title, and the PR description; it ignores raw line count.
 
-Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They are also exposed directly in tables and drill-downs as a sortable "Complexity" pill.
+Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They also show directly in Data Explorer and in the **Effort** column of PR and commit drill-downs.
 
 ### The rubric
 
@@ -43,15 +45,13 @@ The rubric is intentionally **LOC-blind**. Two PRs of identical line count can h
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — auto_effort_score (LLM).** A background worker reads each PR or commit through the classifier. The classifier looks at the diff (what files, what changed), the PR or commit title, the PR description (if any), and the branch name (signals like `feat/`, `fix/`, `chore/`).
+**Step 1 — LLM classification.** An LLM classifier reads each PR or commit. It looks at the diff (what files, what changed), the PR or commit title, the PR description (if any), and the branch name (signals like `feat/`, `fix/`, `chore/`).
 
-It outputs one of the five tier values. The classifier is rubric-versioned (`EffortScoreRubricVersion`), so when the rubric is updated, the system knows to reclassify.
+It outputs one of the 5 tier values. When the rubric is updated, Insights reclassifies items against the new version.
 
-**Step 2 — effort_score (manual override).** Admins can override `auto_effort_score` with their own assessment from /insights/data-explorer. Manual overrides win the COALESCE.
+**Step 2 — the displayed value.** The classifier's score is what Insights shows and what Output Score uses. There is no manual effort override: Data Explorer and the drill-downs show the score read-only. A drill-down shows a dash for an item that has not been scored yet.
 
-**Step 3 — the displayed value.** Every read uses `COALESCE(effort_score, auto_effort_score, 0)`. So manual > LLM > zero.
-
-**The effort pass is independent of categorization.** Effort runs on its own state gate, decoupled from `classification_status`. Category overrides (for example, marking a PR as Chore) do not blank out effort, and rubric bumps do not blank out the category.
+**The effort pass is independent of categorization.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
 
 **Retry behavior.** The effort classifier retries up to three times per PR on transient failures. If all three fail, the PR is left without an effort score until the next refresh sweep.
 
@@ -63,14 +63,14 @@ Effort Score is also a useful standalone metric. Look at the distribution across
 
 ### Where it appears
 
-* **/insights/data-explorer** — PRs tab and Direct Commits tab. Sortable "Effort" column with a five-tier pill (Trivial → Deep).
-* **PR drill-down tables** — when you click into a cycle-time or PR-volume chart point, the resulting table has an Effort column.
+* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. A sortable effort score column shows each item's score (0.1–0.9), read-only.
+* **PR drill-down tables** — when you click into a cycle-time or PR-volume chart point, the resulting table has an **Effort** column.
 * **/insights/developers** — feeds into Output Score; not displayed per-PR in the developer table.
 * **/insights/teams** — feeds into Output Score; not displayed per-PR in the team table.
 
 ### Settings that affect it
 
-There are no admin-configurable settings for Effort Score directly. The rubric is versioned in code; rubric changes are rolled out via a coordinated reclassification pass. Manual override exists per item from /insights/data-explorer — that is effectively the per-PR setting.
+None. There are no admin-configurable settings for Effort Score and no per-item override. GitKraken maintains the rubric, and a rubric update reclassifies items.
 
 ### Related metrics
 
@@ -82,9 +82,9 @@ There are no admin-configurable settings for Effort Score directly. The rubric i
 
 ### How to use Effort Scores
 
-* **Audit miscategorized PRs.** Once a quarter, open /insights/data-explorer sorted by Effort descending. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s — anything that looks substantive at 0.1 deserves an override.
-* **Watch the team distribution.** /insights/data-explorer filtered to a team shows the Effort histogram. Heavy left-skew (everything 0.1–0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests undersized review batches.
-* **Do not game it.** Manually marking every PR as 0.9 to inflate Output Score defeats the cross-team comparison. The defaults are calibrated; if your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
+* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by effort score, highest first. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
+* **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1–0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
+* **Do not treat it as a target.** The defaults are calibrated; if your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
 
 ### Limitations and gotchas
 
@@ -95,11 +95,11 @@ There are no admin-configurable settings for Effort Score directly. The rubric i
 
 ### FAQ
 
-**Q: How do I override a wrong score?**
-A: /insights/data-explorer → PRs tab → click the row → edit the Effort field. Saves immediately; takes effect on the next Output Score recomputation.
+**Q: Can I override a wrong score?**
+A: No. Effort Scores are read-only in Data Explorer and the drill-downs. Data Explorer lets you override a pull request's category and CapEx / OpEx value, but not its effort.
 
 **Q: Why discrete tiers instead of a continuous 0–1 score?**
-A: Discrete tiers reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider) and they make manual overrides intuitive.
+A: Discrete tiers reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider).
 
 **Q: Is 0.9 the maximum? Can a very complex PR be 1.0?**
 A: 0.9 is the maximum tier. The cap sits there because the linear sum (Output Score) becomes too sensitive to individual high-effort outliers above that.

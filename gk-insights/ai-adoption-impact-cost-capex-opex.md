@@ -17,7 +17,7 @@ custom_fields:
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## CapEx / OpEx Split
 
@@ -33,7 +33,7 @@ In many jurisdictions, engineering work on new features and substantial enhancem
 
 ```
 For each PR or direct commit:
-  classification = your override, if one is set
+  classification = your override (pull requests only), if one is set
                    otherwise the CapEx or OpEx side of its work category
                    (Uncategorized work stays unclassified)
 
@@ -102,7 +102,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 
 ### How to use it
 
-* **Reconcile monthly with finance.** Export the CSV at the end of each month. Hand it to your accounting team. They can audit-trail back to individual PRs.
+* **Reconcile monthly with finance.** Export the CSV at the end of each month. Hand it to your accounting team. They can trace each figure back to individual PRs.
 * **Adjust the category mapping if your accounting requires it.** The defaults reflect US GAAP-style "new functionality is capitalizable, maintenance is not." If your jurisdiction or accounting standard is different, an admin can change which categories count as CapEx — or add categories of your own — in [Settings → Categorization](/gk-insights/ai-adoption-settings#work-categories).
 * **Use manual overrides for edge cases.** A "refactor" that is really maintenance-flavored work should be overridden to **OpEx**. A "bug fix" that is actually a new feature flag launch can be the reverse.
 * **Do not treat the auto-classification as final without review.** For high-dollar-value capitalization decisions, sample a few PRs per month and verify the auto-category is right.

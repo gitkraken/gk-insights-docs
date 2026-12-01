@@ -17,37 +17,31 @@ custom_fields:
     nav_parent: ai-adoption-flow-metrics
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Review Cycles
 
-> _The average number of "changes requested" reviews a PR receives before it gets merged. Bucketed as 0 / 1 / 2 / 3+._
+> _The number of "changes requested" reviews a PR receives before it gets merged._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated · **Where it appears:** /insights/ai-impact, PR drill-down tables
+**Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, /insights/flow-delivery
 
 ### At a glance
 
-Review Cycles counts how many rounds of "changes requested" each PR went through. A PR merged with zero changes-requested reviews has 0 cycles (a clean first-pass). One round of "please fix X" before approval is 1 cycle. Two rounds is 2. Three or more is 3+.
+Review Cycles counts how many rounds of "changes requested" each PR went through. A PR merged with no "changes requested" reviews has 0 cycles (a clean first pass). One round of "please fix X" before approval is 1 cycle. Two rounds is 2, and so on.
 
 It is one of the dashboard's better diagnostic metrics — a high cycle count is almost always either too-big PRs, unclear specs, or mismatched author and reviewer expectations. Each of those has a different fix.
 
 ### Formula
 
 ```
-Review Cycles per PR = number of CHANGES_REQUESTED reviews before merge
-
-Bucketed as 0 / 1 / 2 / 3+ for aggregate views
+Review Cycles per PR = number of "changes requested" reviews before merge
 ```
-
-The PR record stores `approved_at` (the first APPROVED-review timestamp) and `review_cycles` (the count of CHANGES_REQUESTED reviews).
 
 ### How GitKraken Insights calculates it
 
-For each merged PR, the backend counts reviews with state `CHANGES_REQUESTED` that occurred before the PR was merged. That count is stored on the PR record as `review_cycles`.
+For each merged PR, Insights counts the reviews that requested changes before the PR was merged. An open PR shows its count so far.
 
-For aggregate views (team-level, org-level), the metric is shown either as the mean number of cycles, or as the distribution across the four buckets (0 / 1 / 2 / 3+) as stacked bars or breakdown lines.
-
-The buckets are the more useful presentation — they show the _shape_ of the problem rather than just the average. A team averaging 1.0 cycles could be evenly distributed across the buckets or could be "everyone gets exactly 1 cycle." Those need different fixes.
+Insights shows the count per PR, in the **Cycles** column of PR tables. To see a team's pattern, open a drill-down for that team and scan the **Cycles** column. The shape matters more than a single average: a team averaging 1.0 cycles could have a few PRs with many rounds, or every PR with exactly one. Those need different fixes.
 
 ### Why it matters
 
@@ -58,23 +52,23 @@ Review Cycles tells you about a few different problems at once:
 * **Reviewer-author calibration.** A reviewer who reflexively requests changes on every PR inflates cycles regardless of PR quality.
 * **Style guide drift.** PRs failing for inconsistent style or lint should not show up here — but if your team's automation is not catching those, they will.
 
-Compared to Cycle Time, Review Cycles is more _causal_. Cycle Time tells you it took 5 days; Review Cycles tells you it took 5 days _because_ of three rounds of back-and-forth.
+Compared to Cycle Time, Review Cycles is more _causal_. Cycle Time tells you it took 5 days; Review Cycles tells you it took 5 days _because_ of 3 rounds of back-and-forth.
 
 ### How to read it
 
-| Team average | Read it as |
+| Typical cycles per PR | Read it as |
 | --- | --- |
 | **< 0.5** | Strong — most PRs go through clean. Code quality at submission is high. |
 | **0.5 – 1.0** | Healthy — typical for orgs with good but not great PR discipline. |
 | **1.0 – 2.0** | Fair — every PR averages a round of revisions. Look at PR size and spec clarity. |
 | **> 2.0** | Needs attention — chronic back-and-forth. PRs are likely too big, or specs are too thin. |
 
-The distribution matters as much as the mean. A team with 60% at 0 cycles, 30% at 1, and 10% at 3+ has a small problem cohort. A team with 50% at 0, 30% at 1, 15% at 2, 5% at 3+ has the same mean but a worse tail.
+The spread matters as much as the typical value. A team with 60% at 0 cycles, 30% at 1, and 10% at 3+ has a small problem cohort. A team with 50% at 0, 30% at 1, 15% at 2, and 5% at 3+ has a higher average but half the share at 3+: its revisions are spread across many PRs rather than concentrated in a few.
 
 ### Where it appears
 
-* **/insights/ai-impact** — Review Cycles bucketed breakdown is available as a dimension on Cycle Time and PR Volume charts.
-* **PR drill-down tables** — every PR drill-down has a Cycles column.
+* **PR drill-down tables** — every PR drill-down has a **Cycles** column.
+* **/insights/flow-delivery** — on Team Lead Insights, the Review tab's **Open PRs** table has a **Cycles** column, and the **PR First Pass** KPI card shows the share of merged PRs with 0 cycles.
 
 ### Settings that affect it
 
@@ -98,8 +92,8 @@ None. Review Cycles is a measurement.
 
 ### Limitations and gotchas
 
-* **Does not measure the _quality_ of feedback.** A PR with three cycles that resulted in genuinely better code is a healthy outcome; a PR with 0 cycles that shipped a bug is not. Use Review Cycles alongside CFR.
-* **Does not count dismissed reviews.** A "changes requested" that gets dismissed without action still counts as a cycle.
+* **Does not measure the _quality_ of feedback.** A PR with 3 cycles that resulted in genuinely better code is a healthy outcome; a PR with 0 cycles that shipped a bug is not. Use Review Cycles alongside CFR.
+* **Does not count dismissed reviews.** Review Cycles counts reviews that request changes. A "changes requested" review that gets dismissed no longer requests changes, so it does not count as a cycle.
 * **A PR that bypasses formal review** (for example, a small fix from a senior IC, merged after a comment) shows as 0 cycles.
 
 ### FAQ
@@ -111,4 +105,4 @@ A: Possibly, but probably not. Thorough review catches real problems before they
 A: Maybe, but check the work first. PRs in unfamiliar domains, big refactors, or risky changes naturally accumulate review feedback.
 
 **Q: Does this count "approving but with suggestions" reviews?**
-A: No. Only formal CHANGES_REQUESTED reviews count.
+A: No. Only reviews that request changes count.
