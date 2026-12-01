@@ -83,7 +83,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 **See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, and **Changed lines**, newest first, and each item links to the PR or commit.
 
 <figure>
-  <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v2@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down on the CapEx / OpEx page in GitKraken Insights, listing her pull requests and direct commits newest first, each with its classification and changed lines" />
+  <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v3@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down for Jun 1 to Jun 28, 2026, listing her 29 items newest first. Each pull request or direct commit shows its title and repository, type, CapEx, OpEx or Mixed classification, developer, date and changed lines, with a pager below." />
   <figcaption>A developer's items on /insights/capex, opened from the Items count in the grid.</figcaption>
 </figure>
 

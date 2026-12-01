@@ -113,7 +113,7 @@ In the drill-down:
 * For a model cohort, **Developers in this list** names the authors of the listed pull requests. Hidden developers share one **Hidden** badge, and their pull requests still count.
 
 <figure>
-  <img src="/wp-content/uploads/gki-comparison-drilldown-01-v4@2x.png" class="help-center-img img-bordered" alt="The drill-down sheet opened from the Merged PRs / Developer chart on AI Tools Comparison for the week of Jun 8 to Jun 14, 2026, with the AI tool picker set to Claude + Codex (11 PRs), a See Claude + Codex users on Developers page link, a search box and Category filter, and the cohort's merged pull requests, ten to a page, listed with their author, state, category, size, effort, merge time, coding, pickup, review and unattributed hours, review cycles and total cycle time." />
+  <img src="/wp-content/uploads/gki-comparison-drilldown-01-v5@2x.png" class="help-center-img img-bordered" alt="The Merged PRs / Developer drill-down by cohort over time for Jun 8 to Jun 14, 2026, with the AI tool picker set to Claude + Codex (11 PRs), a See Claude + Codex users on Developers page link, a search box, a Category filter and a Columns button. Its table lists the cohort's merged pull requests ten to a page, each with its title and repository, author, state, category, size, effort, merge date and coding time." />
   <figcaption>The drill-down for one cohort, with the cohort picker and the link to its developers.</figcaption>
 </figure>
 

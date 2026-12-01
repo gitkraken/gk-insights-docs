@@ -61,7 +61,7 @@ A notice below the metric strip explains two things the figures cannot show on t
 To hide the notice, click its close button. Your browser remembers the choice.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-metric-strip-01-v3@2x.png" class="help-center-img img-bordered" alt="The AI Sessions metric strip: six cards for Sessions (599), Avg parallel sessions (1.4, concurrent, peak 3 at once), Autonomous run (36m), Skills / session (1.8), Cost / session ($3.20) and Total usage value ($1.9k), each with its change from the previous period. Below it, the coverage notice lists the AI tools that report sessions, says delivery is linked from the point each developer connects their environment, and says Devin sessions are linked through the pull requests Devin opens." />
+  <img src="/wp-content/uploads/gki-ai-sessions-metric-strip-01-v4@2x.png" class="help-center-img img-bordered" alt="The AI Sessions metric strip: six cards for Sessions (599), Avg parallel sessions (1.4, concurrent, peak 3 at once), Autonomous run (36m), Skills / session (1.8), Cost / session ($3.20) and Total usage value ($1.9k), each with its change from the previous period. Below it, the coverage notice lists the AI tools that report sessions, says delivery is linked from the point each developer connects their environment, and says Devin sessions are linked through the pull requests Devin opens." />
   <figcaption>The metric strip and the coverage notice on AI Sessions.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ Below that, the **Session timeline by token value** lays the session out in time
 A **context compaction** marker shows when the session's context window filled and older turns were summarized. When git activity was not recorded for a session, the git lane says so. Sessions from AI tools that do not report skills have no timeline to open.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-session-detail-01-v3@2x.png" class="help-center-img img-bordered" alt="The Sessions tab of AI Sessions: the All sessions table, with its Skills filter, session search and Columns menu, and Elena Torres's session expanded above two collapsed rows and the pager. The detail shows the session's time span and token value, token usage value by model and by skill, three linked pull requests marked Authored, the session timeline with a Work lane of skill and no-skill runs beside a Git lane of commits and pull requests in time order, and its subagents." />
+  <img src="/wp-content/uploads/gki-ai-sessions-session-detail-01-v4@2x.png" class="help-center-img img-bordered" alt="The Sessions tab of AI Sessions: the All sessions table, with its Skills filter, session search and Columns menu, and Elena Torres's session expanded above two collapsed rows and the pager. The detail shows the session's time span and token value, token usage value by model and by skill, three linked pull requests marked Authored, the session timeline with a Work lane of skill and no-skill runs beside a Git lane of commits and pull requests in time order, and its subagents." />
   <figcaption>An expanded session on the Sessions tab, with its two-lane timeline.</figcaption>
 </figure>
 
