@@ -184,5 +184,5 @@ Authentication and authorization errors (`401`, `403`) are returned before the r
 
 ## Related pages
 
-- [Connect Jira & BambooHR — Configure Change Failure Rate](/gk-insights/ai-adoption-connect-jira-bamboohr#configure-change-failure-rate-cfr) — where release tracking is configured for repositories Insights reads directly.
+- [Connect Jira & BambooHR — Track releases for Change Failure Rate](/gk-insights/ai-adoption-connect-jira-bamboohr#track-releases-for-change-failure-rate) — where release tracking is configured for repositories Insights reads directly.
 - [DORA & Quality Metrics](/gk-insights/ai-adoption-dora-metrics) — the metrics releases feed: Deployment Frequency, Lead Time for Changes, and Change Failure Rate.

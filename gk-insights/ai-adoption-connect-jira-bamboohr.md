@@ -50,6 +50,8 @@ To connect Jira Cloud:
 
 ### Connect Jira Data Center
 
+> **Note — available on request.** The Jira Data Center connection is not turned on for every organization. To enable it, contact your GitKraken account team. After it is enabled, **Jira Data Center** appears under **Add data source**.
+
 Jira Data Center connects with a **personal access token** instead of an API token and account email. Each connection covers one server; to sync another server, add another **Jira Data Center** connection.
 
 The server must be reachable from GitKraken at an `https` URL. For a Jira Cloud site on `atlassian.net`, use the **Jira** tile instead.
@@ -75,9 +77,9 @@ Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rat
 
 CFR can read customer bugs from any connected issue tracker with defect detection turned on: Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure Boards (an Azure DevOps connection with work-item sync). One configured tracker is enough. For the other trackers, see [Connect Linear and YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack), [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup), and [Sync work items from Azure Boards](/gk-insights/ai-adoption-connect-azure-devops#sync-work-items-from-azure-boards).
 
-CFR needs two pieces of configuration. Until both are set, those cards show zeros even when Jira is connected and healthy.
+CFR needs two pieces of configuration: defect detection on an issue tracker (for Jira, below) and release tracking (see [Track releases for Change Failure Rate](#track-releases-for-change-failure-rate)). Until defect detection is set up, the CFR tile reads **Not set up** and the CFR charts read "Change Failure Rate isn't measured yet," even when Jira is connected and healthy. Until releases are tracked, the tile reads **No releases tracked in this period**.
 
-**1. Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data Connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
+**Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data Connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
 
 1. Select **Enable defect detection**.
 2. Under **Match by**, choose how GitKraken identifies Jira issues that count as customer-impacting defects:
@@ -92,9 +94,19 @@ If you have more than one Jira instance, each one has its own defect detection s
 
 > **Finding the field ID:** In Jira, go to **Settings → Issues → Custom fields**, locate your "Customer Bug" field, and open **⋯ → Edit details** — the ID appears as `customfield_NNNNN` in the page URL. Admins can also list every field at `https://<your-site>.atlassian.net/rest/api/3/field` and match by name.
 
-> **Defect detection that is turned off is the most common reason CFR shows zeros.** Without it, Insights counts no Jira issues as customer bugs, so it cannot calculate CFR, even with Jira fully connected.
+> **Defect detection that is turned off is the most common reason CFR is not measured.** Without it, Insights counts no Jira issues as customer bugs, so it cannot calculate CFR, even with Jira fully connected.
 
-**2. Make sure releases are being tracked.** CFR is *failing releases ÷ total releases*, so Insights needs to know what counts as a release. Go to **Settings → Releases** and set the **Signal** for each repository. The options depend on the repo's git provider:
+**What counts as a failure:** a release fails when a customer bug (matching your defect detection setting), of any priority, is created after the release ships and before the next release. Severity comes directly from the Jira **priority** field, so keep priorities consistent. Insights ranks priority names other than the standard ones, such as `Critical (P1)`, by their order in your Jira priority scheme, most severe first.
+
+> **CFR is a lagging metric.** A customer bug created in the last hour may not be counted yet, and a bug reported weeks after a release lands in the week it's reported — not the week it shipped.
+
+---
+
+## Track releases for Change Failure Rate
+
+Change Failure Rate is measured per release, so it needs releases tracked as well as defect detection. This applies whichever issue tracker supplies the customer bugs: Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure Boards.
+
+CFR is *failing releases ÷ total releases*, so Insights needs to know what counts as a release. Go to **Settings → Releases** and set the **Signal** for each repository. The options depend on the repo's git provider:
 
 - **Auto-detect** (default) — picks the release source the repo's provider offers. The **Detected** column shows what it found on the last sync.
 - **GitHub** repos: **GitHub releases**, **Git tags**, **Workflow file** (a GitHub Actions workflow, for example `cd.yaml`), or **Release branch merge**.
@@ -109,13 +121,9 @@ To count only some merges, turn on **Only certain branches** and enter a **Branc
 
 Changes to release detection apply from the next sync. After syncing completes, confirm the **# Releases** column shows a non-zero count.
 
-**Push releases from your own tooling.** If your deployments do not produce a signal Insights can detect, you can send releases to Insights yourself with the [Manual Releases API](/gk-insights/ai-adoption-manual-releases-api). For example, use it for an external CI/CD system, a platform GitKraken does not read, or a pipeline that does not tag releases. Create an API key in the **Security** tab of your [gitkraken.dev account](https://gitkraken.dev/account), then POST each release. API keys are available on request; see the Manual Releases API page. Insights tracks manual releases alongside detected ones, and you can backfill historical releases the same way.
+**Push releases from your own tooling.** If your deployments do not produce a signal Insights can detect, you can send releases to Insights yourself with the [Manual Releases API](/gk-insights/ai-adoption-manual-releases-api). For example, use it for an external CI/CD system, a platform GitKraken does not read, or a pipeline that does not tag releases. Create an API key in the **Security** settings of your [gitkraken.dev account](https://gitkraken.dev/account), then POST each release. API keys are available on request; see the Manual Releases API page. Insights tracks manual releases alongside detected ones, and you can backfill historical releases the same way.
 
-**What counts as a failure:** a release fails when a customer bug (matching your defect detection setting), of any priority, is created after the release ships and before the next release. Severity comes directly from the Jira **priority** field, so keep priorities consistent. Insights ranks priority names other than the standard ones, such as `Critical (P1)`, by their order in your Jira priority scheme, most severe first.
-
-**Verify it's working:** on the Jira connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on **Throughput & Quality**, or the CFR tile on **Board Metrics**. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
-
-> **CFR is a lagging metric.** A customer bug created in the last hour may not be counted yet, and a bug reported weeks after a release lands in the week it's reported — not the week it shipped.
+**Verify it's working:** on your issue tracker's connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on **Throughput & Quality**, or the CFR tile on **Board Metrics**. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
 
 ---
 
@@ -157,7 +165,7 @@ If a connection fails or CFR stays empty, find the symptom below:
 | **"One or more projects under Advanced › Only include these projects … aren't visible to this account."** | A listed project key is wrong, or the connecting account cannot see that project | Check the project keys, and that the account can browse those projects |
 | **"This account can't browse one or more projects under Advanced › Only include these projects …"** | The connecting account lacks the **Browse Projects** permission on a listed project | Give the account **Browse Projects** on those projects, or remove them from the list |
 | **BambooHR feed fails to validate, or some people's PTO is missing** | The feed was reset or deleted, the URL points at a BambooHR page rather than the iCal feed, or the feed was generated by an account with narrow calendar visibility | Copy the feed URL from **iCal Feeds** (it contains `/feeds/ical/`), regenerate it with an account that sees the whole company if needed, and update the connection |
-| **CFR cards show zeros or "Change Failure Rate isn't measured yet"** | Defect detection is not set up on any connected issue tracker, or no releases are tracked | Click **Configure defect detection** on the card, or edit your tracker connection (Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure DevOps with work-item sync) and select **Enable defect detection**. Then set a release **Signal** per repo in Settings → Releases — see [Configure CFR](#configure-change-failure-rate-cfr) |
+| **CFR reads "Not set up," "Change Failure Rate isn't measured yet," or "No releases tracked in this period"** | Defect detection is not set up on any connected issue tracker, or no releases are tracked | Click **Configure defect detection** on the card, or edit your tracker connection (Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure DevOps with work-item sync) and select **Enable defect detection**. Then set a release **Signal** per repo in Settings → Releases — see [Track releases for Change Failure Rate](#track-releases-for-change-failure-rate) |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
 

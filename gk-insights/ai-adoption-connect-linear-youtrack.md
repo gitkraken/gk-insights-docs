@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 65
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Connect **Linear**, **YouTrack**, or **YouTrack Server** to Insights. Each connection pulls issue activity for the teams or projects you list, and can flag which issues count as defects for Change Failure Rate and MTTR. Neither tracker is required to see data. To connect Jira instead, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr). For ClickUp, see [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup).
 
@@ -75,7 +75,7 @@ To connect YouTrack or YouTrack Server:
 
 ## Detect defects for Change Failure Rate
 
-Defect detection tells Insights which issues count as defects, for [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) and [Mean Time to Recovery (MTTR)](/gk-insights/ai-adoption-dora-mttr). CFR also needs releases tracked in **Settings → Releases**; see [Configure Change Failure Rate](/gk-insights/ai-adoption-connect-jira-bamboohr#configure-change-failure-rate-cfr).
+Defect detection tells Insights which issues count as defects, for [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) and [Mean Time to Recovery (MTTR)](/gk-insights/ai-adoption-dora-mttr). CFR also needs releases tracked in **Settings → Releases**; see [Track releases for Change Failure Rate](/gk-insights/ai-adoption-connect-jira-bamboohr#track-releases-for-change-failure-rate).
 
 To set it up on a connection:
 
@@ -112,7 +112,7 @@ If CFR stays empty, check the following:
 
 | Symptom | What's happening | Fix |
 | --- | --- | --- |
-| **CFR shows zeros or "Not configured"** | Defect detection is off, the match values do not match any issue, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
+| **CFR reads "Not set up" or "No releases tracked in this period," or counts no failed releases** | Defect detection is off, the match values do not match any issue, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
 

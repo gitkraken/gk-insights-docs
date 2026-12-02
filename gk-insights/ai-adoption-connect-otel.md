@@ -37,7 +37,7 @@ To come back to the setup view later, click **View setup** on the Agent OTel Dat
 The setup view has 3 parts:
 
 - **Your org auth token** — the **Collector endpoint** telemetry is sent to, and the **Authentication token** for your organization. One token is shared by every agent, so if you've already set up one agent, the others reuse the same credential.
-- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **GitHub Copilot**, or **Gemini CLI** (plus **OpenCode**, if it's enabled for your organization) to see its config. Each card also shows that agent's sync status.
+- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, or **GitHub Copilot** (plus **Gemini CLI** and **OpenCode**, if they're enabled for your organization) to see its config. Each card also shows that agent's sync status.
 - **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method — pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
 
 <figure>
@@ -207,6 +207,8 @@ Paste the snippet, then save. New Codex sessions start sending telemetry automat
 ---
 
 ## Gemini CLI
+
+> **Note — available on request.** Gemini CLI telemetry is not turned on for every organization. To enable it, contact your GitKraken account team. After it is enabled, **Gemini CLI** appears under **Choose your agent** in the Agent OTel Data setup view.
 
 Gemini CLI reports through environment variables in each developer's shell profile.
 
