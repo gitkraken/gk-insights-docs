@@ -46,11 +46,14 @@ CFR = count(releases with ≥1 customer bug) / count(releases in window) × 100%
 
 **The integration requires defect detection.** On the tracker connection in **Settings → Data Connections**, select **Enable defect detection** and choose how to **Match by**. Without it, CFR is not measured: the CFR cards show "Change Failure Rate isn't measured yet" and a **Configure defect detection** button that opens that connection's defect-detection settings.
 
-**Matching bugs to releases.** A release counts as failed when a customer bug is created after it ships and before the next release, within the selected period.
+**Matching bugs to releases.** A release counts as failed when a customer bug is matched to it, within the selected period:
+
+* **Bugs linked to a fix.** When a bug is linked to a pull request opened after the bug was filed, the bug fails, in each repo of those pull requests, the release that shipped before the bug was filed (and before that repo's next release). It counts against that release's team, whoever the bug is assigned to.
+* **Other bugs.** A bug with no linked pull request fails one release: its team's most recent release, in any of the team's repos, made before the bug was filed. The same applies to a linked bug when its pull requests' repos had no release before it in the period.
 
 **Priority.** Customer bugs are grouped by priority as Highest, High, Medium, and Low, plus Other for priorities that do not map to those four. Priority names other than the standard ones (for example, "Critical (P1)") are placed in these bands by their order in your tracker's priority scheme, most severe first. The **Customer Bugs & Change Failure Rate** card counts the same bugs that make releases fail, so its priority counts add up to the bugs behind the failed releases.
 
-**Aggregation.** CFR is failing releases ÷ total releases over the window, expressed as a percent. Teams share releases, so per-team release counts do not add up to the organization total.
+**Aggregation.** CFR is failing releases ÷ total releases over the window, expressed as a percent. Teams share releases, and a bug linked to fixes in several repos can fail a release on more than one team, so per-team release and bug counts do not add up to the organization total.
 
 ### Why it matters
 
@@ -81,7 +84,7 @@ A rising CFR trend is more concerning than a high baseline. Some teams have a le
 * **Failed releases drill-down** — select the CFR value on the Customer Bugs & Change Failure Rate card, the Board Metrics CFR tile, the Executive View readout, or the Team Lead Insights KPI strip to open **Change Failure Rate — Failed releases**: each failed release's repo, team, release date, and bug count. Expand a release to see the customer bugs that failed it. Select a priority count to see the bugs in that priority instead.
 * **Customer bug list** — on the **Customer Bugs by** card and the Customer Bugs chart, select a bar or a trend point to list the bugs behind it, with each bug's key, title, severity, team, created date, and release. Bars open a list when the card groups by Team, Department, Business Unit, or Priority, not Assignee. Bugs that could not be matched to a team appear under **Unknown**.
 
-When an issue tracker project (a Jira project or ClickUp space, for example) is assigned to a team, every customer bug from that project counts toward that team, whoever the bug is assigned to. Outside those projects, a bug whose assignee does not match a developer cannot be tied to a release, so CFR leaves it out. The CFR readouts (the Customer Bugs & Change Failure Rate card, the Board Metrics tile, the Executive View readout, and the Team Lead Insights KPI strip) then show a note such as "3 bugs not attributed to a team".
+When an issue tracker project (a Jira project or ClickUp space, for example) is assigned to a team, every customer bug from that project belongs to that team, whoever the bug is assigned to. Outside those projects, a bug whose assignee does not match a developer has no team. CFR counts it only when it is linked to a fix or a repo not assigned to any team released before it. Otherwise the CFR readouts (the Customer Bugs & Change Failure Rate card, the Board Metrics tile, the Executive View readout, and the Team Lead Insights KPI strip) show a note such as "3 bugs not attributed to a team".
 
 When more than one defect rule is set up, a **Definition** picker on the Throughput & Quality bug cards and the Customer Bugs chart narrows them to one rule; **All definitions** is the default. Board Metrics always shows all definitions.
 
@@ -95,8 +98,8 @@ When more than one defect rule is set up, a **Definition** picker on the Through
 * **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to five named rules per connection, each with its own **Match by**. Name each rule so you can tell them apart in the **Definition** picker; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
 * **More than one defect source** — each tracker connection, and each Jira instance, has its own defect rules.
 * **Release tracking** (Settings → Releases, or the Manual Releases API) — CFR is failing releases ÷ total releases, so it needs releases to divide by.
-* [**Issue tracker projects**](/gk-insights/ai-adoption-connect-your-data#organize-your-teams) (Settings → Teams → edit a team) — bugs from a project assigned to a team count toward that team, whoever they are assigned to. A project belongs to one team at a time.
-* **Bug assignees who do not match a developer** — outside an assigned project, a customer bug whose assignee GitKraken Insights cannot match to a roster developer is not tied to a release, so CFR leaves it out. The CFR readouts show how many with "N bugs not attributed to a team", and **Status** on the Jira connection (Settings → Data Connections) shows the number of unmatched assignees. To count them, assign their project to a team, or map the assignees to developers under [Unmatched names](/gk-insights/ai-adoption-settings#unmatched-names) in Settings → Developers.
+* [**Issue tracker projects**](/gk-insights/ai-adoption-connect-your-data#organize-your-teams) (Settings → Teams → edit a team) — bugs from a project assigned to a team belong to that team, whoever they are assigned to, in the **Customer Bugs by Team** breakdown and when a bug with no linked pull request is matched to its team's release. A bug linked to a fix counts against the release of the fix's repo instead. A project belongs to one team at a time.
+* **Bugs with no team** — outside an assigned project, a customer bug whose assignee GitKraken Insights cannot match to a roster developer has no team. It still counts when it is linked to a fix (see **Matching bugs to releases**) or when a repo not assigned to any team released before it. Otherwise CFR leaves it out, and the CFR readouts show how many with "N bugs not attributed to a team". **Status** on the Jira connection (Settings → Data Connections) shows the number of unmatched assignees. To count them, assign their project to a team, or map the assignees to developers under [Unmatched names](/gk-insights/ai-adoption-settings#unmatched-names) in Settings → Developers.
 
 ### Related metrics
 
@@ -111,7 +114,7 @@ When more than one defect rule is set up, a **Definition** picker on the Through
 
 * **Increase test coverage on high-risk code paths.** Code Climate, coverage tools, and other quality tools live alongside Insights, not inside it — but the rising CFR signal is what should send you there.
 * **Slow down on high-risk changes.** A team whose CFR is rising should not be sprinting — they should be tightening review on architecturally sensitive PRs.
-* **Investigate the bug → PR mapping.** The Customer Bugs by Team, Priority, or Assignee breakdown on Throughput & Quality shows where the bugs cluster. Select a Team or Priority bar to list its bugs and the release each one followed, then open them in your tracker and walk through them. Are they hitting one repo? One team? One developer's PRs? Patterns tell you where to intervene.
+* **Investigate the bug → PR mapping.** The Customer Bugs by Team, Priority, or Assignee breakdown on Throughput & Quality shows where the bugs cluster. Select a Team or Priority bar to list its bugs and the release each one failed, then open them in your tracker and walk through them. Are they hitting one repo? One team? One developer's PRs? Patterns tell you where to intervene.
 * **Pair CFR with First-Pass Rate.** If both are high, your reviews are not catching real problems. Calibrate reviewer expectations.
 * **Do not trade velocity for stability blindly.** A team with elite Deployment Frequency and elite CFR is the goal — not high stability through low velocity.
 
@@ -133,7 +136,7 @@ A: If your tracker's defect detection identifies it as a customer bug, yes. The 
 A: The likely cause is bugs released over the weekend that customers do not report until the work week starts. Look at the bugs' created dates, not the merge dates. If that is the pattern, the spike is an artifact, not a real Monday quality problem.
 
 **Q: Can I see CFR for just one team?**
-A: Yes. Apply a team filter on the page; the breakdown chart also supports team as a dimension. A release can count for more than one team, so team-level CFR figures do not sum to the org figure.
+A: Yes. Apply a team filter on the page; the breakdown chart also supports team as a dimension. A release can count for more than one team, so team-level CFR figures do not sum to the org figure. With a team filter, CFR and its failed releases include a bug assigned to another team when that bug is linked to a fix in one of your team's releases. The **Customer Bugs by Priority** counts, the **Customer Bugs by** breakdown, and the bug list filter by the bug's own team and leave it out.
 
 **Q: Why does Customer Bugs by AI Tier matter?**
 A: It tells you whether AI adoption is changing your stability profile. The chart on AI Impact shows customer bugs per developer in each AI tier; it is not CFR. The hopeful answer is "Power Users have similar or fewer bugs per developer than Emerging devs." If Power Users have more, that's a flag: AI is enabling faster shipping at a quality cost.
