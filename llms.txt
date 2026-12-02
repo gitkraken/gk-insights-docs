@@ -1,26 +1,84 @@
 # GitKraken Insights
 
-> GitKraken Insights turns raw Git data into clear, actionable engineering metrics. It measures pull request activity, DORA performance, AI tool impact, code quality, and delivery velocity in a single configurable dashboard.
+> GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. Its help center covers connecting your data, the AI Adoption metrics (adoption and agentic use, output, flow, DORA and quality, impact and cost), playbooks, and admin settings.
 
-## Documentation
+## Home
 
-- [Getting Started with GitKraken Insights](https://help.gitkraken.com/gk-insights/gk-insights/): Learn how to request access, understand plan availability, and connect your data in GitKraken Insights.
-- [Dashboard Configuration](https://help.gitkraken.com/gk-insights/gk-insights-dashboard-management/): Learn how to create dashboards, add metrics, arrange widget layouts, apply trendlines, filter data, and configure alerts in GitKraken Insights.
-- [DORA Metrics](https://help.gitkraken.com/gk-insights/gk-insights-dora-metrics/): Learn about DORA metrics in GitKraken Insights, including Deploy Frequency, Change Lead Time, Mean Time to Repair/Recover, and Defect Rate.
-- [Pull Request Metrics](https://help.gitkraken.com/gk-insights/gk-insights-pr-metrics/): Learn about Pull Request metrics in GitKraken Insights, including cycle time, lead time, review activity, and code review hours.
-- [AI Impact Metrics](https://help.gitkraken.com/gk-insights/gk-insights-ai-impact-metrics/): Learn about AI Impact metrics in GitKraken Insights, including code rework, duplication, suggestion acceptance rates, and active AI tool usage.
-- [AI Adoption](https://help.gitkraken.com/gk-insights/ai-adoption/): Learn how GitKraken Insights measures AI adoption across your organization, including Adoption & Agentic metrics, AI Impact & Cost metrics, playbooks, and settings.
-- [Connect Your Data — Setting Up AI Adoption](https://help.gitkraken.com/gk-insights/ai-adoption-connect-your-data/): Step-by-step setup for AI Adoption in GitKraken Insights — gather access and connect GitHub, Bitbucket, Azure DevOps, GitLab, or a self-hosted server, plus Claude Code, Codex, Cursor, GitHub Copilot, Devin, Jira, and BambooHR, then map developer identities and invite your team.
-- [Manual Releases API](https://help.gitkraken.com/gk-insights/ai-adoption-manual-releases-api/): Record releases in GitKraken Insights that your git provider doesn't capture — generate an API key, authenticate, and create or delete manual releases with the Manual Releases API.
-- [Getting Started with AI Adoption](https://help.gitkraken.com/gk-insights/ai-adoption-getting-started/): Get oriented in the AI Adoption dashboard in GitKraken Insights, with quickstarts for executives, engineering leaders, team leads, and admins.
-- [Adoption & Agentic Metrics](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-metrics/): Learn about Adoption & Agentic metrics in GitKraken Insights, including Agent Adoption Score, Agent Autonomy Score, AI Tier, Maturity Factor, and Cursor Boost.
-- [Output & Throughput Metrics](https://help.gitkraken.com/gk-insights/ai-adoption-output-metrics/): Learn about Output & Throughput metrics in GitKraken Insights, including Output Score, Throughput, Direct Commits, and Effort Score (Complexity).
-- [Flow & Cycle Time Metrics](https://help.gitkraken.com/gk-insights/ai-adoption-flow-metrics/): Learn about Flow & Cycle Time metrics in GitKraken Insights, including Cycle Time, Review Cycles, First-Pass Rate, and Work In Progress (WIP).
-- [DORA & Quality Metrics (AI Adoption)](https://help.gitkraken.com/gk-insights/ai-adoption-dora-metrics/): Learn about DORA & Quality metrics in the GitKraken Insights AI Adoption dashboard, including Deployment Frequency, Lead Time for Changes, Change Failure Rate (CFR), and Mean Time to Recovery (MTTR).
-- [AI Impact & Cost Metrics](https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-metrics/): Learn about AI Impact & Cost metrics in GitKraken Insights, including Productivity Uplift, AI-Assisted Percentage, CapEx/OpEx Split, and Spend by Tier.
-- [AI Adoption Playbooks](https://help.gitkraken.com/gk-insights/ai-adoption-playbooks/): Action-first guides for AI Adoption in GitKraken Insights, including setting tier weights, rolling out AI tooling, investigating a slow cycle time, and interpreting a high CFR week.
-- [AI Adoption Settings](https://help.gitkraken.com/gk-insights/ai-adoption-settings/): Reference for the admin settings that affect AI Adoption scores in GitKraken Insights, including Maturity Factor, Tier Weights, AI-to-Commit Correlation Window, Developer Hourly Rate, and Baseline Period.
-- [Code Quality Metrics](https://help.gitkraken.com/gk-insights/gk-insights-code-quality-metrics/): Learn about Code Quality metrics in GitKraken Insights, including Bug Work Percent, Documentation and Test Percent, Code Change Rate, and Code Change by Operation.
-- [Velocity and Delivery Consistency Metrics](https://help.gitkraken.com/gk-insights/gk-insights-velocity-metrics/): Learn about Velocity and Delivery Consistency metrics in GitKraken Insights, including Commit Count and Estimated Coding Hours.
-- [Metric Settings](https://help.gitkraken.com/gk-insights/gk-insights-metric-settings/): Learn how to configure release tracking, issue detection, issue tracker projects, critical defect terms, and measurement settings in GitKraken Insights.
-- [FAQ](https://help.gitkraken.com/gk-insights/gk-insights-faq/): Answers to common questions about GitKraken Insights, including access, integrations, available metrics, and customization.
+- [GitKraken Insights — AI Adoption](https://help.gitkraken.com/gk-insights/ai-adoption-home/): GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity. Start here.
+
+## Getting Started
+
+- [Getting Started with AI Adoption in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-getting-started/): Get oriented in the AI Adoption dashboard in GitKraken Insights, with quickstarts for executives, engineering leaders, team leads, and admins, plus a guided walkthrough of your first dashboard.
+- [Reading Your First Dashboard](https://help.gitkraken.com/gk-insights/ai-adoption-first-dashboard/): A guided walkthrough of the Teams page in GitKraken Insights — what every column means, how to read team tiers and scores, and where to click next.
+- [AI Adoption for Executives](https://help.gitkraken.com/gk-insights/ai-adoption-for-executives/): The four numbers that tell the AI adoption story — a 60-second guide for executives using GitKraken Insights.
+- [AI Adoption for Engineering Leaders](https://help.gitkraken.com/gk-insights/ai-adoption-for-engineering-leaders/): Weekly scan, quarterly review, and settings checklist for engineering leaders using GitKraken Insights.
+- [AI Adoption for Team Leads](https://help.gitkraken.com/gk-insights/ai-adoption-for-team-leads/): Weekly flow pulse, review health monitoring, and practical rituals for team leads using GitKraken Insights.
+- [AI Adoption for Admins](https://help.gitkraken.com/gk-insights/ai-adoption-for-admins/): Setup checklist, data freshness chain, roster hygiene, and security reference for GitKraken Insights admins.
+- [By Developer](https://help.gitkraken.com/gk-insights/ai-adoption-developers/): Read the Developers page in GitKraken Insights, from the filter bar and the All Developers table to the Overview, Agent Adoption, AI Sessions, Developer Environment, and System Metrics tabs of each developer.
+- [By Repository](https://help.gitkraken.com/gk-insights/ai-adoption-repositories/): Read the By Repository page in GitKraken Insights to see which repositories are set up for AI-assisted work, which teams they belong to, and how much of their activity is AI-assisted.
+- [AI Sessions](https://help.gitkraken.com/gk-insights/ai-adoption-ai-sessions/): See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues.
+- [By AI Tool & Model](https://help.gitkraken.com/gk-insights/ai-adoption-ai-tools-comparison/): Compare productivity across AI tool and AI model cohorts on the AI Tools Comparison page in GitKraken Insights, from the cohort cards to the trend charts and the productivity table.
+- [Surveys](https://help.gitkraken.com/gk-insights/ai-adoption-surveys/): Send developer surveys from the GitKraken Insights survey library, track responses, and read and export the results.
+- [Data Explorer](https://help.gitkraken.com/gk-insights/ai-adoption-data-explorer/): Browse, search, and filter the pull requests, commits, releases, incidents, issues, AI events, and repositories behind GitKraken Insights charts, and override a pull request's category or CapEx / OpEx classification.
+- [Annotations](https://help.gitkraken.com/gk-insights/ai-adoption-annotations/): Mark events such as a tool rollout or a release on GitKraken Insights charts with annotations, sort them into types, and filter charts by type.
+- [Alerts](https://help.gitkraken.com/gk-insights/ai-adoption-alerts/): Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold.
+- [GitKraken Insights for Developers](https://help.gitkraken.com/gk-insights/ai-adoption-insights-for-developers/): Each developer's own page in GitKraken Insights, showing where their AI spend goes, the sessions and models they use, and how ready their repositories are for agents.
+
+## Connect Your Data
+
+- [Connect Your Data — Setting Up AI Adoption](https://help.gitkraken.com/gk-insights/ai-adoption-connect-your-data/): A step-by-step setup guide for AI Adoption in GitKraken Insights — gather the right access, connect your git provider (GitHub, Bitbucket, Azure DevOps, GitLab, or a self-hosted server), your AI coding tools (Claude Code, Claude Cowork, Codex, Cursor, GitHub Copilot, Gemini CLI, Devin, OpenCode), your issue tracker (Jira, Linear, YouTrack, or ClickUp), and BambooHR, map developer identities, organize teams, and invite your team.
+- [Custom Setup Guide for GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-custom-setup-guide/): Answer a few questions about the git providers, AI coding tools, issue trackers, and HR tools your organization uses, and get a GitKraken Insights setup guide with only the steps those services need, in order, that you can save as a PDF.
+- [Connect GitHub](https://help.gitkraken.com/gk-insights/ai-adoption-connect-github/): Connect GitHub Cloud, GitHub Enterprise Server, or GitHub Enterprise Cloud to GitKraken Insights — the GitHub App or a personal access token, required permissions, and setup steps.
+- [Connect Bitbucket](https://help.gitkraken.com/gk-insights/ai-adoption-connect-bitbucket/): Connect Bitbucket Cloud or Bitbucket Data Center to GitKraken Insights — API tokens, required scopes, and setup steps.
+- [Connect Azure DevOps](https://help.gitkraken.com/gk-insights/ai-adoption-connect-azure-devops/): Connect Azure DevOps Cloud or Azure DevOps Server to GitKraken Insights — PAT creation, required scopes, and setup steps.
+- [Connect GitLab](https://help.gitkraken.com/gk-insights/ai-adoption-connect-gitlab/): Connect GitLab Cloud or GitLab Self-Managed to GitKraken Insights — PAT creation, required scopes, and setup steps.
+- [Connect AI Coding Tools](https://help.gitkraken.com/gk-insights/ai-adoption-connect-ai-tools/): Connect Cursor, GitHub Copilot, and Devin to GitKraken Insights through their APIs — setup instructions for each tool, plus where to set up Claude Code, Codex, Copilot, and Gemini CLI telemetry.
+- [Connect Agent OTel Data](https://help.gitkraken.com/gk-insights/ai-adoption-connect-otel/): Send Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry to GitKraken Insights over OpenTelemetry — enable Agent OTel Data, roll out each agent's config, and see exactly what the telemetry contains.
+- [Connect Jira & BambooHR](https://help.gitkraken.com/gk-insights/ai-adoption-connect-jira-bamboohr/): Connect Jira Cloud or Jira Data Center for Change Failure Rate tracking and BambooHR for PTO sync in GitKraken Insights.
+- [Connect Linear & YouTrack](https://help.gitkraken.com/gk-insights/ai-adoption-connect-linear-youtrack/): Connect Linear, YouTrack, or YouTrack Server to GitKraken Insights to pull issue activity and detect defects for Change Failure Rate.
+- [Connect ClickUp](https://help.gitkraken.com/gk-insights/ai-adoption-connect-clickup/): Connect ClickUp to GitKraken Insights to pull task activity and detect defects for Change Failure Rate and MTTR.
+
+## Metrics
+
+- [AI Adoption Metrics](https://help.gitkraken.com/gk-insights/ai-adoption-metrics/): Five families of engineering metrics in GitKraken Insights — adoption and autonomy, output, flow, DORA, and AI impact and cost.
+- [Adoption & Autonomy Metrics in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-metrics/): Learn about Adoption & Autonomy metrics in GitKraken Insights, including Agent Adoption Score, Agent Autonomy Score, AI Tier, Maturity Factor, and Provider Weights.
+- [Agent Adoption Score](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-adoption-score/): How GitKraken Insights calculates and displays the Agent Adoption Score metric.
+- [Agent Autonomy Score](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-autonomy-score/): How GitKraken Insights calculates and displays the Agent Autonomy Score metric.
+- [AI Tier](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-ai-tier/): How GitKraken Insights calculates and assigns the AI Tier composite category.
+- [Maturity Factor](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-maturity-factor/): How the Maturity Factor org-wide setting controls score ceilings in GitKraken Insights.
+- [Provider Weights (formerly Cursor Boost)](https://help.gitkraken.com/gk-insights/ai-adoption-agentic-cursor-boost/): How Provider Weights combine scores from multiple AI tools into the Agent Adoption and Agent Autonomy Scores in GitKraken Insights. Replaces the earlier Cursor Boost.
+- [Output & Throughput Metrics in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-output-metrics/): Learn about Output & Throughput metrics in GitKraken Insights, including Output Score, Throughput, Direct Commits, and Effort Score (Complexity).
+- [Output Score](https://help.gitkraken.com/gk-insights/ai-adoption-output-output-score/): How GitKraken Insights calculates and displays Output Score.
+- [Throughput](https://help.gitkraken.com/gk-insights/ai-adoption-output-throughput/): How GitKraken Insights calculates and displays Throughput.
+- [Direct Commits](https://help.gitkraken.com/gk-insights/ai-adoption-output-direct-commits/): How GitKraken Insights calculates and displays Direct Commits.
+- [Effort Score](https://help.gitkraken.com/gk-insights/ai-adoption-output-effort-score/): How GitKraken Insights calculates and displays Effort Score.
+- [Flow & Cycle Time Metrics in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-flow-metrics/): Learn about Flow & Cycle Time metrics in GitKraken Insights, including Cycle Time, Review Cycles, First-Pass Rate, and Work In Progress (WIP).
+- [Cycle Time](https://help.gitkraken.com/gk-insights/ai-adoption-flow-cycle-time/): How GitKraken Insights calculates and displays Cycle Time.
+- [Review Cycles](https://help.gitkraken.com/gk-insights/ai-adoption-flow-review-cycles/): How GitKraken Insights calculates and displays Review Cycles.
+- [First-Pass Rate](https://help.gitkraken.com/gk-insights/ai-adoption-flow-first-pass-rate/): How GitKraken Insights calculates and displays First-Pass Rate.
+- [Work In Progress (WIP)](https://help.gitkraken.com/gk-insights/ai-adoption-flow-wip/): How GitKraken Insights calculates and displays Work In Progress (WIP).
+- [DORA & Quality Metrics in the AI Adoption Dashboard](https://help.gitkraken.com/gk-insights/ai-adoption-dora-metrics/): Learn about DORA & Quality metrics in the GitKraken Insights AI Adoption dashboard, including Deployment Frequency, Lead Time for Changes, Change Failure Rate (CFR), and Mean Time to Recovery (MTTR).
+- [Deployment Frequency](https://help.gitkraken.com/gk-insights/ai-adoption-dora-deployment-frequency/): How GitKraken Insights calculates and displays Deployment Frequency.
+- [Lead Time for Changes](https://help.gitkraken.com/gk-insights/ai-adoption-dora-lead-time/): How GitKraken Insights calculates and displays Lead Time for Changes.
+- [Change Failure Rate (CFR)](https://help.gitkraken.com/gk-insights/ai-adoption-dora-change-failure-rate/): How GitKraken Insights calculates and displays Change Failure Rate (CFR).
+- [Mean Time to Recovery (MTTR)](https://help.gitkraken.com/gk-insights/ai-adoption-dora-mttr/): How GitKraken Insights calculates and displays Mean Time to Recovery (MTTR).
+- [AI Impact & Cost Metrics in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-metrics/): Learn about AI Impact & Cost metrics in GitKraken Insights, including Productivity Uplift, AI-Assisted Percentage, CapEx/OpEx Split, and Spend by Tier.
+- [Productivity Uplift](https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-productivity-uplift/): How GitKraken Insights calculates and displays Productivity Uplift.
+- [AI-Assisted Percentage](https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-ai-assisted-percentage/): How GitKraken Insights calculates and displays AI-Assisted Percentage.
+- [CapEx / OpEx Split](https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-capex-opex/): How GitKraken Insights calculates and displays CapEx / OpEx Split.
+- [Spend by Tier](https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-spend-by-tier/): How GitKraken Insights calculates and displays Spend by Tier.
+
+## Playbooks
+
+- [AI Adoption Playbooks for GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-playbooks/): Action-first guides for AI Adoption in GitKraken Insights, including setting tier weights, rolling out AI tooling, investigating a slow cycle time, and interpreting a high CFR week.
+- [Set Tier Weights for Your Org’s Maturity](https://help.gitkraken.com/gk-insights/ai-adoption-playbook-tier-weights/): How to calibrate Adoption, Output, and Autonomy weights as your organization moves through AI maturity phases.
+- [Roll Out AI Tooling with the Adoption Score](https://help.gitkraken.com/gk-insights/ai-adoption-playbook-ai-rollout/): A phased plan for rolling out AI coding tools using GitKraken Insights metrics to track progress.
+- [Investigate a Slow Cycle Time](https://help.gitkraken.com/gk-insights/ai-adoption-playbook-slow-cycle-time/): Step-by-step triage guide for diagnosing and resolving slow cycle time in GitKraken Insights.
+- [Interpret a High CFR Week](https://help.gitkraken.com/gk-insights/ai-adoption-playbook-high-cfr/): How to interpret a spike in Change Failure Rate and determine whether action is needed.
+
+## Admin & API
+
+- [Admin & API](https://help.gitkraken.com/gk-insights/ai-adoption-admin/): Configuration reference, credential security and integration permissions, and API endpoints for GitKraken Insights AI Adoption.
+- [AI Adoption Settings in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-settings/): Reference for the admin settings that affect scores and metrics in GitKraken Insights, including Maturity Factor, Tier Weights, Provider Weights, Output Score weights and exclusion rules, Cycle Time Max Days, AI-to-Commit Correlation Window, Developer Hourly Rate, Working Hours Per Week, Baseline Period, AI cost rates, developer visibility and suggested merges, departments and business units, work categories, and repository teams and readiness checks.
+- [Manual Releases API for GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-manual-releases-api/): Record releases in GitKraken Insights that your git provider doesn't capture — generate an API key, authenticate, and create or delete manual releases with the Manual Releases API.
+- [Credential Security and Integration Permissions](https://help.gitkraken.com/gk-insights/ai-adoption-security-permissions/): How GitKraken Insights protects the credentials you enter in Data Connections, who can view Insights and manage connections, what each integration stores, and the permissions each one needs.
