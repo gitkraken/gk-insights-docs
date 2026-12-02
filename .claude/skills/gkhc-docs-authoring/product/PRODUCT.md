@@ -14,7 +14,7 @@ from then on: edit it there.
 | Home page | `ai-adoption-home` (`main-index`; the Insights home module: hero, role paths, metric map) |
 | Nav | front matter only (no nav file); sections by `nav_category` |
 | Pipelines | metric pipeline, instruments, settings spec panels, playbook steps |
-| Auth gate | Insights only, off unless enabled in WP Admin |
+| Auth gate | None: removed from the plugin on 2026-12-02. The pages are public and listed in `llms.txt`, `llms-full.txt` and `sitemap.xml` (pages with `nav_category: hidden` stay out) |
 | Metadata check | off (FRONTMATTER-SCHEMA.md covers the 8 redesign repos) |
 
 Files in this folder:
