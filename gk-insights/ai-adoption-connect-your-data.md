@@ -18,11 +18,13 @@ custom_fields:
     nav_order: 20
     page_type: index
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Set up AI Adoption in GitKraken Insights: send your organization's git-provider activity and AI coding-tool telemetry to the dashboard, map each developer to a single identity, and give your team access.
 
 Plan on **15 to 20 minutes of active work**, plus up to a day for the first full data sync to complete in the background.
+
+To get only the steps for the services your organization uses, in order, answer a few questions in the [Custom Setup Guide](/gk-insights/ai-adoption-custom-setup-guide). You can save the guide as a PDF.
 
 ---
 
@@ -41,18 +43,18 @@ Setups stall most often when the person doing the setup lacks a permission they 
 | **Claude Code** | The **Owner** of your Anthropic organization — *admins cannot do this* — or whoever runs your Claude apps gateway |
 | **Claude Cowork** | An **Admin** of your Claude organization |
 | **OpenAI Codex** | Whoever manages your MDM, or each developer |
-| **Gemini CLI** | Whoever manages your MDM, or each developer |
+| **Gemini CLI** (available on request) | Whoever manages your MDM, or each developer |
 | **OpenCode** (available on request) | Each developer, who sets their own email in the config |
 | **GitHub Copilot** | An organization or enterprise owner, or a member with permission to view Copilot metrics. For Copilot telemetry, whoever manages your GitHub Enterprise managed settings, or each developer |
 | **Cursor** | A Cursor **team admin** |
 | **Devin** (available on request) | An admin of your Devin organization, to provision a service user with the **Admin** role |
-| **Jira** or **Jira Data Center** (optional) | A Jira admin |
+| **Jira** or **Jira Data Center** (optional; Jira Data Center is available on request) | A Jira admin |
 | **Linear** (optional) | A Linear account that can see the teams you want to sync, to create a personal API key |
 | **YouTrack** or **YouTrack Server** (optional) | A YouTrack account that can see the projects you want to sync, to create a permanent token |
 | **ClickUp** (optional) | A ClickUp account that can see the spaces you want to sync, to create a personal API token |
 | **BambooHR** (optional) | Someone who sees the whole company's Who's Out calendar |
 
-> **Note — Devin and OpenCode are available on request.** To enable either one for your organization, contact your GitKraken account team.
+> **Note — some connections are available on request:** Devin, OpenCode, Gemini CLI, Jira Data Center, and the GitHub App. To enable one for your organization, contact your GitKraken account team.
 
 > **Start your git-provider token request now.** In larger orgs, getting approval can take days. Request it before anything else.
 

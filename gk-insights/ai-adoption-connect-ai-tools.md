@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 50
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Connect **at least one** AI provider so that Insights can *measure* adoption. Connect as many as your team uses.
 
@@ -36,7 +36,7 @@ Claude Code, OpenAI Codex, GitHub Copilot, and Gemini CLI telemetry share one co
 - [Claude Cowork](/gk-insights/ai-adoption-connect-otel#claude-cowork) — 4 fields in the Claude admin console, set once by an organization Admin
 - [OpenAI Codex](/gk-insights/ai-adoption-connect-otel#openai-codex) — `config.toml` via MDM or on each machine
 - [GitHub Copilot (OpenTelemetry)](/gk-insights/ai-adoption-connect-otel#github-copilot-opentelemetry) — managed settings, CLI, or VS Code
-- [Gemini CLI](/gk-insights/ai-adoption-connect-otel#gemini-cli) — environment variables in each developer's shell profile, or through MDM
+- [Gemini CLI](/gk-insights/ai-adoption-connect-otel#gemini-cli) — available on request; environment variables in each developer's shell profile, or through MDM
 - [OpenCode](/gk-insights/ai-adoption-connect-otel#opencode) — available on request; a plugin config each developer adds
 
 <!-- FLAG FOR HUMAN REVIEW: claude-code-codex-setup.png predates the Agent OTel Data setup view (it shows the older "Claude Code & Codex" page with one config field per tool, not the Choose your agent cards). It was also captured against the dev collector, so its Collector endpoint reads otel-devex-dev.gitkraken.com. Retake against production. -->

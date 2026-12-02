@@ -17,7 +17,7 @@ custom_fields:
     nav_order: 10
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Connect GitHub Cloud or GitHub Enterprise Server to sync repository, pull request, and contributor activity into GitKraken Insights. Your git provider powers every PR, commit, contributor, and cycle-time metric.
 
@@ -34,6 +34,8 @@ Connect GitHub Cloud or GitHub Enterprise Server to sync repository, pull reques
    - **Personal access token** — paste a GitHub token for the organizations you want to sync. See [Connect with a personal access token](#connect-with-a-personal-access-token).
 
 You can connect more than one GitHub organization, and a connected organization appears as **GitHub App** or **GitHub PAT** depending on how it was connected.
+
+> **Note — the GitHub App is available on request.** The GitHub App connection is not turned on for every organization. To enable it, contact your GitKraken account team. Until it is enabled, clicking **+** next to **GitHub** opens the personal access token form directly.
 
 ---
 

@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 67
     page_type: content
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Connect **ClickUp** to pull task activity from the spaces you list, and to flag which tasks count as defects for Change Failure Rate and MTTR. ClickUp is not required to see data. For other issue trackers, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr) and [Connect Linear & YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack).
 
@@ -64,7 +64,7 @@ The connection sees only the spaces, lists, and tasks that the token's account c
 
 ## Detect defects for Change Failure Rate
 
-Defect detection tells Insights which ClickUp tasks count as defects, for [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) and [Mean Time to Recovery (MTTR)](/gk-insights/ai-adoption-dora-mttr). Without it, the connection still syncs tasks but does not feed those two metrics. CFR also needs releases tracked in **Settings → Releases**; see [Configure Change Failure Rate](/gk-insights/ai-adoption-connect-jira-bamboohr#configure-change-failure-rate-cfr).
+Defect detection tells Insights which ClickUp tasks count as defects, for [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) and [Mean Time to Recovery (MTTR)](/gk-insights/ai-adoption-dora-mttr). Without it, the connection still syncs tasks but does not feed those two metrics. CFR also needs releases tracked in **Settings → Releases**; see [Track releases for Change Failure Rate](/gk-insights/ai-adoption-connect-jira-bamboohr#track-releases-for-change-failure-rate).
 
 To set it up on a connection:
 
@@ -111,7 +111,7 @@ If the connection fails or CFR stays empty, find the symptom below:
 | **"This token can't see a workspace named …"** | The workspace name does not match ClickUp exactly, or the token's account is not in that workspace | Check the spelling and case of the workspace name |
 | **"This token can't see a space named …"** | The space name does not match ClickUp exactly, or the token's account cannot see that space | Check the spelling and case, or remove the space from **Spaces** |
 | **"There's no folder named … in the spaces above."** | A name in **Sprint folders** does not match a folder in the listed spaces | Check the spelling, or remove the folder from **Sprint folders** |
-| **CFR shows zeros or "Not configured"** | Defect detection is off, the match values do not match any task, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
+| **CFR reads "Not set up" or "No releases tracked in this period," or counts no failed releases** | Defect detection is off, the match values do not match any task, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
 
