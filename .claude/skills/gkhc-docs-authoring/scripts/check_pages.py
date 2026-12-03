@@ -52,7 +52,7 @@ SKILL = os.path.dirname(HERE)
 SCHEMA_FILE = os.path.join(HERE, 'schema.json')
 
 PAGE_TYPES = {'content', 'index', 'main-index'}
-CARD_COLORS = {'purple', 'blue', 'green', 'amber', 'red'}
+CARD_COLORS = {'purple', 'blue', 'green', 'amber', 'red', 'pink'}
 CUSTOM_FIELDS = {'page_type', 'nav_category', 'nav_order', 'nav_label', 'nav_parent',
                  'card_icon', 'card_color', 'card_description',
                  'nav_also',   # extra placements, NAV-CONTRACT.md
@@ -467,6 +467,28 @@ def section_index(pages, cat, exclude=None):
             and s(cf(p).get('page_type')) == 'index' and not s(cf(p).get('nav_parent'))]
 
 
+def index_has_cards(slug, fields, pages):
+    """Whether an index page gets a card grid: something names it as nav_parent
+    (a page, a nav_also placement, or a nav file group or link), or, with the
+    section fallback (Insights), it is its section's un-parented index and the
+    section has un-parented content pages. With no cards the template prints
+    the page as plain content, so a --- rule has nothing to place."""
+    for p in pages.values():
+        f = cf(p)
+        if parent_key(f.get('nav_parent')) == slug:
+            return True
+        if any(parent_key(a.split('|')[0]) == slug for a in as_list(f.get('nav_also'))):
+            return True
+    if any(parent_key(item.get('parent', '')) == slug for item in NAV_EXTRA.values()):
+        return True
+    if nav_cfg('section_fallback') and not s(fields.get('nav_parent')):
+        cat = s(fields.get('nav_category'))
+        return any(x != slug and s(cf(p).get('nav_category')) == cat
+                   and (s(cf(p).get('page_type')) or 'content') == 'content'
+                   and not s(cf(p).get('nav_parent')) for x, p in pages.items())
+    return False
+
+
 def nav_depth(slug, pages):
     """The nav level a page renders at, as the plugin builds it: 1 at the top;
     one more per nav_parent step (pages, or groups/links of the nav file); with
@@ -674,7 +696,8 @@ def check_body(slug, page, pages, images, archived):
     prose = strip_code(body)
 
     if (ptype in ('index', 'main-index') and re.search(r'^##\s', prose, re.M)
-            and not re.search(r'^(---|\*\*\*|___)\s*$', prose, re.M)):
+            and not re.search(r'^(---|\*\*\*|___)\s*$', prose, re.M)
+            and (ptype == 'main-index' or index_has_cards(slug, fields, pages))):
         report('WARN', slug, 'index page has sections but no --- rule; the card grid renders after all of them instead of after the intro')
 
     if CFG.get('features', {}).get('metric_pipeline') and cat == 'metrics' and ptype == 'content':
