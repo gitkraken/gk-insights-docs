@@ -17,6 +17,7 @@
     "sections": [
       "home",
       "getting-started",
+      "release-notes",
       "connect-your-data",
       "metrics",
       "playbooks",
