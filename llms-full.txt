@@ -8265,8 +8265,11 @@ References: [Anthropic — Claude Code observability](https://code.claude.com/do
 
 Your GitKraken organization role decides what each person can see in Insights, not their permissions in the Git provider:
 
-- **Owners, Admins, and Leads** can see repository names, commit messages, and pull request titles for all connected repositories.
+- **Owners and Admins** can see repository names, commit messages, and pull request titles for all connected repositories.
+- **Leads** can see the same data for all connected repositories, unless your organization limits Leads to their assigned teams.
 - **Other members** can see only their own data, on their [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page, when an owner or admin turns it on.
+
+> **Note — limited availability.** Limiting Leads to their assigned teams is not yet available to every organization. Where it is, an owner or admin turns on **Limit Leads' data visibility to their assigned teams' activity** in **Settings → Data visibility** and assigns each Lead's teams. Each Lead then sees data only for their assigned teams, and pages that cannot be limited to assigned teams are hidden from Leads. A Lead with no team assignments sees no team data.
 
 No role can see file contents, which Insights never stores. For details, see [Who can view Insights](/gk-insights/ai-adoption-security-permissions#who-can-view-insights).
 
