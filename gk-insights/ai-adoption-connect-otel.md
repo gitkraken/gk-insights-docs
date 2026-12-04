@@ -1,6 +1,6 @@
 ---
 title: Connect Agent OTel Data
-description: Send Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry to GitKraken Insights over OpenTelemetry — enable Agent OTel Data, roll out each agent's config, and see exactly what the telemetry contains.
+description: Send Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry to GitKraken Insights over OpenTelemetry — enable Agent OTel Data and roll out each agent's config.
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -12,6 +12,7 @@ taxonomy:
 custom_fields:
     card_color: blue
     card_description: Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry
+    anchor_map: ["what-gitkraken-collects-from-agent-telemetry|ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry", "whats-collected|ai-adoption-data-collection#agent-telemetry-collected", "what-is-not-collected|ai-adoption-data-collection#agent-telemetry-not-collected", "how-identity-is-handled|ai-adoption-data-collection#agent-telemetry-identity", "how-the-data-is-used|ai-adoption-data-collection#how-agent-telemetry-is-used"]
     card_icon: broadcast
     nav_category: connect-your-data
     nav_label: Agent OTel Data
@@ -88,7 +89,7 @@ The snippet looks like this, with your own token filled in:
 >
 > > *"Heads up — we're turning on Claude Code usage telemetry for the team so we can measure AI adoption. On your next Claude Code session you'll see a notice that org settings changed; that's expected — go ahead and accept it. We are not collecting your prompts."*
 
-> **Privacy:** the snippet sends usage metadata — not prompt content, responses, or code. See [What GitKraken collects from agent telemetry](#what-gitkraken-collects-from-agent-telemetry).
+> **Privacy:** the snippet sends usage metadata — not prompt content, responses, or code. See [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
 
 > Managed settings take precedence over developers' own user and project settings, so individual configs cannot turn the telemetry off by accident.
 
@@ -229,7 +230,7 @@ export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <YOUR_ORG_AUTH_TOKEN>"
 export OTEL_RESOURCE_ATTRIBUTES="user.email=DEVELOPER_EMAIL"
 ```
 
-Keep `GEMINI_TELEMETRY_LOG_PROMPTS=false`. For what Gemini CLI sends with it, see [What GitKraken collects from agent telemetry](#what-gitkraken-collects-from-agent-telemetry).
+Keep `GEMINI_TELEMETRY_LOG_PROMPTS=false`. For what Gemini CLI sends with it, see [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
 
 ---
 
@@ -350,57 +351,6 @@ GitHub Copilot has two separate connections, and you can connect either or both:
 | **[AI Sessions](/gk-insights/ai-adoption-ai-sessions)** | Not grouped into sessions, so its activity appears on the other Insights pages | Included |
 
 Both report as **GitHub Copilot** in Insights. To set up the API connection, see [GitHub Copilot](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) on the AI Coding Tools page.
-
----
-
-## What GitKraken collects from agent telemetry
-
-Claude Code and OpenAI Codex send limited event metadata through their built-in OpenTelemetry exporters. GitKraken collects only the fields the source CLI emits, and only while telemetry is enabled — if telemetry is turned off in the CLI, nothing is sent.
-
-### What's collected
-
-Depending on what the CLI provides, this may include:
-
-- Event type and timestamp
-- Provider and model identifier
-- Tool name, when an agent invokes a tool
-- Token and cost metrics, when available
-- Session or conversation identifiers, used to group related activity
-- User email and, where the CLI provides them, team or organization identifiers
-- Limited operational metadata, such as duration, success or failure status, and cache-related metrics
-
-### What is not collected
-
-- Prompt text
-- Model responses
-- Tool output contents
-- Source code
-- File contents
-- File paths
-- Conversation transcripts or chat history
-- Environment variables, secrets, or credentials
-- Network request or response bodies exchanged with the model provider
-
-### How identity is handled
-
-- **User email** is stored when the CLI provides it, so you can attribute usage within your organization.
-- **Team or organization identifiers** are stored only when the CLI or its telemetry configuration provides them.
-- **Session and conversation identifiers** group related activity. They are not intended to contain prompt or response content.
-
-### How the data is used
-
-The telemetry powers your reporting in GitKraken Insights and product operations:
-
-- Adoption metrics such as active users, prompts, and sessions
-- Token and cost reporting, when those values are available
-- Tool usage metrics, such as invocation volume and success rates
-- Team- and organization-level usage rollups
-
-> **Note — GitHub Copilot:** the Copilot snippets GitKraken generates turn content capture off — `captureContent` is `false` in the managed settings (and locked with `lockCaptureContent`), and the CLI block sets `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=false`.
-
-> **Note — Gemini CLI:** with `GEMINI_TELEMETRY_LOG_PROMPTS=false`, as the generated snippet sets it, Gemini CLI exports usage data, not content: prompt and response text are not exported. A few fields can still hold content, such as the full command line of a headless `gemini -p` run and tool error messages that include file paths. GitKraken's collector removes these before anything is stored.
-
-References: [Anthropic — Claude Code observability](https://code.claude.com/docs/en/agent-sdk/observability) and [OpenAI — Running Codex safely](https://openai.com/index/running-codex-safely/).
 
 ---
 
