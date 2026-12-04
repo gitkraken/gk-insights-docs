@@ -1,6 +1,6 @@
 ---
 title: Data Collection
-description: What GitKraken Insights collects from GitHub, Bitbucket, Azure DevOps, Jira, and agent telemetry, how it secures and stores that data, what it does not collect, how it handles identity, and who in your organization can see the data.
+description: What GitKraken Insights collects from GitHub, Bitbucket, Azure DevOps, Jira, and agent telemetry, how it secures and stores that data, what it does not collect or store, how it handles identity, and who in your organization can see the data.
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -20,7 +20,7 @@ custom_fields:
 ---
 <kbd>Last updated: December 2026</kbd>
 
-GitKraken Insights collects activity metadata from the tools you connect to power its engineering-intelligence and AI-adoption reporting. Find out what Insights collects from your Git-hosting and issue-tracking tools and from agent telemetry, how it secures and stores that data, what it does not collect, and who in your organization can see the data. For the access each integration needs, see [Security & Permissions](/gk-insights/ai-adoption-security-permissions).
+GitKraken Insights collects activity metadata from the tools you connect to power its engineering-intelligence and AI-adoption reporting. Find out what Insights collects from your Git-hosting and issue-tracking tools and from agent telemetry, how it secures and stores that data, what it does not collect or store, and who in your organization can see the data. For the access each integration needs, see [Security & Permissions](/gk-insights/ai-adoption-security-permissions).
 
 ---
 
@@ -30,8 +30,8 @@ The following table summarizes the data Insights collects, how it is secured in 
 
 | Data | What Insights collects | Secured in transfer | Storage location | Secured in storage |
 | --- | --- | --- | --- | --- |
-| **GitHub, Bitbucket, and Azure DevOps** | Repository details and pull request, commit, code review, and release metadata. See [Git host and Jira data collected](#git-host-and-jira-data-collected). | Encrypted with TLS | Postgres (Amazon RDS) | Encrypted at rest (AES-256) |
-| **Jira** | Issue and incident metadata: key, summary, type, status, timestamps, and assignee. | Encrypted with TLS | Postgres (Amazon RDS) and Amazon S3 | Encrypted at rest (AES-256) |
+| **GitHub, Bitbucket, and Azure DevOps** | Repository details, changed file paths, and pull request, commit, code review, and release metadata. See [Git host and Jira data collected](#git-host-and-jira-data-collected). | Encrypted with TLS | Postgres (Amazon RDS) | Encrypted at rest (AES-256) |
+| **Jira** | Issue and incident metadata: key, summary, type, status, timestamps, assignee, and change history. | Encrypted with TLS | Postgres (Amazon RDS) and Amazon S3 | Encrypted at rest (AES-256) |
 | **Work-type classification** | The pull request or commit title, its description text, line counts, and the list of changed file names. | Encrypted with TLS | Amazon S3 | Encrypted at rest (AES-256) |
 | **Agent telemetry** (Claude Code and OpenAI Codex) | Event metadata such as event type, model, tool name, token and cost metrics, and user email. See [Agent telemetry collected](#agent-telemetry-collected). | Encrypted with TLS | Amazon S3 and Postgres (Amazon RDS) | Encrypted at rest (AES-256) |
 | **Connection credentials** | The credential each data connection needs to sync. See [How credentials are protected](/gk-insights/ai-adoption-security-permissions#how-credentials-are-protected). | Encrypted with TLS | Postgres (Amazon RDS) | Encrypted with AWS Key Management Service (KMS) before storing |
@@ -48,19 +48,18 @@ Insights collects the metadata and activity signals that describe how work flows
 
 - Repository details such as name, primary language, default branch, and archived status
 - Pull request and merge request metadata: title, status, author, source and target branches, and key timestamps (opened, first review, approved, merged, and closed)
-- Change size as counts only: lines added, lines removed, and number of files changed
+- Change size: lines added, lines removed, and number of files changed
+- Changed file paths and the line ranges of each change, without the changed code
 - Commit metadata: commit ID, author, timestamp, and commit message
 - Code review activity: who reviewed, the outcome (approved, changes requested, or commented), and when
 - Release, tag, and deployment or build signals used to measure delivery frequency
-- Jira issue and incident metadata: key, summary, type, status, timestamps, and the assignee for defect and incident tracking
+- Jira issue and incident metadata: key, summary, type, status, timestamps, change history, and the assignee for defect and incident tracking
 - Whether an AI coding assistant co-authored a commit or pull request
 - For automatic work-type classification: the pull request or commit title, its description text, line counts, and the list of changed file names, used to categorize the type of work
 
-Insights collects only the metadata listed above. The classification model receives only titles, descriptions, and file names, never your source code.
+### Git host and Jira data not stored
 
-### Git host and Jira data not collected
-
-Insights does not collect the following from your connected tools:
+Insights does not store the following from your connected tools:
 
 - Source code
 - File contents, diffs, or code patches
@@ -140,9 +139,12 @@ References: [Anthropic — Claude Code observability](https://code.claude.com/do
 
 ## Who can see Insights data
 
-Every user you invite to Insights can see the repository names, folder and file paths, commit messages, and pull request titles of all connected repositories, whatever their permissions are in the Git provider. Insights never stores file contents.
+Your GitKraken organization role decides what each person can see in Insights, not their permissions in the Git provider:
 
-For which roles can open the org-wide Insights pages, see [Who can view Insights](/gk-insights/ai-adoption-security-permissions#who-can-view-insights).
+- **Owners, Admins, and Leads** can see repository names, commit messages, and pull request titles for all connected repositories.
+- **Other members** can see only their own data, on their [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page, when an owner or admin turns it on.
+
+No role can see file contents, which Insights never stores. For details, see [Who can view Insights](/gk-insights/ai-adoption-security-permissions#who-can-view-insights).
 
 ---
 
