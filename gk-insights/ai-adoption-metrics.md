@@ -1,6 +1,8 @@
 ---
-title: AI Adoption Metrics
-description: Five families of engineering metrics in GitKraken Insights — adoption and autonomy, output, flow, DORA, and AI impact and cost.
+title: AI Adoption Metrics in GitKraken Insights
+description: "Browse the five GitKraken Insights metric families, then export chart data, add alerts and annotations, and set how charts group data over time."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Browse the five GitKraken Insights metric families, then export chart data, add alerts and annotations, and set how charts group data over time."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: Metrics
     nav_order: 30
     page_type: index
+    rank_math_description: "Browse the five GitKraken Insights metric families, then export chart data, add alerts and annotations, and set how charts group data over time."
 ---
 
 <kbd>Last updated: December 2026</kbd>

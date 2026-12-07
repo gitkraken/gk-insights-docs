@@ -1,6 +1,8 @@
 ---
-title: DORA & Quality Metrics in the AI Adoption Dashboard
-description: Learn about DORA & Quality metrics in the GitKraken Insights AI Adoption dashboard, including Deployment Frequency, Lead Time for Changes, Change Failure Rate (CFR), and Mean Time to Recovery (MTTR).
+title: DORA & Quality Metrics in GitKraken Insights
+description: "GitKraken Insights tracks the four DORA metrics from your releases and customer bugs, and shows Deployment Frequency, Lead Time, and CFR on Board Metrics."
+post_date: "2026-06-10 11:41:46"
+post_excerpt: "GitKraken Insights tracks the four DORA metrics from your releases and customer bugs, and shows Deployment Frequency, Lead Time, and CFR on Board Metrics."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,10 +20,11 @@ custom_fields:
     nav_order: 40
     nav_parent: ai-adoption-metrics
     page_type: index
+    rank_math_description: "GitKraken Insights tracks the four DORA metrics from your releases and customer bugs, and shows Deployment Frequency, Lead Time, and CFR on Board Metrics."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The DORA & Quality family measures delivery speed and stability with the four industry-standard DORA metrics — Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery — plus the customer-bug volume that powers CFR and MTTR.
+The DORA & Quality family in GitKraken Insights measures delivery speed and stability with the four industry-standard DORA metrics (Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery), plus the customer-bug volume that powers CFR and MTTR.
 
 ---
 

@@ -1,6 +1,8 @@
 ---
-title: By AI Tool & Model
-description: Compare productivity across AI tool and AI model cohorts on the AI Tools Comparison page in GitKraken Insights, from the cohort cards to the trend charts and the productivity table.
+title: AI Tools Comparison in GitKraken Insights
+description: "Compare adoption, autonomy, and delivery across developer cohorts grouped by AI tool or AI model on the AI Tools Comparison page in GitKraken Insights."
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "Compare adoption, autonomy, and delivery across developer cohorts grouped by AI tool or AI model on the AI Tools Comparison page in GitKraken Insights."
 product: GitKraken Insights
 content_type: reference
 audience: engineering-leader
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: By AI Tool & Model
     nav_order: 75
     page_type: content
+    rank_math_description: "Compare adoption, autonomy, and delivery across developer cohorts grouped by AI tool or AI model on the AI Tools Comparison page in GitKraken Insights."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-The **AI Tools Comparison** page groups your developers into cohorts by the AI tools or models they used, and compares adoption, autonomy, and delivery across those cohorts. The page fills in once your AI tools report to Insights. To connect them, see [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools) and [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
+The **AI Tools Comparison** page in GitKraken Insights groups your developers into cohorts by the AI tools or models they used, and compares adoption, autonomy, and delivery across those cohorts. The page fills in once your AI tools report to Insights. To connect them, see [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools) and [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 
 > **Who can see it:** The AI Tools Comparison page is available to **Owners**, **Admins**, and **Leads**.
 

@@ -1,6 +1,8 @@
 ---
-title: Connect Azure DevOps
-description: Connect Azure DevOps Cloud or Azure DevOps Server to GitKraken Insights — PAT creation, required scopes, and setup steps.
+title: Connect Azure DevOps to GitKraken Insights
+description: "If your repositories live in Azure DevOps or Azure DevOps Server, connect them to GitKraken Insights with a PAT and optionally sync Azure Boards work items."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "If your repositories live in Azure DevOps or Azure DevOps Server, connect them to GitKraken Insights with a PAT and optionally sync Azure Boards work items."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: Azure DevOps
     nav_order: 30
     page_type: content
+    rank_math_description: "If your repositories live in Azure DevOps or Azure DevOps Server, connect them to GitKraken Insights with a PAT and optionally sync Azure Boards work items."
 ---
 <kbd>Last updated: November 2026</kbd>
 

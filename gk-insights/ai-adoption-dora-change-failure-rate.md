@@ -1,6 +1,8 @@
 ---
-title: "Change Failure Rate (CFR)"
-description: "How GitKraken Insights calculates and displays Change Failure Rate (CFR)."
+title: "Change Failure Rate (CFR) in GitKraken Insights"
+description: "Turn on tracker defect detection so GitKraken Insights can measure Change Failure Rate, the percent of releases that produce a customer-reported bug."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Turn on tracker defect detection so GitKraken Insights can measure Change Failure Rate, the percent of releases that produce a customer-reported bug."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 43
     nav_parent: ai-adoption-dora-metrics
     page_type: content
+    rank_math_description: "Turn on tracker defect detection so GitKraken Insights can measure Change Failure Rate, the percent of releases that produce a customer-reported bug."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Change Failure Rate (CFR)
 
-> _The percent of releases that produce a customer-reported bug. The DORA stability metric._
+> _GitKraken Insights measures Change Failure Rate, the DORA stability metric, as the percent of releases that produce a customer-reported bug._
 
 **Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, Executive View (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
 

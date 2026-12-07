@@ -1,6 +1,8 @@
 ---
-title: "Set Tier Weights for Your Org’s Maturity"
-description: How to calibrate Adoption, Output, and Autonomy weights as your organization moves through AI maturity phases.
+title: "Set Tier Weights for Your Org’s Maturity in GitKraken Insights"
+description: "Pick Tier Weights in GitKraken Insights that fit your org's rollout state, keeping the 0.5 / 0.2 / 0.3 defaults early on and favoring Output as you mature."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Pick Tier Weights in GitKraken Insights that fit your org's rollout state, keeping the 0.5 / 0.2 / 0.3 defaults early on and favoring Output as you mature."
 product: GitKraken Insights
 content_type: how-to
 audience: engineering-leader
@@ -16,10 +18,11 @@ custom_fields:
     nav_label: Set Tier Weights
     nav_order: 10
     page_type: content
+    rank_math_description: "Pick Tier Weights in GitKraken Insights that fit your org's rollout state, keeping the 0.5 / 0.2 / 0.3 defaults early on and favoring Output as you mature."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-> _The default Tier Weights (0.5 Adoption / 0.2 Autonomy / 0.3 Output) are tuned for orgs in active AI rollout. Use this playbook to decide whether to keep them or change them._
+> _The default Tier Weights in GitKraken Insights (0.5 Adoption / 0.2 Autonomy / 0.3 Output) are tuned for orgs in active AI rollout. Whether to keep or change them depends on which of 4 rollout states your org is in._
 
 **How to change Tier Weights.** In Settings → General, edit **Tier Weights** under **Tier and provider weights**: one field each for **Adoption**, **Autonomy**, and **Output**. The weights apply to your whole organization, and a change takes effect immediately for the current window.
 

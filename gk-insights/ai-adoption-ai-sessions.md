@@ -1,6 +1,8 @@
 ---
-title: AI Sessions
+title: AI Sessions in GitKraken Insights
 description: See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues.
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues."
 product: GitKraken Insights
 content_type: reference
 audience: engineering-leader
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: By AI Sessions
     nav_order: 70
     page_type: content
+    rank_math_description: "See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The **AI Sessions** page shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
+The **AI Sessions** page in GitKraken Insights shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
 
 > **Who can see it:** AI Sessions is available to **Owners**, **Admins**, and **Leads**. Other members see their own sessions in the AI Sessions view of [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
 

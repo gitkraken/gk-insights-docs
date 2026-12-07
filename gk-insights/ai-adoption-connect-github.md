@@ -1,6 +1,8 @@
 ---
-title: Connect GitHub
-description: Connect GitHub Cloud, GitHub Enterprise Server, or GitHub Enterprise Cloud to GitKraken Insights — the GitHub App or a personal access token, required permissions, and setup steps.
+title: Connect GitHub to GitKraken Insights
+description: "Install the GitKraken Insights GitHub App or use a personal access token to sync GitHub, and connect GitHub Enterprise Server with a token."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Install the GitKraken Insights GitHub App or use a personal access token to sync GitHub, and connect GitHub Enterprise Server with a token."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: GitHub
     nav_order: 10
     page_type: content
+    rank_math_description: "Install the GitKraken Insights GitHub App or use a personal access token to sync GitHub, and connect GitHub Enterprise Server with a token."
 ---
 <kbd>Last updated: December 2026</kbd>
 
@@ -87,7 +90,7 @@ Reference: [GitHub — Reviewing and modifying installed GitHub Apps](https://do
 
 ### Fine-grained vs. classic token
 
-Either works. The tradeoffs:
+Fine-grained and classic tokens both work. The tradeoffs:
 
 | | Fine-grained PAT | Classic PAT |
 | --- | --- | --- |

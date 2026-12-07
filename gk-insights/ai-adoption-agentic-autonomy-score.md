@@ -1,6 +1,8 @@
 ---
-title: "Agent Autonomy Score"
-description: "How GitKraken Insights calculates and displays the Agent Autonomy Score metric."
+title: "Agent Autonomy Score in GitKraken Insights"
+description: "See how often each developer runs AI through agentic sessions of 10 or more tool calls with the Agent Autonomy Score in GitKraken Insights."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "See how often each developer runs AI through agentic sessions of 10 or more tool calls with the Agent Autonomy Score in GitKraken Insights."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 12
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
+    rank_math_description: "See how often each developer runs AI through agentic sessions of 10 or more tool calls with the Agent Autonomy Score in GitKraken Insights."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Agent Autonomy Score
 
-> _A 0–100 measure of how often a developer runs AI through multi-step, tool-using sessions — sessions with 10+ tool calls._
+> _The Agent Autonomy Score is a 0–100 measure of how often a developer runs AI through multi-step, tool-using sessions, the ones with 10 or more tool calls._
 
 **Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers
 

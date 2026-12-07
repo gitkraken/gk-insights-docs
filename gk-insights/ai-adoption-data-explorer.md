@@ -1,6 +1,8 @@
 ---
-title: Data Explorer
-description: Browse, search, and filter the pull requests, commits, releases, incidents, issues, AI events, and repositories behind GitKraken Insights charts, and override a pull request's category or CapEx / OpEx classification.
+title: Data Explorer in GitKraken Insights
+description: "Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified."
+post_date: "2026-11-30 21:41:20"
+post_excerpt: "Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified."
 product: GitKraken Insights
 content_type: how-to
 audience: all
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: Data Explorer
     nav_order: 82
     page_type: content
+    rank_math_description: "Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified."
 ---
 <kbd>Last updated: November 2026</kbd>
 

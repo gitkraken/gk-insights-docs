@@ -1,6 +1,8 @@
 ---
 title: Manual Releases API for GitKraken Insights
-description: Record releases in GitKraken Insights that your git provider doesn't capture — generate an API key, authenticate, and create or delete manual releases with the Manual Releases API.
+description: "The Manual Releases API records releases in GitKraken Insights that your git provider does not capture, such as CI/CD deploys or a historical backfill."
+post_date: "2026-08-21 14:23:38"
+post_excerpt: "The Manual Releases API records releases in GitKraken Insights that your git provider does not capture, such as CI/CD deploys or a historical backfill."
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -17,6 +19,7 @@ custom_fields:
     nav_label: Releases API
     nav_order: 20
     page_type: content
+    rank_math_description: "The Manual Releases API records releases in GitKraken Insights that your git provider does not capture, such as CI/CD deploys or a historical backfill."
 ---
 <kbd>Last updated: December 2026</kbd>
 

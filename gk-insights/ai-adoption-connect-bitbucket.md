@@ -1,6 +1,8 @@
 ---
-title: Connect Bitbucket
-description: Connect Bitbucket Cloud or Bitbucket Data Center to GitKraken Insights — API tokens, required scopes, and setup steps.
+title: Connect Bitbucket to GitKraken Insights
+description: "Bitbucket Cloud connects to GitKraken Insights with a scoped Atlassian API token, and Bitbucket Data Center connects with an HTTP access token."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Bitbucket Cloud connects to GitKraken Insights with a scoped Atlassian API token, and Bitbucket Data Center connects with an HTTP access token."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: Bitbucket
     nav_order: 20
     page_type: content
+    rank_math_description: "Bitbucket Cloud connects to GitKraken Insights with a scoped Atlassian API token, and Bitbucket Data Center connects with an HTTP access token."
 ---
 <kbd>Last updated: November 2026</kbd>
 

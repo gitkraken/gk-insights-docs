@@ -1,6 +1,8 @@
 ---
 title: Getting Started with AI Adoption in GitKraken Insights
-description: Get oriented in the AI Adoption dashboard in GitKraken Insights, with quickstarts for executives, engineering leaders, team leads, and admins, plus a guided walkthrough of your first dashboard.
+description: "Find your way around GitKraken Insights, with a walkthrough of your first dashboard and quickstarts for executives, engineering leaders, team leads, and admins."
+post_date: "2026-06-09 22:49:39"
+post_excerpt: "Find your way around GitKraken Insights, with a walkthrough of your first dashboard and quickstarts for executives, engineering leaders, team leads, and admins."
 product: GitKraken Insights
 content_type: how-to
 audience: all
@@ -17,6 +19,7 @@ custom_fields:
     nav_label: Getting Started
     nav_order: 10
     page_type: index
+    rank_math_description: "Find your way around GitKraken Insights, with a walkthrough of your first dashboard and quickstarts for executives, engineering leaders, team leads, and admins."
 ---
 <kbd>Last updated: November 2026</kbd>
 
@@ -26,11 +29,11 @@ GitKraken Insights is the dashboard your engineering organization uses to see, i
 
 ## What this product does
 
-It connects your git provider, your AI coding tool telemetry, your Jira customer bugs, and your BambooHR PTO calendar, and produces a small set of trustworthy numbers for engineering leadership.
+Insights connects your git provider, your AI coding tool telemetry, your Jira customer bugs, and your BambooHR PTO calendar, and produces a small set of numbers for engineering leadership.
 
 ## What this product does _not_ do
 
-* It does not rank or compare individual developers against each other for performance reviews. The scoring framework is designed for _trend reading_ and _cohort comparison_, not for slotting people on a curve.
+* Insights does not rank or compare individual developers against each other for performance reviews. The scoring framework is designed for _trend reading_ and _cohort comparison_, not for slotting people on a curve.
 * It does not replace your standup, your retro, or your one-on-ones. It surfaces patterns that should become conversations.
 * It does not produce real-time alerts. The numbers refresh on a window (default 14 days) and are designed for weekly / monthly / quarterly review. To hear when a metric crosses a threshold, set an [alert](/gk-insights/ai-adoption-alerts). Insights checks alerts every hour and emails a daily digest.
 

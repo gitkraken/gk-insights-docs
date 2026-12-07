@@ -1,6 +1,8 @@
 ---
-title: Surveys
+title: Surveys in GitKraken Insights
 description: Send developer surveys from the GitKraken Insights survey library, track responses, and read and export the results.
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "Send developer surveys from the GitKraken Insights survey library, track responses, and read and export the results."
 product: GitKraken Insights
 content_type: how-to
 audience: team-lead
@@ -16,10 +18,11 @@ custom_fields:
     nav_label: Surveys
     nav_order: 80
     page_type: content
+    rank_math_description: "Send developer surveys from the GitKraken Insights survey library, track responses, and read and export the results."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The **Surveys** page lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. You cannot write your own questions: every survey starts from a library template.
+The **Surveys** page in GitKraken Insights lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. You cannot write your own questions: every survey starts from a library template.
 
 > **Who can see it:** The Surveys page is available to **Owners**, **Admins**, and **Leads**. The people you send a survey to answer it from the link in their email.
 

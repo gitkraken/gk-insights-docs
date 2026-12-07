@@ -1,6 +1,8 @@
 ---
-title: Admin & API
+title: Admin & API for GitKraken Insights
 description: Configuration reference, credential security and integration permissions, and API endpoints for GitKraken Insights AI Adoption.
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Configuration reference, credential security and integration permissions, and API endpoints for GitKraken Insights AI Adoption."
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: Admin & API
     nav_order: 50
     page_type: index
+    rank_math_description: "Configuration reference, credential security and integration permissions, and API endpoints for GitKraken Insights AI Adoption."
 ---
 
 <kbd>Last updated: November 2026</kbd>

@@ -1,6 +1,8 @@
 ---
-title: "Cycle Time"
-description: "How GitKraken Insights calculates and displays Cycle Time."
+title: "Cycle Time in GitKraken Insights"
+description: "Read Cycle Time in GitKraken Insights by phase to see whether Coding, Pickup, or Review is what slows your pull requests down."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Read Cycle Time in GitKraken Insights by phase to see whether Coding, Pickup, or Review is what slows your pull requests down."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 31
     nav_parent: ai-adoption-flow-metrics
     page_type: content
+    rank_math_description: "Read Cycle Time in GitKraken Insights by phase to see whether Coding, Pickup, or Review is what slows your pull requests down."
 ---
 <kbd>Last updated: November 2026</kbd>
 
 ## Cycle Time
 
-> _Total hours from when work on a PR starts to its merge (and optionally to deploy). The headline operational health metric — how fast work flows from idea to shipped._
+> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review, plus a Deploy phase when release detection is configured. It is the headline operational health metric._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
 

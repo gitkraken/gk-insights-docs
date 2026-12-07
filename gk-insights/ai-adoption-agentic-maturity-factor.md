@@ -1,6 +1,8 @@
 ---
-title: "Maturity Factor"
-description: "How the Maturity Factor org-wide setting controls score ceilings in GitKraken Insights."
+title: "Maturity Factor in GitKraken Insights"
+description: "Set Company AI Readiness (%), the Maturity Factor in GitKraken Insights, to scale every P90-based score so the tiers fit your organization's AI maturity."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Set Company AI Readiness (%), the Maturity Factor in GitKraken Insights, to scale every P90-based score so the tiers fit your organization's AI maturity."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 14
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
+    rank_math_description: "Set Company AI Readiness (%), the Maturity Factor in GitKraken Insights, to scale every P90-based score so the tiers fit your organization's AI maturity."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Maturity Factor
 
-> _An org-wide scaling knob (labeled Company AI Readiness (%) in Settings, default 100%) that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
+> _The Maturity Factor is an org-wide setting, labeled Company AI Readiness (%) in Settings with a default of 100%, that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
 
 **Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on /insights/developers, /insights/teams, /insights/executive
 

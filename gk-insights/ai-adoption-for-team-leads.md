@@ -1,6 +1,8 @@
 ---
-title: AI Adoption for Team Leads
-description: Weekly flow pulse, review health monitoring, and practical rituals for team leads using GitKraken Insights.
+title: GitKraken Insights Quickstart for Team Leads
+description: "A 15-minute Monday review in GitKraken Insights helps team leads check flow, review health, and stale pull requests on the Teams page and Team Lead Insights."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "A 15-minute Monday review in GitKraken Insights helps team leads check flow, review health, and stale pull requests on the Teams page and Team Lead Insights."
 product: GitKraken Insights
 content_type: how-to
 audience: team-lead
@@ -16,12 +18,13 @@ custom_fields:
     nav_label: For Team Leads
     nav_order: 40
     page_type: content
+    rank_math_description: "A 15-minute Monday review in GitKraken Insights helps team leads check flow, review health, and stale pull requests on the Teams page and Team Lead Insights."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## For team leads
 
-You run one team day-to-day. You want a pulse on flow, blockers, and review health. Use the weekly review below to check all three.
+You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on its flow, blockers, and review health from the Teams page and Team Lead Insights.
 
 <figure>
   <img src="/wp-content/uploads/gki-team-lead-flow-01-v7@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity and Filters controls, Export CSV, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and an AI Insight banner. Below the Flow, Team and Review tabs, the Flow tab shows the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with Opened, Merged and Direct commits bars per team, each card with a Totals / Trends switch and a more-options menu" />

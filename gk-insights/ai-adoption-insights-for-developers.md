@@ -1,6 +1,8 @@
 ---
 title: GitKraken Insights for Developers
-description: Each developer's own page in GitKraken Insights, showing where their AI spend goes, the sessions and models they use, and how ready their repositories are for agents.
+description: "Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness."
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -17,6 +19,7 @@ custom_fields:
     nav_label: Insights for Developers
     nav_order: 90
     page_type: content
+    rank_math_description: "Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness."
 ---
 <kbd>Last updated: November 2026</kbd>
 

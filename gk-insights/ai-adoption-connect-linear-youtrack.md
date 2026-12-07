@@ -1,6 +1,8 @@
 ---
-title: Connect Linear & YouTrack
+title: Connect Linear & YouTrack to GitKraken Insights
 description: Connect Linear, YouTrack, or YouTrack Server to GitKraken Insights to pull issue activity and detect defects for Change Failure Rate.
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "Connect Linear, YouTrack, or YouTrack Server to GitKraken Insights to pull issue activity and detect defects for Change Failure Rate."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: Linear & YouTrack
     nav_order: 65
     page_type: content
+    rank_math_description: "Connect Linear, YouTrack, or YouTrack Server to GitKraken Insights to pull issue activity and detect defects for Change Failure Rate."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-Connect **Linear**, **YouTrack**, or **YouTrack Server** to Insights. Each connection pulls issue activity for the teams or projects you list, and can flag which issues count as defects for Change Failure Rate and MTTR. Neither tracker is required to see data. To connect Jira instead, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr). For ClickUp, see [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup).
+Connect **Linear**, **YouTrack**, or **YouTrack Server** to GitKraken Insights. Each connection pulls issue activity for the teams or projects you list, and can flag which issues count as defects for Change Failure Rate and MTTR. Neither tracker is required to see data. To connect Jira instead, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr). For ClickUp, see [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup).
 
 > **Before you start:** make sure you have the right access. Only organization Owners and Admins can add data connections. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 

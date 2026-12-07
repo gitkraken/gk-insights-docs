@@ -1,6 +1,8 @@
 ---
-title: "Mean Time to Recovery (MTTR)"
-description: "How GitKraken Insights calculates and displays Mean Time to Recovery (MTTR)."
+title: "Mean Time to Recovery (MTTR) in GitKraken Insights"
+description: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 44
     nav_parent: ai-adoption-dora-metrics
     page_type: content
+    rank_math_description: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Mean Time to Recovery (MTTR)
 
-> _Median hours from incident open to incident close. The DORA recovery metric._
+> _MTTR is the DORA recovery metric: the median hours from incident open to incident close, with customer bugs from your connected issue tracker as the incidents._
 
 **Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** not currently shown on the standard Insights pages
 

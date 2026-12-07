@@ -1,6 +1,8 @@
 ---
 title: Manual Critical Defects API for GitKraken Insights
-description: Record critical defects in GitKraken Insights that your issue tracker doesn't capture — generate an API key, authenticate, and create or delete manual critical defects with the Manual Critical Defects API.
+description: "Record critical defects in GitKraken Insights that your issue tracker does not capture, so they count toward Change Failure Rate and Mean Time to Recovery."
+post_date: "2026-10-15 18:15:10"
+post_excerpt: "Record critical defects in GitKraken Insights that your issue tracker does not capture, so they count toward Change Failure Rate and Mean Time to Recovery."
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -16,6 +18,7 @@ custom_fields:
     card_icon: ""
     card_color: ""
     card_description: ""
+    rank_math_description: "Record critical defects in GitKraken Insights that your issue tracker does not capture, so they count toward Change Failure Rate and Mean Time to Recovery."
 ---
 <kbd>Last updated: December 2026</kbd>
 

@@ -1,6 +1,8 @@
 ---
-title: By Repository
-description: Read the By Repository page in GitKraken Insights to see which repositories are set up for AI-assisted work, which teams they belong to, and how much of their activity is AI-assisted.
+title: By Repository Page in GitKraken Insights
+description: "The By Repository page in GitKraken Insights shows which repositories are ready for AI-assisted work, which teams they belong to, and their AI activity."
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "The By Repository page in GitKraken Insights shows which repositories are ready for AI-assisted work, which teams they belong to, and their AI activity."
 product: GitKraken Insights
 content_type: reference
 audience: team-lead
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: By Repository
     nav_order: 65
     page_type: content
+    rank_math_description: "The By Repository page in GitKraken Insights shows which repositories are ready for AI-assisted work, which teams they belong to, and their AI activity."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The **By Repository** page shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
+The **By Repository** page in GitKraken Insights shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
 
 > **Who can see it:** By Repository is available to **Owners**, **Admins**, and **Leads**.
 

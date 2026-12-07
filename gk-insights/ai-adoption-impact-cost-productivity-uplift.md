@@ -1,6 +1,8 @@
 ---
-title: "Productivity Uplift"
-description: "How GitKraken Insights calculates and displays Productivity Uplift."
+title: "Productivity Uplift in GitKraken Insights"
+description: "Productivity Uplift in GitKraken Insights compares Output Score per developer against a baseline month and turns the speedup into estimated hours and dollars."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Productivity Uplift in GitKraken Insights compares Output Score per developer against a baseline month and turns the speedup into estimated hours and dollars."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 51
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
+    rank_math_description: "Productivity Uplift in GitKraken Insights compares Output Score per developer against a baseline month and turns the speedup into estimated hours and dollars."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Productivity Uplift
 
-> _Estimated productivity gain attributable to AI adoption. Computed three ways: volume speedup vs. a baseline period, per-developer uplift comparing Regular+ adopters to developers below Regular, and Power-User uplift comparing top-tier developers to the rest._
+> _Productivity Uplift estimates the productivity gain attributable to AI adoption in three ways: volume speedup against a baseline period, Regular+ adopters against developers below Regular, and Power Users against the rest._
 
 **Family:** AI Impact & Cost · **Cadence:** Window vs. baseline comparison · **Where it appears:** /insights/ai-impact, /insights/executive
 

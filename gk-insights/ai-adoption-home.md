@@ -1,6 +1,8 @@
 ---
 title: GitKraken Insights — AI Adoption
-description: GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity. Start here.
+description: "GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity."
+post_date: "2026-09-01 20:53:40"
+post_excerpt: "GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -17,6 +19,7 @@ custom_fields:
     nav_label: Home
     nav_order: 0
     page_type: main-index
+    rank_math_description: "GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity."
 ---
 <kbd>Last updated: December 2026</kbd>
 

@@ -1,6 +1,8 @@
 ---
-title: Connect Agent OTel Data
-description: Send Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry to GitKraken Insights over OpenTelemetry — enable Agent OTel Data and roll out each agent's config.
+title: Connect Agent OTel Data to GitKraken Insights
+description: "One Agent OTel Data connection in GitKraken Insights collects usage from Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode."
+post_date: "2026-10-15 18:15:10"
+post_excerpt: "One Agent OTel Data connection in GitKraken Insights collects usage from Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -18,6 +20,7 @@ custom_fields:
     nav_label: Agent OTel Data
     nav_order: 55
     page_type: content
+    rank_math_description: "One Agent OTel Data connection in GitKraken Insights collects usage from Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode."
 ---
 <kbd>Last updated: December 2026</kbd>
 

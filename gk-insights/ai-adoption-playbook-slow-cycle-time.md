@@ -1,6 +1,8 @@
 ---
-title: Investigate a Slow Cycle Time
+title: Investigate a Slow Cycle Time in GitKraken Insights
 description: Step-by-step triage guide for diagnosing and resolving slow cycle time in GitKraken Insights.
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Step-by-step triage guide for diagnosing and resolving slow cycle time in GitKraken Insights."
 product: GitKraken Insights
 content_type: how-to
 audience: team-lead
@@ -16,10 +18,11 @@ custom_fields:
     nav_label: Slow Cycle Time
     nav_order: 30
     page_type: content
+    rank_math_description: "Step-by-step triage guide for diagnosing and resolving slow cycle time in GitKraken Insights."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-> _Your team's [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) just crept past your tolerance. This playbook walks you from "something's wrong" to "I know which lever to pull" in about 30 minutes._
+> _Your team's [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) just crept past your tolerance. In about 30 minutes, go from "something's wrong" to "I know which lever to pull" with three views in GitKraken Insights._
 
 ## The problem
 

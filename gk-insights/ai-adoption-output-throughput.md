@@ -1,6 +1,8 @@
 ---
-title: "Throughput"
-description: "How GitKraken Insights calculates and displays Throughput."
+title: "Throughput in GitKraken Insights"
+description: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 22
     nav_parent: ai-adoption-output-metrics
     page_type: content
+    rank_math_description: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Throughput
 
-> _Merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
+> _Throughput counts merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
 

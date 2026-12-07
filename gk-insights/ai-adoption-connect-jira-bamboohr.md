@@ -1,6 +1,8 @@
 ---
-title: Connect Jira & BambooHR
+title: Connect Jira & BambooHR to GitKraken Insights
 description: Connect Jira Cloud or Jira Data Center for Change Failure Rate tracking and BambooHR for PTO sync in GitKraken Insights.
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Connect Jira Cloud or Jira Data Center for Change Failure Rate tracking and BambooHR for PTO sync in GitKraken Insights."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: Jira & BambooHR
     nav_order: 60
     page_type: content
+    rank_math_description: "Connect Jira Cloud or Jira Data Center for Change Failure Rate tracking and BambooHR for PTO sync in GitKraken Insights."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-Jira and BambooHR are optional. Insights shows data without them, and each one adds detail: Jira adds cycle-time start signals and customer-bug data, and BambooHR adds time off. You can connect them now or any time later.
+Connect Jira and BambooHR to add detail to GitKraken Insights: Jira adds cycle-time start signals and customer-bug data, and BambooHR adds time off. Both are optional. Insights shows data without them, and you can connect them now or any time later.
 
 > **Before you start:** make sure you have the right access. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 

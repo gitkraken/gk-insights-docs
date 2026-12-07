@@ -1,6 +1,8 @@
 ---
 title: AI Adoption Settings in GitKraken Insights
-description: Reference for the admin settings that affect scores and metrics in GitKraken Insights, including Maturity Factor, Tier Weights, Provider Weights, Output Score weights and exclusion rules, Cycle Time Max Days, AI-to-Commit Correlation Window, Developer Hourly Rate, Working Hours Per Week, Baseline Period, AI cost rates, developer visibility and suggested merges, departments and business units, work categories, and repository teams and readiness checks.
+description: "Admin settings change how GitKraken Insights calculates scores and metrics, including Maturity Factor, Tier Weights, work categories, and repository teams."
+post_date: "2026-06-09 22:36:00"
+post_excerpt: "Admin settings change how GitKraken Insights calculates scores and metrics, including Maturity Factor, Tier Weights, work categories, and repository teams."
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: Settings
     nav_order: 10
     page_type: content
+    rank_math_description: "Admin settings change how GitKraken Insights calculates scores and metrics, including Maturity Factor, Tier Weights, work categories, and repository teams."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-Use the admin settings to change how GitKraken Insights calculates scores and metrics. For each setting, find where it is in Settings, what it changes, and the metrics it affects.
+Use the admin settings to change how GitKraken Insights calculates scores and metrics.
 
 For product-wide administration — loading the developer roster, defining teams, wiring up Jira for CFR, and syncing BambooHR PTO — see [For Admins](/gk-insights/ai-adoption-for-admins) in Getting Started.
 

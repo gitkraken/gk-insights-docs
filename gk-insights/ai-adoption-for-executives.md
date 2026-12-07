@@ -1,6 +1,8 @@
 ---
-title: AI Adoption for Executives
-description: The four numbers that tell the AI adoption story — a 60-second guide for executives using GitKraken Insights.
+title: GitKraken Insights Quickstart for Executives
+description: "Turn four numbers from the Executive View in GitKraken Insights into a three-line monthly report on AI adoption, cycle time, and throughput."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Turn four numbers from the Executive View in GitKraken Insights into a three-line monthly report on AI adoption, cycle time, and throughput."
 product: GitKraken Insights
 content_type: how-to
 audience: executive
@@ -16,12 +18,13 @@ custom_fields:
     nav_label: For Executives
     nav_order: 20
     page_type: content
+    rank_math_description: "Turn four numbers from the Executive View in GitKraken Insights into a three-line monthly report on AI adoption, cycle time, and throughput."
 ---
 <kbd>Last updated: November 2026</kbd>
 
 ## For executives
 
-You do not have time to learn the product. You have time for four numbers and a story: the four numbers below, and how to turn them into a monthly report.
+Four numbers on the Executive View in GitKraken Insights tell your AI adoption story: AI Adoption %, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
 
 <figure>
   <img src="/wp-content/uploads/gki-executive-view-01-v7@2x.png" class="help-center-img img-bordered" alt="Executive View in GitKraken Insights with KPI cards for Cycle Time (median work start to merge), Throughput (a count of merged PRs and direct commits per dev per week), Deploy Freq, AI Adoption and AI-Assisted %, an AI Insight banner summarizing AI-assisted work and delivery, and the Cycle Time trend beside PR Volume by Dimension by team." />

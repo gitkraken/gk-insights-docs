@@ -1,6 +1,8 @@
 ---
 title: Reading Your First Dashboard
-description: A guided walkthrough of the Teams page in GitKraken Insights — what every column means, how to read team tiers and scores, and where to click next.
+description: "Set the date range and team filter, then read the Teams page in GitKraken Insights column by column and decide which page to open next."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Set the date range and team filter, then read the Teams page in GitKraken Insights column by column and decide which page to open next."
 product: GitKraken Insights
 content_type: how-to
 audience: all
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: First Dashboard
     nav_order: 10
     page_type: content
+    rank_math_description: "Set the date range and team filter, then read the Teams page in GitKraken Insights column by column and decide which page to open next."
 ---
 <kbd>Last updated: November 2026</kbd>
 
@@ -23,7 +26,7 @@ custom_fields:
 
 ## Reading your first dashboard
 
-In about 10 minutes, learn what every column on the Teams page (`/insights/teams`) means and where to click next. Insights opens on **By Developer** (`/insights/developers`) when you log in. To reach the Teams page, click **By Team** under **Agent Leaderboard** in the Insights sidebar.
+The Teams page (`/insights/teams`) in GitKraken Insights shows one row per team, with its tier, scores, cycle time, releases, and AI spend, under a strip of four KPI cards. Insights opens on **By Developer** (`/insights/developers`) when you log in. To reach the Teams page, click **By Team** under **Agent Leaderboard** in the Insights sidebar.
 
 ### Set the scope first
 

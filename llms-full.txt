@@ -2,14 +2,14 @@
 
 > GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. Its help center covers connecting your data, the AI Adoption metrics (adoption and agentic use, output, flow, DORA and quality, impact and cost), playbooks, and admin settings.
 
-Generated: 2026-12-02
+Generated: 2026-12-07
 
 ---
 
 ## GitKraken Insights — AI Adoption
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-home/
-Description: GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity. Start here.
+Description: GitKraken Insights gives engineering leaders a single view of AI adoption, code delivery, and team capacity.
 
 Last updated: December 2026
 
@@ -72,7 +72,7 @@ A private view for each developer of their own AI sessions, model choices, and s
 ## Getting Started with AI Adoption in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-getting-started/
-Description: Get oriented in the AI Adoption dashboard in GitKraken Insights, with quickstarts for executives, engineering leaders, team leads, and admins, plus a guided walkthrough of your first dashboard.
+Description: Find your way around GitKraken Insights, with a walkthrough of your first dashboard and quickstarts for executives, engineering leaders, team leads, and admins.
 
 Last updated: November 2026
 
@@ -82,11 +82,11 @@ GitKraken Insights is the dashboard your engineering organization uses to see, i
 
 ## What this product does
 
-It connects your git provider, your AI coding tool telemetry, your Jira customer bugs, and your BambooHR PTO calendar, and produces a small set of trustworthy numbers for engineering leadership.
+Insights connects your git provider, your AI coding tool telemetry, your Jira customer bugs, and your BambooHR PTO calendar, and produces a small set of numbers for engineering leadership.
 
 ## What this product does _not_ do
 
-* It does not rank or compare individual developers against each other for performance reviews. The scoring framework is designed for _trend reading_ and _cohort comparison_, not for slotting people on a curve.
+* Insights does not rank or compare individual developers against each other for performance reviews. The scoring framework is designed for _trend reading_ and _cohort comparison_, not for slotting people on a curve.
 * It does not replace your standup, your retro, or your one-on-ones. It surfaces patterns that should become conversations.
 * It does not produce real-time alerts. The numbers refresh on a window (default 14 days) and are designed for weekly / monthly / quarterly review. To hear when a metric crosses a threshold, set an [alert](/gk-insights/ai-adoption-alerts). Insights checks alerts every hour and emails a daily digest.
 
@@ -128,13 +128,13 @@ You'll see ranges throughout the help center labeled "Strong / Fair / Needs atte
 ## Reading Your First Dashboard
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-first-dashboard/
-Description: A guided walkthrough of the Teams page in GitKraken Insights — what every column means, how to read team tiers and scores, and where to click next.
+Description: Set the date range and team filter, then read the Teams page in GitKraken Insights column by column and decide which page to open next.
 
 Last updated: November 2026
 
 ## Reading your first dashboard
 
-In about 10 minutes, learn what every column on the Teams page (`/insights/teams`) means and where to click next. Insights opens on **By Developer** (`/insights/developers`) when you log in. To reach the Teams page, click **By Team** under **Agent Leaderboard** in the Insights sidebar.
+The Teams page (`/insights/teams`) in GitKraken Insights shows one row per team, with its tier, scores, cycle time, releases, and AI spend, under a strip of four KPI cards. Insights opens on **By Developer** (`/insights/developers`) when you log in. To reach the Teams page, click **By Team** under **Agent Leaderboard** in the Insights sidebar.
 
 ### Set the scope first
 
@@ -300,16 +300,16 @@ Pick your next page based on what you saw on the Teams page:
 
 ---
 
-## AI Adoption for Executives
+## GitKraken Insights Quickstart for Executives
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-for-executives/
-Description: The four numbers that tell the AI adoption story — a 60-second guide for executives using GitKraken Insights.
+Description: Turn four numbers from the Executive View in GitKraken Insights into a three-line monthly report on AI adoption, cycle time, and throughput.
 
 Last updated: November 2026
 
 ## For executives
 
-You do not have time to learn the product. You have time for four numbers and a story: the four numbers below, and how to turn them into a monthly report.
+Four numbers on the Executive View in GitKraken Insights tell your AI adoption story: AI Adoption %, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
 
 Executive view — hero KPI strip with cycle time, throughput, deploy frequency, AI adoption, and AI-assisted percentage, above the AI Insight banner and the Cycle Time trend and PR Volume by Dimension charts.
 
@@ -386,16 +386,16 @@ If you want one more level of detail:
 
 ---
 
-## AI Adoption for Engineering Leaders
+## GitKraken Insights Quickstart for Engineering Leaders
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-for-engineering-leaders/
-Description: Weekly scan, quarterly review, and settings checklist for engineering leaders using GitKraken Insights.
+Description: Engineering leaders can scan their teams in GitKraken Insights each week, run a quarterly review, and check the three settings that drift over time.
 
 Last updated: November 2026
 
 ## For engineering leaders
 
-You run multiple teams. You have a board meeting next week and a 1:1 with your VP the week after. Use the weekly scan and quarterly review below to get the right answers in 30 minutes.
+If you run multiple teams, read GitKraken Insights in two passes: a 10-minute weekly scan of the Teams page, and a 45-minute quarterly review with your engineering leadership group.
 
 ### Your weekly 10-minute scan
 
@@ -471,16 +471,16 @@ These three settings drift over time and need a quarterly check:
 
 ---
 
-## AI Adoption for Team Leads
+## GitKraken Insights Quickstart for Team Leads
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-for-team-leads/
-Description: Weekly flow pulse, review health monitoring, and practical rituals for team leads using GitKraken Insights.
+Description: A 15-minute Monday review in GitKraken Insights helps team leads check flow, review health, and stale pull requests on the Teams page and Team Lead Insights.
 
 Last updated: December 2026
 
 ## For team leads
 
-You run one team day-to-day. You want a pulse on flow, blockers, and review health. Use the weekly review below to check all three.
+You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on its flow, blockers, and review health from the Teams page and Team Lead Insights.
 
 Team Lead Insights — flow KPI cards above the Cycle Time chart by phase and Changes Volume by Dimension, each with a Totals / Trends switch and a ⋯ menu.
 
@@ -577,16 +577,16 @@ These are starting points, not laws. Your team's context can move the bar.
 
 ---
 
-## AI Adoption for Admins
+## GitKraken Insights Quickstart for Admins
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-for-admins/
-Description: Setup checklist, data freshness chain, roster hygiene, and security reference for GitKraken Insights admins.
+Description: GitKraken Insights admins work through the Setup checklist, check data freshness and roster hygiene, and know what to do when a number looks wrong.
 
 Last updated: December 2026
 
 ## For admins
 
-Set up Insights, connect its integrations, and keep the data clean. Start here if you installed Insights, or if your org asks you "why does this number look weird?"
+Set up GitKraken Insights, connect its integrations, and keep the data clean. Start here if you installed Insights, or if your org asks you "why does this number look weird?"
 
 ### First-week setup checklist
 
@@ -682,14 +682,14 @@ If none of those resolve it, file a support ticket with: the page URL, the date 
 
 ---
 
-## By Developer
+## Developers Page in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-developers/
-Description: Read the Developers page in GitKraken Insights, from the filter bar and the All Developers table to the Overview, Agent Adoption, AI Sessions, Developer Environment, and System Metrics tabs of each developer.
+Description: Find which developers need help forming an AI habit and which are ready for bigger agent tasks on the Developers page in GitKraken Insights.
 
 Last updated: November 2026
 
-The **Developers** page shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. Read it from the table down to the detail you see when you expand a developer. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
+The **Developers** page in GitKraken Insights shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
 
 > **Who can see it:** The Developers page is available to **Owners**, **Admins**, and **Leads**. Other members see their own figures on [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
 
@@ -907,14 +907,14 @@ Dashed lines show the org-wide P50 and P90 for context. Use the dimension picker
 
 ---
 
-## By Repository
+## By Repository Page in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-repositories/
-Description: Read the By Repository page in GitKraken Insights to see which repositories are set up for AI-assisted work, which teams they belong to, and how much of their activity is AI-assisted.
+Description: The By Repository page in GitKraken Insights shows which repositories are ready for AI-assisted work, which teams they belong to, and their AI activity.
 
 Last updated: November 2026
 
-The **By Repository** page shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
+The **By Repository** page in GitKraken Insights shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
 
 > **Who can see it:** By Repository is available to **Owners**, **Admins**, and **Leads**.
 
@@ -1029,14 +1029,14 @@ Each entry says what's missing, so you can hand the fix to the repository's owne
 
 ---
 
-## AI Sessions
+## AI Sessions in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-ai-sessions/
 Description: See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues.
 
 Last updated: November 2026
 
-The **AI Sessions** page shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
+The **AI Sessions** page in GitKraken Insights shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
 
 > **Who can see it:** AI Sessions is available to **Owners**, **Admins**, and **Leads**. Other members see their own sessions in the AI Sessions view of [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
 
@@ -1180,14 +1180,14 @@ To see the sessions of a single developer, open the developer on the [By Develop
 
 ---
 
-## By AI Tool & Model
+## AI Tools Comparison in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-ai-tools-comparison/
-Description: Compare productivity across AI tool and AI model cohorts on the AI Tools Comparison page in GitKraken Insights, from the cohort cards to the trend charts and the productivity table.
+Description: Compare adoption, autonomy, and delivery across developer cohorts grouped by AI tool or AI model on the AI Tools Comparison page in GitKraken Insights.
 
 Last updated: December 2026
 
-The **AI Tools Comparison** page groups your developers into cohorts by the AI tools or models they used, and compares adoption, autonomy, and delivery across those cohorts. The page fills in once your AI tools report to Insights. To connect them, see [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools) and [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
+The **AI Tools Comparison** page in GitKraken Insights groups your developers into cohorts by the AI tools or models they used, and compares adoption, autonomy, and delivery across those cohorts. The page fills in once your AI tools report to Insights. To connect them, see [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools) and [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 
 > **Who can see it:** The AI Tools Comparison page is available to **Owners**, **Admins**, and **Leads**.
 
@@ -1300,14 +1300,14 @@ Read the comparison as a starting point for a conversation, not a verdict on a t
 
 ---
 
-## Surveys
+## Surveys in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-surveys/
 Description: Send developer surveys from the GitKraken Insights survey library, track responses, and read and export the results.
 
 Last updated: November 2026
 
-The **Surveys** page lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. You cannot write your own questions: every survey starts from a library template.
+The **Surveys** page in GitKraken Insights lets you ask your developers how their work and their AI tools are going, and read the answers next to the numbers. Use it to send a survey from the library of ready-made surveys, track who has responded, and read and export the results. The metrics show what developers do; a survey shows how they feel about it. You cannot write your own questions: every survey starts from a library template.
 
 > **Who can see it:** The Surveys page is available to **Owners**, **Admins**, and **Leads**. The people you send a survey to answer it from the link in their email.
 
@@ -1387,10 +1387,10 @@ On a survey's results, open **Export** and choose a format:
 
 ---
 
-## Data Explorer
+## Data Explorer in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-data-explorer/
-Description: Browse, search, and filter the pull requests, commits, releases, incidents, issues, AI events, and repositories behind GitKraken Insights charts, and override a pull request's category or CapEx / OpEx classification.
+Description: Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified.
 
 Last updated: November 2026
 
@@ -1456,14 +1456,14 @@ The change saves right away and applies wherever Insights uses the classificatio
 
 ---
 
-## Annotations
+## Annotations in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-annotations/
 Description: Mark events such as a tool rollout or a release on GitKraken Insights charts with annotations, sort them into types, and filter charts by type.
 
 Last updated: November 2026
 
-An annotation marks an event on your charts, such as a tool rollout, a release, or a planning week, so you can see what changed around it. Annotations belong to the whole organization and appear on every time-series chart in Insights.
+An annotation marks an event on your GitKraken Insights charts, such as a tool rollout, a release, or a planning week, so you can see what changed around it. Annotations belong to the whole organization and appear on every time-series chart in Insights.
 
 > **Who can see it:** The Annotations page is available to **Owners**, **Admins**, and **Leads**.
 
@@ -1509,14 +1509,14 @@ Open an annotation's menu on the Annotations page, or click its label on a chart
 
 ---
 
-## Alerts
+## Alerts in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-alerts/
 Description: Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold.
 
 Last updated: November 2026
 
-An alert tells you when a metric crosses a threshold you set, such as change lead time over 2.5 days. Insights checks your alerts every hour and sends what fired to the alert's recipients as a daily email digest.
+An alert in GitKraken Insights tells you when a metric crosses a threshold you set, such as change lead time over 2.5 days. Insights checks your alerts every hour and sends what fired to the alert's recipients as a daily email digest.
 
 > **Who can see it:** The Alerts page is available to **Owners**, **Admins**, and **Leads**. Owners and admins see and edit every alert in the organization. Leads see and edit the alerts they created.
 
@@ -1554,7 +1554,7 @@ Charts that support alerts, such as Cycle Time, Change Lead Time, First Response
 ## GitKraken Insights for Developers
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-insights-for-developers/
-Description: Each developer's own page in GitKraken Insights, showing where their AI spend goes, the sessions and models they use, and how ready their repositories are for agents.
+Description: Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness.
 
 Last updated: November 2026
 
@@ -1641,10 +1641,10 @@ For what each card, tab, and column means, see [AI Sessions](/gk-insights/ai-ado
 
 ---
 
-## Connect Your Data — Setting Up AI Adoption
+## Connect Your Data to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-your-data/
-Description: A step-by-step setup guide for AI Adoption in GitKraken Insights — gather the right access, connect your git provider (GitHub, Bitbucket, Azure DevOps, GitLab, or a self-hosted server), your AI coding tools (Claude Code, Claude Cowork, Codex, Cursor, GitHub Copilot, Gemini CLI, Devin, OpenCode), your issue tracker (Jira, Linear, YouTrack, or ClickUp), and BambooHR, map developer identities, organize teams, and invite your team.
+Description: Set up GitKraken Insights in 15 to 20 minutes of active work, from gathering access and connecting your data to mapping developer identities and teams.
 
 Last updated: December 2026
 
@@ -1692,7 +1692,7 @@ For exactly what each integration reads, the permissions it needs, and how GitKr
 
 ## After connecting — general setup steps
 
-These apply regardless of which data sources you connected. Your git provider is the foundation — connect that first, then at least one AI coding tool.
+These general setup steps apply regardless of which data sources you connected. Your git provider is the foundation — connect that first, then at least one AI coding tool.
 
 ### Set your benchmarks
 
@@ -1782,7 +1782,7 @@ For provider-specific troubleshooting, see the individual connection pages. If a
 ## Custom Setup Guide for GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-custom-setup-guide/
-Description: Answer a few questions about the git providers, AI coding tools, issue trackers, and HR tools your organization uses, and get a GitKraken Insights setup guide with only the steps those services need, in order, that you can save as a PDF.
+Description: Answer a few questions about the services your organization uses to get a GitKraken Insights setup guide with only the steps you need, ready to save as a PDF.
 
 Last updated: December 2026
 
@@ -2287,10 +2287,10 @@ Git data and AI tool data arrive on different schedules. Give each source a full
 
 ---
 
-## Connect GitHub
+## Connect GitHub to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-github/
-Description: Connect GitHub Cloud, GitHub Enterprise Server, or GitHub Enterprise Cloud to GitKraken Insights — the GitHub App or a personal access token, required permissions, and setup steps.
+Description: Install the GitKraken Insights GitHub App or use a personal access token to sync GitHub, and connect GitHub Enterprise Server with a token.
 
 Last updated: December 2026
 
@@ -2362,7 +2362,7 @@ Reference: [GitHub — Reviewing and modifying installed GitHub Apps](https://do
 
 ### Fine-grained vs. classic token
 
-Either works. The tradeoffs:
+Fine-grained and classic tokens both work. The tradeoffs:
 
 | | Fine-grained PAT | Classic PAT |
 | --- | --- | --- |
@@ -2441,10 +2441,10 @@ Once your connection is active, continue with the remaining setup steps on the [
 
 ---
 
-## Connect Bitbucket
+## Connect Bitbucket to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-bitbucket/
-Description: Connect Bitbucket Cloud or Bitbucket Data Center to GitKraken Insights — API tokens, required scopes, and setup steps.
+Description: Bitbucket Cloud connects to GitKraken Insights with a scoped Atlassian API token, and Bitbucket Data Center connects with an HTTP access token.
 
 Last updated: November 2026
 
@@ -2533,10 +2533,10 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## Connect Azure DevOps
+## Connect Azure DevOps to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-azure-devops/
-Description: Connect Azure DevOps Cloud or Azure DevOps Server to GitKraken Insights — PAT creation, required scopes, and setup steps.
+Description: If your repositories live in Azure DevOps or Azure DevOps Server, connect them to GitKraken Insights with a PAT and optionally sync Azure Boards work items.
 
 Last updated: November 2026
 
@@ -2640,10 +2640,10 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## Connect GitLab
+## Connect GitLab to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-gitlab/
-Description: Connect GitLab Cloud or GitLab Self-Managed to GitKraken Insights — PAT creation, required scopes, and setup steps.
+Description: GitKraken Insights syncs your GitLab Cloud or GitLab Self-Managed groups through a legacy or fine-grained personal access token.
 
 Last updated: November 2026
 
@@ -2727,16 +2727,16 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## Connect AI Coding Tools
+## Connect AI Coding Tools to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-ai-tools/
-Description: Connect Cursor, GitHub Copilot, and Devin to GitKraken Insights through their APIs — setup instructions for each tool, plus where to set up Claude Code, Codex, Copilot, and Gemini CLI telemetry.
+Description: Cursor, GitHub Copilot, and Devin connect to GitKraken Insights through their APIs, with a Cursor team API key, a GitHub token, or a Devin service-user key.
 
 Last updated: December 2026
 
-Connect **at least one** AI provider so that Insights can *measure* adoption. Connect as many as your team uses.
+Connect **at least one** AI provider so that GitKraken Insights can *measure* adoption. Connect as many as your team uses.
 
-Connect the tools GitKraken reads through their APIs here: Cursor, GitHub Copilot, and Devin. To send Claude Code, OpenAI Codex, GitHub Copilot, or Gemini CLI telemetry, set up **Agent OTel Data**. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
+Connect the tools GitKraken reads through their APIs: Cursor, GitHub Copilot, and Devin. To send Claude Code, OpenAI Codex, GitHub Copilot, or Gemini CLI telemetry, set up **Agent OTel Data**. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 
 > **Before you start:** make sure you have the right access. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
@@ -2905,10 +2905,10 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## Connect Agent OTel Data
+## Connect Agent OTel Data to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-otel/
-Description: Send Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry to GitKraken Insights over OpenTelemetry — enable Agent OTel Data and roll out each agent's config.
+Description: One Agent OTel Data connection in GitKraken Insights collects usage from Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode.
 
 Last updated: December 2026
 
@@ -3270,16 +3270,14 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
----
-
-## Connect Jira & BambooHR
+## Connect Jira & BambooHR to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-jira-bamboohr/
 Description: Connect Jira Cloud or Jira Data Center for Change Failure Rate tracking and BambooHR for PTO sync in GitKraken Insights.
 
 Last updated: December 2026
 
-Jira and BambooHR are optional. Insights shows data without them, and each one adds detail: Jira adds cycle-time start signals and customer-bug data, and BambooHR adds time off. You can connect them now or any time later.
+Connect Jira and BambooHR to add detail to GitKraken Insights: Jira adds cycle-time start signals and customer-bug data, and BambooHR adds time off. Both are optional. Insights shows data without them, and you can connect them now or any time later.
 
 > **Before you start:** make sure you have the right access. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
@@ -3440,14 +3438,14 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## Connect Linear & YouTrack
+## Connect Linear & YouTrack to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-linear-youtrack/
 Description: Connect Linear, YouTrack, or YouTrack Server to GitKraken Insights to pull issue activity and detect defects for Change Failure Rate.
 
 Last updated: December 2026
 
-Connect **Linear**, **YouTrack**, or **YouTrack Server** to Insights. Each connection pulls issue activity for the teams or projects you list, and can flag which issues count as defects for Change Failure Rate and MTTR. Neither tracker is required to see data. To connect Jira instead, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr). For ClickUp, see [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup).
+Connect **Linear**, **YouTrack**, or **YouTrack Server** to GitKraken Insights. Each connection pulls issue activity for the teams or projects you list, and can flag which issues count as defects for Change Failure Rate and MTTR. Neither tracker is required to see data. To connect Jira instead, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr). For ClickUp, see [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup).
 
 > **Before you start:** make sure you have the right access. Only organization Owners and Admins can add data connections. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
@@ -3555,14 +3553,14 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## Connect ClickUp
+## Connect ClickUp to GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-clickup/
-Description: Connect ClickUp to GitKraken Insights to pull task activity and detect defects for Change Failure Rate and MTTR.
+Description: Pull task activity from the ClickUp spaces you list into GitKraken Insights, and flag which tasks count as defects for Change Failure Rate and MTTR.
 
 Last updated: December 2026
 
-Connect **ClickUp** to pull task activity from the spaces you list, and to flag which tasks count as defects for Change Failure Rate and MTTR. ClickUp is not required to see data. For other issue trackers, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr) and [Connect Linear & YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack).
+Connect **ClickUp** to GitKraken Insights to pull task activity from the spaces you list, and to flag which tasks count as defects for Change Failure Rate and MTTR. ClickUp is not required to see data. For other issue trackers, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr) and [Connect Linear & YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack).
 
 > **Before you start:** make sure you have the right access. Only organization Owners and Admins can add data connections. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
@@ -3669,10 +3667,10 @@ After your connection is active, continue with the remaining setup steps on the 
 
 ---
 
-## AI Adoption Metrics
+## AI Adoption Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-metrics/
-Description: Five families of engineering metrics in GitKraken Insights — adoption and autonomy, output, flow, DORA, and AI impact and cost.
+Description: Browse the five GitKraken Insights metric families, then export chart data, add alerts and annotations, and set how charts group data over time.
 
 Last updated: December 2026
 
@@ -3707,11 +3705,11 @@ The Granularity menu, open beside the timeframe.
 ## Adoption & Autonomy Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-agentic-metrics/
-Description: Learn about Adoption & Autonomy metrics in GitKraken Insights, including Agent Adoption Score, Agent Autonomy Score, AI Tier, Maturity Factor, and Provider Weights.
+Description: The Agent Adoption Score, Agent Autonomy Score, and AI Tier in GitKraken Insights track how much your team uses AI coding tools, and how deeply.
 
 Last updated: December 2026
 
-This family answers a single question: **how much is your team actually using AI, and how deeply?**
+The Adoption & Autonomy metrics in GitKraken Insights measure how much your team actually uses AI, and how deeply.
 
 Use these metrics to follow an AI rollout: are people picking up the tools, are they integrating them, and where are the gaps?
 
@@ -3787,16 +3785,16 @@ See [How to read scores fairly](/gk-insights/ai-adoption-for-engineering-leaders
 
 ---
 
-## Agent Adoption Score
+## Agent Adoption Score in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-agentic-adoption-score/
-Description: How GitKraken Insights calculates and displays the Agent Adoption Score metric.
+Description: The Agent Adoption Score in GitKraken Insights rates AI tool use from 0 to 100 by daily regularity, hourly spread, prompt depth, and token output.
 
 Last updated: December 2026
 
 ## Agent Adoption Score
 
-> _A 0 to 100 measure of how consistently and how deeply a developer is using AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
+> _The Agent Adoption Score in GitKraken Insights rates, from 0 to 100, how consistently and how deeply a developer uses AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
 
 **Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
 
@@ -3924,16 +3922,16 @@ A: Yes. Click any developer on /insights/developers to expand them. The score br
 
 ---
 
-## Agent Autonomy Score
+## Agent Autonomy Score in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-agentic-autonomy-score/
-Description: How GitKraken Insights calculates and displays the Agent Autonomy Score metric.
+Description: See how often each developer runs AI through agentic sessions of 10 or more tool calls with the Agent Autonomy Score in GitKraken Insights.
 
 Last updated: December 2026
 
 ## Agent Autonomy Score
 
-> _A 0–100 measure of how often a developer runs AI through multi-step, tool-using sessions — sessions with 10+ tool calls._
+> _The Agent Autonomy Score is a 0–100 measure of how often a developer runs AI through multi-step, tool-using sessions, the ones with 10 or more tool calls._
 
 **Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers
 
@@ -4035,16 +4033,16 @@ A: Insights separates "is the developer using AI?" (Adoption) from "is the devel
 
 ---
 
-## AI Tier
+## AI Tier in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-agentic-ai-tier/
-Description: How GitKraken Insights calculates and assigns the AI Tier composite category.
+Description: AI Tier in GitKraken Insights places each developer in a tier, Emerging up to Power User, by a weighted blend of Adoption, Autonomy, and Output Norm.
 
 Last updated: December 2026
 
 ## AI Tier
 
-> _The composite category — Power User, Regular, Explorer, Emerging, or On PTO — that every developer is sorted into. Blends adoption consistency, autonomous use, and effort-weighted shipping into a single tier._
+> _AI Tier in GitKraken Insights is the composite category every developer is sorted into: Power User, Regular, Explorer, Emerging, or On PTO. It blends adoption consistency, autonomous use, and effort-weighted shipping into a single tier._
 
 **Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/executive, /insights/ai-impact, /insights/ai-tools-comparison
 
@@ -4181,16 +4179,16 @@ A: Autonomy is silently weighted at 0 in the composite. Renormalization still wo
 
 ---
 
-## Maturity Factor
+## Maturity Factor in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-agentic-maturity-factor/
-Description: How the Maturity Factor org-wide setting controls score ceilings in GitKraken Insights.
+Description: Set Company AI Readiness (%), the Maturity Factor in GitKraken Insights, to scale every P90-based score so the tiers fit your organization's AI maturity.
 
 Last updated: December 2026
 
 ## Maturity Factor
 
-> _An org-wide scaling knob (labeled Company AI Readiness (%) in Settings, default 100%) that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
+> _The Maturity Factor is an org-wide setting, labeled Company AI Readiness (%) in Settings with a default of 100%, that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
 
 **Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on /insights/developers, /insights/teams, /insights/executive
 
@@ -4284,16 +4282,16 @@ A: No. It is intentionally one global value. Per-team Maturity Factor would defe
 
 ---
 
-## Provider Weights (formerly Cursor Boost)
+## Provider Weights in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-agentic-cursor-boost/
-Description: How Provider Weights combine scores from multiple AI tools into the Agent Adoption and Agent Autonomy Scores in GitKraken Insights. Replaces the earlier Cursor Boost.
+Description: Provider Weights, which replaced Cursor Boost in GitKraken Insights, set how much each AI tool a developer uses counts toward Adoption and Autonomy.
 
 Last updated: December 2026
 
 ## Provider Weights
 
-> _A per-tool weight (0–1, default 1.0) that sets how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Replaces the fixed 25% Cursor Boost._
+> _Provider Weights in GitKraken Insights set how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Each weight runs from 0 to 1 (default 1.0), and together they replace the fixed 25% Cursor Boost._
 
 **Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, /insights/executive
 
@@ -4394,11 +4392,11 @@ A: In Settings → General → **Tier and provider weights**, and on the "How is
 ## Output & Throughput Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-metrics/
-Description: Learn about Output & Throughput metrics in GitKraken Insights, including Output Score, Throughput, Direct Commits, and Effort Score (Complexity).
+Description: Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included.
 
 Last updated: December 2026
 
-This family answers: **what is your team shipping, and how much of it is substantive work?**
+Output & Throughput is the GitKraken Insights metric family for what your team ships, and how much of it is substantive work.
 
 It is the dashboard's "delivered output" lens — distinct from Flow (how fast?) and DORA (how reliably?). Output asks: of all the work that came out of this team this window, how does it compare with its own past windows and with the rest of the org?
 
@@ -4487,16 +4485,16 @@ Three habits:
 
 ---
 
-## Output Score
+## Output Score in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-output-score/
-Description: How GitKraken Insights calculates and displays Output Score.
+Description: Output Score in GitKraken Insights adds up the effort of each developer's merged PRs, direct commits, and formal reviews as a rate per working week.
 
 Last updated: December 2026
 
 ## Output Score
 
-> _Effort-weighted shipping rate per developer or per team, per working week. Adds up the complexity of every merged PR, direct commit, and formally reviewed PR in the window, weighting commits and reviews at half the rate of authored PRs by default, then divides by working weeks with PTO excluded._
+> _Output Score in GitKraken Insights is an effort-weighted shipping rate per developer or per team, per working week. It adds up the complexity of every merged PR, direct commit, and formally reviewed PR in the window, weighting commits and reviews at half the rate of authored PRs by default, then divides by working weeks with PTO excluded._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/capex
 
@@ -4666,16 +4664,16 @@ A: Yes. In [Data Explorer](/gk-insights/ai-adoption-data-explorer), the **Pull R
 
 ---
 
-## Throughput
+## Throughput in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-throughput/
-Description: How GitKraken Insights calculates and displays Throughput.
+Description: For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week.
 
 Last updated: December 2026
 
 ## Throughput
 
-> _Merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
+> _Throughput counts merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
 
@@ -4766,16 +4764,16 @@ A: Yes. Reverts are tracked as a separate signal but do not subtract from Throug
 
 ---
 
-## Direct Commits
+## Direct Commits in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-direct-commits/
-Description: How GitKraken Insights calculates and displays Direct Commits.
+Description: GitKraken Insights counts commits pushed straight to a default branch as shipped work, adding their effort to Output Score at the Direct Commit Weight you set.
 
 Last updated: December 2026
 
 ## Direct Commits
 
-> _Commits pushed straight to a default branch without a PR. Counted alongside merged PRs as shipped work, with a configurable weight._
+> _Direct Commits are commits pushed straight to a default branch without a PR, counted alongside merged PRs as shipped work at a configurable weight._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/capex, /insights/data-explorer
 
@@ -4868,16 +4866,16 @@ A: Yes — they are commits pushed to the default branch, so they appear in the 
 
 ---
 
-## Effort Score
+## Effort Score (Complexity)
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-effort-score/
-Description: How GitKraken Insights calculates and displays Effort Score.
+Description: Every merged PR and direct commit in GitKraken Insights gets an Effort Score from 0.1 to 0.9, a five-tier complexity estimate that Output Score adds up.
 
 Last updated: December 2026
 
 ## Effort Score (Complexity)
 
-> _A 0.1–0.9 estimate of how complex each PR and direct commit is. Five tiers, LLM-generated. Powers Output Score._
+> _Effort Score is the LLM-assigned, five-tier estimate (0.1–0.9) of how complex each PR and direct commit is, and the per-item weight that Output Score adds up._
 
 **Family:** Output & Throughput · **Cadence:** Per PR / per commit, continuously classified · **Where it appears:** /insights/data-explorer, drill-down tables, /insights/developers (via Output Score)
 
@@ -4968,11 +4966,11 @@ A: Lines changed correlates poorly with effort. A 5,000-line PR can be a near-tr
 ## Flow & Cycle Time Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-flow-metrics/
-Description: Learn about Flow & Cycle Time metrics in GitKraken Insights, including Cycle Time, Review Cycles, First-Pass Rate, and Work In Progress (WIP).
+Description: When work slows, Flow & Cycle Time metrics in GitKraken Insights show where it gets stuck, and Throughput & Quality charts them beside PR volume and CFR.
 
 Last updated: November 2026
 
-This family answers: **how fast does work move through your system, and where does it get stuck?**
+GitKraken Insights tracks how fast work moves through your system, and where it gets stuck, with four flow metrics: Cycle Time, Review Cycles, First-Pass Rate, and WIP.
 
 Where the Output family asks "how much shipped?", Flow asks "how smooth was the journey from idea to merge?" These are the operational metrics — the ones team leads watch weekly and engineering leaders read for systemic patterns.
 
@@ -5049,7 +5047,7 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 
 ## Where this family shows up
 
-* **/insights/throughput-quality** — the Throughput & Quality page described above.
+* **/insights/throughput-quality** — the Throughput & Quality page.
 * **/insights/flow-delivery** — Team Lead Insights: flow KPI cards and, on the Flow tab, the Cycle Time chart by phase. The **Team** tab lists each developer's activity, AI tier, and tier trend, and the **Review** tab lists open pull requests, oldest first; see [Team Lead Insights tabs](/gk-insights/ai-adoption-for-team-leads#team-lead-insights-tabs). When GitKraken AI features are on for your organization, an **AI Insight** banner with a generated summary sits above the page content. The **Linked to an issue** filter narrows the PR-based cards to linked PRs and hides the banner.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
@@ -5070,16 +5068,16 @@ If your team does not use an issue tracker, or your in-progress workflow is inco
 
 ---
 
-## Cycle Time
+## Cycle Time in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-flow-cycle-time/
-Description: How GitKraken Insights calculates and displays Cycle Time.
+Description: Read Cycle Time in GitKraken Insights by phase to see whether Coding, Pickup, or Review is what slows your pull requests down.
 
 Last updated: November 2026
 
 ## Cycle Time
 
-> _Total hours from when work on a PR starts to its merge (and optionally to deploy). The headline operational health metric — how fast work flows from idea to shipped._
+> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review, plus a Deploy phase when release detection is configured. It is the headline operational health metric._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
 
@@ -5243,16 +5241,16 @@ A: Cycle Time runs from work start to merge. [Lead Time](/gk-insights/ai-adoptio
 
 ---
 
-## Review Cycles
+## Review Cycles in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-flow-review-cycles/
-Description: How GitKraken Insights calculates and displays Review Cycles.
+Description: Review Cycles in GitKraken Insights counts the reviews that request changes on each PR before merge, a sign of PR size, spec clarity, or reviewer fit.
 
 Last updated: December 2026
 
 ## Review Cycles
 
-> _The number of "changes requested" reviews a PR receives before it gets merged._
+> _Review Cycles is the number of "changes requested" reviews a PR receives before it gets merged, shown per PR in the Cycles column of GitKraken Insights PR tables._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, /insights/flow-delivery
 
@@ -5340,16 +5338,16 @@ A: No. Only reviews that request changes count.
 
 ---
 
-## First-Pass Rate
+## First-Pass Rate in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-flow-first-pass-rate/
-Description: How GitKraken Insights calculates and displays First-Pass Rate.
+Description: On the PR First Pass card in GitKraken Insights, track the share of PRs merged with no request for changes, and read it beside CFR to catch rubber-stamping.
 
 Last updated: December 2026
 
 ## First-Pass Rate
 
-> _Percent of PRs merged with zero "changes requested" reviews. The clean-merge rate._
+> _First-Pass Rate is the percent of PRs merged with zero "changes requested" reviews, the inverse view of Review Cycles._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** /insights/flow-delivery
 
@@ -5432,13 +5430,13 @@ A: No. Comments that do not request changes do not reduce First-Pass Rate. Only 
 ## Work In Progress (WIP)
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-flow-wip/
-Description: How GitKraken Insights calculates and displays Work In Progress (WIP).
+Description: GitKraken Insights counts open, non-draft PRs from the selected window as WIP and shows how many are older than 3 days, so you can spot a review backlog.
 
 Last updated: December 2026
 
 ## Work In Progress (WIP)
 
-> _Number of non-draft pull requests opened in the selected window that are still open. The backlog of unmerged work._
+> _WIP counts the non-draft pull requests opened in the selected window that are still open, and GitKraken Insights flags those open longer than 3 days as stale._
 
 **Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** /insights/flow-delivery
 
@@ -5528,14 +5526,14 @@ A: Open the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) of 
 
 ---
 
-## DORA & Quality Metrics in the AI Adoption Dashboard
+## DORA & Quality Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-dora-metrics/
-Description: Learn about DORA & Quality metrics in the GitKraken Insights AI Adoption dashboard, including Deployment Frequency, Lead Time for Changes, Change Failure Rate (CFR), and Mean Time to Recovery (MTTR).
+Description: GitKraken Insights tracks the four DORA metrics from your releases and customer bugs, and shows Deployment Frequency, Lead Time, and CFR on Board Metrics.
 
 Last updated: November 2026
 
-The DORA & Quality family measures delivery speed and stability with the four industry-standard DORA metrics — Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery — plus the customer-bug volume that powers CFR and MTTR.
+The DORA & Quality family in GitKraken Insights measures delivery speed and stability with the four industry-standard DORA metrics (Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery), plus the customer-bug volume that powers CFR and MTTR.
 
 ---
 
@@ -5620,16 +5618,16 @@ Board Metrics — KPI tiles, then the Cycle Time, Deployment Frequency, Customer
 
 ---
 
-## Deployment Frequency
+## Deployment Frequency in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-dora-deployment-frequency/
-Description: How GitKraken Insights calculates and displays Deployment Frequency.
+Description: Deployment Frequency in GitKraken Insights counts each repo's releases, such as Git tags or pipeline runs, plus any sent with the Manual Releases API.
 
 Last updated: December 2026
 
 ## Deployment Frequency
 
-> _How often your team ships to production. One of the two DORA velocity metrics._
+> _Deployment Frequency is how often your team ships to production, which GitKraken Insights counts as release events per window. It is one of the two DORA velocity metrics._
 
 **Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** /insights/board-metrics, /insights/executive
 
@@ -5745,16 +5743,16 @@ A: Apply a team filter on /insights/board-metrics, or set the team scope on /ins
 
 ---
 
-## Lead Time for Changes
+## Lead Time for Changes in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-dora-lead-time/
-Description: How GitKraken Insights calculates and displays Lead Time for Changes.
+Description: When a merged PR reaches production, GitKraken Insights measures its Lead Time for Changes from work start to the release that delivered it.
 
 Last updated: December 2026
 
 ## Lead Time for Changes
 
-> _Hours from when work on a change starts to the release that delivered it to production. The other DORA velocity metric._
+> _Lead Time for Changes in GitKraken Insights counts the hours from when work on a change starts to the release that delivered it to production. It is the DORA velocity metric paired with Deployment Frequency._
 
 **Family:** DORA & Quality · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/board-metrics, /insights/ai-impact
 
@@ -5852,16 +5850,16 @@ A: It is close to Cycle Time plus a small deploy-pipeline interval. The two are 
 
 ---
 
-## Change Failure Rate (CFR)
+## Change Failure Rate (CFR) in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-dora-change-failure-rate/
-Description: How GitKraken Insights calculates and displays Change Failure Rate (CFR).
+Description: Turn on tracker defect detection so GitKraken Insights can measure Change Failure Rate, the percent of releases that produce a customer-reported bug.
 
 Last updated: December 2026
 
 ## Change Failure Rate (CFR)
 
-> _The percent of releases that produce a customer-reported bug. The DORA stability metric._
+> _GitKraken Insights measures Change Failure Rate, the DORA stability metric, as the percent of releases that produce a customer-reported bug._
 
 **Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, Executive View (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
 
@@ -5980,16 +5978,16 @@ A: It tells you whether AI adoption is changing your stability profile. The char
 
 ---
 
-## Mean Time to Recovery (MTTR)
+## Mean Time to Recovery (MTTR) in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-dora-mttr/
-Description: How GitKraken Insights calculates and displays Mean Time to Recovery (MTTR).
+Description: GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it.
 
 Last updated: December 2026
 
 ## Mean Time to Recovery (MTTR)
 
-> _Median hours from incident open to incident close. The DORA recovery metric._
+> _MTTR is the DORA recovery metric: the median hours from incident open to incident close, with customer bugs from your connected issue tracker as the incidents._
 
 **Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** not currently shown on the standard Insights pages
 
@@ -6075,11 +6073,11 @@ A: MTTR is not currently shown on the standard Insights pages — not on Board M
 ## AI Impact & Cost Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-metrics/
-Description: Learn about AI Impact & Cost metrics in GitKraken Insights, including Productivity Uplift, AI-Assisted Percentage, CapEx/OpEx Split, and Spend by Tier.
+Description: Estimate what AI returns and costs in GitKraken Insights with Productivity Uplift, AI-Assisted Percentage, the CapEx / OpEx Split, and Spend by Tier.
 
 Last updated: November 2026
 
-This family answers: **is AI actually paying off?**
+AI Impact & Cost metrics in GitKraken Insights show whether AI is actually paying off: the estimated productivity gain, how much shipped work had AI help, which work counts as capitalizable, and where AI spend lands.
 
 ---
 
@@ -6136,16 +6134,16 @@ AI Spend by Developer on /insights/ai-impact — each developer's AI spend, merg
 
 ---
 
-## Productivity Uplift
+## Productivity Uplift in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-productivity-uplift/
-Description: How GitKraken Insights calculates and displays Productivity Uplift.
+Description: Productivity Uplift in GitKraken Insights compares Output Score per developer against a baseline month and turns the speedup into estimated hours and dollars.
 
 Last updated: December 2026
 
 ## Productivity Uplift
 
-> _Estimated productivity gain attributable to AI adoption. Computed three ways: volume speedup vs. a baseline period, per-developer uplift comparing Regular+ adopters to developers below Regular, and Power-User uplift comparing top-tier developers to the rest._
+> _Productivity Uplift estimates the productivity gain attributable to AI adoption in three ways: volume speedup against a baseline period, Regular+ adopters against developers below Regular, and Power Users against the rest._
 
 **Family:** AI Impact & Cost · **Cadence:** Window vs. baseline comparison · **Where it appears:** /insights/ai-impact, /insights/executive
 
@@ -6269,16 +6267,16 @@ A: "This is our directional estimate of productivity gain attributable to AI ado
 
 ---
 
-## AI-Assisted Percentage
+## AI-Assisted Percentage in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-ai-assisted-percentage/
-Description: How GitKraken Insights calculates and displays AI-Assisted Percentage.
+Description: AI-Assisted Percentage in GitKraken Insights is the share of shipped lines that had AI help, detected from co-author trailers and nearby AI activity.
 
 Last updated: November 2026
 
 ## AI-Assisted Percentage
 
-> _What share of your team's shipped changes had AI assistance — measured as a percentage of lines changed in AI-assisted PRs and commits._
+> _AI-Assisted Percentage is the share of your team's shipped changes that had AI assistance, measured as a percentage of lines changed in AI-assisted PRs and commits._
 
 **Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** AI Impact, Executive View, drill-downs
 
@@ -6384,16 +6382,16 @@ A: Yes — all lines changed in the PR count, including ones the AI wrote that t
 
 ---
 
-## CapEx / OpEx Split
+## CapEx / OpEx Split in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-capex-opex/
-Description: How GitKraken Insights calculates and displays CapEx / OpEx Split.
+Description: For software capitalization, GitKraken Insights sorts each PR and direct commit into CapEx or OpEx by its work category, in a monthly grid per developer.
 
 Last updated: December 2026
 
 ## CapEx / OpEx Split
 
-> _Software capitalization breakdown — which engineering work counts as a capitalizable asset (CapEx) and which is operating expense (OpEx)._
+> _The CapEx / OpEx Split in GitKraken Insights classifies each PR and direct commit as a capitalizable asset (CapEx) or operating expense (OpEx), from its work category._
 
 **Family:** AI Impact & Cost · **Cadence:** Monthly grid · **Where it appears:** /insights/capex
 
@@ -6498,16 +6496,16 @@ A: On /insights/capex, expand the developer's row and set the PR's **CapEx** val
 
 ---
 
-## Spend by Tier
+## Spend by Tier in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-spend-by-tier/
-Description: How GitKraken Insights calculates and displays Spend by Tier.
+Description: Before an AI tooling renewal, check Spend by Tier in GitKraken Insights to see whether AI spend lands on Power Users and Regulars or on Emerging seats.
 
 Last updated: December 2026
 
 ## Spend by Tier
 
-> _AI tooling cost allocated across AI Tiers. Where is the money going, and is it landing on the developers who are actually using it?_
+> _Spend by Tier allocates AI tooling cost across AI Tiers, so you can see whether the money lands on the developers who are actually using it._
 
 **Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** /insights/ai-impact
 
@@ -6616,22 +6614,22 @@ A: Yes, but you'll need to manually allocate the enterprise cost back to develop
 ## AI Adoption Playbooks for GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-playbooks/
-Description: Action-first guides for AI Adoption in GitKraken Insights, including setting tier weights, rolling out AI tooling, investigating a slow cycle time, and interpreting a high CFR week.
+Description: Playbooks for GitKraken Insights walk you through setting tier weights, rolling out AI tooling, investigating a slow cycle time, and reading a high CFR week.
 
 Last updated: September 2026
 
-Action-first guides. Use these when you have a question like "how do I roll out AI tooling?" or "my cycle time is high — what now?" Pick the playbook that matches your situation.
+GitKraken Insights playbooks are action-first guides for common situations, such as rolling out AI tooling or a cycle time that is too high. Pick the playbook that matches your situation.
 
 ---
 
-## Set Tier Weights for Your Org’s Maturity
+## Set Tier Weights for Your Org’s Maturity in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-playbook-tier-weights/
-Description: How to calibrate Adoption, Output, and Autonomy weights as your organization moves through AI maturity phases.
+Description: Pick Tier Weights in GitKraken Insights that fit your org's rollout state, keeping the 0.5 / 0.2 / 0.3 defaults early on and favoring Output as you mature.
 
 Last updated: December 2026
 
-> _The default Tier Weights (0.5 Adoption / 0.2 Autonomy / 0.3 Output) are tuned for orgs in active AI rollout. Use this playbook to decide whether to keep them or change them._
+> _The default Tier Weights in GitKraken Insights (0.5 Adoption / 0.2 Autonomy / 0.3 Output) are tuned for orgs in active AI rollout. Whether to keep or change them depends on which of 4 rollout states your org is in._
 
 **How to change Tier Weights.** In Settings → General, edit **Tier Weights** under **Tier and provider weights**: one field each for **Adoption**, **Autonomy**, and **Output**. The weights apply to your whole organization, and a change takes effect immediately for the current window.
 
@@ -6740,20 +6738,20 @@ After a weight change:
 
 ---
 
-## Roll Out AI Tooling with the Adoption Score
+## Roll Out AI Tooling with the Adoption Score in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-playbook-ai-rollout/
 Description: A phased plan for rolling out AI coding tools using GitKraken Insights metrics to track progress.
 
 Last updated: December 2026
 
-> _You're launching (or accelerating) Claude Code, Codex, or Cursor across your org. Use this playbook to run that rollout from the dashboard._
+> _You're launching (or accelerating) Claude Code, Codex, or Cursor across your org. Run that rollout from the GitKraken Insights dashboard with a 6-month plan, from a baseline snapshot to a strategic review._
 
 ## The problem
 
 Most AI tooling rollouts fail not at the install step but at the adoption-depth step. Developers get licenses, install the tool once, use it for a week, and drift away. The dashboard's job is to surface that drift early and give you a structured way to intervene.
 
-Follow it for the first 6 months of an active rollout.
+Follow the playbook for the first 6 months of an active rollout.
 
 ## Where to look
 
@@ -6853,14 +6851,14 @@ If your trajectory has _Adoption climbing but Uplift flat at month 4+_, your rol
 
 ---
 
-## Investigate a Slow Cycle Time
+## Investigate a Slow Cycle Time in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-playbook-slow-cycle-time/
 Description: Step-by-step triage guide for diagnosing and resolving slow cycle time in GitKraken Insights.
 
 Last updated: December 2026
 
-> _Your team's [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) just crept past your tolerance. This playbook walks you from "something's wrong" to "I know which lever to pull" in about 30 minutes._
+> _Your team's [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) just crept past your tolerance. In about 30 minutes, go from "something's wrong" to "I know which lever to pull" with three views in GitKraken Insights._
 
 ## The problem
 
@@ -6959,14 +6957,14 @@ A reasonable expectation, having intervened on the dominant phase:
 
 ---
 
-## Interpret a High CFR Week
+## Interpret a High CFR Week in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-playbook-high-cfr/
-Description: How to interpret a spike in Change Failure Rate and determine whether action is needed.
+Description: When Change Failure Rate spikes in GitKraken Insights, check the trend, priorities, bugs, and AI Tier breakdown to tell a real quality problem from an artifact.
 
 Last updated: November 2026
 
-> _Your Change Failure Rate spiked. Before you sound the alarm, walk this playbook to figure out whether it's a real quality problem or an artifact._
+> _Your Change Failure Rate spiked. Before you sound the alarm, work through 4 steps in GitKraken Insights to find out whether it's a real quality problem or an artifact._
 
 ## The problem
 
@@ -7071,7 +7069,7 @@ A reasonable expectation after intervening on a real CFR climb:
 
 ---
 
-## Admin & API
+## Admin & API for GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-admin/
 Description: Configuration reference, credential security and integration permissions, and API endpoints for GitKraken Insights AI Adoption.
@@ -7087,11 +7085,11 @@ The read-only Insights analytics API is documented on the [GitKraken Developer P
 ## AI Adoption Settings in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-settings/
-Description: Reference for the admin settings that affect scores and metrics in GitKraken Insights, including Maturity Factor, Tier Weights, Provider Weights, Output Score weights and exclusion rules, Cycle Time Max Days, AI-to-Commit Correlation Window, Developer Hourly Rate, Working Hours Per Week, Baseline Period, AI cost rates, developer visibility and suggested merges, departments and business units, work categories, and repository teams and readiness checks.
+Description: Admin settings change how GitKraken Insights calculates scores and metrics, including Maturity Factor, Tier Weights, work categories, and repository teams.
 
 Last updated: December 2026
 
-Use the admin settings to change how GitKraken Insights calculates scores and metrics. For each setting, find where it is in Settings, what it changes, and the metrics it affects.
+Use the admin settings to change how GitKraken Insights calculates scores and metrics.
 
 For product-wide administration — loading the developer roster, defining teams, wiring up Jira for CFR, and syncing BambooHR PTO — see [For Admins](/gk-insights/ai-adoption-for-admins) in Getting Started.
 
@@ -7791,7 +7789,7 @@ _In Settings UI: yes._ Settings → Repositories — select a repository and use
 ## Manual Releases API for GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-manual-releases-api/
-Description: Record releases in GitKraken Insights that your git provider doesn't capture — generate an API key, authenticate, and create or delete manual releases with the Manual Releases API.
+Description: The Manual Releases API records releases in GitKraken Insights that your git provider does not capture, such as CI/CD deploys or a historical backfill.
 
 Last updated: December 2026
 
@@ -7964,14 +7962,14 @@ Authentication and authorization errors (`401`, `403`) are returned before the r
 
 ---
 
-## Credential Security and Integration Permissions
+## Credential Security and Integration Permissions in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-security-permissions/
-Description: How GitKraken Insights protects the credentials you enter in Data Connections, who can view Insights and manage connections, what each integration stores, and the permissions each one needs.
+Description: Before you connect a data source to GitKraken Insights, check how its credential is protected, who can manage connections, and the scopes it needs.
 
 Last updated: November 2026
 
-When you connect a data source in **Settings → Data Connections**, GitKraken Insights stores the credential it needs to sync that source. Find out how Insights protects those credentials, who can view Insights and manage connections, and the access each integration needs. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
+When you connect a data source in **Settings → Data Connections**, GitKraken Insights stores the credential it needs to sync that source. Insights encrypts each credential before storing it and decrypts it only when a sync needs it. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
 
 ---
 
@@ -8137,14 +8135,14 @@ Insights is designed to read the source data it needs for analytics. It does not
 
 ---
 
-## Data Collection
+## Data Collection in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-data-collection/
-Description: What GitKraken Insights collects from GitHub, Bitbucket, Azure DevOps, Jira, and agent telemetry, how it secures and stores that data, what it does not collect or store, how it handles identity, and who in your organization can see the data.
+Description: GitKraken Insights collects activity metadata, not source code, from your Git hosts, Jira, and agent telemetry, and your organization role decides who sees it.
 
 Last updated: December 2026
 
-GitKraken Insights collects activity metadata from the tools you connect to power its engineering-intelligence and AI-adoption reporting. Find out what Insights collects from your Git-hosting and issue-tracking tools and from agent telemetry, how it secures and stores that data, what it does not collect or store, and who in your organization can see the data. For the access each integration needs, see [Security & Permissions](/gk-insights/ai-adoption-security-permissions).
+GitKraken Insights collects activity metadata from the tools you connect to power its engineering-intelligence and AI-adoption reporting. For the access each integration needs, see [Security & Permissions](/gk-insights/ai-adoption-security-permissions).
 
 ---
 
@@ -8280,3 +8278,5 @@ No role can see file contents, which Insights never stores. For details, see [Wh
 - [Security & Permissions](/gk-insights/ai-adoption-security-permissions): how credentials are protected and the access each integration needs.
 - [Connect Your Data](/gk-insights/ai-adoption-connect-your-data): the setup guide for every data source.
 - [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel): telemetry setup for each agent.
+
+---

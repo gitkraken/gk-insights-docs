@@ -1,6 +1,8 @@
 ---
-title: "AI-Assisted Percentage"
-description: "How GitKraken Insights calculates and displays AI-Assisted Percentage."
+title: "AI-Assisted Percentage in GitKraken Insights"
+description: "AI-Assisted Percentage in GitKraken Insights is the share of shipped lines that had AI help, detected from co-author trailers and nearby AI activity."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "AI-Assisted Percentage in GitKraken Insights is the share of shipped lines that had AI help, detected from co-author trailers and nearby AI activity."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 52
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
+    rank_math_description: "AI-Assisted Percentage in GitKraken Insights is the share of shipped lines that had AI help, detected from co-author trailers and nearby AI activity."
 ---
 <kbd>Last updated: November 2026</kbd>
 
 ## AI-Assisted Percentage
 
-> _What share of your team's shipped changes had AI assistance — measured as a percentage of lines changed in AI-assisted PRs and commits._
+> _AI-Assisted Percentage is the share of your team's shipped changes that had AI assistance, measured as a percentage of lines changed in AI-assisted PRs and commits._
 
 **Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** AI Impact, Executive View, drill-downs
 
