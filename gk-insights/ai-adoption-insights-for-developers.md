@@ -21,7 +21,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 **GitKraken Insights for Developers** is a personal page for each member of your organization. It shows where your AI spend goes, the AI sessions and models you use, and how ready the repositories you work in are for agents. For the org-wide pages that Owners, Admins, and Leads use, start with [Reading Your First Dashboard](/gk-insights/ai-adoption-first-dashboard).
 
@@ -68,7 +68,9 @@ The **Overview** shows where your AI spend goes, and how ready the repositories 
 
 **Top skills by token value** and **Latest sessions** are measured from Claude Code, GitHub Copilot, and OpenCode sessions. **Model choices** covers every connected AI tool, so the two do not always add up to the same total.
 
-GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. Copilot spend from the GitHub Copilot connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. The estimate has no per-model breakdown. When your Copilot reports through Agent OTel Data, that reported cost replaces the estimate.
+GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. Copilot spend from the GitHub Copilot connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. The estimate has no per-model breakdown.
+
+By default, when your Copilot reports through Agent OTel Data, that reported cost replaces the estimate. An admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for the organization instead. When that source is **OpenTelemetry** and none of your Copilot cost was recorded through it, a warning icon appears next to **Token Usage**.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, your organization's admin can contact your GitKraken account team.
 

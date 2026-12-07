@@ -48,9 +48,9 @@ The traditional metric on the developer table used to be "Velocity" — a count 
 
 That worked when teams were small and the work was uniform. It broke down as soon as:
 
-* A senior IC was working on a quarter-long feature (one giant PR = velocity of 0).
+* A senior developer was working on a quarter-long feature (one giant PR = velocity of 0).
 * A junior was iterating on lots of small UI changes (lots of PRs = high velocity, low impact).
-* AI tools started enabling developers to ship dramatically larger changes in dramatically less time.
+* AI tools let developers ship much larger changes in much less time.
 
 Output Score fixes this by **weighting every PR, every direct commit, and every formal review by its estimated complexity** (Effort Score, 0.1 to 0.9). A 0.9-effort PR contributes 9× the score of a 0.1-effort PR. The result is a metric that scales with the _work_, not the _count_.
 
@@ -58,24 +58,25 @@ Output Score fixes this by **weighting every PR, every direct commit, and every 
 
 ## How effort gets assigned
 
-Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's diff, title, and apparent intent, and picks one of 5 tier values: 0.1, 0.3, 0.5, 0.7, or 0.9.
+Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, its category, line counts, and the list of changed file names, and picks one of 5 tiers: Trivial (0.1), Mechanical (0.3), Standard (0.5), Substantial (0.7), or Deep (0.9).
 
 There is no manual override: Data Explorer and the drill-downs show each score read-only. An item that has not been scored yet adds no effort.
 
-The LLM rubric is intentionally LOC-blind. Two PRs of the same line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change.
+The rubric does not score by lines of code. Two PRs of the same line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change.
 
 ---
 
 ## How GitKraken Insights computes Output Score
 
 ```
-Output Score (per developer)
-  = Merged PR Weight     × SUM(PR effort)
-  + Direct Commit Weight × SUM(DC effort)
-  + Review Weight        × SUM(reviewed-PR effort)
+Output Score (per developer, per working week)
+  = ( Merged PR Weight     × SUM(PR effort)
+    + Direct Commit Weight × SUM(DC effort)
+    + Review Weight        × SUM(reviewed-PR effort) )
+    ÷ working weeks
 
-Output Score (per team)
-  = team total / active team developers
+Output Score (per team, per working week)
+  = team effort ÷ members' working weeks, pooled
 ```
 
 The three terms are:
@@ -90,7 +91,7 @@ When **Exclude Chore from Output Score** is on (the default), Chore-category ite
 
 PRs that match an [exclusion rule](/gk-insights/ai-adoption-settings#exclusion-rules) — for example, release merges into `master` — add no effort to anyone's Output Score and earn their reviewers no review credit, though they still count toward the author's merged pull requests.
 
-When the score is rate-normalized for AI Tier (Output Norm), the per-dev sum is divided by working weeks in the window and compared to the org P90 rate (or to the **Output Rate Target**, if an admin has set one under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks)). The cohort and benchmark scope widen automatically for sub-week windows so the rate still has meaningful resolution.
+Working weeks are the weeks in the window minus PTO. For AI Tier, the per-week rate is normalized (Output Norm): it is compared to the org P90 rate (or to the **Output Rate Target**, if an admin has set one under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks)). The cohort and benchmark scope widen automatically for sub-week windows so the rate still has meaningful resolution.
 
 ---
 
@@ -99,15 +100,15 @@ When the score is rate-normalized for AI Tier (Output Norm), the per-dev sum is 
 Three habits:
 
 1. **Read Output Score alongside Adoption Score.** High Output + low Adoption = the team ships well without AI (a baseline). High Output + high Adoption = AI is paying off. Low Output + high Adoption = adoption is happening but value is not.
-2. **Read team Output Score per active developer, not in absolute totals.** A team of 12 will always out-ship a team of 4. The per-dev rate is the like-for-like comparison.
+2. **Compare teams by their per-week rate, not absolute totals.** A team of 12 will always out-ship a team of 4 in total effort. Team Output Score is effort per member working week, so it compares teams of different sizes like for like.
 3. **Do not read raw PR count when effort varies.** Use Output Score when comparing developers or teams; use Throughput when comparing _the same team over time_ (where effort distribution is roughly constant).
 
 ---
 
 ## Where this family shows up
 
-* **/insights/developers** — Output Score column, with a clickable opened/merged/direct/reviewed breakdown that drills into the PR panel.
-* **/insights/teams** — Output Score per active developer column.
+* **/insights/developers** — Output Score column, with a clickable opened/merged/direct/reviewed breakdown that opens the Output Score drill-down.
+* **/insights/teams** — Output Score column, as a per-week rate pooled across the team's members.
 * **/insights/ai-tools-comparison** — cohort comparisons use Output Score as a key metric.
 * **/insights/capex** — Output Score with CapEx / OpEx categorization for the capitalization split.
 * **/insights/data-explorer** — per-PR and per-commit Effort Score visible in the underlying data.

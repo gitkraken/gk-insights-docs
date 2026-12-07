@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Set the date range and team filter, then read the Teams page in GitKraken Insights column by column and decide which page to open next."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 <!-- NOTE: The Confluence Glossary page was intentionally not migrated. All terms it defines are documented in their dedicated metric pages; the cross-cutting terms (active developer, window, P90, Maturity Factor) are summarized in the "Glossary refresher" section below. -->
 
@@ -123,13 +123,13 @@ The team's median PR cycle time in the selected window, from work start to merge
 
 #### Releases
 
-Releases from the team's repositories or pull requests in the selected window. A release attributed to several teams counts for each team.
+Releases credited to the team in the selected window. A release counts for every team whose pull requests it shipped, plus the repository's team: its only assigned team, or, with no team assigned, the team with the most contributors. A release credited to several teams counts for each of them.
 
 → [Deployment Frequency](/gk-insights/ai-adoption-dora-deployment-frequency)
 
 #### Token Usage Value
 
-AI API spend across your connected AI coding tools over the selected window. For GitHub Copilot connected with a personal access token, the spend is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. Copilot OpenTelemetry cost replaces the estimate for developers who report it.
+AI API spend across your connected AI coding tools over the selected window. For GitHub Copilot connected with a personal access token, the spend is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. By default, Copilot OpenTelemetry cost replaces the estimate for developers who report it; an owner or admin can choose either source in [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source).
 
 #### AI Credits Used
 
@@ -151,7 +151,7 @@ Below the card, the row has four tabs:
 
 Per-repo readiness, with each repository's score, readiness tier, and assessment checks.
 
-**Which repositories belong to a team.** A repository belongs to the teams an organization admin assigned it to. With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams, and it counts for each of them. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
+**Which repositories belong to a team.** A repository belongs to the teams it is assigned to in [Team assignment](/gk-insights/ai-adoption-settings#team-assignment). With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams, and it counts for each of them. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
 
 #### Developers
 
@@ -159,7 +159,7 @@ The full developer roster for that team with individual Adoption Scores, Output 
 
 #### System Metrics
 
-**Cycle Time** and **Average Changes per Developer** charts for the team. Use the dimension dropdown to break both charts down by author, AI tier, or PR category.
+**Cycle Time** and **Average Changes per Developer** charts for the team. Use the dimension dropdown to break both charts down by author, AI tier, or PR category. Average Changes per Developer counts only the team members' own work. Broken down by a dimension, it also includes everyone's work in repositories assigned only to this team.
 
 #### Releases
 

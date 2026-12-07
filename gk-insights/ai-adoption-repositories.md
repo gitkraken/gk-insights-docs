@@ -21,7 +21,7 @@ custom_fields:
     page_type: content
     rank_math_description: "The By Repository page in GitKraken Insights shows which repositories are ready for AI-assisted work, which teams they belong to, and their AI activity."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 The **By Repository** page in GitKraken Insights shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
 
@@ -67,6 +67,8 @@ The **Repositories** tab opens with the **Readiness × AI activity** chart. Each
 * **UNTAPPED** — a ready repository that sees little AI activity.
 * **COLD** — low readiness and little AI activity.
 
+Click a dot to show only that repository in the **All repos** table. **Selected** and the repository's name then appear beside **Filter by repo**; click **Clear**, or the dot again, to list every repository.
+
 Below the chart, the **All repos** table lists every repository, 25 per page. Use **Filter by repo** to find one by name, and **Columns** to show, hide, or resize columns. The table has these columns:
 
 | Column | What it shows |
@@ -76,7 +78,7 @@ Below the chart, the **All repos** table lists every repository, 25 per page. Us
 | **Lang** | The primary programming language. |
 | **Team** | Every team the repository belongs to. See [Which teams a repository belongs to](#which-teams-a-repository-belongs-to). |
 | **Repo Tier** | The readiness tier (**Exemplary**, **Good**, **Basic**, or **Not Ready**), with an arrow for how its score moved over the past 7 days. Hover the cell for the score of each check group. |
-| **Assessment** | One badge per readiness check, passing or missing. Hover a badge for what the check verifies and how to fix it. |
+| **AI Instr**, **Dev Hygiene**, **Content** | How many of each check group's turned-on checks pass, such as **3/4**; hover or click the count to see what is missing. A dash means every check in the group is turned off. |
 | **AI activity** | The share of the repository's pull requests and direct commits in the window that were AI-assisted, leaving out activity by excluded developers (most bot accounts are excluded automatically), with the volume underneath. Hover for the split by pull requests and direct commits. |
 | **Last active** | The most recent pull request or direct commit on the default branch in the window. |
 

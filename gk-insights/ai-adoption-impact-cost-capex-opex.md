@@ -64,7 +64,7 @@ This is a deterministic mapping from the PR or commit category, _not_ an LLM inf
 
 The CapEx side of engineering spend is depreciated over multiple years rather than expensed in the period. For most product engineering orgs, this materially reduces the period operating expense and changes how the business looks to finance.
 
-Doing this classification by hand is painful — most companies do not do it well, or default to crude bucketing ("70% of engineering is capitalizable"). The dashboard's automatic per-PR classification gives you a defensible audit trail: every capitalized change ties to a specific PR or commit with a specific category.
+Classifying this work by hand is slow, and it often falls back to crude bucketing ("70% of engineering is capitalizable"). The dashboard's automatic per-PR classification gives you a defensible audit trail: every capitalized change ties to a specific PR or commit with a specific category.
 
 ### How to read it
 
@@ -81,9 +81,16 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 
 ### Where it appears
 
-* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. CSV export is available.
+* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, **CapEx / OpEx by Project** groups merged PRs and direct commits by the issue tracker projects they link to. Below that, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart, with each item's linked issue keys beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. **Export CSV** downloads the page's figures, including a **By project** section.
 
-**See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, and **Changed lines**, newest first, and each item links to the PR or commit.
+**CapEx by project.** The **CapEx / OpEx by Project** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
+
+<figure>
+  <img src="/wp-content/uploads/gki-capex-project-rollup-01.png" class="help-center-img img-bordered" alt="The CapEx / OpEx by Project card, noting that 98% of merged PRs and direct commits have a classification, with a stacked bar of CapEx and OpEx changed lines and its % CapEx for each Jira project (PLAT Platform, GRO Growth, MOB Mobile, PAY Payments), followed by Unmatched issue links and No linked issue rows." />
+  <figcaption>CapEx / OpEx by Project on /insights/capex, with each project's CapEx share.</figcaption>
+</figure>
+
+**See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, **Changed lines**, and **Linked issues** (the keys of the issues it links to), newest first, and each item links to the PR or commit. **Export CSV** below the list downloads the listed items.
 
 <figure>
   <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v4@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down for Jun 1 to Jun 28, 2026, listing her 29 items newest first. Each pull request or direct commit shows its title and repository, type, CapEx, OpEx or Mixed classification, developer, date and changed lines, with a pager below." />
@@ -106,6 +113,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 ### How to use it
 
 * **Reconcile monthly with finance.** Export the CSV at the end of each month. Hand it to your accounting team. They can trace each figure back to individual PRs.
+* **Report capitalization by project.** Use **CapEx / OpEx by Project** when finance tracks capitalization per project. Link PRs to issues consistently so that less work lands in **No linked issue**.
 * **Adjust the category mapping if your accounting requires it.** The defaults reflect US GAAP-style "new functionality is capitalizable, maintenance is not." If your jurisdiction or accounting standard is different, an admin can change which categories count as CapEx — or add categories of your own — in [Settings → Categorization](/gk-insights/ai-adoption-settings#work-categories).
 * **Use manual overrides for edge cases.** A "refactor" that is really maintenance-flavored work should be overridden to **OpEx**. A "bug fix" that is actually a new feature flag launch can be the reverse.
 * **Do not treat the auto-classification as final without review.** For high-dollar-value capitalization decisions, sample a few PRs per month and verify the auto-category is right.
@@ -125,7 +133,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 A: As a starting point, yes — the per-PR audit trail is the strongest feature. Have your accounting team sample and review the auto-categorization before booking, especially the first time, and correct the PRs it gets wrong with manual overrides.
 
 **Q: We want to track CapEx by project, not by developer. Is that possible?**
-A: Currently the grid is per-developer per-month. Project-level rollup is not directly supported — filter by team (if your projects map to teams) or use the CSV export and re-pivot. A developer on more than one team appears once under each team, so totals summed across teams count that developer's work more than once.
+A: Yes. **CapEx / OpEx by Project** on /insights/capex groups merged PRs and direct commits by the issue tracker projects they link to, and the page's CSV export includes a **By project** section. Work with no linked issue is grouped in **No linked issue**. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them, so the project totals count its lines once.
 
 **Q: My PR is misclassified as CapEx but it's really maintenance. How do I fix it?**
 A: On /insights/capex, expand the developer's row and set the PR's **CapEx** value to **OpEx**. Or, in [Data Explorer](/gk-insights/ai-adoption-data-explorer), open the **Pull Requests** tab, expand the PR's row, and set **Override CapEx / OpEx** to **OpEx**. The change saves right away. Overrides work on GitHub and Bitbucket pull requests only.

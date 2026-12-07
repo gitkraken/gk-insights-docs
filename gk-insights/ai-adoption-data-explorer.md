@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Data Explorer lists the records behind GitKraken Insights charts: pull requests, direct commits, releases, incidents, issues, AI events, and repositories. Use it to check the rows behind a number, find a specific pull request, or correct how a pull request is classified.
 
@@ -37,6 +37,13 @@ Use **Timeframe** and **Teams** at the top to choose the period and the teams wh
 <figure>
   <img src="/wp-content/uploads/gki-data-explorer-01-v4@2x.png" class="help-center-img img-bordered" alt="The Data Explorer page on its Pull Requests tab, with Timeframe and Teams filters, tabs for the other record types, a Search across all columns box and a Columns button. Each column in the pull request table has a filter below its header." />
   <figcaption>Data Explorer on the Pull Requests tab.</figcaption>
+</figure>
+
+**From a drill-down.** When you click a chart point to see the records behind it, click **Open in Data Explorer** in the drill-down's header. Data Explorer opens on the matching tab, filtered to the drill-down's period, teams, search, and filters and to the segment you clicked. Data Explorer filters pull requests by the date they were opened, so its count can differ from the drill-down's. The button is not offered on every drill-down.
+
+<figure>
+  <img src="/wp-content/uploads/gki-drilldown-open-in-data-explorer-01.png" class="help-center-img img-bordered" alt="The header of the All PRs Cycle Time drill-down, showing a 22.6h median for Jun 1 to Jun 28, 2026, with the Open in Data Explorer button beside the close button and the Search, State and Category filters below." />
+  <figcaption>The Open in Data Explorer button in a drill-down's header.</figcaption>
 </figure>
 
 ---

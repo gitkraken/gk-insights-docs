@@ -30,7 +30,7 @@ custom_fields:
 
 ### At a glance
 
-Every merged PR and every direct commit in GitKraken Insights carries an Effort Score — a number between 0.1 and 0.9 representing the change's apparent complexity. There are 5 discrete tiers (Trivial / Light / Moderate / Substantial / Deep). The score is assigned by an LLM classifier that reads the diff, the title, and the PR description; it ignores raw line count.
+Every merged PR and every direct commit in GitKraken Insights carries an Effort Score — a number between 0.1 and 0.9 representing the change's apparent complexity. There are 5 discrete tiers (Trivial / Mechanical / Standard / Substantial / Deep). An LLM classifier assigns the score from the change's title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
 
 Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They also show directly in Data Explorer and in the **Effort** column of PR and commit drill-downs.
 
@@ -38,17 +38,17 @@ Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-
 
 | Score | Tier | Examples |
 | --- | --- | --- |
-| **0.1** | Trivial | Typo fix, formatting-only changes, dependency version bump, lint config tweak |
-| **0.3** | Light | Small bug fix, simple test addition, copy update with no logic, isolated config change |
-| **0.5** | Moderate | Standard feature work, contained refactor, new endpoint, focused integration |
-| **0.7** | Substantial | Multi-component feature, non-trivial design decision, cross-module refactor, schema migration |
-| **0.9** | Deep | Architectural change, major migration, deep algorithmic work, new system bootstrap |
+| **0.1** | Trivial | Docs-only change, typo fix, version bump, lockfile or CI tweak, whitespace or rename |
+| **0.3** | Mechanical | Dependency upgrade with small call-site edits, generated code, test-only additions, config change, UI copy tweak |
+| **0.5** | Standard | Typical feature slice or bug fix that follows existing patterns in the codebase |
+| **0.7** | Substantial | Feature spanning multiple layers, complex refactor, performance fix that needs measurement, migration across many files |
+| **0.9** | Deep | First-of-its-kind work: a new integration or subsystem, an architectural change, a hard algorithmic fix |
 
-The rubric is intentionally **LOC-blind**. Two PRs of identical line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change. A 50-line PR can be 0.9 (deep algorithmic) while a 2,000-line PR can be 0.1 (auto-generated dep bump).
+The rubric does not score by **lines of code** (**LOC**). Two PRs of identical line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change. A 50-line PR can be 0.9 (a hard algorithmic fix) while a 2,000-line PR can be 0.1 (a version bump that regenerates a lockfile).
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — LLM classification.** An LLM classifier reads each PR or commit. It looks at the diff (what files, what changed), the PR or commit title, the PR description (if any), and the branch name (signals like `feat/`, `fix/`, `chore/`).
+**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, the category the change already carries, line counts, and the list of changed file names. The code itself is not part of the summary.
 
 It outputs one of the 5 tier values. When the rubric is updated, Insights reclassifies items against the new version.
 
@@ -60,13 +60,13 @@ It outputs one of the 5 tier values. When the rubric is updated, Insights reclas
 
 ### Why it matters
 
-Effort Score is the single mechanic that lets Output Score work. Without it, the dashboard would be back to raw PR counts and the well-known "Velocity is misleading" problem. With it: a senior IC shipping one 0.9-effort PR matches a junior shipping nine 0.1-effort PRs in Output Score; cross-team comparison stops penalizing teams whose work is structurally larger-grained; AI-enabled "one developer shipping 3× more substantive work" patterns show up in Output Score where they would not in raw counts.
+Output Score depends on Effort Score. Without it, the dashboard would fall back to raw PR counts, which weigh every PR the same (the problem with the older Velocity count). With it, a senior developer shipping one 0.9-effort PR matches a junior developer shipping nine 0.1-effort PRs in Output Score, and cross-team comparison stops penalizing teams whose work comes in larger pieces. A developer who uses AI tools to ship 3 times more substantive work shows up in Output Score, where raw counts would miss it.
 
-Effort Score is also a useful standalone metric. Look at the distribution across a team's PRs — a team that ships only 0.1–0.3 effort is probably over-fragmenting. A team that ships only 0.7–0.9 effort is probably not breaking work down enough for clean review.
+Effort Score is also a useful standalone metric. Look at the distribution across a team's PRs: a team that ships only 0.1–0.3 effort may be splitting work too finely. A team that ships only 0.7–0.9 effort may not be breaking work down enough for clean review.
 
 ### Where it appears
 
-* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. A sortable effort score column shows each item's score (0.1–0.9), read-only.
+* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. The sortable **Effort** column shows each item's score (0.1–0.9), read-only.
 * **PR drill-down tables** — when you click into a cycle-time or PR-volume chart point, the resulting table has an **Effort** column.
 * **/insights/developers** — feeds into Output Score; not displayed per-PR in the developer table.
 * **/insights/teams** — feeds into Output Score; not displayed per-PR in the team table.
@@ -85,7 +85,7 @@ None. There are no admin-configurable settings for Effort Score and no per-item 
 
 ### How to use Effort Scores
 
-* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by effort score, highest first. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
+* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by **Effort**, highest first. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
 * **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1–0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
 * **Do not treat it as a target.** If your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
 
@@ -105,7 +105,7 @@ A: No. Effort Scores are read-only in Data Explorer and the drill-downs. Data Ex
 A: Discrete tiers reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider).
 
 **Q: Is 0.9 the maximum? Can a very complex PR be 1.0?**
-A: 0.9 is the maximum tier. The cap sits there because the linear sum (Output Score) becomes too sensitive to individual high-effort outliers above that.
+A: 0.9 is the maximum tier.
 
-**Q: Why ignore LOC?**
-A: Lines changed correlates poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change.
+**Q: Why not score by LOC?**
+A: Lines changed correlate poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change.

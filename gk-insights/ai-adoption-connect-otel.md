@@ -24,7 +24,7 @@ custom_fields:
 ---
 <kbd>Last updated: December 2026</kbd>
 
-Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report usage to GitKraken Insights through OpenTelemetry (OTel), and so does [OpenCode](#opencode) where it's enabled on request. They all share one connection — **Agent OTel Data** — with one collector endpoint and one organization auth token. GitKraken generates a ready-to-paste config for each agent; you roll it out once, and usage flows in as developers work.
+Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report usage to GitKraken Insights through OpenTelemetry (OTel), and so does [OpenCode](#opencode) where it's enabled on request. They all share one connection, **Agent OTel Data**, with one collector endpoint and one organization auth token. GitKraken generates a ready-to-paste config for each agent; you roll it out once, and usage flows in as developers work.
 
 > **Before you start:** make sure you have the right access. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
@@ -42,7 +42,7 @@ The setup view has 3 parts:
 
 - **Your org auth token** — the **Collector endpoint** telemetry is sent to, and the **Authentication token** for your organization. One token is shared by every agent, so if you've already set up one agent, the others reuse the same credential.
 - **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, or **GitHub Copilot** (plus **Gemini CLI** and **OpenCode**, if they're enabled for your organization) to see its config. Each card also shows that agent's sync status.
-- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method — pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
+- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
 
 <figure>
   <img src="/wp-content/uploads/claude-code-codex-setup.png" class="help-center-img img-bordered" alt="The Claude Code and Codex setup page in GitKraken Insights, showing the shared org auth token with its Collector endpoint and masked Authentication token, followed by a masked Claude Code config field and a masked OpenAI Codex config field, each with reveal and copy buttons" />
@@ -51,9 +51,9 @@ The setup view has 3 parts:
 
 Always copy the real snippet from the setup view rather than retyping the examples on this page.
 
-> **Keep the auth token private.** It authenticates telemetry for your whole organization — treat it like any other secret credential.
+> **Keep the auth token private.** It authenticates telemetry for your whole organization. Treat it like any other secret credential.
 
-> **Data appears on the next fresh session.** There's no backfill — usage starts flowing the next time each developer runs the agent after the config is applied, and can take up to 24 hours to reach your dashboards. (Claude Code OTel instrumentation began March 5, 2026; activity before that date is not available.) See [When your AI tool data appears](/gk-insights/ai-adoption-connect-your-data#when-your-ai-tool-data-appears).
+> **Data appears on the next fresh session.** There's no backfill. Usage starts flowing the next time each developer runs the agent after the config is applied, and can take up to 24 hours to reach your dashboards. (Claude Code OTel instrumentation began March 5, 2026; activity before that date is not available.) See [When your AI tool data appears](/gk-insights/ai-adoption-connect-your-data#when-your-ai-tool-data-appears).
 
 ---
 
@@ -67,7 +67,7 @@ The recommended rollout is server-managed settings in claude.ai: an Owner pastes
 
 1. In the setup view, choose **Claude Code → Team config** and copy the **Claude Code config** snippet.
 2. As an organization Owner, go to **Admin Settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
-3. Paste the snippet into the managed settings JSON. If managed settings already exist, **merge the `"env"` keys** into the existing `"env"` block rather than replacing the configuration — everything here applies org-wide.
+3. Paste the snippet into the managed settings JSON. If managed settings already exist, **merge the `"env"` keys** into the existing `"env"` block rather than replacing the configuration. Managed settings apply to the whole organization.
 4. Save.
 
 The snippet looks like this, with your own token filled in:
@@ -79,26 +79,41 @@ The snippet looks like this, with your own token filled in:
     "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT": "https://otel-devex.gitkraken.com/v1/logs",
     "OTEL_EXPORTER_OTLP_LOGS_HEADERS": "Authorization=Basic <YOUR_ORG_AUTH_TOKEN>",
     "OTEL_EXPORTER_OTLP_LOGS_PROTOCOL": "http/protobuf",
-    "OTEL_LOGS_EXPORTER": "otlp"
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_LOG_ASSISTANT_RESPONSES": "0",
+    "OTEL_LOG_RAW_API_BODIES": "0",
+    "OTEL_LOG_TOOL_CONTENT": "0",
+    "OTEL_LOG_TOOL_DETAILS": "0",
+    "OTEL_LOG_USER_PROMPTS": "0"
   }
 }
 ```
 
 > **This requires the Claude Code organization Owner.** Admins do not have permission to change org-managed settings. If the Managed settings link redirects you elsewhere, your account does not have the Owner role.
 
-> **Clients need a restart.** Claude Code also polls hourly, but OpenTelemetry configuration specifically takes effect on the next full restart.
+> **Clients need a restart.** Claude Code picks up other managed settings while it runs, but the OpenTelemetry settings take effect only after a full restart.
 
 > **Heads-up for your developers — warn them first.** The moment org telemetry settings change, Anthropic notifies *every developer* on their next Claude Code session that organization settings were modified, and the notice uses deliberately cautious wording (it warns that changed settings *could* run code). Custom environment variables require a one-time security approval, so accepting it is expected and required. This is Anthropic's standard behavior, not GitKraken's. Send your team a quick message ahead of time so no one is surprised. Suggested note:
 >
 > > *"Heads up — we're turning on Claude Code usage telemetry for the team so we can measure AI adoption. On your next Claude Code session you'll see a notice that org settings changed; that's expected — go ahead and accept it. We are not collecting your prompts."*
 
-> **Privacy:** the snippet sends usage metadata — not prompt content, responses, or code. See [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
+> **Privacy:** the snippet sends usage metadata, not prompt content, responses, or code. Its `OTEL_LOG_` settings, each set to `"0"`, keep Claude Code's content logging off. See [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
 
 > Managed settings take precedence over developers' own user and project settings, so individual configs cannot turn the telemetry off by accident.
 
 > **If your organization already sends Claude Code metrics to another vendor,** contact GitKraken support for a combined example.
 
 **Using Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry?** If your developers reach Claude Code through a self-hosted Claude apps gateway, use the [Claude apps gateway](#claude-apps-gateway) method (Preview) instead.
+
+### Claude Code cloud sessions
+
+Claude Code sessions that run in Anthropic's cloud environments send nothing to Insights until two things are in place: the Claude Code config in your organization's managed settings, and network access to the Insights host. Cloud sessions are the ones started from claude.ai/code, the **Code** tab in the Claude mobile app, a **Cloud** environment in the Claude desktop app, `claude --cloud` in the terminal, and cloud scheduled tasks. Sessions on a developer's own machine are not affected.
+
+1. Add the Claude Code config to your organization's managed settings, as in [Team config](#team-config-organization-managed-settings). If it's already there, skip this step.
+2. Allow the Insights host, `otel-devex.gitkraken.com`, in every cloud environment your developers use. In the environment's settings, under **Network access**, choose **Limited** and add the host to **Allowed domains** on a line of its own. An Owner edits the organization's shared environments, on the **Cloud environments** page of Claude admin settings. Each developer edits their own environments, from the environment selector on claude.ai/code.
+3. Start new sessions. Claude Code reads its telemetry settings only when a session starts.
+
+Environments with **Full** network access already reach Insights, and environments with **None** cannot send telemetry. New usage can take up to 24 hours to appear on the [Developers](/gk-insights/ai-adoption-developers) page.
 
 ### Claude apps gateway
 
@@ -167,7 +182,7 @@ The Codex CLI reads its settings from a `config.toml` file in a `.codex` directo
 | Linux | `~/.codex/config.toml` |
 | Windows | `%USERPROFILE%\.codex\config.toml` |
 
-Create the directory and file if they do not exist. If the file already has other settings, **append** the `[otel]` block rather than overwriting the file. The snippet is identical on every platform — only the location differs:
+Create the directory and file if they do not exist. If the file already has other settings, **append** the `[otel]` block rather than overwriting the file. The snippet is the same on every platform; only the location differs:
 
 ```toml
 [otel]
@@ -184,8 +199,8 @@ exporter = { otlp-http = {
 **Option A — managed rollout via MDM (recommended for organizations).** Because the token is the same for the whole organization, a single managed configuration works for every developer on a given platform:
 
 1. In the setup view, choose **OpenAI Codex** and copy the **OpenAI Codex config** snippet.
-2. Package it as a managed file deployed to the per-user Codex path — `~/.codex/config.toml` on macOS and Linux, `%USERPROFILE%\.codex\config.toml` on Windows. Merge it into an existing `config.toml` if your developers already use one.
-3. Push the profile to your fleet with your MDM tool — Jamf, Kandji, or Intune for macOS; Intune, Group Policy, or your endpoint manager for Windows.
+2. Package it as a managed file deployed to the per-user Codex path: `~/.codex/config.toml` on macOS and Linux, `%USERPROFILE%\.codex\config.toml` on Windows. Merge it into an existing `config.toml` if your developers already use one.
+3. Push the profile to your fleet with your MDM tool: Jamf, Kandji, or Intune for macOS; Intune, Group Policy, or your endpoint manager for Windows.
 4. Confirm the file landed on a sample machine.
 
 **Option B — individual developer setup.** Any developer can connect their own machine in under a minute.
@@ -247,7 +262,7 @@ Requires OpenCode 1.18.0 or later.
 
 1. Install the plugin package from your account team, following the install steps that come with it.
 2. In the setup view, choose **OpenCode** and copy the **OpenCode config** snippet.
-3. Add it to your global OpenCode config — `~/.config/opencode/opencode.json` on macOS and Linux, `%USERPROFILE%\.config\opencode\opencode.json` on Windows. Create the file if it does not exist; if it does, merge the `plugin` entry into it rather than replacing the file.
+3. Add it to your global OpenCode config: `~/.config/opencode/opencode.json` on macOS and Linux, `%USERPROFILE%\.config\opencode\opencode.json` on Windows. Create the file if it does not exist; if it does, merge the `plugin` entry into it rather than replacing the file.
 4. Replace `YOUR_EMAIL` with your own email address, so your usage is attributed to you.
 5. Start a new OpenCode session.
 
@@ -276,7 +291,7 @@ The snippet looks like this, with your own token filled in. If the plugin's inst
 
 ## GitHub Copilot (OpenTelemetry)
 
-GitHub Copilot can send its own telemetry from each developer's Copilot CLI and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer — see [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
+GitHub Copilot can send its own telemetry from each developer's Copilot CLI and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
 
 In the setup view, choose **GitHub Copilot**, then pick a method: **Managed settings (Enterprise)**, **CLI env vars**, or **VS Code settings**.
 
@@ -299,7 +314,7 @@ Deploy the **Managed settings JSON** through GitHub Enterprise managed settings 
 }
 ```
 
-The managed settings deliberately carry no developer identity. Each device still needs its own — see [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
+The managed settings deliberately carry no developer identity. Each device still needs its own. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
 
 ### CLI env vars
 
@@ -335,7 +350,7 @@ Add the **VS Code config** setting to VS Code's settings, set the same environme
 }
 ```
 
-> **The setting alone sends nothing.** It only turns telemetry on — the endpoint, auth token, and developer identity come from the environment variables, so VS Code must start in an environment where they're set.
+> **The setting alone sends nothing.** It only turns telemetry on. The endpoint, auth token, and developer identity come from the environment variables, so VS Code must start in an environment where they're set.
 
 ### Set a developer identity on every device
 
@@ -349,8 +364,8 @@ GitHub Copilot has two separate connections, and you can connect either or both:
 | --- | --- | --- |
 | **Set up with** | A personal access token (classic, or fine-grained for an organization), in the **GitHub Copilot** tile | The Copilot config from the Agent OTel Data setup view, on each device or through managed settings |
 | **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI and VS Code, grouped into sessions |
-| **History** | Up to the last 90 days | None — starts with each developer's next session |
-| **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. For developers who report it, this cost replaces the API connection's estimate |
+| **History** | Up to the last 90 days | None: data starts with each developer's next session |
+| **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. By default, this cost replaces the API connection's estimate for developers who report it; to pick one source for everyone, see [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) |
 | **[AI Sessions](/gk-insights/ai-adoption-ai-sessions)** | Not grouped into sessions, so its activity appears on the other Insights pages | Included |
 
 Both report as **GitHub Copilot** in Insights. To set up the API connection, see [GitHub Copilot](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) on the AI Coding Tools page.
@@ -367,7 +382,7 @@ If an agent sends no telemetry, find the symptom below:
 | **Claude Code settings applied but no telemetry** | Clients pick up OTel config only on a full restart | Have developers fully restart Claude Code |
 | **No Claude Code telemetry through the gateway** | The gateway has not been restarted, or developers have not approved its telemetry settings yet | Restart the gateway after editing `gateway.yaml`, and have developers start a new Claude Code session and approve the settings |
 | **No Claude Cowork telemetry** | Claude Desktop is older than the minimum version, or no one has used Cowork since the settings were saved | Update Claude Desktop (1.1.4173 or later for local sessions, 1.22209.3 or later for cloud sessions), and allow 24 hours of active Cowork use |
-| **No Codex telemetry** | The snippet is in the wrong path, Notepad saved it as `config.toml.txt`, or the developer is running a pre-release build of the Codex desktop app | Verify the per-OS `config.toml` path and the file extension, and have developers run a stable Codex build — pre-release and alpha builds can drop OTel events |
+| **No Codex telemetry** | The snippet is in the wrong path, Notepad saved it as `config.toml.txt`, or the developer is running a pre-release build of the Codex desktop app | Verify the per-OS `config.toml` path and the file extension, and have developers run a stable Codex build. Pre-release and alpha builds can drop OTel events |
 | **All Copilot telemetry is attributed to one person** | One shared email was set for every device | Set `OTEL_RESOURCE_ATTRIBUTES` to `user.email=<developer email>` per device, not in managed settings |
 | **No Copilot telemetry from VS Code** | Only the settings toggle is set, or VS Code was not restarted | Set the environment variables where VS Code starts, then quit VS Code completely and start it again (on Windows, sign out and back in first) |
 

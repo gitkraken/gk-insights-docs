@@ -21,7 +21,7 @@ custom_fields:
     page_type: content
     rank_math_description: "See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 The **AI Sessions** page in GitKraken Insights shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
 
@@ -111,6 +111,7 @@ The table has these columns:
 | --- | --- |
 | **Developer** | The session owner. |
 | **Session** | The session's ID from the AI tool that ran it. |
+| **AI tool** | The AI tool that ran the session, with its icon and name. **Unknown** when Insights does not recognize the tool. |
 | **Top skill** | The skill with the highest token value in the session. |
 | **Skills**, **Models**, **Runs** | How many distinct skills, models, and top-level runs the session used. |
 | **PRs** | Pull requests the session worked on, from its captured git activity. |
@@ -149,6 +150,8 @@ A pull request can be built by several sessions and developers, and a session ca
 
 To see the sessions behind a pull request, click its row. Each session shows its developer, top skill, start time, and the usage value allocated to this pull request. A **shared** badge marks a session that also worked on other pull requests.
 
+With a team, developer, AI tool, or AI tier filter set, a pull request that developers outside the filter also worked on shows its **Sessions** and **Usage value** for this view beside the whole, such as **$12.40 / $48.30**. To see both amounts spelled out, hover the usage value. The contributors list counts the developers outside this view without naming them, and the expanded row ends with one **Outside this view** line that totals their sessions, developers, and usage value.
+
 <figure>
   <img src="/wp-content/uploads/gki-ai-sessions-pull-requests-01-v3@2x.png" class="help-center-img img-bordered" alt="The Pull Requests tab of AI Sessions, under a Many-to-many note explaining that a pull request can be built by several sessions and that usage value is allocated per pull request by each session's commit share. The table lists pull requests with repository, contributors, state, sessions, commits, usage value and merge date, sorted by usage value, with an All states filter and a Columns menu." />
   <figcaption>The Pull Requests tab of AI Sessions.</figcaption>
@@ -161,6 +164,8 @@ The **Issues** tab rolls sessions up into issues through the pull requests linke
 An issue's usage value is the sum of its linked pull requests' allocated values. A pull request linked to several issues contributes only its share to each, so nothing is counted twice. **Sessions** and **Developers** count each session and developer once across all of the issue's linked pull requests.
 
 To see the pull requests and sessions behind an issue, click its row.
+
+With the same filters set, an issue whose linked pull requests developers outside the filter also worked on shows its **Sessions**, **Developers**, and **Usage value** for this view beside the whole. In the expanded row, each linked pull request they worked on ends with an **Outside this view** line.
 
 <figure>
   <img src="/wp-content/uploads/gki-ai-sessions-issues-01-v3@2x.png" class="help-center-img img-bordered" alt="The Issues tab of AI Sessions, under a Two hops, still no double-counting note explaining that an issue's usage value is the sum of its linked pull requests' allocated values. The table lists issues with key, title, type, status, linked pull requests, sessions, developers and usage value, with an All statuses filter." />

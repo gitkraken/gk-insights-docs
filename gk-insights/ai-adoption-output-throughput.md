@@ -45,7 +45,7 @@ Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#develo
 
 **Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. Add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
 
-**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate.
+**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
 
 **Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
 
@@ -63,7 +63,7 @@ Throughput tells you 2 things that Output Score does not:
 | Per active dev per week | Read it as |
 | --- | --- |
 | **Above 3** | High — typical for teams shipping many small focused PRs |
-| **2 – 3** | Solid — typical mainstream pattern |
+| **2 to 3** | Solid — typical mainstream pattern |
 | **Below 2** | Low — investigation worthwhile (big PRs in flight? review bottleneck? infra work?). Below 1 often means a stalled team or a deep-work team that is mid-feature. |
 
 The **Throughput** card on Team Lead Insights and the Executive View's **Throughput** tile use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.

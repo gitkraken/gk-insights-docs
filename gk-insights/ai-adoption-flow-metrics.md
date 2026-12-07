@@ -22,7 +22,7 @@ custom_fields:
     page_type: index
     rank_math_description: "When work slows, Flow & Cycle Time metrics in GitKraken Insights show where it gets stuck, and Throughput & Quality charts them beside PR volume and CFR."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 GitKraken Insights tracks how fast work moves through your system, and where it gets stuck, with four flow metrics: Cycle Time, Review Cycles, First-Pass Rate, and WIP.
 
@@ -52,7 +52,7 @@ When you see Cycle Time broken down, these are the phases:
 | **Review** | First review to merge. The "back and forth" time. |
 | **Deploy** | Merge to production deploy (only populated when release detection is configured for the repo). |
 
-Reading Cycle Time _by phase_ is almost always more useful than reading the total. A 5-day Cycle Time that is 80% Pickup tells you something very different than a 5-day Cycle Time that is 80% Coding.
+Reading Cycle Time _by phase_ tells you more than reading the total. A 5-day Cycle Time that is 80% Pickup tells you something very different than a 5-day Cycle Time that is 80% Coding.
 
 ---
 
@@ -104,7 +104,7 @@ On **PR Review Count**, click a bar or pick a period under **View PRs by period*
   <figcaption>The PR Review Count drill-down, with reviewed PRs and PRs without review on separate tabs.</figcaption>
 </figure>
 
-Every chart card has a **⋯** menu for exporting its data and adding annotations. On the Cycle Time, PR volume, First Response Time, PR Review Count, and Merged Without Review charts, you can also create [alerts](/gk-insights/ai-adoption-alerts) from it. See [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+Every chart card has a **⋯** menu for exporting its data and adding annotations. On the Cycle Time, PR volume, First Response Time, PR Review Count, and Merged Without Review charts, you can also create [alerts](/gk-insights/ai-adoption-alerts) from the chart. See [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
 
 ---
 
@@ -116,7 +116,7 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
-* **PR drill-down tables** — selecting a Cycle Time or PR Volume chart point opens a table with per-PR Cycle Time, Review Cycles, and Effort columns. A Cycle Time drill-down adds a scatterplot of each PR's cycle time, and a PR Volume drill-down adds a Lead time column. PRs a coding agent created carry an **Agent** badge; hover it to see which agent created the PR. Expand a GitHub or Bitbucket PR to change its **Category**, or set **Report** to **Included** or **Excluded** to keep it in or out of reports. If you can see the whole organization, select the history button beside **Report** to see who changed that setting, when, and their comment.
+* **PR drill-down tables** — selecting a Cycle Time or PR Volume chart point opens a table with per-PR Cycle Time, Review Cycles, and Effort columns. A Cycle Time drill-down adds a scatterplot of each PR's cycle time, and a PR Volume drill-down adds a Lead time column. PRs a coding agent created carry an **Agent** badge; hover it to see which agent created the PR. Expand a GitHub or Bitbucket PR to change its **Category**, or set **Report** to **Included** or **Excluded** to keep it in or out of reports. Select the history button beside **Report** to open **PR decision history**: who changed whether the PR counts in reports or in [Output Score](/gk-insights/ai-adoption-output-output-score#settings-that-affect-it), when, and their comment.
 
 ---
 

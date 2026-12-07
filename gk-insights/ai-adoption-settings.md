@@ -35,6 +35,7 @@ For product-wide administration — loading the developer roster, defining teams
 * **Access to Insights**
 * **Tier and provider weights**
 * **AI cost rates**
+* **Copilot cost**
 
 The rest are on other Settings tabs:
 
@@ -43,7 +44,7 @@ The rest are on other Settings tabs:
 * **Settings → Categorization** — work categories
 * **Settings → Repositories** — repository teams and readiness checks
 
-**Who can change them.** Changing these settings requires permission to manage organization settings (organization owners and admins have it). Without it, you see the form read-only, with a note to ask an organization admin or owner. Settings in the form take effect when you click **Save changes**; exclusion rules and AI cost rates save immediately.
+**Who can change them.** Changing these settings requires permission to manage organization settings (organization owners and admins have it). Without it, you see the form read-only, with a note to ask an organization admin or owner. Settings in the form take effect when you click **Save changes**; exclusion rules, AI cost rates, and the Copilot cost source save immediately.
 
 ---
 
@@ -282,11 +283,13 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 * **Title** — the PR's title (for example, `Release *`).
 * **Author** — the login of the PR's author on any of their git provider accounts (for example, `svc-*`).
 
-Enter at least one branch, title, or author; a field left empty matches anything. Use `*` to match any characters. As you fill in the rule, the form shows which pull requests it matches. Click **Save rule**.
+Enter at least one branch, title, or author; a field left empty matches anything. Use `*` to match any characters. As you fill in the rule, the form shows how many merged pull requests it matches over the last 90 days and lists the most recently merged ones, each with a link to the pull request, its title, its author, and its merge date. Click **Save rule**.
 
 **Managing rules.** The rules table lists each rule's name, its **Conditions** (branches, title, and author), repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
+
+**Counting one pull request anyway.** To count a rule-excluded pull request in Output Score, click **Count anyway** beside its **Excluded** badge in the drill-down. The badge changes to **Counted (override)**; click **Apply rule** to leave the pull request out again. **Count anyway** is available on GitHub and Bitbucket pull requests. To see who made each change and when, expand the pull request and select the history button beside **Report** to open **PR decision history**.
 
 **Affects:** [Output Score](/gk-insights/ai-adoption-output-output-score), [Output Norm](/gk-insights/ai-adoption-output-output-score), and downstream [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 
@@ -505,6 +508,27 @@ Click **Save rate**. The change saves immediately — no **Save changes** click 
 
 ---
 
+### Copilot cost source
+
+_In Settings UI: yes._ Settings → General, under **Copilot cost**. Shown to organization owners and admins when your organization has both the [GitHub Copilot connection](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) and synced [GitHub Copilot OpenTelemetry](/gk-insights/ai-adoption-connect-otel#github-copilot-opentelemetry) data.
+
+|  |  |
+| --- | --- |
+| **Default** | None chosen |
+| **Range** | **Copilot API (PAT)** or **OpenTelemetry** |
+| **Type** | Radio buttons |
+
+**What it does.** Chooses which Copilot connection GitKraken Insights uses for Copilot cost figures:
+
+* **Copilot API (PAT)** — the estimate from the GitHub Copilot connection.
+* **OpenTelemetry** — the cost reported through Copilot OpenTelemetry. Developers with no Copilot OpenTelemetry cost recorded show $0 Copilot cost, with a warning icon beside their **Token Usage Value** on the Developers table and their **Token Usage** on [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers). Hover the icon to read "No Copilot OpenTelemetry cost recorded for this developer".
+
+Until you choose, each developer's Copilot cost comes from OpenTelemetry when they have any in the selected period, and from the Copilot API estimate otherwise. Your choice saves as soon as you select it — no **Save changes** click needed.
+
+**Affects:** Copilot cost only, in every AI spend figure that includes it, such as **Token Usage Value**.
+
+---
+
 ## Developers settings
 
 On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, and map unmatched names.
@@ -558,9 +582,9 @@ _In Settings UI: yes._ Settings → Developers, in the **Visibility** column —
 
 ### Suggested merges
 
-_In Settings UI: yes._ Settings → Developers. Owners and admins only.
+_In Settings UI: yes._ Settings → Developers. Merge suggestions are for owners and admins only. Issue tracker assignee suggestions are shown to anyone who can manage Insights data, including Leads.
 
-When one person shows up as several developer records — for example, a different email or login on each git provider or AI tool — GitKraken Insights suggests merging them. Settings → Developers shows **N suggested merges · Review** when it has suggestions.
+When one person shows up as several developer records — for example, a different email or login on each git provider or AI tool — GitKraken Insights suggests merging them. Settings → Developers shows **N suggested merges · Review** when it has suggestions. When Insights can also match an [unmatched issue tracker assignee](#unmatched-names) to a developer, the button adds that count, as in **N suggested merges · M assignee suggestions · Review**.
 
 **How to review them.** Click **Review** to open the suggestions:
 
@@ -568,6 +592,8 @@ When one person shows up as several developer records — for example, a differe
 * **Needs your review** — likely matches for you to check.
 
 Each suggestion shows the evidence for it, such as the same email, the same login on a provider, or a similar name. Select the groups you want, click **Merge selected**, then confirm with **Merge records**. Merging keeps one record and permanently removes the others. **Merges cannot be undone.**
+
+**Approving assignee suggestions.** In the review sheet, **Issue tracker assignee suggestions** lists each suggested match: the **Issue tracker assignee** email, the **Suggested developer**, and an **Example issue**. Click **Approve** to map the email to that developer, the same as mapping it under [Unmatched names](#unmatched-names).
 
 **Bots and people cannot be merged.** When you merge a bot account with a person, Insights stops the merge and tells you why. When the bot account is really that person, select **Mark as not a bot** on it first (see [Developer visibility](#developer-visibility)), then merge.
 
@@ -581,14 +607,14 @@ Each suggestion shows the evidence for it, such as the same email, the same logi
 
 ### Unmatched names
 
-_In Settings UI: yes._ Settings → Developers, above the roster. Shown to users who can manage Insights data with access to the whole organization, and only when there are names to map.
+_In Settings UI: yes._ Settings → Developers, above the roster. Shown to anyone who can manage Insights data, including Leads. The cards appear only when there are names to map.
 
 Some names from your connected sources match no developer on your roster. Settings → Developers lists them in two collapsed cards:
 
 * **Unmatched issue tracker assignees (N)** — issue tracker assignee emails, each with an example issue. Map one to a developer so its bugs count toward that developer's team in quality reports such as [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 * **Unmatched time-off names (N)** — names from your time-off calendar. Map one to a developer so that person's time off counts toward their availability.
 
-**How to map a name.** Expand the card, pick the developer in **Search developers…** on the name's row, and click **Map**. To ignore a name instead, choose **Dismiss** in the same picker, then click **Dismiss**. A dismissed name is hidden for good: a dismissed assignee's bugs never match a developer automatically, even one added later, and a dismissed calendar name's time off is ignored. You cannot undo a dismissal on this page.
+**How to map a name.** Expand the card, pick the developer in **Search developers…** on the name's row, and click **Map**. When Insights suggests a developer for an assignee, you can approve the match from the review sheet instead (see [Suggested merges](#suggested-merges)). To ignore a name instead, choose **Dismiss** in the same picker, then click **Dismiss**. A dismissed name is hidden for good: a dismissed assignee's bugs never match a developer automatically, even one added later, and a dismissed calendar name's time off is ignored. You cannot undo a dismissal on this page.
 
 **Affects:** Which team a customer bug counts toward in [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) and the other quality reports, and which developers are marked on time off.
 
@@ -689,17 +715,19 @@ _In Settings UI: yes._ Settings → Repositories — select a repository to open
 | **Default** | No team assigned (the team is inferred from contributions) |
 | **Type** | One or more teams per repository |
 
-**What it does.** Says which teams a repository belongs to. With no team assigned, GitKraken Insights infers the team from who contributed to the repository over the last 90 days, and the **Team** column marks it **Inferred**. Assigning a team replaces the contribution-based one, and the column marks it **Assigned**. The assigned teams drive the Team column and the team filters on the [Repositories](/gk-insights/ai-adoption-repositories) page. Team filters and team breakdowns across Insights count the repository's pull requests and commits for every assigned team, as well as for each author's own teams.
+**What it does.** Says which teams a repository belongs to. With no team assigned, GitKraken Insights infers the team from who contributed to the repository over the last 90 days, and the **Team** column marks it **Inferred**. Assigning a team replaces the contribution-based one, and the column marks it **Assigned**. The assigned teams drive the Team column and the team filters on the [Repositories](/gk-insights/ai-adoption-repositories) page. A repository assigned to only one team credits its work to that team. A repository assigned to several teams credits each team with only that team's members' pull requests, commits, reviews, and releases. Per-developer figures such as Throughput count only the members' own work for a team, department, or business unit.
+
+**Release credit.** A release counts for every team whose pull requests it shipped, plus the repository's team: its only assigned team, or, with no team assigned, the team with the most contributors.
 
 **How to assign teams.** Select a repository, choose one or more **Teams**, and click **Apply**. To change several repositories at once, select them, use **Bulk edit** (**Bulk assign teams** if you can only assign teams), choose **Add** or **Remove** as the **Action**, choose the teams, and click **Apply**. Bulk **Add** and **Remove** change only the teams you choose, and leave each repository's other teams in place.
 
 If the repository currently appears under a team only because of contribution history, the assignment removes it from that team's repository, readiness, and coverage views. Insights asks you to confirm with **Assign anyway**. To go back to the inferred team, remove every assignment; contribution inference takes over again.
 
-**Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects logged manually for the repository are recorded under that team. Everything else counts for every assigned team: pull requests, commits, cycle time, releases, change failure rate, bug escape rate, ownership, readiness, and coverage. Leave it on **No override — use contribution** to let contributions decide.
+**Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects you log manually for the repository are recorded under that team, so they count toward its change failure rate and bug escape rate. Otherwise, each assigned team gets only its own members' pull requests, commits, reviews, and releases. Readiness, ownership, and coverage count for every assigned team. Being the Defect owner adds no release credit. Leave it on **No override — use contribution** to let contributions decide.
 
-**Who can assign teams.** Anyone who can manage Insights data, including team leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
+**Who can assign teams.** Anyone who can manage Insights data, including Leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
 
-**Affects:** Which teams each repository counts toward in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
+**Affects:** Which teams get credit for each repository's work in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 
 ---
 
