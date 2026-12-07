@@ -250,7 +250,7 @@ Below the card, the row has four tabs:
 
 Per-repo readiness, with each repository's score, readiness tier, and assessment checks.
 
-**Which repositories belong to a team.** A repository belongs to the teams it is assigned to in [Team assignment](/gk-insights/ai-adoption-settings#team-assignment). With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams, and it counts for each of them. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
+**Which repositories belong to a team.** A repository belongs to the teams it is assigned to in [Team assignment](/gk-insights/ai-adoption-settings#team-assignment). With no team assigned, it falls back to the team with the most contributors to it over the past 90 days. A repository can belong to several teams. From a shared repository, each team gets credit only for its own members' work, but the repository's readiness counts for every team it belongs to. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
 
 #### Developers
 
@@ -761,11 +761,11 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
 | **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
-| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, Copilot cost reported through Agent OTel Data replaces the GitHub Copilot connection's estimate from the seat price and AI credits. |
+| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, when a developer's Copilot cost is reported through Agent OTel Data, that cost replaces the GitHub Copilot connection's estimate for that developer. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
 
-An admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for **Token Usage Value** instead of the default. With **OpenTelemetry** as the source, a warning icon appears beside the value of a Copilot user who has no Copilot cost from OpenTelemetry. Its tooltip reads **No Copilot OpenTelemetry cost recorded for this developer**.
+An owner or admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for **Token Usage Value** instead of the default. With **OpenTelemetry** as the source, a warning icon appears beside the value of a Copilot user who has no Copilot cost from OpenTelemetry. Its tooltip reads **No Copilot OpenTelemetry cost recorded for this developer**.
 
 A row labeled **Automation** collects activity from automated accounts. It has no tier or scores and does not expand.
 
@@ -983,7 +983,7 @@ The readiness tier comes from a readiness score from 0 to 100: Exemplary at 80 a
 
 ### Which teams a repository belongs to
 
-A repository can belong to several teams. The **Team** column lists every one. Teams that an organization admin assigns in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team whose developers contributed the most pull requests and direct commits over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
+A repository can belong to several teams. The **Team** column lists every one. Teams assigned in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team with the most contributors over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
 
 The **Team** filter and the team selection under **Filters** match every team a repository belongs to, so a shared repository appears under each of its teams.
 
@@ -1419,7 +1419,7 @@ Use **Timeframe** and **Teams** at the top to choose the period and the teams wh
 
 Data Explorer on the Pull Requests tab.
 
-**From a drill-down.** When you click a chart point to see the records behind it, click **Open in Data Explorer** in the drill-down's header. Data Explorer opens on the matching tab, filtered to the drill-down's period, teams, search, and filters and to the segment you clicked. Data Explorer filters pull requests by the date they were opened, so its count can differ from the drill-down's. The button is not offered on every drill-down.
+**From a drill-down.** When you open a drill-down to see the records behind a chart, click **Open in Data Explorer** in its header. Data Explorer opens on the matching tab, filtered to the drill-down's period, teams, search, and **Category** and **State** filters. Where Data Explorer supports it, it also filters to the segment you clicked. Other filters on the page, such as developer or AI tool, are not carried over. Data Explorer filters pull requests by the date they were opened, so its count can differ from the drill-down's. The button is not offered on every drill-down.
 
 The Open in Data Explorer button in a drill-down's header.
 
@@ -2969,7 +2969,7 @@ Set up Claude Code telemetry one of two ways: a **Team config** that an organiza
 The recommended rollout is server-managed settings in claude.ai: an Owner pastes the snippet once and every developer's Claude Code picks it up automatically. This requires a **Claude for Teams or Enterprise** plan.
 
 1. In the setup view, choose **Claude Code → Team config** and copy the **Claude Code config** snippet.
-2. As an organization Owner, go to **Admin Settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
+2. As an organization Owner, go to **Organization settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
 3. Paste the snippet into the managed settings JSON. If managed settings already exist, **merge the `"env"` keys** into the existing `"env"` block rather than replacing the configuration. Managed settings apply to the whole organization.
 4. Save.
 
@@ -3014,7 +3014,7 @@ Claude Code sessions that run in Anthropic's cloud environments send nothing to 
 
 1. Add the Claude Code config to your organization's managed settings, as in [Team config](#team-config-organization-managed-settings). If it's already there, skip this step.
 2. Allow the Insights host, `otel-devex.gitkraken.com`, in every cloud environment your developers use. In the environment's settings, under **Network access**, choose **Limited** and add the host to **Allowed domains** on a line of its own. An Owner edits the organization's shared environments, on the **Cloud environments** page of Claude admin settings. Each developer edits their own environments, from the environment selector on claude.ai/code.
-3. Start new sessions. Claude Code reads its telemetry settings only when a session starts.
+3. Start new sessions. Claude Code applies OpenTelemetry settings only when a session starts.
 
 Environments with **Full** network access already reach Insights, and environments with **None** cannot send telemetry. New usage can take up to 24 hours to appear on the [Developers](/gk-insights/ai-adoption-developers) page.
 
@@ -3684,8 +3684,8 @@ If the connection fails or CFR stays empty, find the symptom below:
 | **"This token can't see a workspace named …"** | The workspace name does not match ClickUp exactly, or the token's account is not in that workspace | Check the spelling and case of the workspace name |
 | **"This token can't see a space named …"** | The space name does not match ClickUp exactly, or the token's account cannot see that space | Check the spelling and case, or remove the space from **Spaces** |
 | **"There's no folder named … in the spaces above."** | A name in **Sprint folders** does not match a folder in the listed spaces | Check the spelling, or remove the folder from **Sprint folders** |
-| **"There's no list named … in the spaces above."** | A name in **Skip lists**, or a list in a defect rule, does not match a list in the listed spaces | Check the spelling, or remove the list |
-| **"This token can see more than one … named …"** | Two or more workspaces, spaces, lists, folders, or custom fields in ClickUp share the name you entered | Rename one in ClickUp so the names differ. For a space, list, or folder, you can remove the name from the field instead |
+| **"This token can't see a list named … in the spaces above."** | A name in **Skip lists**, or a list in a defect rule, does not match a list the token can see in the listed spaces | Check the spelling and case, or remove the list |
+| **"This token can see more than one … named …"** | Two or more workspaces, spaces, lists, or custom fields in ClickUp share the name you entered | Rename one in ClickUp so the names differ. For a space or list, you can remove the name from the field instead |
 | **CFR reads "Not set up" or "No releases tracked in this period," or counts no failed releases** | Defect detection is off, the match values do not match any task, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
@@ -4464,7 +4464,7 @@ Output Score fixes this by **weighting every PR, every direct commit, and every 
 
 ## How effort gets assigned
 
-Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, its category, line counts, and the list of changed file names, and picks one of 5 tiers: Trivial (0.1), Mechanical (0.3), Standard (0.5), Substantial (0.7), or Deep (0.9).
+Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, line counts, and the list of changed file names, and picks one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9.
 
 There is no manual override: Data Explorer and the drill-downs show each score read-only. An item that has not been scored yet adds no effort.
 
@@ -4536,7 +4536,7 @@ Last updated: December 2026
 
 ### At a glance
 
-Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (0.1 to 0.9, five discrete tiers). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
+Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (one of 5 values from 0.1 to 0.9). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
 
 ### Formula
 
@@ -4565,15 +4565,15 @@ Where:
 
 ### How GitKraken Insights calculates it
 
-**Effort scores.** Every merged PR and every direct commit gets an Effort Score between 0.1 and 0.9 in five discrete tiers:
+**Effort scores.** Every merged PR and every direct commit gets an Effort Score of 0.1, 0.3, 0.5, 0.7, or 0.9:
 
-| Score | Tier | Roughly |
-| --- | --- | --- |
-| 0.1 | Trivial | Docs-only change, typo fix, version bump |
-| 0.3 | Mechanical | Dependency upgrade, generated code, config change |
-| 0.5 | Standard | Typical feature slice or bug fix that follows existing patterns |
-| 0.7 | Substantial | Feature spanning multiple layers, complex refactor |
-| 0.9 | Deep | First-of-its-kind work, architectural change |
+| Score | Roughly |
+| --- | --- |
+| 0.1 | Small, routine changes |
+| 0.3 | Straightforward changes with a clear path |
+| 0.5 | Typical feature or fix work |
+| 0.7 | Larger changes that take more design and care |
+| 0.9 | The most complex work in the codebase |
 
 An AI model assigns each effort score automatically. Scores are read-only: Data Explorer and the drill-downs show them, and they cannot be edited.
 
@@ -4612,7 +4612,7 @@ Output Score is a rate per working week, so values are comparable across windows
 
 | Value per week | Read it as |
 | --- | --- |
-| **≥ 5** | High — multiple substantial-or-deeper PRs/commits/reviews each week |
+| **≥ 5** | High — multiple PRs, commits, or reviews of 0.7 effort or more each week |
 | **2 to 4.9** | Solid — typical shipping pattern for an engaged developer |
 | **0.5 to 1.9** | Light — small contributions, possibly maintenance work |
 | **< 0.5** | Minimal — investigation worthwhile (big WIP PR not yet merged? infrastructure work?) |
@@ -4689,7 +4689,7 @@ A team's Output Score drill-down, with a pull request expanded to show the effor
 A: Velocity treated all PRs as equal-weight and ignored review work. That worked when PRs were uniform in size and scope. It stopped working as AI tooling enabled developers to ship dramatically larger changes. Output Score scales with effort, not count, and credits reviewers for substantive review work.
 
 **Q: How is Effort Score assigned?**
-A: An AI model assigns one of five effort tiers to each PR or commit from its title, its description text, its category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
+A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
 A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.
@@ -4913,33 +4913,33 @@ Last updated: December 2026
 
 ## Effort Score (Complexity)
 
-> _Effort Score is the LLM-assigned, five-tier estimate (0.1–0.9) of how complex each PR and direct commit is, and the per-item weight that Output Score adds up._
+> _Effort Score is the LLM-assigned, five-tier estimate (0.1 to 0.9) of how complex each PR and direct commit is, and the per-item weight that Output Score adds up._
 
 **Family:** Output & Throughput · **Cadence:** Per PR / per commit, continuously classified · **Where it appears:** /insights/data-explorer, drill-down tables, /insights/developers (via Output Score)
 
 ### At a glance
 
-Every merged PR and every direct commit in GitKraken Insights carries an Effort Score — a number between 0.1 and 0.9 representing the change's apparent complexity. There are 5 discrete tiers (Trivial / Mechanical / Standard / Substantial / Deep). An LLM classifier assigns the score from the change's title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
+Every merged PR and every direct commit in GitKraken Insights carries an Effort Score, a number between 0.1 and 0.9 that reflects the change's apparent complexity. It takes one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9. An LLM classifier assigns the score from the change's title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
 
 Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They also show directly in Data Explorer and in the **Effort** column of PR and commit drill-downs.
 
 ### The rubric
 
-| Score | Tier | Examples |
-| --- | --- | --- |
-| **0.1** | Trivial | Docs-only change, typo fix, version bump, lockfile or CI tweak, whitespace or rename |
-| **0.3** | Mechanical | Dependency upgrade with small call-site edits, generated code, test-only additions, config change, UI copy tweak |
-| **0.5** | Standard | Typical feature slice or bug fix that follows existing patterns in the codebase |
-| **0.7** | Substantial | Feature spanning multiple layers, complex refactor, performance fix that needs measurement, migration across many files |
-| **0.9** | Deep | First-of-its-kind work: a new integration or subsystem, an architectural change, a hard algorithmic fix |
+| Score | What it reflects |
+| --- | --- |
+| **0.1** | Small, routine changes that take little thought |
+| **0.3** | Straightforward changes with a clear path |
+| **0.5** | Typical feature or fix work |
+| **0.7** | Larger changes that take more design and care |
+| **0.9** | The most complex work in the codebase |
 
-The rubric does not score by **lines of code** (**LOC**). Two PRs of identical line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change. A 50-line PR can be 0.9 (a hard algorithmic fix) while a 2,000-line PR can be 0.1 (a version bump that regenerates a lockfile).
+The rubric does not score by **lines of code** (**LOC**). Two PRs of identical line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change. A 50-line PR can be 0.9 (a complex algorithmic change) while a 2,000-line PR can be 0.1 (an auto-generated dependency bump).
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, the category the change already carries, line counts, and the list of changed file names. The code itself is not part of the summary.
+**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, line counts, and the list of changed file names. The code itself is not part of the summary.
 
-It outputs one of the 5 tier values. When the rubric is updated, Insights reclassifies items against the new version.
+It outputs one of the 5 values. When the rubric is updated, Insights reclassifies items against the new version.
 
 **Step 2 — the displayed value.** The classifier's score is what Insights shows and what Output Score uses. There is no manual effort override: Data Explorer and the drill-downs show the score read-only. A drill-down shows a dash for an item that has not been scored yet.
 
@@ -4951,11 +4951,11 @@ It outputs one of the 5 tier values. When the rubric is updated, Insights reclas
 
 Output Score depends on Effort Score. Without it, the dashboard would fall back to raw PR counts, which weigh every PR the same (the problem with the older Velocity count). With it, a senior developer shipping one 0.9-effort PR matches a junior developer shipping nine 0.1-effort PRs in Output Score, and cross-team comparison stops penalizing teams whose work comes in larger pieces. A developer who uses AI tools to ship 3 times more substantive work shows up in Output Score, where raw counts would miss it.
 
-Effort Score is also a useful standalone metric. Look at the distribution across a team's PRs: a team that ships only 0.1–0.3 effort may be splitting work too finely. A team that ships only 0.7–0.9 effort may not be breaking work down enough for clean review.
+Effort Score is also a useful standalone metric. Look at the distribution across a team's PRs: a team that ships only 0.1 to 0.3 effort may be splitting work too finely. A team that ships only 0.7 to 0.9 effort may not be breaking work down enough for clean review.
 
 ### Where it appears
 
-* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. The sortable **Effort** column shows each item's score (0.1–0.9), read-only.
+* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. The sortable **Effort** column shows each item's score (0.1 to 0.9), read-only.
 * **PR drill-down tables** — when you click into a cycle-time or PR-volume chart point, the resulting table has an **Effort** column.
 * **/insights/developers** — feeds into Output Score; not displayed per-PR in the developer table.
 * **/insights/teams** — feeds into Output Score; not displayed per-PR in the team table.
@@ -4974,13 +4974,13 @@ None. There are no admin-configurable settings for Effort Score and no per-item 
 
 ### How to use Effort Scores
 
-* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by **Effort**, highest first. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
-* **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1–0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
+* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by **Effort**, highest first. Skim the 0.9s. Are they actually complex work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
+* **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1 to 0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
 * **Do not treat it as a target.** If your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
 
 ### Limitations and gotchas
 
-* **It is an LLM estimate, not a measurement.** Read it as a directional signal; work that sits on the edge between two tiers can land in either.
+* **It is an LLM estimate, not a measurement.** Read it as a directional signal; work that sits on the edge between two scores can land in either.
 * **The classifier does not see review feedback.** A PR that _looked_ like 0.3 work but actually exposed an architectural issue during review still scores 0.3. The effort is the work as merged, not the discussion that produced it.
 * **Bot PRs are not classified.** They are excluded from Output Score anyway.
 * **Rubric versioning means old PRs may rescore.** When the rubric is updated (rare), Insights reclassifies recent PRs.
@@ -4990,11 +4990,11 @@ None. There are no admin-configurable settings for Effort Score and no per-item 
 **Q: Can I override a wrong score?**
 A: No. Effort Scores are read-only in Data Explorer and the drill-downs. Data Explorer lets you override a pull request's category and CapEx / OpEx value, but not its effort.
 
-**Q: Why discrete tiers instead of a continuous 0–1 score?**
-A: Discrete tiers reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider).
+**Q: Why 5 fixed values instead of a continuous 0 to 1 score?**
+A: Fixed values reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider).
 
 **Q: Is 0.9 the maximum? Can a very complex PR be 1.0?**
-A: 0.9 is the maximum tier.
+A: 0.9 is the maximum value.
 
 **Q: Why not score by LOC?**
 A: Lines changed correlate poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change.
@@ -7395,7 +7395,7 @@ Enter at least one branch, title, or author; a field left empty matches anything
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
 
-**Counting one pull request anyway.** To count a rule-excluded pull request in Output Score, click **Count anyway** beside its **Excluded** badge in the drill-down. The badge changes to **Counted (override)**; click **Apply rule** to leave the pull request out again. **Count anyway** is available on GitHub and Bitbucket pull requests. To see who made each change and when, expand the pull request and select the history button beside **Report** to open **PR decision history**.
+**Counting one pull request anyway.** To count a rule-excluded pull request in Output Score, click **Count anyway** beside its **Excluded** badge in the drill-down. The badge changes to **Counted (override)**; click **Apply rule** to leave the pull request out again. **Count anyway** is available on GitHub and Bitbucket pull requests. Anyone who can manage Insights data, including Leads, can use it. To see who made each change and when, expand the pull request and select the history button beside **Report** to open **PR decision history**.
 
 **Affects:** [Output Score](/gk-insights/ai-adoption-output-output-score), [Output Norm](/gk-insights/ai-adoption-output-output-score), and downstream [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 
