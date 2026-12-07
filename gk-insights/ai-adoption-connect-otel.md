@@ -66,7 +66,7 @@ Set up Claude Code telemetry one of two ways: a **Team config** that an organiza
 The recommended rollout is server-managed settings in claude.ai: an Owner pastes the snippet once and every developer's Claude Code picks it up automatically. This requires a **Claude for Teams or Enterprise** plan.
 
 1. In the setup view, choose **Claude Code → Team config** and copy the **Claude Code config** snippet.
-2. As an organization Owner, go to **Admin Settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
+2. As an organization Owner, go to **Organization settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
 3. Paste the snippet into the managed settings JSON. If managed settings already exist, **merge the `"env"` keys** into the existing `"env"` block rather than replacing the configuration. Managed settings apply to the whole organization.
 4. Save.
 
@@ -111,7 +111,7 @@ Claude Code sessions that run in Anthropic's cloud environments send nothing to 
 
 1. Add the Claude Code config to your organization's managed settings, as in [Team config](#team-config-organization-managed-settings). If it's already there, skip this step.
 2. Allow the Insights host, `otel-devex.gitkraken.com`, in every cloud environment your developers use. In the environment's settings, under **Network access**, choose **Limited** and add the host to **Allowed domains** on a line of its own. An Owner edits the organization's shared environments, on the **Cloud environments** page of Claude admin settings. Each developer edits their own environments, from the environment selector on claude.ai/code.
-3. Start new sessions. Claude Code reads its telemetry settings only when a session starts.
+3. Start new sessions. Claude Code applies OpenTelemetry settings only when a session starts.
 
 Environments with **Full** network access already reach Insights, and environments with **None** cannot send telemetry. New usage can take up to 24 hours to appear on the [Developers](/gk-insights/ai-adoption-developers) page.
 

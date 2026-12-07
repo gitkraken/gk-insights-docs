@@ -91,7 +91,7 @@ The readiness tier comes from a readiness score from 0 to 100: Exemplary at 80 a
 
 ### Which teams a repository belongs to
 
-A repository can belong to several teams. The **Team** column lists every one. Teams that an organization admin assigns in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team whose developers contributed the most pull requests and direct commits over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
+A repository can belong to several teams. The **Team** column lists every one. Teams assigned in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team with the most contributors over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
 
 The **Team** filter and the team selection under **Filters** match every team a repository belongs to, so a shared repository appears under each of its teams.
 

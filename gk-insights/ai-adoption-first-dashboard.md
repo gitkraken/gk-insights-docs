@@ -151,7 +151,7 @@ Below the card, the row has four tabs:
 
 Per-repo readiness, with each repository's score, readiness tier, and assessment checks.
 
-**Which repositories belong to a team.** A repository belongs to the teams it is assigned to in [Team assignment](/gk-insights/ai-adoption-settings#team-assignment). With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams, and it counts for each of them. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
+**Which repositories belong to a team.** A repository belongs to the teams it is assigned to in [Team assignment](/gk-insights/ai-adoption-settings#team-assignment). With no team assigned, it falls back to the team with the most contributors to it over the past 90 days. A repository can belong to several teams. From a shared repository, each team gets credit only for its own members' work, but the repository's readiness counts for every team it belongs to. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
 
 #### Developers
 

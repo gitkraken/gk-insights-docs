@@ -39,7 +39,7 @@ Use **Timeframe** and **Teams** at the top to choose the period and the teams wh
   <figcaption>Data Explorer on the Pull Requests tab.</figcaption>
 </figure>
 
-**From a drill-down.** When you click a chart point to see the records behind it, click **Open in Data Explorer** in the drill-down's header. Data Explorer opens on the matching tab, filtered to the drill-down's period, teams, search, and filters and to the segment you clicked. Data Explorer filters pull requests by the date they were opened, so its count can differ from the drill-down's. The button is not offered on every drill-down.
+**From a drill-down.** When you open a drill-down to see the records behind a chart, click **Open in Data Explorer** in its header. Data Explorer opens on the matching tab, filtered to the drill-down's period, teams, search, and **Category** and **State** filters. Where Data Explorer supports it, it also filters to the segment you clicked. Other filters on the page, such as developer or AI tool, are not carried over. Data Explorer filters pull requests by the date they were opened, so its count can differ from the drill-down's. The button is not offered on every drill-down.
 
 <figure>
   <img src="/wp-content/uploads/gki-drilldown-open-in-data-explorer-01-v2@2x.png" class="help-center-img img-bordered" alt="The header of the All PRs Cycle Time drill-down, showing a 22.6h median for Jun 1 to Jun 28, 2026, with the Open in Data Explorer button beside the close button and the Search, State and Category filters below." />

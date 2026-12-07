@@ -101,11 +101,11 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
 | **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
-| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, Copilot cost reported through Agent OTel Data replaces the GitHub Copilot connection's estimate from the seat price and AI credits. |
+| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, when a developer's Copilot cost is reported through Agent OTel Data, that cost replaces the GitHub Copilot connection's estimate for that developer. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
 
-An admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for **Token Usage Value** instead of the default. With **OpenTelemetry** as the source, a warning icon appears beside the value of a Copilot user who has no Copilot cost from OpenTelemetry. Its tooltip reads **No Copilot OpenTelemetry cost recorded for this developer**.
+An owner or admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for **Token Usage Value** instead of the default. With **OpenTelemetry** as the source, a warning icon appears beside the value of a Copilot user who has no Copilot cost from OpenTelemetry. Its tooltip reads **No Copilot OpenTelemetry cost recorded for this developer**.
 
 A row labeled **Automation** collects activity from automated accounts. It has no tier or scores and does not expand.
 

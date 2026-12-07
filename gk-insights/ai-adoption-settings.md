@@ -289,7 +289,7 @@ Enter at least one branch, title, or author; a field left empty matches anything
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
 
-**Counting one pull request anyway.** To count a rule-excluded pull request in Output Score, click **Count anyway** beside its **Excluded** badge in the drill-down. The badge changes to **Counted (override)**; click **Apply rule** to leave the pull request out again. **Count anyway** is available on GitHub and Bitbucket pull requests. To see who made each change and when, expand the pull request and select the history button beside **Report** to open **PR decision history**.
+**Counting one pull request anyway.** To count a rule-excluded pull request in Output Score, click **Count anyway** beside its **Excluded** badge in the drill-down. The badge changes to **Counted (override)**; click **Apply rule** to leave the pull request out again. **Count anyway** is available on GitHub and Bitbucket pull requests. Anyone who can manage Insights data, including Leads, can use it. To see who made each change and when, expand the pull request and select the history button beside **Report** to open **PR decision history**.
 
 **Affects:** [Output Score](/gk-insights/ai-adoption-output-output-score), [Output Norm](/gk-insights/ai-adoption-output-output-score), and downstream [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 

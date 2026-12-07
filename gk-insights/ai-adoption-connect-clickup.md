@@ -114,8 +114,8 @@ If the connection fails or CFR stays empty, find the symptom below:
 | **"This token can't see a workspace named …"** | The workspace name does not match ClickUp exactly, or the token's account is not in that workspace | Check the spelling and case of the workspace name |
 | **"This token can't see a space named …"** | The space name does not match ClickUp exactly, or the token's account cannot see that space | Check the spelling and case, or remove the space from **Spaces** |
 | **"There's no folder named … in the spaces above."** | A name in **Sprint folders** does not match a folder in the listed spaces | Check the spelling, or remove the folder from **Sprint folders** |
-| **"There's no list named … in the spaces above."** | A name in **Skip lists**, or a list in a defect rule, does not match a list in the listed spaces | Check the spelling, or remove the list |
-| **"This token can see more than one … named …"** | Two or more workspaces, spaces, lists, folders, or custom fields in ClickUp share the name you entered | Rename one in ClickUp so the names differ. For a space, list, or folder, you can remove the name from the field instead |
+| **"This token can't see a list named … in the spaces above."** | A name in **Skip lists**, or a list in a defect rule, does not match a list the token can see in the listed spaces | Check the spelling and case, or remove the list |
+| **"This token can see more than one … named …"** | Two or more workspaces, spaces, lists, or custom fields in ClickUp share the name you entered | Rename one in ClickUp so the names differ. For a space or list, you can remove the name from the field instead |
 | **CFR reads "Not set up" or "No releases tracked in this period," or counts no failed releases** | Defect detection is off, the match values do not match any task, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.

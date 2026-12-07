@@ -58,7 +58,7 @@ Output Score fixes this by **weighting every PR, every direct commit, and every 
 
 ## How effort gets assigned
 
-Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, its category, line counts, and the list of changed file names, and picks one of 5 tiers: Trivial (0.1), Mechanical (0.3), Standard (0.5), Substantial (0.7), or Deep (0.9).
+Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, line counts, and the list of changed file names, and picks one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9.
 
 There is no manual override: Data Explorer and the drill-downs show each score read-only. An item that has not been scored yet adds no effort.
 

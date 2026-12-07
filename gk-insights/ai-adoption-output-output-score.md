@@ -30,7 +30,7 @@ custom_fields:
 
 ### At a glance
 
-Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (0.1 to 0.9, five discrete tiers). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
+Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (one of 5 values from 0.1 to 0.9). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
 
 ### Formula
 
@@ -59,15 +59,15 @@ Where:
 
 ### How GitKraken Insights calculates it
 
-**Effort scores.** Every merged PR and every direct commit gets an Effort Score between 0.1 and 0.9 in five discrete tiers:
+**Effort scores.** Every merged PR and every direct commit gets an Effort Score of 0.1, 0.3, 0.5, 0.7, or 0.9:
 
-| Score | Tier | Roughly |
-| --- | --- | --- |
-| 0.1 | Trivial | Docs-only change, typo fix, version bump |
-| 0.3 | Mechanical | Dependency upgrade, generated code, config change |
-| 0.5 | Standard | Typical feature slice or bug fix that follows existing patterns |
-| 0.7 | Substantial | Feature spanning multiple layers, complex refactor |
-| 0.9 | Deep | First-of-its-kind work, architectural change |
+| Score | Roughly |
+| --- | --- |
+| 0.1 | Small, routine changes |
+| 0.3 | Straightforward changes with a clear path |
+| 0.5 | Typical feature or fix work |
+| 0.7 | Larger changes that take more design and care |
+| 0.9 | The most complex work in the codebase |
 
 An AI model assigns each effort score automatically. Scores are read-only: Data Explorer and the drill-downs show them, and they cannot be edited.
 
@@ -106,7 +106,7 @@ Output Score is a rate per working week, so values are comparable across windows
 
 | Value per week | Read it as |
 | --- | --- |
-| **≥ 5** | High — multiple substantial-or-deeper PRs/commits/reviews each week |
+| **≥ 5** | High — multiple PRs, commits, or reviews of 0.7 effort or more each week |
 | **2 to 4.9** | Solid — typical shipping pattern for an engaged developer |
 | **0.5 to 1.9** | Light — small contributions, possibly maintenance work |
 | **< 0.5** | Minimal — investigation worthwhile (big WIP PR not yet merged? infrastructure work?) |
@@ -198,7 +198,7 @@ If a developer has no authored changes in the period, the drill-down says the sc
 A: Velocity treated all PRs as equal-weight and ignored review work. That worked when PRs were uniform in size and scope. It stopped working as AI tooling enabled developers to ship dramatically larger changes. Output Score scales with effort, not count, and credits reviewers for substantive review work.
 
 **Q: How is Effort Score assigned?**
-A: An AI model assigns one of five effort tiers to each PR or commit from its title, its description text, its category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
+A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
 A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.
