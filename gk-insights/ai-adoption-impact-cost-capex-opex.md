@@ -86,14 +86,14 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 **CapEx by project.** The **CapEx / OpEx by Project** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
 
 <figure>
-  <img src="/wp-content/uploads/gki-capex-project-rollup-01.png" class="help-center-img img-bordered" alt="The CapEx / OpEx by Project card, noting that 98% of merged PRs and direct commits have a classification, with a stacked bar of CapEx and OpEx changed lines and its % CapEx for each Jira project (PLAT Platform, GRO Growth, MOB Mobile, PAY Payments), followed by Unmatched issue links and No linked issue rows." />
+  <img src="/wp-content/uploads/gki-capex-project-rollup-01-v2@2x.png" class="help-center-img img-bordered" alt="The CapEx / OpEx by Project card, noting that 98% of merged PRs and direct commits have a classification, with a stacked bar of CapEx and OpEx changed lines and its % CapEx for each Jira project (PLAT Platform, GRO Growth, MOB Mobile, PAY Payments), followed by Unmatched issue links and No linked issue rows." />
   <figcaption>CapEx / OpEx by Project on /insights/capex, with each project's CapEx share.</figcaption>
 </figure>
 
 **See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, **Changed lines**, and **Linked issues** (the keys of the issues it links to), newest first, and each item links to the PR or commit. **Export CSV** below the list downloads the listed items.
 
 <figure>
-  <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v4@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down for Jun 1 to Jun 28, 2026, listing her 29 items newest first. Each pull request or direct commit shows its title and repository, type, CapEx, OpEx or Mixed classification, developer, date and changed lines, with a pager below." />
+  <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v5@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down for Jun 1 to Jun 28, 2026, listing her 29 items newest first. Each pull request or direct commit shows its title and repository, type, CapEx, OpEx or Mixed classification, developer, date, changed lines and linked issue keys, with a pager and an Export CSV button below." />
   <figcaption>A developer's items on /insights/capex, opened from the Items count in the grid.</figcaption>
 </figure>
 

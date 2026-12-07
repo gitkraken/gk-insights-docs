@@ -83,7 +83,7 @@ Below the chart, the **All repos** table lists every repository, 25 per page. Us
 | **Last active** | The most recent pull request or direct commit on the default branch in the window. |
 
 <figure>
-  <img src="/wp-content/uploads/gki-repositories-table-01-v4@2x.png" class="help-center-img img-bordered" alt="The All Repos table on the By Repository page in GitKraken Insights, under Timeframe, Filters, Active / Idle / All, Tier, Language, Team and AI activity filters and Export CSV, listing example-org repositories with their Provider (GitHub), Lang, Team, Repo Tier (three Exemplary, then Good) with an up, down or flat arrow for the change since 7 days ago, Assessment check badges with passing checks in green and missing ones in red, AI Activity and Last Active" />
+  <img src="/wp-content/uploads/gki-repositories-table-01-v5@2x.png" class="help-center-img img-bordered" alt="The All Repos table on the By Repository page in GitKraken Insights, under Timeframe, Filters, Active / Idle / All, Tier, Language, Team and AI activity filters and Export CSV, listing example-org repositories with their Provider (GitHub), Lang, Team, Repo Tier (three Exemplary, then Good) with an up, down or flat arrow for the change since 7 days ago, passing check counts under AI Instr, Dev Hygiene and Content such as 4/4 or 2/3, AI Activity and Last Active" />
   <figcaption>The All repos table on By Repository.</figcaption>
 </figure>
 
