@@ -1,6 +1,8 @@
 ---
-title: "Spend by Tier"
-description: "How GitKraken Insights calculates and displays Spend by Tier."
+title: "Spend by Tier in GitKraken Insights"
+description: "Before an AI tooling renewal, check Spend by Tier in GitKraken Insights to see whether AI spend lands on Power Users and Regulars or on Emerging seats."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Before an AI tooling renewal, check Spend by Tier in GitKraken Insights to see whether AI spend lands on Power Users and Regulars or on Emerging seats."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 54
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
+    rank_math_description: "Before an AI tooling renewal, check Spend by Tier in GitKraken Insights to see whether AI spend lands on Power Users and Regulars or on Emerging seats."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Spend by Tier
 
-> _AI tooling cost allocated across AI Tiers. Where is the money going, and is it landing on the developers who are actually using it?_
+> _Spend by Tier allocates AI tooling cost across AI Tiers, so you can see whether the money lands on the developers who are actually using it._
 
 **Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** /insights/ai-impact
 

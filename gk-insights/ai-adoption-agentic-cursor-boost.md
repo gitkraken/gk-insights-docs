@@ -1,6 +1,8 @@
 ---
-title: "Provider Weights (formerly Cursor Boost)"
-description: "How Provider Weights combine scores from multiple AI tools into the Agent Adoption and Agent Autonomy Scores in GitKraken Insights. Replaces the earlier Cursor Boost."
+title: "Provider Weights in GitKraken Insights"
+description: "Provider Weights, which replaced Cursor Boost in GitKraken Insights, set how much each AI tool a developer uses counts toward Adoption and Autonomy."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Provider Weights, which replaced Cursor Boost in GitKraken Insights, set how much each AI tool a developer uses counts toward Adoption and Autonomy."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,13 +18,14 @@ custom_fields:
     nav_order: 15
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
+    rank_math_description: "Provider Weights, which replaced Cursor Boost in GitKraken Insights, set how much each AI tool a developer uses counts toward Adoption and Autonomy."
 ---
 
 <kbd>Last updated: December 2026</kbd>
 
 ## Provider Weights
 
-> _A per-tool weight (0–1, default 1.0) that sets how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Replaces the fixed 25% Cursor Boost._
+> _Provider Weights in GitKraken Insights set how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Each weight runs from 0 to 1 (default 1.0), and together they replace the fixed 25% Cursor Boost._
 
 **Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, /insights/executive
 

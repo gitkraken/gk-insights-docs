@@ -1,6 +1,8 @@
 ---
 title: Custom Setup Guide for GitKraken Insights
-description: Answer a few questions about the git providers, AI coding tools, issue trackers, and HR tools your organization uses, and get a GitKraken Insights setup guide with only the steps those services need, in order, that you can save as a PDF.
+description: "Answer a few questions about the services your organization uses to get a GitKraken Insights setup guide with only the steps you need, ready to save as a PDF."
+post_date: "2026-12-02 16:13:05"
+post_excerpt: "Answer a few questions about the services your organization uses to get a GitKraken Insights setup guide with only the steps you need, ready to save as a PDF."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -18,6 +20,7 @@ custom_fields:
     nav_label: Custom Setup Guide
     nav_order: 5
     page_type: content
+    rank_math_description: "Answer a few questions about the services your organization uses to get a GitKraken Insights setup guide with only the steps you need, ready to save as a PDF."
 ---
 <kbd>Last updated: December 2026</kbd>
 

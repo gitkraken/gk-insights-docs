@@ -1,6 +1,8 @@
 ---
-title: Connect GitLab
-description: Connect GitLab Cloud or GitLab Self-Managed to GitKraken Insights — PAT creation, required scopes, and setup steps.
+title: Connect GitLab to GitKraken Insights
+description: "GitKraken Insights syncs your GitLab Cloud or GitLab Self-Managed groups through a legacy or fine-grained personal access token."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "GitKraken Insights syncs your GitLab Cloud or GitLab Self-Managed groups through a legacy or fine-grained personal access token."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -16,6 +18,7 @@ custom_fields:
     nav_label: GitLab
     nav_order: 40
     page_type: content
+    rank_math_description: "GitKraken Insights syncs your GitLab Cloud or GitLab Self-Managed groups through a legacy or fine-grained personal access token."
 ---
 <kbd>Last updated: November 2026</kbd>
 

@@ -1,6 +1,8 @@
 ---
-title: Interpret a High CFR Week
-description: How to interpret a spike in Change Failure Rate and determine whether action is needed.
+title: Interpret a High CFR Week in GitKraken Insights
+description: "When Change Failure Rate spikes in GitKraken Insights, check the trend, priorities, bugs, and AI Tier breakdown to tell a real quality problem from an artifact."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "When Change Failure Rate spikes in GitKraken Insights, check the trend, priorities, bugs, and AI Tier breakdown to tell a real quality problem from an artifact."
 product: GitKraken Insights
 content_type: how-to
 audience: team-lead
@@ -16,10 +18,11 @@ custom_fields:
     nav_label: High CFR
     nav_order: 40
     page_type: content
+    rank_math_description: "When Change Failure Rate spikes in GitKraken Insights, check the trend, priorities, bugs, and AI Tier breakdown to tell a real quality problem from an artifact."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-> _Your Change Failure Rate spiked. Before you sound the alarm, walk this playbook to figure out whether it's a real quality problem or an artifact._
+> _Your Change Failure Rate spiked. Before you sound the alarm, work through 4 steps in GitKraken Insights to find out whether it's a real quality problem or an artifact._
 
 ## The problem
 

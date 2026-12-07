@@ -1,6 +1,8 @@
 ---
-title: Connect ClickUp
-description: Connect ClickUp to GitKraken Insights to pull task activity and detect defects for Change Failure Rate and MTTR.
+title: Connect ClickUp to GitKraken Insights
+description: "Pull task activity from the ClickUp spaces you list into GitKraken Insights, and flag which tasks count as defects for Change Failure Rate and MTTR."
+post_date: "2026-11-05 14:44:01"
+post_excerpt: "Pull task activity from the ClickUp spaces you list into GitKraken Insights, and flag which tasks count as defects for Change Failure Rate and MTTR."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: ClickUp
     nav_order: 67
     page_type: content
+    rank_math_description: "Pull task activity from the ClickUp spaces you list into GitKraken Insights, and flag which tasks count as defects for Change Failure Rate and MTTR."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-Connect **ClickUp** to pull task activity from the spaces you list, and to flag which tasks count as defects for Change Failure Rate and MTTR. ClickUp is not required to see data. For other issue trackers, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr) and [Connect Linear & YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack).
+Connect **ClickUp** to GitKraken Insights to pull task activity from the spaces you list, and to flag which tasks count as defects for Change Failure Rate and MTTR. ClickUp is not required to see data. For other issue trackers, see [Connect Jira & BambooHR](/gk-insights/ai-adoption-connect-jira-bamboohr) and [Connect Linear & YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack).
 
 > **Before you start:** make sure you have the right access. Only organization Owners and Admins can add data connections. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 

@@ -1,6 +1,8 @@
 ---
 title: "Work In Progress (WIP)"
-description: "How GitKraken Insights calculates and displays Work In Progress (WIP)."
+description: "GitKraken Insights counts open, non-draft PRs from the selected window as WIP and shows how many are older than 3 days, so you can spot a review backlog."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "GitKraken Insights counts open, non-draft PRs from the selected window as WIP and shows how many are older than 3 days, so you can spot a review backlog."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 34
     nav_parent: ai-adoption-flow-metrics
     page_type: content
+    rank_math_description: "GitKraken Insights counts open, non-draft PRs from the selected window as WIP and shows how many are older than 3 days, so you can spot a review backlog."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Work In Progress (WIP)
 
-> _Number of non-draft pull requests opened in the selected window that are still open. The backlog of unmerged work._
+> _WIP counts the non-draft pull requests opened in the selected window that are still open, and GitKraken Insights flags those open longer than 3 days as stale._
 
 **Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** /insights/flow-delivery
 

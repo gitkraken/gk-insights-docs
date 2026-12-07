@@ -1,6 +1,8 @@
 ---
-title: Connect Your Data — Setting Up AI Adoption
-description: A step-by-step setup guide for AI Adoption in GitKraken Insights — gather the right access, connect your git provider (GitHub, Bitbucket, Azure DevOps, GitLab, or a self-hosted server), your AI coding tools (Claude Code, Claude Cowork, Codex, Cursor, GitHub Copilot, Gemini CLI, Devin, OpenCode), your issue tracker (Jira, Linear, YouTrack, or ClickUp), and BambooHR, map developer identities, organize teams, and invite your team.
+title: Connect Your Data to GitKraken Insights
+description: "Set up GitKraken Insights in 15 to 20 minutes of active work, from gathering access and connecting your data to mapping developer identities and teams."
+post_date: "2026-06-23 15:34:54"
+post_excerpt: "Set up GitKraken Insights in 15 to 20 minutes of active work, from gathering access and connecting your data to mapping developer identities and teams."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -17,6 +19,7 @@ custom_fields:
     nav_label: Connect Your Data
     nav_order: 20
     page_type: index
+    rank_math_description: "Set up GitKraken Insights in 15 to 20 minutes of active work, from gathering access and connecting your data to mapping developer identities and teams."
 ---
 <kbd>Last updated: December 2026</kbd>
 
@@ -64,7 +67,7 @@ For exactly what each integration reads, the permissions it needs, and how GitKr
 
 ## After connecting — general setup steps
 
-These apply regardless of which data sources you connected. Your git provider is the foundation — connect that first, then at least one AI coding tool.
+These general setup steps apply regardless of which data sources you connected. Your git provider is the foundation — connect that first, then at least one AI coding tool.
 
 ### Set your benchmarks
 

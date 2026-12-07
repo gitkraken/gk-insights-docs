@@ -1,6 +1,8 @@
 ---
 title: Flow & Cycle Time Metrics in GitKraken Insights
-description: Learn about Flow & Cycle Time metrics in GitKraken Insights, including Cycle Time, Review Cycles, First-Pass Rate, and Work In Progress (WIP).
+description: "When work slows, Flow & Cycle Time metrics in GitKraken Insights show where it gets stuck, and Throughput & Quality charts them beside PR volume and CFR."
+post_date: "2026-06-09 22:49:39"
+post_excerpt: "When work slows, Flow & Cycle Time metrics in GitKraken Insights show where it gets stuck, and Throughput & Quality charts them beside PR volume and CFR."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,10 +20,11 @@ custom_fields:
     nav_order: 30
     nav_parent: ai-adoption-metrics
     page_type: index
+    rank_math_description: "When work slows, Flow & Cycle Time metrics in GitKraken Insights show where it gets stuck, and Throughput & Quality charts them beside PR volume and CFR."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-This family answers: **how fast does work move through your system, and where does it get stuck?**
+GitKraken Insights tracks how fast work moves through your system, and where it gets stuck, with four flow metrics: Cycle Time, Review Cycles, First-Pass Rate, and WIP.
 
 Where the Output family asks "how much shipped?", Flow asks "how smooth was the journey from idea to merge?" These are the operational metrics — the ones team leads watch weekly and engineering leaders read for systemic patterns.
 
@@ -107,7 +110,7 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 
 ## Where this family shows up
 
-* **/insights/throughput-quality** — the Throughput & Quality page described above.
+* **/insights/throughput-quality** — the Throughput & Quality page.
 * **/insights/flow-delivery** — Team Lead Insights: flow KPI cards and, on the Flow tab, the Cycle Time chart by phase. The **Team** tab lists each developer's activity, AI tier, and tier trend, and the **Review** tab lists open pull requests, oldest first; see [Team Lead Insights tabs](/gk-insights/ai-adoption-for-team-leads#team-lead-insights-tabs). When GitKraken AI features are on for your organization, an **AI Insight** banner with a generated summary sits above the page content. The **Linked to an issue** filter narrows the PR-based cards to linked PRs and hides the banner.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.

@@ -1,6 +1,8 @@
 ---
-title: By Developer
-description: Read the Developers page in GitKraken Insights, from the filter bar and the All Developers table to the Overview, Agent Adoption, AI Sessions, Developer Environment, and System Metrics tabs of each developer.
+title: Developers Page in GitKraken Insights
+description: "Find which developers need help forming an AI habit and which are ready for bigger agent tasks on the Developers page in GitKraken Insights."
+post_date: "2026-10-16 16:27:00"
+post_excerpt: "Find which developers need help forming an AI habit and which are ready for bigger agent tasks on the Developers page in GitKraken Insights."
 product: GitKraken Insights
 content_type: reference
 audience: team-lead
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: By Developer
     nav_order: 60
     page_type: content
+    rank_math_description: "Find which developers need help forming an AI habit and which are ready for bigger agent tasks on the Developers page in GitKraken Insights."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The **Developers** page shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. Read it from the table down to the detail you see when you expand a developer. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
+The **Developers** page in GitKraken Insights shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
 
 > **Who can see it:** The Developers page is available to **Owners**, **Admins**, and **Leads**. Other members see their own figures on [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
 

@@ -1,6 +1,8 @@
 ---
-title: Annotations
+title: Annotations in GitKraken Insights
 description: Mark events such as a tool rollout or a release on GitKraken Insights charts with annotations, sort them into types, and filter charts by type.
+post_date: "2026-11-30 21:41:20"
+post_excerpt: "Mark events such as a tool rollout or a release on GitKraken Insights charts with annotations, sort them into types, and filter charts by type."
 product: GitKraken Insights
 content_type: how-to
 audience: all
@@ -16,10 +18,11 @@ custom_fields:
     nav_label: Annotations
     nav_order: 84
     page_type: content
+    rank_math_description: "Mark events such as a tool rollout or a release on GitKraken Insights charts with annotations, sort them into types, and filter charts by type."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-An annotation marks an event on your charts, such as a tool rollout, a release, or a planning week, so you can see what changed around it. Annotations belong to the whole organization and appear on every time-series chart in Insights.
+An annotation marks an event on your GitKraken Insights charts, such as a tool rollout, a release, or a planning week, so you can see what changed around it. Annotations belong to the whole organization and appear on every time-series chart in Insights.
 
 > **Who can see it:** The Annotations page is available to **Owners**, **Admins**, and **Leads**.
 

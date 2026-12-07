@@ -1,6 +1,8 @@
 ---
-title: AI Adoption for Engineering Leaders
-description: Weekly scan, quarterly review, and settings checklist for engineering leaders using GitKraken Insights.
+title: GitKraken Insights Quickstart for Engineering Leaders
+description: "Engineering leaders can scan their teams in GitKraken Insights each week, run a quarterly review, and check the three settings that drift over time."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Engineering leaders can scan their teams in GitKraken Insights each week, run a quarterly review, and check the three settings that drift over time."
 product: GitKraken Insights
 content_type: how-to
 audience: engineering-leader
@@ -16,12 +18,13 @@ custom_fields:
     nav_label: For Engineering Leaders
     nav_order: 30
     page_type: content
+    rank_math_description: "Engineering leaders can scan their teams in GitKraken Insights each week, run a quarterly review, and check the three settings that drift over time."
 ---
 <kbd>Last updated: November 2026</kbd>
 
 ## For engineering leaders
 
-You run multiple teams. You have a board meeting next week and a 1:1 with your VP the week after. Use the weekly scan and quarterly review below to get the right answers in 30 minutes.
+If you run multiple teams, read GitKraken Insights in two passes: a 10-minute weekly scan of the Teams page, and a 45-minute quarterly review with your engineering leadership group.
 
 ### Your weekly 10-minute scan
 

@@ -1,6 +1,8 @@
 ---
-title: "Deployment Frequency"
-description: "How GitKraken Insights calculates and displays Deployment Frequency."
+title: "Deployment Frequency in GitKraken Insights"
+description: "Deployment Frequency in GitKraken Insights counts each repo's releases, such as Git tags or pipeline runs, plus any sent with the Manual Releases API."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Deployment Frequency in GitKraken Insights counts each repo's releases, such as Git tags or pipeline runs, plus any sent with the Manual Releases API."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 41
     nav_parent: ai-adoption-dora-metrics
     page_type: content
+    rank_math_description: "Deployment Frequency in GitKraken Insights counts each repo's releases, such as Git tags or pipeline runs, plus any sent with the Manual Releases API."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Deployment Frequency
 
-> _How often your team ships to production. One of the two DORA velocity metrics._
+> _Deployment Frequency is how often your team ships to production, which GitKraken Insights counts as release events per window. It is one of the two DORA velocity metrics._
 
 **Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** /insights/board-metrics, /insights/executive
 

@@ -1,6 +1,8 @@
 ---
 title: AI Impact & Cost Metrics in GitKraken Insights
-description: Learn about AI Impact & Cost metrics in GitKraken Insights, including Productivity Uplift, AI-Assisted Percentage, CapEx/OpEx Split, and Spend by Tier.
+description: "Estimate what AI returns and costs in GitKraken Insights with Productivity Uplift, AI-Assisted Percentage, the CapEx / OpEx Split, and Spend by Tier."
+post_date: "2026-06-09 22:36:00"
+post_excerpt: "Estimate what AI returns and costs in GitKraken Insights with Productivity Uplift, AI-Assisted Percentage, the CapEx / OpEx Split, and Spend by Tier."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,10 +20,11 @@ custom_fields:
     nav_order: 50
     nav_parent: ai-adoption-metrics
     page_type: index
+    rank_math_description: "Estimate what AI returns and costs in GitKraken Insights with Productivity Uplift, AI-Assisted Percentage, the CapEx / OpEx Split, and Spend by Tier."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-This family answers: **is AI actually paying off?**
+AI Impact & Cost metrics in GitKraken Insights show whether AI is actually paying off: the estimated productivity gain, how much shipped work had AI help, which work counts as capitalizable, and where AI spend lands.
 
 ---
 

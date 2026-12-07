@@ -1,6 +1,8 @@
 ---
-title: AI Adoption for Admins
-description: Setup checklist, data freshness chain, roster hygiene, and security reference for GitKraken Insights admins.
+title: GitKraken Insights Quickstart for Admins
+description: "GitKraken Insights admins work through the Setup checklist, check data freshness and roster hygiene, and know what to do when a number looks wrong."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "GitKraken Insights admins work through the Setup checklist, check data freshness and roster hygiene, and know what to do when a number looks wrong."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -16,12 +18,13 @@ custom_fields:
     nav_label: For Admins
     nav_order: 50
     page_type: content
+    rank_math_description: "GitKraken Insights admins work through the Setup checklist, check data freshness and roster hygiene, and know what to do when a number looks wrong."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## For admins
 
-Set up Insights, connect its integrations, and keep the data clean. Start here if you installed Insights, or if your org asks you "why does this number look weird?"
+Set up GitKraken Insights, connect its integrations, and keep the data clean. Start here if you installed Insights, or if your org asks you "why does this number look weird?"
 
 ### First-week setup checklist
 

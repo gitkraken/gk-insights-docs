@@ -1,6 +1,8 @@
 ---
-title: Alerts
+title: Alerts in GitKraken Insights
 description: Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold.
+post_date: "2026-11-30 21:41:20"
+post_excerpt: "Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold."
 product: GitKraken Insights
 content_type: how-to
 audience: all
@@ -16,10 +18,11 @@ custom_fields:
     nav_label: Alerts
     nav_order: 85
     page_type: content
+    rank_math_description: "Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-An alert tells you when a metric crosses a threshold you set, such as change lead time over 2.5 days. Insights checks your alerts every hour and sends what fired to the alert's recipients as a daily email digest.
+An alert in GitKraken Insights tells you when a metric crosses a threshold you set, such as change lead time over 2.5 days. Insights checks your alerts every hour and sends what fired to the alert's recipients as a daily email digest.
 
 > **Who can see it:** The Alerts page is available to **Owners**, **Admins**, and **Leads**. Owners and admins see and edit every alert in the organization. Leads see and edit the alerts they created.
 

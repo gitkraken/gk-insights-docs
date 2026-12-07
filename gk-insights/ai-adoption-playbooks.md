@@ -1,6 +1,8 @@
 ---
 title: AI Adoption Playbooks for GitKraken Insights
-description: Action-first guides for AI Adoption in GitKraken Insights, including setting tier weights, rolling out AI tooling, investigating a slow cycle time, and interpreting a high CFR week.
+description: "Playbooks for GitKraken Insights walk you through setting tier weights, rolling out AI tooling, investigating a slow cycle time, and reading a high CFR week."
+post_date: "2026-06-09 22:36:00"
+post_excerpt: "Playbooks for GitKraken Insights walk you through setting tier weights, rolling out AI tooling, investigating a slow cycle time, and reading a high CFR week."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -17,7 +19,8 @@ custom_fields:
     nav_label: Playbooks
     nav_order: 40
     page_type: index
+    rank_math_description: "Playbooks for GitKraken Insights walk you through setting tier weights, rolling out AI tooling, investigating a slow cycle time, and reading a high CFR week."
 ---
 <kbd>Last updated: September 2026</kbd>
 
-Action-first guides. Use these when you have a question like "how do I roll out AI tooling?" or "my cycle time is high — what now?" Pick the playbook that matches your situation.
+GitKraken Insights playbooks are action-first guides for common situations, such as rolling out AI tooling or a cycle time that is too high. Pick the playbook that matches your situation.

@@ -1,6 +1,8 @@
 ---
-title: "Agent Adoption Score"
-description: "How GitKraken Insights calculates and displays the Agent Adoption Score metric."
+title: "Agent Adoption Score in GitKraken Insights"
+description: "The Agent Adoption Score in GitKraken Insights rates AI tool use from 0 to 100 by daily regularity, hourly spread, prompt depth, and token output."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "The Agent Adoption Score in GitKraken Insights rates AI tool use from 0 to 100 by daily regularity, hourly spread, prompt depth, and token output."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 11
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
+    rank_math_description: "The Agent Adoption Score in GitKraken Insights rates AI tool use from 0 to 100 by daily regularity, hourly spread, prompt depth, and token output."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Agent Adoption Score
 
-> _A 0 to 100 measure of how consistently and how deeply a developer is using AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
+> _The Agent Adoption Score in GitKraken Insights rates, from 0 to 100, how consistently and how deeply a developer uses AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
 
 **Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
 

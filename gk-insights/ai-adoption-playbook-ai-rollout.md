@@ -1,6 +1,8 @@
 ---
-title: Roll Out AI Tooling with the Adoption Score
+title: Roll Out AI Tooling with the Adoption Score in GitKraken Insights
 description: A phased plan for rolling out AI coding tools using GitKraken Insights metrics to track progress.
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "A phased plan for rolling out AI coding tools using GitKraken Insights metrics to track progress."
 product: GitKraken Insights
 content_type: how-to
 audience: engineering-leader
@@ -16,16 +18,17 @@ custom_fields:
     nav_label: AI Rollout
     nav_order: 20
     page_type: content
+    rank_math_description: "A phased plan for rolling out AI coding tools using GitKraken Insights metrics to track progress."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-> _You're launching (or accelerating) Claude Code, Codex, or Cursor across your org. Use this playbook to run that rollout from the dashboard._
+> _You're launching (or accelerating) Claude Code, Codex, or Cursor across your org. Run that rollout from the GitKraken Insights dashboard with a 6-month plan, from a baseline snapshot to a strategic review._
 
 ## The problem
 
 Most AI tooling rollouts fail not at the install step but at the adoption-depth step. Developers get licenses, install the tool once, use it for a week, and drift away. The dashboard's job is to surface that drift early and give you a structured way to intervene.
 
-Follow it for the first 6 months of an active rollout.
+Follow the playbook for the first 6 months of an active rollout.
 
 ## Where to look
 

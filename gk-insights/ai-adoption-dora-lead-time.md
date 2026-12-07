@@ -1,6 +1,8 @@
 ---
-title: "Lead Time for Changes"
-description: "How GitKraken Insights calculates and displays Lead Time for Changes."
+title: "Lead Time for Changes in GitKraken Insights"
+description: "When a merged PR reaches production, GitKraken Insights measures its Lead Time for Changes from work start to the release that delivered it."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "When a merged PR reaches production, GitKraken Insights measures its Lead Time for Changes from work start to the release that delivered it."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 42
     nav_parent: ai-adoption-dora-metrics
     page_type: content
+    rank_math_description: "When a merged PR reaches production, GitKraken Insights measures its Lead Time for Changes from work start to the release that delivered it."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Lead Time for Changes
 
-> _Hours from when work on a change starts to the release that delivered it to production. The other DORA velocity metric._
+> _Lead Time for Changes in GitKraken Insights counts the hours from when work on a change starts to the release that delivered it to production. It is the DORA velocity metric paired with Deployment Frequency._
 
 **Family:** DORA & Quality · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/board-metrics, /insights/ai-impact
 

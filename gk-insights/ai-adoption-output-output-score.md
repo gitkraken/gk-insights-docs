@@ -1,6 +1,8 @@
 ---
-title: "Output Score"
-description: "How GitKraken Insights calculates and displays Output Score."
+title: "Output Score in GitKraken Insights"
+description: "Output Score in GitKraken Insights adds up the effort of each developer's merged PRs, direct commits, and formal reviews as a rate per working week."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Output Score in GitKraken Insights adds up the effort of each developer's merged PRs, direct commits, and formal reviews as a rate per working week."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 21
     nav_parent: ai-adoption-output-metrics
     page_type: content
+    rank_math_description: "Output Score in GitKraken Insights adds up the effort of each developer's merged PRs, direct commits, and formal reviews as a rate per working week."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Output Score
 
-> _Effort-weighted shipping rate per developer or per team, per working week. Adds up the complexity of every merged PR, direct commit, and formally reviewed PR in the window, weighting commits and reviews at half the rate of authored PRs by default, then divides by working weeks with PTO excluded._
+> _Output Score in GitKraken Insights is an effort-weighted shipping rate per developer or per team, per working week. It adds up the complexity of every merged PR, direct commit, and formally reviewed PR in the window, weighting commits and reviews at half the rate of authored PRs by default, then divides by working weeks with PTO excluded._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/capex
 

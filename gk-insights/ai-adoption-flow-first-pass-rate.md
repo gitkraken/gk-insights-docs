@@ -1,6 +1,8 @@
 ---
-title: "First-Pass Rate"
-description: "How GitKraken Insights calculates and displays First-Pass Rate."
+title: "First-Pass Rate in GitKraken Insights"
+description: "On the PR First Pass card in GitKraken Insights, track the share of PRs merged with no request for changes, and read it beside CFR to catch rubber-stamping."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "On the PR First Pass card in GitKraken Insights, track the share of PRs merged with no request for changes, and read it beside CFR to catch rubber-stamping."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 33
     nav_parent: ai-adoption-flow-metrics
     page_type: content
+    rank_math_description: "On the PR First Pass card in GitKraken Insights, track the share of PRs merged with no request for changes, and read it beside CFR to catch rubber-stamping."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## First-Pass Rate
 
-> _Percent of PRs merged with zero "changes requested" reviews. The clean-merge rate._
+> _First-Pass Rate is the percent of PRs merged with zero "changes requested" reviews, the inverse view of Review Cycles._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** /insights/flow-delivery
 

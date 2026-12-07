@@ -1,6 +1,8 @@
 ---
 title: Adoption & Autonomy Metrics in GitKraken Insights
-description: Learn about Adoption & Autonomy metrics in GitKraken Insights, including Agent Adoption Score, Agent Autonomy Score, AI Tier, Maturity Factor, and Provider Weights.
+description: "The Agent Adoption Score, Agent Autonomy Score, and AI Tier in GitKraken Insights track how much your team uses AI coding tools, and how deeply."
+post_date: "2026-06-09 22:36:00"
+post_excerpt: "The Agent Adoption Score, Agent Autonomy Score, and AI Tier in GitKraken Insights track how much your team uses AI coding tools, and how deeply."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,11 +20,12 @@ custom_fields:
     nav_order: 10
     nav_parent: ai-adoption-metrics
     page_type: index
+    rank_math_description: "The Agent Adoption Score, Agent Autonomy Score, and AI Tier in GitKraken Insights track how much your team uses AI coding tools, and how deeply."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 
-This family answers a single question: **how much is your team actually using AI, and how deeply?**
+The Adoption & Autonomy metrics in GitKraken Insights measure how much your team actually uses AI, and how deeply.
 
 Use these metrics to follow an AI rollout: are people picking up the tools, are they integrating them, and where are the gaps?
 

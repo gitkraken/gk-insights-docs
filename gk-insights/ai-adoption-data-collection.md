@@ -1,6 +1,8 @@
 ---
-title: Data Collection
-description: What GitKraken Insights collects from GitHub, Bitbucket, Azure DevOps, Jira, and agent telemetry, how it secures and stores that data, what it does not collect or store, how it handles identity, and who in your organization can see the data.
+title: Data Collection in GitKraken Insights
+description: "GitKraken Insights collects activity metadata, not source code, from your Git hosts, Jira, and agent telemetry, and your organization role decides who sees it."
+post_date: "2026-12-04 19:13:57"
+post_excerpt: "GitKraken Insights collects activity metadata, not source code, from your Git hosts, Jira, and agent telemetry, and your organization role decides who sees it."
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: Data Collection
     nav_order: 40
     page_type: content
+    rank_math_description: "GitKraken Insights collects activity metadata, not source code, from your Git hosts, Jira, and agent telemetry, and your organization role decides who sees it."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-GitKraken Insights collects activity metadata from the tools you connect to power its engineering-intelligence and AI-adoption reporting. Find out what Insights collects from your Git-hosting and issue-tracking tools and from agent telemetry, how it secures and stores that data, what it does not collect or store, and who in your organization can see the data. For the access each integration needs, see [Security & Permissions](/gk-insights/ai-adoption-security-permissions).
+GitKraken Insights collects activity metadata from the tools you connect to power its engineering-intelligence and AI-adoption reporting. For the access each integration needs, see [Security & Permissions](/gk-insights/ai-adoption-security-permissions).
 
 ---
 

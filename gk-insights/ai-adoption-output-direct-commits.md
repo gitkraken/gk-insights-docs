@@ -1,6 +1,8 @@
 ---
-title: "Direct Commits"
-description: "How GitKraken Insights calculates and displays Direct Commits."
+title: "Direct Commits in GitKraken Insights"
+description: "GitKraken Insights counts commits pushed straight to a default branch as shipped work, adding their effort to Output Score at the Direct Commit Weight you set."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "GitKraken Insights counts commits pushed straight to a default branch as shipped work, adding their effort to Output Score at the Direct Commit Weight you set."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 23
     nav_parent: ai-adoption-output-metrics
     page_type: content
+    rank_math_description: "GitKraken Insights counts commits pushed straight to a default branch as shipped work, adding their effort to Output Score at the Direct Commit Weight you set."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Direct Commits
 
-> _Commits pushed straight to a default branch without a PR. Counted alongside merged PRs as shipped work, with a configurable weight._
+> _Direct Commits are commits pushed straight to a default branch without a PR, counted alongside merged PRs as shipped work at a configurable weight._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/capex, /insights/data-explorer
 

@@ -1,6 +1,8 @@
 ---
-title: "CapEx / OpEx Split"
-description: "How GitKraken Insights calculates and displays CapEx / OpEx Split."
+title: "CapEx / OpEx Split in GitKraken Insights"
+description: "For software capitalization, GitKraken Insights sorts each PR and direct commit into CapEx or OpEx by its work category, in a monthly grid per developer."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "For software capitalization, GitKraken Insights sorts each PR and direct commit into CapEx or OpEx by its work category, in a monthly grid per developer."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 53
     nav_parent: ai-adoption-impact-cost-metrics
     page_type: content
+    rank_math_description: "For software capitalization, GitKraken Insights sorts each PR and direct commit into CapEx or OpEx by its work category, in a monthly grid per developer."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## CapEx / OpEx Split
 
-> _Software capitalization breakdown — which engineering work counts as a capitalizable asset (CapEx) and which is operating expense (OpEx)._
+> _The CapEx / OpEx Split in GitKraken Insights classifies each PR and direct commit as a capitalizable asset (CapEx) or operating expense (OpEx), from its work category._
 
 **Family:** AI Impact & Cost · **Cadence:** Monthly grid · **Where it appears:** /insights/capex
 

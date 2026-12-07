@@ -1,6 +1,8 @@
 ---
-title: "Effort Score"
-description: "How GitKraken Insights calculates and displays Effort Score."
+title: "Effort Score (Complexity)"
+description: "Every merged PR and direct commit in GitKraken Insights gets an Effort Score from 0.1 to 0.9, a five-tier complexity estimate that Output Score adds up."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Every merged PR and direct commit in GitKraken Insights gets an Effort Score from 0.1 to 0.9, a five-tier complexity estimate that Output Score adds up."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 24
     nav_parent: ai-adoption-output-metrics
     page_type: content
+    rank_math_description: "Every merged PR and direct commit in GitKraken Insights gets an Effort Score from 0.1 to 0.9, a five-tier complexity estimate that Output Score adds up."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Effort Score (Complexity)
 
-> _A 0.1–0.9 estimate of how complex each PR and direct commit is. Five tiers, LLM-generated. Powers Output Score._
+> _Effort Score is the LLM-assigned, five-tier estimate (0.1–0.9) of how complex each PR and direct commit is, and the per-item weight that Output Score adds up._
 
 **Family:** Output & Throughput · **Cadence:** Per PR / per commit, continuously classified · **Where it appears:** /insights/data-explorer, drill-down tables, /insights/developers (via Output Score)
 

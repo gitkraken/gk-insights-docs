@@ -1,6 +1,8 @@
 ---
-title: "Review Cycles"
-description: "How GitKraken Insights calculates and displays Review Cycles."
+title: "Review Cycles in GitKraken Insights"
+description: "Review Cycles in GitKraken Insights counts the reviews that request changes on each PR before merge, a sign of PR size, spec clarity, or reviewer fit."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "Review Cycles in GitKraken Insights counts the reviews that request changes on each PR before merge, a sign of PR size, spec clarity, or reviewer fit."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 32
     nav_parent: ai-adoption-flow-metrics
     page_type: content
+    rank_math_description: "Review Cycles in GitKraken Insights counts the reviews that request changes on each PR before merge, a sign of PR size, spec clarity, or reviewer fit."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Review Cycles
 
-> _The number of "changes requested" reviews a PR receives before it gets merged._
+> _Review Cycles is the number of "changes requested" reviews a PR receives before it gets merged, shown per PR in the Cycles column of GitKraken Insights PR tables._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, /insights/flow-delivery
 

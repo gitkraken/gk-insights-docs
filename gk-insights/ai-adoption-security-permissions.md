@@ -1,6 +1,8 @@
 ---
-title: Credential Security and Integration Permissions
-description: How GitKraken Insights protects the credentials you enter in Data Connections, who can view Insights and manage connections, what each integration stores, and the permissions each one needs.
+title: Credential Security and Integration Permissions in GitKraken Insights
+description: "Before you connect a data source to GitKraken Insights, check how its credential is protected, who can manage connections, and the scopes it needs."
+post_date: "2026-10-15 18:15:10"
+post_excerpt: "Before you connect a data source to GitKraken Insights, check how its credential is protected, who can manage connections, and the scopes it needs."
 product: GitKraken Insights
 content_type: reference
 audience: admin
@@ -17,10 +19,11 @@ custom_fields:
     nav_label: Security & Permissions
     nav_order: 30
     page_type: content
+    rank_math_description: "Before you connect a data source to GitKraken Insights, check how its credential is protected, who can manage connections, and the scopes it needs."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-When you connect a data source in **Settings → Data Connections**, GitKraken Insights stores the credential it needs to sync that source. Find out how Insights protects those credentials, who can view Insights and manage connections, and the access each integration needs. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
+When you connect a data source in **Settings → Data Connections**, GitKraken Insights stores the credential it needs to sync that source. Insights encrypts each credential before storing it and decrypts it only when a sync needs it. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
 
 ---
 

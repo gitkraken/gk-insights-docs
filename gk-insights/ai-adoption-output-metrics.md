@@ -1,6 +1,8 @@
 ---
 title: Output & Throughput Metrics in GitKraken Insights
-description: Learn about Output & Throughput metrics in GitKraken Insights, including Output Score, Throughput, Direct Commits, and Effort Score (Complexity).
+description: "Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included."
+post_date: "2026-06-09 22:49:39"
+post_excerpt: "Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,11 +20,12 @@ custom_fields:
     nav_order: 20
     nav_parent: ai-adoption-metrics
     page_type: index
+    rank_math_description: "Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 
-This family answers: **what is your team shipping, and how much of it is substantive work?**
+Output & Throughput is the GitKraken Insights metric family for what your team ships, and how much of it is substantive work.
 
 It is the dashboard's "delivered output" lens — distinct from Flow (how fast?) and DORA (how reliably?). Output asks: of all the work that came out of this team this window, how does it compare with its own past windows and with the rest of the org?
 

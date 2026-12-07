@@ -1,6 +1,8 @@
 ---
-title: "AI Tier"
-description: "How GitKraken Insights calculates and assigns the AI Tier composite category."
+title: "AI Tier in GitKraken Insights"
+description: "AI Tier in GitKraken Insights places each developer in a tier, Emerging up to Power User, by a weighted blend of Adoption, Autonomy, and Output Norm."
+post_date: "2026-09-01 22:19:44"
+post_excerpt: "AI Tier in GitKraken Insights places each developer in a tier, Emerging up to Power User, by a weighted blend of Adoption, Autonomy, and Output Norm."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -16,12 +18,13 @@ custom_fields:
     nav_order: 13
     nav_parent: ai-adoption-agentic-metrics
     page_type: content
+    rank_math_description: "AI Tier in GitKraken Insights places each developer in a tier, Emerging up to Power User, by a weighted blend of Adoption, Autonomy, and Output Norm."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## AI Tier
 
-> _The composite category — Power User, Regular, Explorer, Emerging, or On PTO — that every developer is sorted into. Blends adoption consistency, autonomous use, and effort-weighted shipping into a single tier._
+> _AI Tier in GitKraken Insights is the composite category every developer is sorted into: Power User, Regular, Explorer, Emerging, or On PTO. It blends adoption consistency, autonomous use, and effort-weighted shipping into a single tier._
 
 **Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/executive, /insights/ai-impact, /insights/ai-tools-comparison
 

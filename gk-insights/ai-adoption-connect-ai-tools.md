@@ -1,6 +1,8 @@
 ---
-title: Connect AI Coding Tools
-description: Connect Cursor, GitHub Copilot, and Devin to GitKraken Insights through their APIs — setup instructions for each tool, plus where to set up Claude Code, Codex, Copilot, and Gemini CLI telemetry.
+title: Connect AI Coding Tools to GitKraken Insights
+description: "Cursor, GitHub Copilot, and Devin connect to GitKraken Insights through their APIs, with a Cursor team API key, a GitHub token, or a Devin service-user key."
+post_date: "2026-09-01 20:10:02"
+post_excerpt: "Cursor, GitHub Copilot, and Devin connect to GitKraken Insights through their APIs, with a Cursor team API key, a GitHub token, or a Devin service-user key."
 product: GitKraken Insights
 content_type: how-to
 audience: admin
@@ -17,12 +19,13 @@ custom_fields:
     nav_label: AI Coding Tools
     nav_order: 50
     page_type: content
+    rank_math_description: "Cursor, GitHub Copilot, and Devin connect to GitKraken Insights through their APIs, with a Cursor team API key, a GitHub token, or a Devin service-user key."
 ---
 <kbd>Last updated: December 2026</kbd>
 
-Connect **at least one** AI provider so that Insights can *measure* adoption. Connect as many as your team uses.
+Connect **at least one** AI provider so that GitKraken Insights can *measure* adoption. Connect as many as your team uses.
 
-Connect the tools GitKraken reads through their APIs here: Cursor, GitHub Copilot, and Devin. To send Claude Code, OpenAI Codex, GitHub Copilot, or Gemini CLI telemetry, set up **Agent OTel Data**. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
+Connect the tools GitKraken reads through their APIs: Cursor, GitHub Copilot, and Devin. To send Claude Code, OpenAI Codex, GitHub Copilot, or Gemini CLI telemetry, set up **Agent OTel Data**. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 
 > **Before you start:** make sure you have the right access. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
