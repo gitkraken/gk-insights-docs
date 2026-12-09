@@ -702,7 +702,7 @@ In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is 
 Settings → Repositories lists every repository GitKraken Insights syncs, with its **Team**, **Readiness**, and **Score**. Use **Search repositories** to find one, then select a repository to change its teams or its readiness checks. To change several at once, select them and use **Bulk edit**. For what the readiness checks measure, see [Repositories](/gk-insights/ai-adoption-repositories).
 
 <figure>
-  <img src="/wp-content/uploads/gki-settings-repositories-team-assignment-01-v6@2x.png" class="help-center-img img-bordered" alt="The Team assignment panel on the Repositories tab of Insights Settings, with the Growth and Platform teams chosen under Teams and a Defect owner picker set to Growth" />
+  <img src="/wp-content/uploads/gki-settings-repositories-team-assignment-01-v6@2x.png" class="help-center-img img-bordered" alt="The Team assignment panel, with the Growth and Platform teams chosen under Teams and the Defect owner picker set to Growth." />
   <figcaption>Settings → Repositories — assigning a repository to two teams, with one of them as its Defect owner.</figcaption>
 </figure>
 

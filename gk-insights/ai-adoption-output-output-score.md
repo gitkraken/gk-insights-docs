@@ -106,7 +106,7 @@ Output Score is a rate per working week, so values are comparable across windows
 
 | Value per week | Read it as |
 | --- | --- |
-| **≥ 5** | High — multiple PRs, commits, or reviews of 0.7 effort or more each week |
+| **≥ 5** | High — about 6 to 8 merged PRs of 0.7 to 0.9 effort a week at the default weights; direct commits and reviews count at half weight |
 | **2 to 4.9** | Solid — typical shipping pattern for an engaged developer |
 | **0.5 to 1.9** | Light — small contributions, possibly maintenance work |
 | **< 0.5** | Minimal — investigation worthwhile (big WIP PR not yet merged? infrastructure work?) |
@@ -198,7 +198,7 @@ If a developer has no authored changes in the period, the drill-down says the sc
 A: Velocity treated all PRs as equal-weight and ignored review work. That worked when PRs were uniform in size and scope. It stopped working as AI tooling enabled developers to ship dramatically larger changes. Output Score scales with effort, not count, and credits reviewers for substantive review work.
 
 **Q: How is Effort Score assigned?**
-A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
+A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
 A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.

@@ -30,7 +30,7 @@ custom_fields:
 
 ### At a glance
 
-Every merged PR and every direct commit in GitKraken Insights carries an Effort Score, a number between 0.1 and 0.9 that reflects the change's apparent complexity. It takes one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9. An LLM classifier assigns the score from the change's title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
+Every merged PR and every direct commit in GitKraken Insights carries an Effort Score, a number between 0.1 and 0.9 that reflects the change's apparent complexity. It takes one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9. An LLM classifier assigns the score from the change's title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
 
 Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They also show directly in Data Explorer and in the **Effort** column of PR and commit drill-downs.
 
@@ -48,13 +48,13 @@ The rubric does not score by **lines of code** (**LOC**). Two PRs of identical l
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, line counts, and the list of changed file names. The code itself is not part of the summary.
+**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, its work-type category, line counts, and the list of changed file names. The code itself is not part of the summary.
 
 It outputs one of the 5 values. When the rubric is updated, Insights reclassifies items against the new version.
 
 **Step 2 — the displayed value.** The classifier's score is what Insights shows and what Output Score uses. There is no manual effort override: Data Explorer and the drill-downs show the score read-only. A drill-down shows a dash for an item that has not been scored yet.
 
-**The effort pass is independent of categorization.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
+**Effort and category update separately.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
 
 **Unscored items.** If the classifier cannot score a PR, the PR stays unscored until Insights scores it on a later pass.
 
