@@ -2,7 +2,7 @@
 
 > GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. Its help center covers connecting your data, the AI Adoption metrics (adoption and agentic use, output, flow, DORA and quality, impact and cost), playbooks, and admin settings.
 
-Generated: 2026-12-07
+Generated: 2026-12-09
 
 ---
 
@@ -1620,7 +1620,7 @@ The **Overview** shows where your AI spend goes, and how ready the repositories 
 
 GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. Copilot spend from the GitHub Copilot connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. The estimate has no per-model breakdown.
 
-By default, when your Copilot reports through Agent OTel Data, that reported cost replaces the estimate. An admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for the organization instead. When that source is **OpenTelemetry** and none of your Copilot cost was recorded through it, a warning icon appears next to **Token Usage**.
+By default, when your Copilot reports through Agent OTel Data, that reported cost replaces the estimate. An owner or admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for the organization instead. When that source is **OpenTelemetry** and none of your Copilot cost was recorded through it, a warning icon appears next to **Token Usage**.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, your organization's admin can contact your GitKraken account team.
 
@@ -4464,7 +4464,7 @@ Output Score fixes this by **weighting every PR, every direct commit, and every 
 
 ## How effort gets assigned
 
-Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, line counts, and the list of changed file names, and picks one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9.
+Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, its work-type category, line counts, and the list of changed file names, and picks one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9.
 
 There is no manual override: Data Explorer and the drill-downs show each score read-only. An item that has not been scored yet adds no effort.
 
@@ -4612,7 +4612,7 @@ Output Score is a rate per working week, so values are comparable across windows
 
 | Value per week | Read it as |
 | --- | --- |
-| **≥ 5** | High — multiple PRs, commits, or reviews of 0.7 effort or more each week |
+| **≥ 5** | High — about 6 to 8 merged PRs of 0.7 to 0.9 effort a week at the default weights; direct commits and reviews count at half weight |
 | **2 to 4.9** | Solid — typical shipping pattern for an engaged developer |
 | **0.5 to 1.9** | Light — small contributions, possibly maintenance work |
 | **< 0.5** | Minimal — investigation worthwhile (big WIP PR not yet merged? infrastructure work?) |
@@ -4689,7 +4689,7 @@ A team's Output Score drill-down, with a pull request expanded to show the effor
 A: Velocity treated all PRs as equal-weight and ignored review work. That worked when PRs were uniform in size and scope. It stopped working as AI tooling enabled developers to ship dramatically larger changes. Output Score scales with effort, not count, and credits reviewers for substantive review work.
 
 **Q: How is Effort Score assigned?**
-A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
+A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
 A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.
@@ -4919,7 +4919,7 @@ Last updated: December 2026
 
 ### At a glance
 
-Every merged PR and every direct commit in GitKraken Insights carries an Effort Score, a number between 0.1 and 0.9 that reflects the change's apparent complexity. It takes one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9. An LLM classifier assigns the score from the change's title, its description text, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
+Every merged PR and every direct commit in GitKraken Insights carries an Effort Score, a number between 0.1 and 0.9 that reflects the change's apparent complexity. It takes one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9. An LLM classifier assigns the score from the change's title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
 
 Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They also show directly in Data Explorer and in the **Effort** column of PR and commit drill-downs.
 
@@ -4937,13 +4937,13 @@ The rubric does not score by **lines of code** (**LOC**). Two PRs of identical l
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, line counts, and the list of changed file names. The code itself is not part of the summary.
+**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, its work-type category, line counts, and the list of changed file names. The code itself is not part of the summary.
 
 It outputs one of the 5 values. When the rubric is updated, Insights reclassifies items against the new version.
 
 **Step 2 — the displayed value.** The classifier's score is what Insights shows and what Output Score uses. There is no manual effort override: Data Explorer and the drill-downs show the score read-only. A drill-down shows a dash for an item that has not been scored yet.
 
-**The effort pass is independent of categorization.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
+**Effort and category update separately.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
 
 **Unscored items.** If the classifier cannot score a PR, the PR stays unscored until Insights scores it on a later pass.
 
