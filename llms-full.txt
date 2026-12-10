@@ -2,7 +2,7 @@
 
 > GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. Its help center covers connecting your data, the AI Adoption metrics (adoption and agentic use, output, flow, DORA and quality, impact and cost), playbooks, and admin settings.
 
-Generated: 2026-12-07
+Generated: 2026-12-09
 
 ---
 
@@ -130,7 +130,7 @@ You'll see ranges throughout the help center labeled "Strong / Fair / Needs atte
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-first-dashboard/
 Description: Set the date range and team filter, then read the Teams page in GitKraken Insights column by column and decide which page to open next.
 
-Last updated: November 2026
+Last updated: December 2026
 
 ## Reading your first dashboard
 
@@ -222,13 +222,13 @@ The team's median PR cycle time in the selected window, from work start to merge
 
 #### Releases
 
-Releases from the team's repositories or pull requests in the selected window. A release attributed to several teams counts for each team.
+Releases credited to the team in the selected window. A release counts for every team whose pull requests it shipped, plus the repository's team: its only assigned team, or, with no team assigned, the team with the most contributors. A release credited to several teams counts for each of them.
 
 → [Deployment Frequency](/gk-insights/ai-adoption-dora-deployment-frequency)
 
 #### Token Usage Value
 
-AI API spend across your connected AI coding tools over the selected window. For GitHub Copilot connected with a personal access token, the spend is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. Copilot OpenTelemetry cost replaces the estimate for developers who report it.
+AI API spend across your connected AI coding tools over the selected window. For GitHub Copilot connected with a personal access token, the spend is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. By default, Copilot OpenTelemetry cost replaces the estimate for developers who report it; an owner or admin can choose either source in [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source).
 
 #### AI Credits Used
 
@@ -250,7 +250,7 @@ Below the card, the row has four tabs:
 
 Per-repo readiness, with each repository's score, readiness tier, and assessment checks.
 
-**Which repositories belong to a team.** A repository belongs to the teams an organization admin assigned it to. With no team assigned, it falls back to the team whose developers contributed the most pull requests and direct commits to it over the past 90 days. One repository can belong to several teams, and it counts for each of them. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
+**Which repositories belong to a team.** A repository belongs to the teams it is assigned to in [Team assignment](/gk-insights/ai-adoption-settings#team-assignment). With no team assigned, it falls back to the team with the most contributors to it over the past 90 days. A repository can belong to several teams. From a shared repository, each team gets credit only for its own members' work, but the repository's readiness counts for every team it belongs to. Repositories assigned to the team that have never been scanned for readiness appear separately under **Assigned, not yet assessed**.
 
 #### Developers
 
@@ -258,7 +258,7 @@ The full developer roster for that team with individual Adoption Scores, Output 
 
 #### System Metrics
 
-**Cycle Time** and **Average Changes per Developer** charts for the team. Use the dimension dropdown to break both charts down by author, AI tier, or PR category.
+**Cycle Time** and **Average Changes per Developer** charts for the team. Use the dimension dropdown to break both charts down by author, AI tier, or PR category. Average Changes per Developer counts only the team members' own work. Broken down by a dimension, it also includes everyone's work in repositories assigned only to this team.
 
 #### Releases
 
@@ -687,7 +687,7 @@ If none of those resolve it, file a support ticket with: the page URL, the date 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-developers/
 Description: Find which developers need help forming an AI habit and which are ready for bigger agent tasks on the Developers page in GitKraken Insights.
 
-Last updated: November 2026
+Last updated: December 2026
 
 The **Developers** page in GitKraken Insights shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
 
@@ -761,11 +761,15 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
 | **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
-| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. Copilot spend from the GitHub Copilot connection is estimated from the seat price and AI credits, and Copilot cost reported through Agent OTel Data replaces that estimate. |
+| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, when a developer's Copilot cost is reported through Agent OTel Data, that cost replaces the GitHub Copilot connection's estimate for that developer. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
 
+An owner or admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for **Token Usage Value** instead of the default. With **OpenTelemetry** as the source, a warning icon appears beside the value of a Copilot user who has no Copilot cost from OpenTelemetry. Its tooltip reads **No Copilot OpenTelemetry cost recorded for this developer**.
+
 A row labeled **Automation** collects activity from automated accounts. It has no tier or scores and does not expand.
+
+Hidden developers are not listed in the table. A note under the table counts them, such as **3 hidden developers not shown. They still count in the metrics.** To hide or show a developer, see [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility).
 
 Hover a score for its breakdown by AI tool. For GitHub Copilot, the breakdown labels which source scored it: **OTEL** or **PAT**. To open the breakdown of the pull requests and commits behind an **Output Score (pts/wk)** value, click it.
 
@@ -912,7 +916,7 @@ Dashed lines show the org-wide P50 and P90 for context. Use the dimension picker
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-repositories/
 Description: The By Repository page in GitKraken Insights shows which repositories are ready for AI-assisted work, which teams they belong to, and their AI activity.
 
-Last updated: November 2026
+Last updated: December 2026
 
 The **By Repository** page in GitKraken Insights shows how ready each repository is for AI-assisted work, with its AI activity laid over that readiness, across your whole organization. The page fills in once your git provider is connected. To connect one, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). To change which teams a repository belongs to, or to turn checks off, see [Repositories settings](/gk-insights/ai-adoption-settings#repositories-settings).
 
@@ -958,6 +962,8 @@ The **Repositories** tab opens with the **Readiness × AI activity** chart. Each
 * **UNTAPPED** — a ready repository that sees little AI activity.
 * **COLD** — low readiness and little AI activity.
 
+Click a dot to show only that repository in the **All repos** table. **Selected** and the repository's name then appear beside **Filter by repo**; click **Clear**, or the dot again, to list every repository.
+
 Below the chart, the **All repos** table lists every repository, 25 per page. Use **Filter by repo** to find one by name, and **Columns** to show, hide, or resize columns. The table has these columns:
 
 | Column | What it shows |
@@ -967,7 +973,7 @@ Below the chart, the **All repos** table lists every repository, 25 per page. Us
 | **Lang** | The primary programming language. |
 | **Team** | Every team the repository belongs to. See [Which teams a repository belongs to](#which-teams-a-repository-belongs-to). |
 | **Repo Tier** | The readiness tier (**Exemplary**, **Good**, **Basic**, or **Not Ready**), with an arrow for how its score moved over the past 7 days. Hover the cell for the score of each check group. |
-| **Assessment** | One badge per readiness check, passing or missing. Hover a badge for what the check verifies and how to fix it. |
+| **AI Instr**, **Dev Hygiene**, **Content** | How many of each check group's turned-on checks pass, such as **3/4**; hover or click the count to see what is missing. A dash means every check in the group is turned off. |
 | **AI activity** | The share of the repository's pull requests and direct commits in the window that were AI-assisted, leaving out activity by excluded developers (most bot accounts are excluded automatically), with the volume underneath. Hover for the split by pull requests and direct commits. |
 | **Last active** | The most recent pull request or direct commit on the default branch in the window. |
 
@@ -977,7 +983,7 @@ The readiness tier comes from a readiness score from 0 to 100: Exemplary at 80 a
 
 ### Which teams a repository belongs to
 
-A repository can belong to several teams. The **Team** column lists every one. Teams that an organization admin assigns in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team whose developers contributed the most pull requests and direct commits over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
+A repository can belong to several teams. The **Team** column lists every one. Teams assigned in [Settings → Repositories](/gk-insights/ai-adoption-settings#team-assignment) are authoritative. With no team assigned, the repository falls back to the team with the most contributors over the past 90 days. That team does not follow the dashboard's date picker. A repository with no team shows a dash.
 
 The **Team** filter and the team selection under **Filters** match every team a repository belongs to, so a shared repository appears under each of its teams.
 
@@ -1034,7 +1040,7 @@ Each entry says what's missing, so you can hand the fix to the repository's owne
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-ai-sessions/
 Description: See every AI coding session across your organization in GitKraken Insights, and how those sessions roll up into pull requests and issues.
 
-Last updated: November 2026
+Last updated: December 2026
 
 The **AI Sessions** page in GitKraken Insights shows every AI coding session across your organization, and how those sessions roll up into the pull requests and issues they delivered. The page fills in once your AI tools report to Insights. To connect them, see [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) and [Connect AI Coding Tools](/gk-insights/ai-adoption-connect-ai-tools).
 
@@ -1115,6 +1121,7 @@ The table has these columns:
 | --- | --- |
 | **Developer** | The session owner. |
 | **Session** | The session's ID from the AI tool that ran it. |
+| **AI tool** | The AI tool that ran the session, with its icon and name. **Unknown** when Insights does not recognize the tool. |
 | **Top skill** | The skill with the highest token value in the session. |
 | **Skills**, **Models**, **Runs** | How many distinct skills, models, and top-level runs the session used. |
 | **PRs** | Pull requests the session worked on, from its captured git activity. |
@@ -1150,6 +1157,8 @@ A pull request can be built by several sessions and developers, and a session ca
 
 To see the sessions behind a pull request, click its row. Each session shows its developer, top skill, start time, and the usage value allocated to this pull request. A **shared** badge marks a session that also worked on other pull requests.
 
+With a team, developer, AI tool, or AI tier filter set, a pull request that developers outside the filter also worked on shows its **Sessions** and **Usage value** for this view beside the whole, such as **$12.40 / $48.30**. To see both amounts spelled out, hover the usage value. The contributors list counts the developers outside this view without naming them, and the expanded row ends with one **Outside this view** line that totals their sessions, developers, and usage value.
+
 The Pull Requests tab of AI Sessions.
 
 ## See cost by issue on the Issues tab
@@ -1159,6 +1168,8 @@ The **Issues** tab rolls sessions up into issues through the pull requests linke
 An issue's usage value is the sum of its linked pull requests' allocated values. A pull request linked to several issues contributes only its share to each, so nothing is counted twice. **Sessions** and **Developers** count each session and developer once across all of the issue's linked pull requests.
 
 To see the pull requests and sessions behind an issue, click its row.
+
+With the same filters set, an issue whose linked pull requests developers outside the filter also worked on shows its **Sessions**, **Developers**, and **Usage value** for this view beside the whole. In the expanded row, each linked pull request they worked on ends with an **Outside this view** line.
 
 The Issues tab of AI Sessions.
 
@@ -1392,7 +1403,7 @@ On a survey's results, open **Export** and choose a format:
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-data-explorer/
 Description: Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified.
 
-Last updated: November 2026
+Last updated: December 2026
 
 Data Explorer lists the records behind GitKraken Insights charts: pull requests, direct commits, releases, incidents, issues, AI events, and repositories. Use it to check the rows behind a number, find a specific pull request, or correct how a pull request is classified.
 
@@ -1407,6 +1418,10 @@ In the Insights sidebar, under **Data**, click **Data Explorer**. The page fills
 Use **Timeframe** and **Teams** at the top to choose the period and the teams whose records you see. Then pick a tab: **Pull Requests**, **Direct Commits**, **Releases**, **Incidents**, **Issues**, **AI Events**, or **Repositories**. The selected tab shows how many rows match.
 
 Data Explorer on the Pull Requests tab.
+
+**From a drill-down.** When you open a drill-down to see the records behind a chart, click **Open in Data Explorer** in its header. Data Explorer opens on the matching tab, filtered to the drill-down's period, teams, search, and **Category** and **State** filters. Where Data Explorer supports it, it also filters to the segment you clicked. Other filters on the page, such as developer or AI tool, are not carried over. Data Explorer filters pull requests by the date they were opened, so its count can differ from the drill-down's. The button is not offered on every drill-down.
+
+The Open in Data Explorer button in a drill-down's header.
 
 ---
 
@@ -1556,7 +1571,7 @@ Charts that support alerts, such as Cycle Time, Change Lead Time, First Response
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-insights-for-developers/
 Description: Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness.
 
-Last updated: November 2026
+Last updated: December 2026
 
 **GitKraken Insights for Developers** is a personal page for each member of your organization. It shows where your AI spend goes, the AI sessions and models you use, and how ready the repositories you work in are for agents. For the org-wide pages that Owners, Admins, and Leads use, start with [Reading Your First Dashboard](/gk-insights/ai-adoption-first-dashboard).
 
@@ -1603,7 +1618,9 @@ The **Overview** shows where your AI spend goes, and how ready the repositories 
 
 **Top skills by token value** and **Latest sessions** are measured from Claude Code, GitHub Copilot, and OpenCode sessions. **Model choices** covers every connected AI tool, so the two do not always add up to the same total.
 
-GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. Copilot spend from the GitHub Copilot connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. The estimate has no per-model breakdown. When your Copilot reports through Agent OTel Data, that reported cost replaces the estimate.
+GitHub Copilot models appear in **Model choices** only when your organization has a **GitHub Copilot** or **Agent OTel Data** connection. Per-model Copilot spend comes from Copilot telemetry. Copilot spend from the GitHub Copilot connection is an estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. The estimate has no per-model breakdown.
+
+By default, when your Copilot reports through Agent OTel Data, that reported cost replaces the estimate. An owner or admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for the organization instead. When that source is **OpenTelemetry** and none of your Copilot cost was recorded through it, a warning icon appears next to **Token Usage**.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, your organization's admin can contact your GitKraken account team.
 
@@ -1710,6 +1727,7 @@ Owners and admins can also set a [Default Department](/gk-insights/ai-adoption-s
 After your git provider has been processing for about 12 hours, open **Settings → Developers**. Review detected identities, merge duplicates, and add missing emails. You can also exclude AI code-review bots, such as GitHub Copilot review and Rovo, from the roster here.
 
 * **Review suggested merges.** When several records look like the same person, Settings → Developers shows **N suggested merges · Review**, and owners and admins see a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. You cannot undo a merge.
+* **Approve assignee suggestions.** When Insights can match an unmatched issue tracker assignee to a developer, the button also counts **assignee suggestions**. Click **Approve** on a suggestion in the review sheet to map that assignee to the developer.
 * **Dismiss the banner.** Click **×** on the suggested-merges banner to hide it. It comes back when more records become mergeable, and the count stays on Settings → Developers.
 * **Check visibility.** Each developer is **Included** (appears in lists and counts in metrics), **Hidden** (kept out of lists but still counts in metrics), or **Excluded** (dropped from both). The roster shows Included and Hidden developers by default. To find an excluded developer again, for example a bot you want to re-include, add **Excluded** to the **Visibility** filter.
 * **Spot bots.** The roster marks accounts that are not people with a **Bot** badge: a bot, AI agent, service account, or AI tool activity that could not be attributed to anyone. When the roster has any, a **Type** filter (**All**, **People**, **Bots**) appears beside **Visibility**. **Bots** shows bots of every visibility; set **Type** to **All** to filter by visibility again. Owners and admins can fix a wrong label with **Mark as a bot** or **Mark as not a bot** in the developer's row; automatic detection never changes a label you set. Marking an account as a bot does not exclude it, so exclude it too if its work should not count.
@@ -2912,7 +2930,7 @@ Description: One Agent OTel Data connection in GitKraken Insights collects usage
 
 Last updated: December 2026
 
-Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report usage to GitKraken Insights through OpenTelemetry (OTel), and so does [OpenCode](#opencode) where it's enabled on request. They all share one connection — **Agent OTel Data** — with one collector endpoint and one organization auth token. GitKraken generates a ready-to-paste config for each agent; you roll it out once, and usage flows in as developers work.
+Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report usage to GitKraken Insights through OpenTelemetry (OTel), and so does [OpenCode](#opencode) where it's enabled on request. They all share one connection, **Agent OTel Data**, with one collector endpoint and one organization auth token. GitKraken generates a ready-to-paste config for each agent; you roll it out once, and usage flows in as developers work.
 
 > **Before you start:** make sure you have the right access. See the [prerequisites table](/gk-insights/ai-adoption-connect-your-data#before-you-start-gather-access) on the Connect Your Data overview.
 
@@ -2930,15 +2948,15 @@ The setup view has 3 parts:
 
 - **Your org auth token** — the **Collector endpoint** telemetry is sent to, and the **Authentication token** for your organization. One token is shared by every agent, so if you've already set up one agent, the others reuse the same credential.
 - **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, or **GitHub Copilot** (plus **Gemini CLI** and **OpenCode**, if they're enabled for your organization) to see its config. Each card also shows that agent's sync status.
-- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method — pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
+- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
 
 The setup page — one org auth token, plus a ready-to-copy config for each agent.
 
 Always copy the real snippet from the setup view rather than retyping the examples on this page.
 
-> **Keep the auth token private.** It authenticates telemetry for your whole organization — treat it like any other secret credential.
+> **Keep the auth token private.** It authenticates telemetry for your whole organization. Treat it like any other secret credential.
 
-> **Data appears on the next fresh session.** There's no backfill — usage starts flowing the next time each developer runs the agent after the config is applied, and can take up to 24 hours to reach your dashboards. (Claude Code OTel instrumentation began March 5, 2026; activity before that date is not available.) See [When your AI tool data appears](/gk-insights/ai-adoption-connect-your-data#when-your-ai-tool-data-appears).
+> **Data appears on the next fresh session.** There's no backfill. Usage starts flowing the next time each developer runs the agent after the config is applied, and can take up to 24 hours to reach your dashboards. (Claude Code OTel instrumentation began March 5, 2026; activity before that date is not available.) See [When your AI tool data appears](/gk-insights/ai-adoption-connect-your-data#when-your-ai-tool-data-appears).
 
 ---
 
@@ -2951,8 +2969,8 @@ Set up Claude Code telemetry one of two ways: a **Team config** that an organiza
 The recommended rollout is server-managed settings in claude.ai: an Owner pastes the snippet once and every developer's Claude Code picks it up automatically. This requires a **Claude for Teams or Enterprise** plan.
 
 1. In the setup view, choose **Claude Code → Team config** and copy the **Claude Code config** snippet.
-2. As an organization Owner, go to **Admin Settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
-3. Paste the snippet into the managed settings JSON. If managed settings already exist, **merge the `"env"` keys** into the existing `"env"` block rather than replacing the configuration — everything here applies org-wide.
+2. As an organization Owner, go to **Organization settings → Claude Code → Managed settings** ([claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)).
+3. Paste the snippet into the managed settings JSON. If managed settings already exist, **merge the `"env"` keys** into the existing `"env"` block rather than replacing the configuration. Managed settings apply to the whole organization.
 4. Save.
 
 The snippet looks like this, with your own token filled in:
@@ -2964,26 +2982,41 @@ The snippet looks like this, with your own token filled in:
     "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT": "https://otel-devex.gitkraken.com/v1/logs",
     "OTEL_EXPORTER_OTLP_LOGS_HEADERS": "Authorization=Basic <YOUR_ORG_AUTH_TOKEN>",
     "OTEL_EXPORTER_OTLP_LOGS_PROTOCOL": "http/protobuf",
-    "OTEL_LOGS_EXPORTER": "otlp"
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_LOG_ASSISTANT_RESPONSES": "0",
+    "OTEL_LOG_RAW_API_BODIES": "0",
+    "OTEL_LOG_TOOL_CONTENT": "0",
+    "OTEL_LOG_TOOL_DETAILS": "0",
+    "OTEL_LOG_USER_PROMPTS": "0"
   }
 }
 ```
 
 > **This requires the Claude Code organization Owner.** Admins do not have permission to change org-managed settings. If the Managed settings link redirects you elsewhere, your account does not have the Owner role.
 
-> **Clients need a restart.** Claude Code also polls hourly, but OpenTelemetry configuration specifically takes effect on the next full restart.
+> **Clients need a restart.** Claude Code picks up other managed settings while it runs, but the OpenTelemetry settings take effect only after a full restart.
 
 > **Heads-up for your developers — warn them first.** The moment org telemetry settings change, Anthropic notifies *every developer* on their next Claude Code session that organization settings were modified, and the notice uses deliberately cautious wording (it warns that changed settings *could* run code). Custom environment variables require a one-time security approval, so accepting it is expected and required. This is Anthropic's standard behavior, not GitKraken's. Send your team a quick message ahead of time so no one is surprised. Suggested note:
 >
 > > *"Heads up — we're turning on Claude Code usage telemetry for the team so we can measure AI adoption. On your next Claude Code session you'll see a notice that org settings changed; that's expected — go ahead and accept it. We are not collecting your prompts."*
 
-> **Privacy:** the snippet sends usage metadata — not prompt content, responses, or code. See [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
+> **Privacy:** the snippet sends usage metadata, not prompt content, responses, or code. Its `OTEL_LOG_` settings, each set to `"0"`, keep Claude Code's content logging off. See [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
 
 > Managed settings take precedence over developers' own user and project settings, so individual configs cannot turn the telemetry off by accident.
 
 > **If your organization already sends Claude Code metrics to another vendor,** contact GitKraken support for a combined example.
 
 **Using Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry?** If your developers reach Claude Code through a self-hosted Claude apps gateway, use the [Claude apps gateway](#claude-apps-gateway) method (Preview) instead.
+
+### Claude Code cloud sessions
+
+Claude Code sessions that run in Anthropic's cloud environments send nothing to Insights until two things are in place: the Claude Code config in your organization's managed settings, and network access to the Insights host. Cloud sessions are the ones started from claude.ai/code, the **Code** tab in the Claude mobile app, a **Cloud** environment in the Claude desktop app, `claude --cloud` in the terminal, and cloud scheduled tasks. Sessions on a developer's own machine are not affected.
+
+1. Add the Claude Code config to your organization's managed settings, as in [Team config](#team-config-organization-managed-settings). If it's already there, skip this step.
+2. Allow the Insights host, `otel-devex.gitkraken.com`, in every cloud environment your developers use. In the environment's settings, under **Network access**, choose **Limited** and add the host to **Allowed domains** on a line of its own. An Owner edits the organization's shared environments, on the **Cloud environments** page of Claude admin settings. Each developer edits their own environments, from the environment selector on claude.ai/code.
+3. Start new sessions. Claude Code applies OpenTelemetry settings only when a session starts.
+
+Environments with **Full** network access already reach Insights, and environments with **None** cannot send telemetry. New usage can take up to 24 hours to appear on the [Developers](/gk-insights/ai-adoption-developers) page.
 
 ### Claude apps gateway
 
@@ -3052,7 +3085,7 @@ The Codex CLI reads its settings from a `config.toml` file in a `.codex` directo
 | Linux | `~/.codex/config.toml` |
 | Windows | `%USERPROFILE%\.codex\config.toml` |
 
-Create the directory and file if they do not exist. If the file already has other settings, **append** the `[otel]` block rather than overwriting the file. The snippet is identical on every platform — only the location differs:
+Create the directory and file if they do not exist. If the file already has other settings, **append** the `[otel]` block rather than overwriting the file. The snippet is the same on every platform; only the location differs:
 
 ```toml
 [otel]
@@ -3069,8 +3102,8 @@ exporter = { otlp-http = {
 **Option A — managed rollout via MDM (recommended for organizations).** Because the token is the same for the whole organization, a single managed configuration works for every developer on a given platform:
 
 1. In the setup view, choose **OpenAI Codex** and copy the **OpenAI Codex config** snippet.
-2. Package it as a managed file deployed to the per-user Codex path — `~/.codex/config.toml` on macOS and Linux, `%USERPROFILE%\.codex\config.toml` on Windows. Merge it into an existing `config.toml` if your developers already use one.
-3. Push the profile to your fleet with your MDM tool — Jamf, Kandji, or Intune for macOS; Intune, Group Policy, or your endpoint manager for Windows.
+2. Package it as a managed file deployed to the per-user Codex path: `~/.codex/config.toml` on macOS and Linux, `%USERPROFILE%\.codex\config.toml` on Windows. Merge it into an existing `config.toml` if your developers already use one.
+3. Push the profile to your fleet with your MDM tool: Jamf, Kandji, or Intune for macOS; Intune, Group Policy, or your endpoint manager for Windows.
 4. Confirm the file landed on a sample machine.
 
 **Option B — individual developer setup.** Any developer can connect their own machine in under a minute.
@@ -3132,7 +3165,7 @@ Requires OpenCode 1.18.0 or later.
 
 1. Install the plugin package from your account team, following the install steps that come with it.
 2. In the setup view, choose **OpenCode** and copy the **OpenCode config** snippet.
-3. Add it to your global OpenCode config — `~/.config/opencode/opencode.json` on macOS and Linux, `%USERPROFILE%\.config\opencode\opencode.json` on Windows. Create the file if it does not exist; if it does, merge the `plugin` entry into it rather than replacing the file.
+3. Add it to your global OpenCode config: `~/.config/opencode/opencode.json` on macOS and Linux, `%USERPROFILE%\.config\opencode\opencode.json` on Windows. Create the file if it does not exist; if it does, merge the `plugin` entry into it rather than replacing the file.
 4. Replace `YOUR_EMAIL` with your own email address, so your usage is attributed to you.
 5. Start a new OpenCode session.
 
@@ -3161,7 +3194,7 @@ The snippet looks like this, with your own token filled in. If the plugin's inst
 
 ## GitHub Copilot (OpenTelemetry)
 
-GitHub Copilot can send its own telemetry from each developer's Copilot CLI and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer — see [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
+GitHub Copilot can send its own telemetry from each developer's Copilot CLI and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
 
 In the setup view, choose **GitHub Copilot**, then pick a method: **Managed settings (Enterprise)**, **CLI env vars**, or **VS Code settings**.
 
@@ -3184,7 +3217,7 @@ Deploy the **Managed settings JSON** through GitHub Enterprise managed settings 
 }
 ```
 
-The managed settings deliberately carry no developer identity. Each device still needs its own — see [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
+The managed settings deliberately carry no developer identity. Each device still needs its own. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
 
 ### CLI env vars
 
@@ -3220,7 +3253,7 @@ Add the **VS Code config** setting to VS Code's settings, set the same environme
 }
 ```
 
-> **The setting alone sends nothing.** It only turns telemetry on — the endpoint, auth token, and developer identity come from the environment variables, so VS Code must start in an environment where they're set.
+> **The setting alone sends nothing.** It only turns telemetry on. The endpoint, auth token, and developer identity come from the environment variables, so VS Code must start in an environment where they're set.
 
 ### Set a developer identity on every device
 
@@ -3234,8 +3267,8 @@ GitHub Copilot has two separate connections, and you can connect either or both:
 | --- | --- | --- |
 | **Set up with** | A personal access token (classic, or fine-grained for an organization), in the **GitHub Copilot** tile | The Copilot config from the Agent OTel Data setup view, on each device or through managed settings |
 | **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI and VS Code, grouped into sessions |
-| **History** | Up to the last 90 days | None — starts with each developer's next session |
-| **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. For developers who report it, this cost replaces the API connection's estimate |
+| **History** | Up to the last 90 days | None: data starts with each developer's next session |
+| **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. By default, this cost replaces the API connection's estimate for developers who report it; to pick one source for everyone, see [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) |
 | **[AI Sessions](/gk-insights/ai-adoption-ai-sessions)** | Not grouped into sessions, so its activity appears on the other Insights pages | Included |
 
 Both report as **GitHub Copilot** in Insights. To set up the API connection, see [GitHub Copilot](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) on the AI Coding Tools page.
@@ -3252,7 +3285,7 @@ If an agent sends no telemetry, find the symptom below:
 | **Claude Code settings applied but no telemetry** | Clients pick up OTel config only on a full restart | Have developers fully restart Claude Code |
 | **No Claude Code telemetry through the gateway** | The gateway has not been restarted, or developers have not approved its telemetry settings yet | Restart the gateway after editing `gateway.yaml`, and have developers start a new Claude Code session and approve the settings |
 | **No Claude Cowork telemetry** | Claude Desktop is older than the minimum version, or no one has used Cowork since the settings were saved | Update Claude Desktop (1.1.4173 or later for local sessions, 1.22209.3 or later for cloud sessions), and allow 24 hours of active Cowork use |
-| **No Codex telemetry** | The snippet is in the wrong path, Notepad saved it as `config.toml.txt`, or the developer is running a pre-release build of the Codex desktop app | Verify the per-OS `config.toml` path and the file extension, and have developers run a stable Codex build — pre-release and alpha builds can drop OTel events |
+| **No Codex telemetry** | The snippet is in the wrong path, Notepad saved it as `config.toml.txt`, or the developer is running a pre-release build of the Codex desktop app | Verify the per-OS `config.toml` path and the file extension, and have developers run a stable Codex build. Pre-release and alpha builds can drop OTel events |
 | **All Copilot telemetry is attributed to one person** | One shared email was set for every device | Set `OTEL_RESOURCE_ATTRIBUTES` to `user.email=<developer email>` per device, not in managed settings |
 | **No Copilot telemetry from VS Code** | Only the settings toggle is set, or VS Code was not restarted | Set the environment variables where VS Code starts, then quit VS Code completely and start it again (on Windows, sign out and back in first) |
 
@@ -3347,7 +3380,7 @@ CFR needs two pieces of configuration: defect detection on an issue tracker (for
 
 To recognize defects more than one way, click **Add defect rule**. Each Jira instance takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same issues.
 
-If you have more than one Jira instance, each one has its own defect detection setting. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
+If you have more than one Jira instance, each one has its own defect detection setting. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change. Saving a change to the defect rules re-imports the past year of defects. Until the re-import finishes, defect counts and Change Failure Rate read low.
 
 > **Finding the field ID:** In Jira, go to **Settings → Issues → Custom fields**, locate your "Customer Bug" field, and open **⋯ → Edit details** — the ID appears as `customfield_NNNNN` in the page URL. Admins can also list every field at `https://<your-site>.atlassian.net/rest/api/3/field` and match by name.
 
@@ -3376,7 +3409,7 @@ CFR is *failing releases ÷ total releases*, so Insights needs to know what coun
 
 To count only some merges, turn on **Only certain branches** and enter a **Branch pattern (regex)**. The pattern is a case-sensitive regular expression on the source branch, not a wildcard. It matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. When a pattern looks like a wildcard or is not anchored, the field shows a warning and a **Use** button that applies a suggested pattern.
 
-Changes to release detection apply from the next sync. After syncing completes, confirm the **# Releases** column shows a non-zero count.
+When you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After that, confirm that the **# Releases** column shows a non-zero count.
 
 **Push releases from your own tooling.** If your deployments do not produce a signal Insights can detect, you can send releases to Insights yourself with the [Manual Releases API](/gk-insights/ai-adoption-manual-releases-api). For example, use it for an external CI/CD system, a platform GitKraken does not read, or a pipeline that does not tag releases. Create an API key in the **Security** settings of your [gitkraken.dev account](https://gitkraken.dev/account), then POST each release. API keys are available on request; see the Manual Releases API page. Insights tracks manual releases alongside detected ones, and you can backfill historical releases the same way.
 
@@ -3651,6 +3684,8 @@ If the connection fails or CFR stays empty, find the symptom below:
 | **"This token can't see a workspace named …"** | The workspace name does not match ClickUp exactly, or the token's account is not in that workspace | Check the spelling and case of the workspace name |
 | **"This token can't see a space named …"** | The space name does not match ClickUp exactly, or the token's account cannot see that space | Check the spelling and case, or remove the space from **Spaces** |
 | **"There's no folder named … in the spaces above."** | A name in **Sprint folders** does not match a folder in the listed spaces | Check the spelling, or remove the folder from **Sprint folders** |
+| **"This token can't see a list named … in the spaces above."** | A name in **Skip lists**, or a list in a defect rule, does not match a list the token can see in the listed spaces | Check the spelling and case, or remove the list |
+| **"This token can see more than one … named …"** | Two or more workspaces, spaces, lists, or custom fields in ClickUp share the name you entered | Rename one in ClickUp so the names differ. For a space or list, you can remove the name from the field instead |
 | **CFR reads "Not set up" or "No releases tracked in this period," or counts no failed releases** | Defect detection is off, the match values do not match any task, or no releases are tracked | Turn on **Enable defect detection**, check the values' exact spelling and case, and set a release **Signal** per repository in **Settings → Releases** |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
@@ -4419,9 +4454,9 @@ The traditional metric on the developer table used to be "Velocity" — a count 
 
 That worked when teams were small and the work was uniform. It broke down as soon as:
 
-* A senior IC was working on a quarter-long feature (one giant PR = velocity of 0).
+* A senior developer was working on a quarter-long feature (one giant PR = velocity of 0).
 * A junior was iterating on lots of small UI changes (lots of PRs = high velocity, low impact).
-* AI tools started enabling developers to ship dramatically larger changes in dramatically less time.
+* AI tools let developers ship much larger changes in much less time.
 
 Output Score fixes this by **weighting every PR, every direct commit, and every formal review by its estimated complexity** (Effort Score, 0.1 to 0.9). A 0.9-effort PR contributes 9× the score of a 0.1-effort PR. The result is a metric that scales with the _work_, not the _count_.
 
@@ -4429,24 +4464,25 @@ Output Score fixes this by **weighting every PR, every direct commit, and every 
 
 ## How effort gets assigned
 
-Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's diff, title, and apparent intent, and picks one of 5 tier values: 0.1, 0.3, 0.5, 0.7, or 0.9.
+Every merged PR and every direct commit gets an Effort Score automatically. An LLM estimates it from the change's title, its description text, its work-type category, line counts, and the list of changed file names, and picks one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9.
 
 There is no manual override: Data Explorer and the drill-downs show each score read-only. An item that has not been scored yet adds no effort.
 
-The LLM rubric is intentionally LOC-blind. Two PRs of the same line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change.
+The rubric does not score by lines of code. Two PRs of the same line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change.
 
 ---
 
 ## How GitKraken Insights computes Output Score
 
 ```
-Output Score (per developer)
-  = Merged PR Weight     × SUM(PR effort)
-  + Direct Commit Weight × SUM(DC effort)
-  + Review Weight        × SUM(reviewed-PR effort)
+Output Score (per developer, per working week)
+  = ( Merged PR Weight     × SUM(PR effort)
+    + Direct Commit Weight × SUM(DC effort)
+    + Review Weight        × SUM(reviewed-PR effort) )
+    ÷ working weeks
 
-Output Score (per team)
-  = team total / active team developers
+Output Score (per team, per working week)
+  = team effort ÷ members' working weeks, pooled
 ```
 
 The three terms are:
@@ -4461,7 +4497,7 @@ When **Exclude Chore from Output Score** is on (the default), Chore-category ite
 
 PRs that match an [exclusion rule](/gk-insights/ai-adoption-settings#exclusion-rules) — for example, release merges into `master` — add no effort to anyone's Output Score and earn their reviewers no review credit, though they still count toward the author's merged pull requests.
 
-When the score is rate-normalized for AI Tier (Output Norm), the per-dev sum is divided by working weeks in the window and compared to the org P90 rate (or to the **Output Rate Target**, if an admin has set one under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks)). The cohort and benchmark scope widen automatically for sub-week windows so the rate still has meaningful resolution.
+Working weeks are the weeks in the window minus PTO. For AI Tier, the per-week rate is normalized (Output Norm): it is compared to the org P90 rate (or to the **Output Rate Target**, if an admin has set one under [Benchmarks](/gk-insights/ai-adoption-settings#benchmarks)). The cohort and benchmark scope widen automatically for sub-week windows so the rate still has meaningful resolution.
 
 ---
 
@@ -4470,15 +4506,15 @@ When the score is rate-normalized for AI Tier (Output Norm), the per-dev sum is 
 Three habits:
 
 1. **Read Output Score alongside Adoption Score.** High Output + low Adoption = the team ships well without AI (a baseline). High Output + high Adoption = AI is paying off. Low Output + high Adoption = adoption is happening but value is not.
-2. **Read team Output Score per active developer, not in absolute totals.** A team of 12 will always out-ship a team of 4. The per-dev rate is the like-for-like comparison.
+2. **Compare teams by their per-week rate, not absolute totals.** A team of 12 will always out-ship a team of 4 in total effort. Team Output Score is effort per member working week, so it compares teams of different sizes like for like.
 3. **Do not read raw PR count when effort varies.** Use Output Score when comparing developers or teams; use Throughput when comparing _the same team over time_ (where effort distribution is roughly constant).
 
 ---
 
 ## Where this family shows up
 
-* **/insights/developers** — Output Score column, with a clickable opened/merged/direct/reviewed breakdown that drills into the PR panel.
-* **/insights/teams** — Output Score per active developer column.
+* **/insights/developers** — Output Score column, with a clickable opened/merged/direct/reviewed breakdown that opens the Output Score drill-down.
+* **/insights/teams** — Output Score column, as a per-week rate pooled across the team's members.
 * **/insights/ai-tools-comparison** — cohort comparisons use Output Score as a key metric.
 * **/insights/capex** — Output Score with CapEx / OpEx categorization for the capitalization split.
 * **/insights/data-explorer** — per-PR and per-commit Effort Score visible in the underlying data.
@@ -4500,7 +4536,7 @@ Last updated: December 2026
 
 ### At a glance
 
-Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (0.1 to 0.9, five discrete tiers). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
+Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (one of 5 values from 0.1 to 0.9). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
 
 ### Formula
 
@@ -4529,15 +4565,15 @@ Where:
 
 ### How GitKraken Insights calculates it
 
-**Effort scores.** Every merged PR and every direct commit gets an Effort Score between 0.1 and 0.9 in five discrete tiers:
+**Effort scores.** Every merged PR and every direct commit gets an Effort Score of 0.1, 0.3, 0.5, 0.7, or 0.9:
 
-| Score | Tier | Roughly |
-| --- | --- | --- |
-| 0.1 | Trivial | Typo, formatting, dependency bump |
-| 0.3 | Light | Small bug fix, simple test addition |
-| 0.5 | Moderate | Standard feature work, focused refactor |
-| 0.7 | Substantial | Multi-component feature, non-trivial design |
-| 0.9 | Deep | Architectural change, major migration |
+| Score | Roughly |
+| --- | --- |
+| 0.1 | Small, routine changes |
+| 0.3 | Straightforward changes with a clear path |
+| 0.5 | Typical feature or fix work |
+| 0.7 | Larger changes that take more design and care |
+| 0.9 | The most complex work in the codebase |
 
 An AI model assigns each effort score automatically. Scores are read-only: Data Explorer and the drill-downs show them, and they cannot be edited.
 
@@ -4576,7 +4612,7 @@ Output Score is a rate per working week, so values are comparable across windows
 
 | Value per week | Read it as |
 | --- | --- |
-| **≥ 5** | High — multiple substantial-or-deeper PRs/commits/reviews each week |
+| **≥ 5** | High — about 6 to 8 merged PRs of 0.7 to 0.9 effort a week at the default weights; direct commits and reviews count at half weight |
 | **2 to 4.9** | Solid — typical shipping pattern for an engaged developer |
 | **0.5 to 1.9** | Light — small contributions, possibly maintenance work |
 | **< 0.5** | Minimal — investigation worthwhile (big WIP PR not yet merged? infrastructure work?) |
@@ -4616,8 +4652,10 @@ A team's Output Score drill-down, with a pull request expanded to show the effor
 * [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — scales direct-commit contribution (default 0.5).
 * [**Review Weight**](/gk-insights/ai-adoption-settings#review-weight) — scales review-credit contribution (default 0.5). Set to 0 to disable the review-credit term.
 * [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — strips Chore effort from the sums (default on). Which categories count as Chore is set in [work categories](/gk-insights/ai-adoption-settings#work-categories).
-* [**Exclusion rules**](/gk-insights/ai-adoption-settings#exclusion-rules) — leave PRs that match a branch, title, or author pattern (for example, release merges into `master`, or PRs from bot authors) out of Output Score entirely. Matching PRs add no effort, are left out of the org benchmark, and earn their reviewers no review credit; they still count toward the author's merged pull requests. No rules by default.
+* [**Exclusion rules**](/gk-insights/ai-adoption-settings#exclusion-rules) — leave PRs that match a branch, title, or author pattern (for example, release merges into `master`, or PRs from bot authors) out of Output Score. Matching PRs add no effort, are left out of the org benchmark, and earn their reviewers no review credit; they still count toward the author's merged pull requests. No rules by default.
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — does _not_ affect raw Output Score, but does affect **Output Norm** (the variant that feeds into AI Tier).
+
+**Counting a PR despite a rule.** In the Output Score drill-down, a PR that an exclusion rule leaves out carries an **Excluded** badge; hover it to see the rule. To count a GitHub or Bitbucket PR anyway, select **Count anyway** beside the badge. The badge then reads **Counted (override)**, and **Apply rule** leaves the PR out again. Each change is recorded in the PR's **PR decision history**: expand the PR and select the history button beside **Report**.
 
 ### Related metrics
 
@@ -4639,7 +4677,7 @@ A team's Output Score drill-down, with a pull request expanded to show the effor
 
 ### Limitations and gotchas
 
-* **Effort is an LLM estimate, not a measurement.** Scores cannot be edited, so a miscategorized PR keeps its score.
+* **Effort is an AI model's estimate, not a measurement.** Scores cannot be edited, so a miscategorized PR keeps its score.
 * **The score is a weekly rate, so short windows are noisy.** A 14-day and a 90-day Output Score are on the same per-week scale, but a short window rests on fewer weeks of work, so one large PR moves it more.
 * **Chore filtering changes the score, not the counts.** This is intentional but trips people up.
 * **Merged PR Weight, Direct Commit Weight, or Review Weight at 0 hides that term entirely from the score.**
@@ -4651,7 +4689,7 @@ A team's Output Score drill-down, with a pull request expanded to show the effor
 A: Velocity treated all PRs as equal-weight and ignored review work. That worked when PRs were uniform in size and scope. It stopped working as AI tooling enabled developers to ship dramatically larger changes. Output Score scales with effort, not count, and credits reviewers for substantive review work.
 
 **Q: How is Effort Score assigned?**
-A: An AI model reads each PR or commit diff and assigns one of five effort tiers. It ignores lines of code and focuses on the change's apparent scope, intent, and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
+A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
 A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.
@@ -4694,7 +4732,7 @@ Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#develo
 
 **Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. Add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
 
-**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate.
+**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
 
 **Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
 
@@ -4712,7 +4750,7 @@ Throughput tells you 2 things that Output Score does not:
 | Per active dev per week | Read it as |
 | --- | --- |
 | **Above 3** | High — typical for teams shipping many small focused PRs |
-| **2 – 3** | Solid — typical mainstream pattern |
+| **2 to 3** | Solid — typical mainstream pattern |
 | **Below 2** | Low — investigation worthwhile (big PRs in flight? review bottleneck? infra work?). Below 1 often means a stalled team or a deep-work team that is mid-feature. |
 
 The **Throughput** card on Team Lead Insights and the Executive View's **Throughput** tile use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.
@@ -4875,49 +4913,49 @@ Last updated: December 2026
 
 ## Effort Score (Complexity)
 
-> _Effort Score is the LLM-assigned, five-tier estimate (0.1–0.9) of how complex each PR and direct commit is, and the per-item weight that Output Score adds up._
+> _Effort Score is the LLM-assigned, five-tier estimate (0.1 to 0.9) of how complex each PR and direct commit is, and the per-item weight that Output Score adds up._
 
 **Family:** Output & Throughput · **Cadence:** Per PR / per commit, continuously classified · **Where it appears:** /insights/data-explorer, drill-down tables, /insights/developers (via Output Score)
 
 ### At a glance
 
-Every merged PR and every direct commit in GitKraken Insights carries an Effort Score — a number between 0.1 and 0.9 representing the change's apparent complexity. There are 5 discrete tiers (Trivial / Light / Moderate / Substantial / Deep). The score is assigned by an LLM classifier that reads the diff, the title, and the PR description; it ignores raw line count.
+Every merged PR and every direct commit in GitKraken Insights carries an Effort Score, a number between 0.1 and 0.9 that reflects the change's apparent complexity. It takes one of 5 values: 0.1, 0.3, 0.5, 0.7, or 0.9. An LLM classifier assigns the score from the change's title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher.
 
 Effort Scores are the per-item weights that feed [Output Score](/gk-insights/ai-adoption-output-output-score). They also show directly in Data Explorer and in the **Effort** column of PR and commit drill-downs.
 
 ### The rubric
 
-| Score | Tier | Examples |
-| --- | --- | --- |
-| **0.1** | Trivial | Typo fix, formatting-only changes, dependency version bump, lint config tweak |
-| **0.3** | Light | Small bug fix, simple test addition, copy update with no logic, isolated config change |
-| **0.5** | Moderate | Standard feature work, contained refactor, new endpoint, focused integration |
-| **0.7** | Substantial | Multi-component feature, non-trivial design decision, cross-module refactor, schema migration |
-| **0.9** | Deep | Architectural change, major migration, deep algorithmic work, new system bootstrap |
+| Score | What it reflects |
+| --- | --- |
+| **0.1** | Small, routine changes that take little thought |
+| **0.3** | Straightforward changes with a clear path |
+| **0.5** | Typical feature or fix work |
+| **0.7** | Larger changes that take more design and care |
+| **0.9** | The most complex work in the codebase |
 
-The rubric is intentionally **LOC-blind**. Two PRs of identical line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change. A 50-line PR can be 0.9 (deep algorithmic) while a 2,000-line PR can be 0.1 (auto-generated dep bump).
+The rubric does not score by **lines of code** (**LOC**). Two PRs of identical line count can have very different Effort Scores if one is a copy-paste config update and the other is a careful algorithmic change. A 50-line PR can be 0.9 (a complex algorithmic change) while a 2,000-line PR can be 0.1 (an auto-generated dependency bump).
 
 ### How GitKraken Insights calculates it
 
-**Step 1 — LLM classification.** An LLM classifier reads each PR or commit. It looks at the diff (what files, what changed), the PR or commit title, the PR description (if any), and the branch name (signals like `feat/`, `fix/`, `chore/`).
+**Step 1 — LLM classification.** An LLM classifier scores each PR or commit from a short summary of the change: the pull request or commit title, its description text, its work-type category, line counts, and the list of changed file names. The code itself is not part of the summary.
 
-It outputs one of the 5 tier values. When the rubric is updated, Insights reclassifies items against the new version.
+It outputs one of the 5 values. When the rubric is updated, Insights reclassifies items against the new version.
 
 **Step 2 — the displayed value.** The classifier's score is what Insights shows and what Output Score uses. There is no manual effort override: Data Explorer and the drill-downs show the score read-only. A drill-down shows a dash for an item that has not been scored yet.
 
-**The effort pass is independent of categorization.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
+**Effort and category update separately.** Category overrides (for example, marking a PR as Chore) do not clear its effort score, and rubric updates do not clear the category.
 
 **Unscored items.** If the classifier cannot score a PR, the PR stays unscored until Insights scores it on a later pass.
 
 ### Why it matters
 
-Effort Score is the single mechanic that lets Output Score work. Without it, the dashboard would be back to raw PR counts and the well-known "Velocity is misleading" problem. With it: a senior IC shipping one 0.9-effort PR matches a junior shipping nine 0.1-effort PRs in Output Score; cross-team comparison stops penalizing teams whose work is structurally larger-grained; AI-enabled "one developer shipping 3× more substantive work" patterns show up in Output Score where they would not in raw counts.
+Output Score depends on Effort Score. Without it, the dashboard would fall back to raw PR counts, which weigh every PR the same (the problem with the older Velocity count). With it, a senior developer shipping one 0.9-effort PR matches a junior developer shipping nine 0.1-effort PRs in Output Score, and cross-team comparison stops penalizing teams whose work comes in larger pieces. A developer who uses AI tools to ship 3 times more substantive work shows up in Output Score, where raw counts would miss it.
 
-Effort Score is also a useful standalone metric. Look at the distribution across a team's PRs — a team that ships only 0.1–0.3 effort is probably over-fragmenting. A team that ships only 0.7–0.9 effort is probably not breaking work down enough for clean review.
+Effort Score is also a useful standalone metric. Look at the distribution across a team's PRs: a team that ships only 0.1 to 0.3 effort may be splitting work too finely. A team that ships only 0.7 to 0.9 effort may not be breaking work down enough for clean review.
 
 ### Where it appears
 
-* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. A sortable effort score column shows each item's score (0.1–0.9), read-only.
+* **/insights/data-explorer** — **Pull Requests** and **Direct Commits** tabs. The sortable **Effort** column shows each item's score (0.1 to 0.9), read-only.
 * **PR drill-down tables** — when you click into a cycle-time or PR-volume chart point, the resulting table has an **Effort** column.
 * **/insights/developers** — feeds into Output Score; not displayed per-PR in the developer table.
 * **/insights/teams** — feeds into Output Score; not displayed per-PR in the team table.
@@ -4936,13 +4974,13 @@ None. There are no admin-configurable settings for Effort Score and no per-item 
 
 ### How to use Effort Scores
 
-* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by effort score, highest first. Skim the 0.9s. Are they actually deep work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
-* **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1–0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
+* **Spot-check the scores.** Once a quarter, open /insights/data-explorer sorted by **Effort**, highest first. Skim the 0.9s. Are they actually complex work, or is the LLM over-scoring something? Same in reverse with 0.1s. Scores cannot be edited, so treat a wrong score as context when you read that developer's Output Score.
+* **Watch the team distribution.** /insights/data-explorer filtered to a team shows the effort distribution. Heavy left-skew (everything 0.1 to 0.3) suggests over-fragmentation. Heavy right-skew (everything 0.7+) suggests work is not being broken down enough for clean review.
 * **Do not treat it as a target.** If your team's actual work is mostly 0.5, the score will reflect that, and that is fine.
 
 ### Limitations and gotchas
 
-* **It is an LLM estimate, not a measurement.** Read it as a directional signal; work that sits on the edge between two tiers can land in either.
+* **It is an LLM estimate, not a measurement.** Read it as a directional signal; work that sits on the edge between two scores can land in either.
 * **The classifier does not see review feedback.** A PR that _looked_ like 0.3 work but actually exposed an architectural issue during review still scores 0.3. The effort is the work as merged, not the discussion that produced it.
 * **Bot PRs are not classified.** They are excluded from Output Score anyway.
 * **Rubric versioning means old PRs may rescore.** When the rubric is updated (rare), Insights reclassifies recent PRs.
@@ -4952,14 +4990,14 @@ None. There are no admin-configurable settings for Effort Score and no per-item 
 **Q: Can I override a wrong score?**
 A: No. Effort Scores are read-only in Data Explorer and the drill-downs. Data Explorer lets you override a pull request's category and CapEx / OpEx value, but not its effort.
 
-**Q: Why discrete tiers instead of a continuous 0–1 score?**
-A: Discrete tiers reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider).
+**Q: Why 5 fixed values instead of a continuous 0 to 1 score?**
+A: Fixed values reduce noise (the LLM can pick between 5 buckets more consistently than along a continuous slider).
 
 **Q: Is 0.9 the maximum? Can a very complex PR be 1.0?**
-A: 0.9 is the maximum tier. The cap sits there because the linear sum (Output Score) becomes too sensitive to individual high-effort outliers above that.
+A: 0.9 is the maximum value.
 
-**Q: Why ignore LOC?**
-A: Lines changed correlates poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change.
+**Q: Why not score by LOC?**
+A: Lines changed correlate poorly with effort. A 5,000-line PR can be a near-trivial mechanical refactor; a 30-line PR can be a deep algorithmic change.
 
 ---
 
@@ -4968,7 +5006,7 @@ A: Lines changed correlates poorly with effort. A 5,000-line PR can be a near-tr
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-flow-metrics/
 Description: When work slows, Flow & Cycle Time metrics in GitKraken Insights show where it gets stuck, and Throughput & Quality charts them beside PR volume and CFR.
 
-Last updated: November 2026
+Last updated: December 2026
 
 GitKraken Insights tracks how fast work moves through your system, and where it gets stuck, with four flow metrics: Cycle Time, Review Cycles, First-Pass Rate, and WIP.
 
@@ -4998,7 +5036,7 @@ When you see Cycle Time broken down, these are the phases:
 | **Review** | First review to merge. The "back and forth" time. |
 | **Deploy** | Merge to production deploy (only populated when release detection is configured for the repo). |
 
-Reading Cycle Time _by phase_ is almost always more useful than reading the total. A 5-day Cycle Time that is 80% Pickup tells you something very different than a 5-day Cycle Time that is 80% Coding.
+Reading Cycle Time _by phase_ tells you more than reading the total. A 5-day Cycle Time that is 80% Pickup tells you something very different than a 5-day Cycle Time that is 80% Coding.
 
 ---
 
@@ -5041,7 +5079,7 @@ On **PR Review Count**, click a bar or pick a period under **View PRs by period*
 
 The PR Review Count drill-down, with reviewed PRs and PRs without review on separate tabs.
 
-Every chart card has a **⋯** menu for exporting its data and adding annotations. On the Cycle Time, PR volume, First Response Time, PR Review Count, and Merged Without Review charts, you can also create [alerts](/gk-insights/ai-adoption-alerts) from it. See [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+Every chart card has a **⋯** menu for exporting its data and adding annotations. On the Cycle Time, PR volume, First Response Time, PR Review Count, and Merged Without Review charts, you can also create [alerts](/gk-insights/ai-adoption-alerts) from the chart. See [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
 
 ---
 
@@ -5053,7 +5091,7 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
-* **PR drill-down tables** — selecting a Cycle Time or PR Volume chart point opens a table with per-PR Cycle Time, Review Cycles, and Effort columns. A Cycle Time drill-down adds a scatterplot of each PR's cycle time, and a PR Volume drill-down adds a Lead time column. PRs a coding agent created carry an **Agent** badge; hover it to see which agent created the PR. Expand a GitHub or Bitbucket PR to change its **Category**, or set **Report** to **Included** or **Excluded** to keep it in or out of reports. If you can see the whole organization, select the history button beside **Report** to see who changed that setting, when, and their comment.
+* **PR drill-down tables** — selecting a Cycle Time or PR Volume chart point opens a table with per-PR Cycle Time, Review Cycles, and Effort columns. A Cycle Time drill-down adds a scatterplot of each PR's cycle time, and a PR Volume drill-down adds a Lead time column. PRs a coding agent created carry an **Agent** badge; hover it to see which agent created the PR. Expand a GitHub or Bitbucket PR to change its **Category**, or set **Report** to **Included** or **Excluded** to keep it in or out of reports. Select the history button beside **Report** to open **PR decision history**: who changed whether the PR counts in reports or in [Output Score](/gk-insights/ai-adoption-output-output-score#settings-that-affect-it), when, and their comment.
 
 ---
 
@@ -5655,7 +5693,7 @@ Expressed as deploys per day, week, or month depending on cadence and team activ
 
 **What counts as a release.** A tagged release, a GitHub Release, any other release event Insights captures for the repo, or a release pushed to Insights with the Manual Releases API. Pre-releases are excluded.
 
-**Aggregation.** For a team, Insights counts every release credited to that team. A release can be credited to more than one team, so per-team counts can add up to more than the organization total. Repository counts do not overlap. For an org, Insights counts each release across all repos in the filter once.
+**Aggregation.** For a team, Insights counts every release credited to that team. A release counts for every team whose pull requests it shipped, plus the repository's team: its only assigned team, or, with no team assigned, the team with the most contributors (see [Team assignment](/gk-insights/ai-adoption-settings#team-assignment)). A release can be credited to more than one team, so per-team counts can add up to more than the organization total. In team breakdowns, releases credited to no team show as **Unassigned**. Repository counts do not overlap. For an org, Insights counts each release across all repos in the filter once.
 
 ### Release signals by provider
 
@@ -5673,14 +5711,14 @@ Release detection is set per repository in **Settings → Releases**. Leave it o
 - **Bitbucket Pipelines** and **Bitbucket Deployments (Production)** need no workflow entry. Pipelines counts every successful run on the default branch; Deployments (Production) counts every successful deployment to a Production-type environment.
 - **Git tags** can be narrowed with an optional tag pattern. **Release branch merge** needs a base branch and is set one repo at a time.
 - **Branch pattern (regex)** optionally narrows **Release branch merge** to merges whose source branch matches a case-sensitive regular expression, not a wildcard. The pattern matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. If a pattern looks like a wildcard or is not anchored, the field warns you and offers a corrected pattern.
-- After you change release detection, new matches are counted on the next sync.
+- After you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours.
 - **Skip** turns off release detection for a repo — its deployments do not count toward Deployment Frequency, Lead Time, or CFR.
 
 ### Why it matters
 
 Industry research (DORA's annual State of DevOps report) consistently shows that **higher deployment frequency correlates with better outcomes** — including lower CFR and faster MTTR. Counter-intuitively: teams that deploy more often have fewer outages, because each deploy is smaller and easier to debug.
 
-For AI adoption analysis, Deployment Frequency is the headline velocity metric. AI tools enable smaller, more frequent PRs; teams successfully integrating AI typically see Deployment Frequency climb 30–80% within 6 months of rollout.
+For AI adoption analysis, Deployment Frequency is the headline velocity metric. AI tools enable smaller, more frequent PRs; teams successfully integrating AI typically see Deployment Frequency climb 30% to 80% within 6 months of rollout.
 
 ### How to read it
 
@@ -5719,7 +5757,7 @@ Read the trend, not the band. A team that moved from Medium to High in six month
 ### How to improve it
 
 * **Smaller PRs, more often.** The single most effective intervention. Cuts Cycle Time, raises Deployment Frequency, and usually drops CFR all at once.
-* **Continuous delivery, not weekly releases.** If your team batches deploys to a weekly cadence, you're capping Deployment Frequency artificially. Moving to continuous delivery (merge → deploy automatically) raises Deployment Frequency 5–10×.
+* **Continuous delivery, not weekly releases.** If your team batches deploys to a weekly cadence, you're capping Deployment Frequency artificially. Moving to continuous delivery (merge → deploy automatically) raises Deployment Frequency 5 to 10×.
 * **Automate the deploy.** Manual deploy gates are the most common Deployment Frequency limiter. Automated CI/CD with merge-gated tests is the standard answer.
 * **Embed AI into the small-PR workflow.** AI-assisted shipping for routine work (lint fixes, docs, test additions) frees reviewer bandwidth for substantive PRs and raises overall flow.
 
@@ -6431,7 +6469,7 @@ This is a deterministic mapping from the PR or commit category, _not_ an LLM inf
 
 The CapEx side of engineering spend is depreciated over multiple years rather than expensed in the period. For most product engineering orgs, this materially reduces the period operating expense and changes how the business looks to finance.
 
-Doing this classification by hand is painful — most companies do not do it well, or default to crude bucketing ("70% of engineering is capitalizable"). The dashboard's automatic per-PR classification gives you a defensible audit trail: every capitalized change ties to a specific PR or commit with a specific category.
+Classifying this work by hand is slow, and it often falls back to crude bucketing ("70% of engineering is capitalizable"). The dashboard's automatic per-PR classification gives you a defensible audit trail: every capitalized change ties to a specific PR or commit with a specific category.
 
 ### How to read it
 
@@ -6448,9 +6486,13 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 
 ### Where it appears
 
-* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. CSV export is available.
+* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, **CapEx / OpEx by Project** groups merged PRs and direct commits by the issue tracker projects they link to. Below that, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart, with each item's linked issue keys beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. **Export CSV** downloads the page's figures, including a **By project** section.
 
-**See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, and **Changed lines**, newest first, and each item links to the PR or commit.
+**CapEx by project.** The **CapEx / OpEx by Project** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
+
+CapEx / OpEx by Project on /insights/capex, with each project's CapEx share.
+
+**See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, **Changed lines**, and **Linked issues** (the keys of the issues it links to), newest first, and each item links to the PR or commit. **Export CSV** below the list downloads the listed items.
 
 A developer's items on /insights/capex, opened from the Items count in the grid.
 
@@ -6470,6 +6512,7 @@ A developer's items on /insights/capex, opened from the Items count in the grid.
 ### How to use it
 
 * **Reconcile monthly with finance.** Export the CSV at the end of each month. Hand it to your accounting team. They can trace each figure back to individual PRs.
+* **Report capitalization by project.** Use **CapEx / OpEx by Project** when finance tracks capitalization per project. Link PRs to issues consistently so that less work lands in **No linked issue**.
 * **Adjust the category mapping if your accounting requires it.** The defaults reflect US GAAP-style "new functionality is capitalizable, maintenance is not." If your jurisdiction or accounting standard is different, an admin can change which categories count as CapEx — or add categories of your own — in [Settings → Categorization](/gk-insights/ai-adoption-settings#work-categories).
 * **Use manual overrides for edge cases.** A "refactor" that is really maintenance-flavored work should be overridden to **OpEx**. A "bug fix" that is actually a new feature flag launch can be the reverse.
 * **Do not treat the auto-classification as final without review.** For high-dollar-value capitalization decisions, sample a few PRs per month and verify the auto-category is right.
@@ -6489,7 +6532,7 @@ A developer's items on /insights/capex, opened from the Items count in the grid.
 A: As a starting point, yes — the per-PR audit trail is the strongest feature. Have your accounting team sample and review the auto-categorization before booking, especially the first time, and correct the PRs it gets wrong with manual overrides.
 
 **Q: We want to track CapEx by project, not by developer. Is that possible?**
-A: Currently the grid is per-developer per-month. Project-level rollup is not directly supported — filter by team (if your projects map to teams) or use the CSV export and re-pivot. A developer on more than one team appears once under each team, so totals summed across teams count that developer's work more than once.
+A: Yes. **CapEx / OpEx by Project** on /insights/capex groups merged PRs and direct commits by the issue tracker projects they link to, and the page's CSV export includes a **By project** section. Work with no linked issue is grouped in **No linked issue**. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them, so the project totals count its lines once.
 
 **Q: My PR is misclassified as CapEx but it's really maintenance. How do I fix it?**
 A: On /insights/capex, expand the developer's row and set the PR's **CapEx** value to **OpEx**. Or, in [Data Explorer](/gk-insights/ai-adoption-data-explorer), open the **Pull Requests** tab, expand the PR's row, and set **Override CapEx / OpEx** to **OpEx**. The change saves right away. Overrides work on GitHub and Bitbucket pull requests only.
@@ -7101,6 +7144,7 @@ For product-wide administration — loading the developer roster, defining teams
 * **Access to Insights**
 * **Tier and provider weights**
 * **AI cost rates**
+* **Copilot cost**
 
 The rest are on other Settings tabs:
 
@@ -7109,7 +7153,7 @@ The rest are on other Settings tabs:
 * **Settings → Categorization** — work categories
 * **Settings → Repositories** — repository teams and readiness checks
 
-**Who can change them.** Changing these settings requires permission to manage organization settings (organization owners and admins have it). Without it, you see the form read-only, with a note to ask an organization admin or owner. Settings in the form take effect when you click **Save changes**; exclusion rules and AI cost rates save immediately.
+**Who can change them.** Changing these settings requires permission to manage organization settings (organization owners and admins have it). Without it, you see the form read-only, with a note to ask an organization admin or owner. Settings in the form take effect when you click **Save changes**; exclusion rules, AI cost rates, and the Copilot cost source save immediately.
 
 ---
 
@@ -7345,11 +7389,13 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 * **Title** — the PR's title (for example, `Release *`).
 * **Author** — the login of the PR's author on any of their git provider accounts (for example, `svc-*`).
 
-Enter at least one branch, title, or author; a field left empty matches anything. Use `*` to match any characters. As you fill in the rule, the form shows which pull requests it matches. Click **Save rule**.
+Enter at least one branch, title, or author; a field left empty matches anything. Use `*` to match any characters. As you fill in the rule, the form shows how many merged pull requests it matches over the last 90 days and lists the most recently merged ones, each with a link to the pull request, its title, its author, and its merge date. Click **Save rule**.
 
 **Managing rules.** The rules table lists each rule's name, its **Conditions** (branches, title, and author), repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
+
+**Counting one pull request anyway.** To count a rule-excluded pull request in Output Score, click **Count anyway** beside its **Excluded** badge in the drill-down. The badge changes to **Counted (override)**; click **Apply rule** to leave the pull request out again. **Count anyway** is available on GitHub and Bitbucket pull requests. Anyone who can manage Insights data, including Leads, can use it. To see who made each change and when, expand the pull request and select the history button beside **Report** to open **PR decision history**.
 
 **Affects:** [Output Score](/gk-insights/ai-adoption-output-output-score), [Output Norm](/gk-insights/ai-adoption-output-output-score), and downstream [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 
@@ -7568,6 +7614,27 @@ Click **Save rate**. The change saves immediately — no **Save changes** click 
 
 ---
 
+### Copilot cost source
+
+_In Settings UI: yes._ Settings → General, under **Copilot cost**. Shown to organization owners and admins when your organization has both the [GitHub Copilot connection](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) and synced [GitHub Copilot OpenTelemetry](/gk-insights/ai-adoption-connect-otel#github-copilot-opentelemetry) data.
+
+|  |  |
+| --- | --- |
+| **Default** | None chosen |
+| **Range** | **Copilot API (PAT)** or **OpenTelemetry** |
+| **Type** | Radio buttons |
+
+**What it does.** Chooses which Copilot connection GitKraken Insights uses for Copilot cost figures:
+
+* **Copilot API (PAT)** — the estimate from the GitHub Copilot connection.
+* **OpenTelemetry** — the cost reported through Copilot OpenTelemetry. Developers with no Copilot OpenTelemetry cost recorded show $0 Copilot cost, with a warning icon beside their **Token Usage Value** on the Developers table and their **Token Usage** on [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers). Hover the icon to read "No Copilot OpenTelemetry cost recorded for this developer".
+
+Until you choose, each developer's Copilot cost comes from OpenTelemetry when they have any in the selected period, and from the Copilot API estimate otherwise. Your choice saves as soon as you select it — no **Save changes** click needed.
+
+**Affects:** Copilot cost only, in every AI spend figure that includes it, such as **Token Usage Value**.
+
+---
+
 ## Developers settings
 
 On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, and map unmatched names.
@@ -7621,9 +7688,9 @@ _In Settings UI: yes._ Settings → Developers, in the **Visibility** column —
 
 ### Suggested merges
 
-_In Settings UI: yes._ Settings → Developers. Owners and admins only.
+_In Settings UI: yes._ Settings → Developers. Merge suggestions are for owners and admins only. Issue tracker assignee suggestions are shown to anyone who can manage Insights data, including Leads.
 
-When one person shows up as several developer records — for example, a different email or login on each git provider or AI tool — GitKraken Insights suggests merging them. Settings → Developers shows **N suggested merges · Review** when it has suggestions.
+When one person shows up as several developer records — for example, a different email or login on each git provider or AI tool — GitKraken Insights suggests merging them. Settings → Developers shows **N suggested merges · Review** when it has suggestions. When Insights can also match an [unmatched issue tracker assignee](#unmatched-names) to a developer, the button adds that count, as in **N suggested merges · M assignee suggestions · Review**.
 
 **How to review them.** Click **Review** to open the suggestions:
 
@@ -7631,6 +7698,8 @@ When one person shows up as several developer records — for example, a differe
 * **Needs your review** — likely matches for you to check.
 
 Each suggestion shows the evidence for it, such as the same email, the same login on a provider, or a similar name. Select the groups you want, click **Merge selected**, then confirm with **Merge records**. Merging keeps one record and permanently removes the others. **Merges cannot be undone.**
+
+**Approving assignee suggestions.** In the review sheet, **Issue tracker assignee suggestions** lists each suggested match: the **Issue tracker assignee** email, the **Suggested developer**, and an **Example issue**. Click **Approve** to map the email to that developer, the same as mapping it under [Unmatched names](#unmatched-names).
 
 **Bots and people cannot be merged.** When you merge a bot account with a person, Insights stops the merge and tells you why. When the bot account is really that person, select **Mark as not a bot** on it first (see [Developer visibility](#developer-visibility)), then merge.
 
@@ -7644,14 +7713,14 @@ Each suggestion shows the evidence for it, such as the same email, the same logi
 
 ### Unmatched names
 
-_In Settings UI: yes._ Settings → Developers, above the roster. Shown to users who can manage Insights data with access to the whole organization, and only when there are names to map.
+_In Settings UI: yes._ Settings → Developers, above the roster. Shown to anyone who can manage Insights data, including Leads. The cards appear only when there are names to map.
 
 Some names from your connected sources match no developer on your roster. Settings → Developers lists them in two collapsed cards:
 
 * **Unmatched issue tracker assignees (N)** — issue tracker assignee emails, each with an example issue. Map one to a developer so its bugs count toward that developer's team in quality reports such as [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 * **Unmatched time-off names (N)** — names from your time-off calendar. Map one to a developer so that person's time off counts toward their availability.
 
-**How to map a name.** Expand the card, pick the developer in **Search developers…** on the name's row, and click **Map**. To ignore a name instead, choose **Dismiss** in the same picker, then click **Dismiss**. A dismissed name is hidden for good: a dismissed assignee's bugs never match a developer automatically, even one added later, and a dismissed calendar name's time off is ignored. You cannot undo a dismissal on this page.
+**How to map a name.** Expand the card, pick the developer in **Search developers…** on the name's row, and click **Map**. When Insights suggests a developer for an assignee, you can approve the match from the review sheet instead (see [Suggested merges](#suggested-merges)). To ignore a name instead, choose **Dismiss** in the same picker, then click **Dismiss**. A dismissed name is hidden for good: a dismissed assignee's bugs never match a developer automatically, even one added later, and a dismissed calendar name's time off is ignored. You cannot undo a dismissal on this page.
 
 **Affects:** Which team a customer bug counts toward in [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) and the other quality reports, and which developers are marked on time off.
 
@@ -7749,17 +7818,19 @@ _In Settings UI: yes._ Settings → Repositories — select a repository to open
 | **Default** | No team assigned (the team is inferred from contributions) |
 | **Type** | One or more teams per repository |
 
-**What it does.** Says which teams a repository belongs to. With no team assigned, GitKraken Insights infers the team from who contributed to the repository over the last 90 days, and the **Team** column marks it **Inferred**. Assigning a team replaces the contribution-based one, and the column marks it **Assigned**. The assigned teams drive the Team column and the team filters on the [Repositories](/gk-insights/ai-adoption-repositories) page. Team filters and team breakdowns across Insights count the repository's pull requests and commits for every assigned team, as well as for each author's own teams.
+**What it does.** Says which teams a repository belongs to. With no team assigned, GitKraken Insights infers the team from who contributed to the repository over the last 90 days, and the **Team** column marks it **Inferred**. Assigning a team replaces the contribution-based one, and the column marks it **Assigned**. The assigned teams drive the Team column and the team filters on the [Repositories](/gk-insights/ai-adoption-repositories) page. A repository assigned to only one team credits its work to that team. A repository assigned to several teams credits each team with only that team's members' pull requests, commits, reviews, and releases. Per-developer figures such as Throughput count only the members' own work for a team, department, or business unit.
+
+**Release credit.** A release counts for every team whose pull requests it shipped, plus the repository's team: its only assigned team, or, with no team assigned, the team with the most contributors.
 
 **How to assign teams.** Select a repository, choose one or more **Teams**, and click **Apply**. To change several repositories at once, select them, use **Bulk edit** (**Bulk assign teams** if you can only assign teams), choose **Add** or **Remove** as the **Action**, choose the teams, and click **Apply**. Bulk **Add** and **Remove** change only the teams you choose, and leave each repository's other teams in place.
 
 If the repository currently appears under a team only because of contribution history, the assignment removes it from that team's repository, readiness, and coverage views. Insights asks you to confirm with **Assign anyway**. To go back to the inferred team, remove every assignment; contribution inference takes over again.
 
-**Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects logged manually for the repository are recorded under that team. Everything else counts for every assigned team: pull requests, commits, cycle time, releases, change failure rate, bug escape rate, ownership, readiness, and coverage. Leave it on **No override — use contribution** to let contributions decide.
+**Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects you log manually for the repository are recorded under that team, so they count toward its change failure rate and bug escape rate. Otherwise, each assigned team gets only its own members' pull requests, commits, reviews, and releases. Readiness, ownership, and coverage count for every assigned team. Being the Defect owner adds no release credit. Leave it on **No override — use contribution** to let contributions decide.
 
-**Who can assign teams.** Anyone who can manage Insights data, including team leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
+**Who can assign teams.** Anyone who can manage Insights data, including Leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
 
-**Affects:** Which teams each repository counts toward in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
+**Affects:** Which teams get credit for each repository's work in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 
 ---
 

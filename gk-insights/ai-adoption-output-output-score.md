@@ -30,7 +30,7 @@ custom_fields:
 
 ### At a glance
 
-Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (0.1 to 0.9, five discrete tiers). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
+Output Score replaces the older "Velocity" count on the developer table with a metric that scales with the _work_, not the _count_. Every merged PR and every direct commit carries an Effort Score (one of 5 values from 0.1 to 0.9). Output Score adds up the effort across the window, expresses it per working week, and credits reviewers for the PRs they formally reviewed — so a developer shipping one big architectural PR can match a developer shipping ten small fixes, and a senior who spent the window unblocking reviews still appears as a contributor.
 
 ### Formula
 
@@ -59,15 +59,15 @@ Where:
 
 ### How GitKraken Insights calculates it
 
-**Effort scores.** Every merged PR and every direct commit gets an Effort Score between 0.1 and 0.9 in five discrete tiers:
+**Effort scores.** Every merged PR and every direct commit gets an Effort Score of 0.1, 0.3, 0.5, 0.7, or 0.9:
 
-| Score | Tier | Roughly |
-| --- | --- | --- |
-| 0.1 | Trivial | Typo, formatting, dependency bump |
-| 0.3 | Light | Small bug fix, simple test addition |
-| 0.5 | Moderate | Standard feature work, focused refactor |
-| 0.7 | Substantial | Multi-component feature, non-trivial design |
-| 0.9 | Deep | Architectural change, major migration |
+| Score | Roughly |
+| --- | --- |
+| 0.1 | Small, routine changes |
+| 0.3 | Straightforward changes with a clear path |
+| 0.5 | Typical feature or fix work |
+| 0.7 | Larger changes that take more design and care |
+| 0.9 | The most complex work in the codebase |
 
 An AI model assigns each effort score automatically. Scores are read-only: Data Explorer and the drill-downs show them, and they cannot be edited.
 
@@ -106,7 +106,7 @@ Output Score is a rate per working week, so values are comparable across windows
 
 | Value per week | Read it as |
 | --- | --- |
-| **≥ 5** | High — multiple substantial-or-deeper PRs/commits/reviews each week |
+| **≥ 5** | High — about 6 to 8 merged PRs of 0.7 to 0.9 effort a week at the default weights; direct commits and reviews count at half weight |
 | **2 to 4.9** | Solid — typical shipping pattern for an engaged developer |
 | **0.5 to 1.9** | Light — small contributions, possibly maintenance work |
 | **< 0.5** | Minimal — investigation worthwhile (big WIP PR not yet merged? infrastructure work?) |
@@ -161,8 +161,10 @@ If a developer has no authored changes in the period, the drill-down says the sc
 * [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — scales direct-commit contribution (default 0.5).
 * [**Review Weight**](/gk-insights/ai-adoption-settings#review-weight) — scales review-credit contribution (default 0.5). Set to 0 to disable the review-credit term.
 * [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — strips Chore effort from the sums (default on). Which categories count as Chore is set in [work categories](/gk-insights/ai-adoption-settings#work-categories).
-* [**Exclusion rules**](/gk-insights/ai-adoption-settings#exclusion-rules) — leave PRs that match a branch, title, or author pattern (for example, release merges into `master`, or PRs from bot authors) out of Output Score entirely. Matching PRs add no effort, are left out of the org benchmark, and earn their reviewers no review credit; they still count toward the author's merged pull requests. No rules by default.
+* [**Exclusion rules**](/gk-insights/ai-adoption-settings#exclusion-rules) — leave PRs that match a branch, title, or author pattern (for example, release merges into `master`, or PRs from bot authors) out of Output Score. Matching PRs add no effort, are left out of the org benchmark, and earn their reviewers no review credit; they still count toward the author's merged pull requests. No rules by default.
 * [**Maturity Factor**](/gk-insights/ai-adoption-settings#maturity-factor) — does _not_ affect raw Output Score, but does affect **Output Norm** (the variant that feeds into AI Tier).
+
+**Counting a PR despite a rule.** In the Output Score drill-down, a PR that an exclusion rule leaves out carries an **Excluded** badge; hover it to see the rule. To count a GitHub or Bitbucket PR anyway, select **Count anyway** beside the badge. The badge then reads **Counted (override)**, and **Apply rule** leaves the PR out again. Each change is recorded in the PR's **PR decision history**: expand the PR and select the history button beside **Report**.
 
 ### Related metrics
 
@@ -184,7 +186,7 @@ If a developer has no authored changes in the period, the drill-down says the sc
 
 ### Limitations and gotchas
 
-* **Effort is an LLM estimate, not a measurement.** Scores cannot be edited, so a miscategorized PR keeps its score.
+* **Effort is an AI model's estimate, not a measurement.** Scores cannot be edited, so a miscategorized PR keeps its score.
 * **The score is a weekly rate, so short windows are noisy.** A 14-day and a 90-day Output Score are on the same per-week scale, but a short window rests on fewer weeks of work, so one large PR moves it more.
 * **Chore filtering changes the score, not the counts.** This is intentional but trips people up.
 * **Merged PR Weight, Direct Commit Weight, or Review Weight at 0 hides that term entirely from the score.**
@@ -196,7 +198,7 @@ If a developer has no authored changes in the period, the drill-down says the sc
 A: Velocity treated all PRs as equal-weight and ignored review work. That worked when PRs were uniform in size and scope. It stopped working as AI tooling enabled developers to ship dramatically larger changes. Output Score scales with effort, not count, and credits reviewers for substantive review work.
 
 **Q: How is Effort Score assigned?**
-A: An AI model reads each PR or commit diff and assigns one of five effort tiers. It ignores lines of code and focuses on the change's apparent scope, intent, and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
+A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
 A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.

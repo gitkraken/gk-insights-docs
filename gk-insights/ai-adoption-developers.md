@@ -21,7 +21,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Find which developers need help forming an AI habit and which are ready for bigger agent tasks on the Developers page in GitKraken Insights."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 The **Developers** page in GitKraken Insights shows how each developer is adopting AI agents: daily use, autonomy in agentic workflows, delivered output, and AI spend. The page fills in once your git provider and AI tools report to Insights. To connect them, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data). For how each score is calculated, see the metric pages linked from each section.
 
@@ -101,11 +101,15 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
 | **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
-| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. Copilot spend from the GitHub Copilot connection is estimated from the seat price and AI credits, and Copilot cost reported through Agent OTel Data replaces that estimate. |
+| **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, when a developer's Copilot cost is reported through Agent OTel Data, that cost replaces the GitHub Copilot connection's estimate for that developer. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
 
+An owner or admin can pick one [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) for **Token Usage Value** instead of the default. With **OpenTelemetry** as the source, a warning icon appears beside the value of a Copilot user who has no Copilot cost from OpenTelemetry. Its tooltip reads **No Copilot OpenTelemetry cost recorded for this developer**.
+
 A row labeled **Automation** collects activity from automated accounts. It has no tier or scores and does not expand.
+
+Hidden developers are not listed in the table. A note under the table counts them, such as **3 hidden developers not shown. They still count in the metrics.** To hide or show a developer, see [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility).
 
 Hover a score for its breakdown by AI tool. For GitHub Copilot, the breakdown labels which source scored it: **OTEL** or **PAT**. To open the breakdown of the pull requests and commits behind an **Output Score (pts/wk)** value, click it.
 

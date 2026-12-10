@@ -52,7 +52,7 @@ Expressed as deploys per day, week, or month depending on cadence and team activ
 
 **What counts as a release.** A tagged release, a GitHub Release, any other release event Insights captures for the repo, or a release pushed to Insights with the Manual Releases API. Pre-releases are excluded.
 
-**Aggregation.** For a team, Insights counts every release credited to that team. A release can be credited to more than one team, so per-team counts can add up to more than the organization total. Repository counts do not overlap. For an org, Insights counts each release across all repos in the filter once.
+**Aggregation.** For a team, Insights counts every release credited to that team. A release counts for every team whose pull requests it shipped, plus the repository's team: its only assigned team, or, with no team assigned, the team with the most contributors (see [Team assignment](/gk-insights/ai-adoption-settings#team-assignment)). A release can be credited to more than one team, so per-team counts can add up to more than the organization total. In team breakdowns, releases credited to no team show as **Unassigned**. Repository counts do not overlap. For an org, Insights counts each release across all repos in the filter once.
 
 ### Release signals by provider
 
@@ -70,14 +70,14 @@ Release detection is set per repository in **Settings → Releases**. Leave it o
 - **Bitbucket Pipelines** and **Bitbucket Deployments (Production)** need no workflow entry. Pipelines counts every successful run on the default branch; Deployments (Production) counts every successful deployment to a Production-type environment.
 - **Git tags** can be narrowed with an optional tag pattern. **Release branch merge** needs a base branch and is set one repo at a time.
 - **Branch pattern (regex)** optionally narrows **Release branch merge** to merges whose source branch matches a case-sensitive regular expression, not a wildcard. The pattern matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. If a pattern looks like a wildcard or is not anchored, the field warns you and offers a corrected pattern.
-- After you change release detection, new matches are counted on the next sync.
+- After you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours.
 - **Skip** turns off release detection for a repo — its deployments do not count toward Deployment Frequency, Lead Time, or CFR.
 
 ### Why it matters
 
 Industry research (DORA's annual State of DevOps report) consistently shows that **higher deployment frequency correlates with better outcomes** — including lower CFR and faster MTTR. Counter-intuitively: teams that deploy more often have fewer outages, because each deploy is smaller and easier to debug.
 
-For AI adoption analysis, Deployment Frequency is the headline velocity metric. AI tools enable smaller, more frequent PRs; teams successfully integrating AI typically see Deployment Frequency climb 30–80% within 6 months of rollout.
+For AI adoption analysis, Deployment Frequency is the headline velocity metric. AI tools enable smaller, more frequent PRs; teams successfully integrating AI typically see Deployment Frequency climb 30% to 80% within 6 months of rollout.
 
 ### How to read it
 
@@ -116,7 +116,7 @@ Read the trend, not the band. A team that moved from Medium to High in six month
 ### How to improve it
 
 * **Smaller PRs, more often.** The single most effective intervention. Cuts Cycle Time, raises Deployment Frequency, and usually drops CFR all at once.
-* **Continuous delivery, not weekly releases.** If your team batches deploys to a weekly cadence, you're capping Deployment Frequency artificially. Moving to continuous delivery (merge → deploy automatically) raises Deployment Frequency 5–10×.
+* **Continuous delivery, not weekly releases.** If your team batches deploys to a weekly cadence, you're capping Deployment Frequency artificially. Moving to continuous delivery (merge → deploy automatically) raises Deployment Frequency 5 to 10×.
 * **Automate the deploy.** Manual deploy gates are the most common Deployment Frequency limiter. Automated CI/CD with merge-gated tests is the standard answer.
 * **Embed AI into the small-PR workflow.** AI-assisted shipping for routine work (lint fixes, docs, test additions) frees reviewer bandwidth for substantive PRs and raises overall flow.
 
