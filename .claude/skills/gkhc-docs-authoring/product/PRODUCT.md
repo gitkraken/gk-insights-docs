@@ -14,7 +14,7 @@ from then on: edit it there.
 | Home page | `ai-adoption-home` (`main-index`; the Insights home module: hero, role paths, metric map) |
 | Nav | front matter only (no nav file); sections by `nav_category` |
 | Pipelines | metric pipeline, instruments, settings spec panels, playbook steps |
-| Auth gate | Insights only, off unless enabled in WP Admin |
+| Index files | `llms.txt`, `llms-full.txt` and `sitemap.xml` at the repo root, kept current by `gkdocs aeo`; pages with `nav_category: hidden` stay out |
 | Metadata check | off (FRONTMATTER-SCHEMA.md covers the 8 redesign repos) |
 
 Files in this folder:
@@ -29,8 +29,8 @@ Files in this folder:
 ## How the Insights nav differs
 
 - **Sections are fixed keys**, ordered by the registry's `section_order`
-  (`includes/gkhc-registry.php`): `getting-started` → `connect-your-data` →
-  `metrics` → `playbooks` → `admin`, plus `home` (Home) and `hidden` (out of
+  (`includes/gkhc-registry.php`): `getting-started` → `release-notes` →
+  `connect-your-data` → `metrics` → `playbooks` → `admin`, plus `home` (Home) and `hidden` (out of
   the nav). A new key renders after Admin & API unless it is added there
   (plugin change), and it needs exactly one un-parented `page_type: index`
   page.
@@ -44,7 +44,11 @@ Files in this folder:
   metric pipeline** (`metric-pages.md`). A metric page without `nav_parent`
   is left off the Home metric map.
 - **Index cards** come from `nav_parent` children, else the section's
-  un-parented `content` pages (the `legacy` index mode).
+  un-parented `content` pages (the `legacy` index mode). An index page with
+  neither renders as a plain page (no card grid, no landing search, no `---`
+  needed), keeps the sidebar search and the "On this page" contents, and
+  has no expand arrow in the nav: `release-notes` is one (with
+  `layout: release-notes`, the contents list one entry per week).
 - Callouts use lead phrases typed by keyword (`> **Before you start:**` is
   info, `> **Heads up:**` is warn); the content adapters don't run on
   Insights.
@@ -78,6 +82,7 @@ Check this against the files before you rely on it. Running
 |---|---|---|---|
 | home | `ai-adoption-home` (0, `main-index`) | purple | — |
 | getting-started | `ai-adoption-getting-started` (10) | purple | first-dashboard 10, for-executives 20, for-engineering-leaders 30, for-team-leads 40, for-admins 50, developers 60, repositories 65, ai-sessions 70, ai-tools-comparison 75, surveys 80, insights-for-developers 90. Each has its own `card_icon`. |
+| release-notes | `ai-adoption-release-notes` (15) | pink | — (no children). The weekly "What's new" list, one `##` per week. Written by gk-docs-automation's release-notes step, not by hand; `llms_include: false`, so it stays out of `llms.txt` and `llms-full.txt` |
 | connect-your-data | `ai-adoption-connect-your-data` (20) | blue | connect-github 10, -bitbucket 20, -azure-devops 30, -gitlab 40, -ai-tools 50, -otel 55, -jira-bamboohr 60, -linear-youtrack 65, -clickup 67 |
 | metrics | `ai-adoption-metrics` (30) | green | five family sub-indexes, each `nav_parent: ai-adoption-metrics` (below) |
 | playbooks | `ai-adoption-playbooks` (40) | amber | playbook-tier-weights 10, -ai-rollout 20, -slow-cycle-time 30, -high-cfr 40 |
