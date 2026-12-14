@@ -20,11 +20,11 @@ custom_fields:
     page_type: content
     rank_math_description: "Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 An alert in GitKraken Insights tells you when a metric crosses a threshold you set, such as change lead time over 2.5 days. Insights checks your alerts every hour and sends what fired to the alert's recipients as a daily email digest.
 
-> **Who can see it:** The Alerts page is available to **Owners**, **Admins**, and **Leads**. Owners and admins see and edit every alert in the organization. Leads see and edit the alerts they created.
+> **Who can see it:** The Alerts page is available to **Owners**, **Admins**, and **Leads**. Owners and admins see and edit every alert in the organization. Leads see and edit the alerts they created. When an owner or admin [limits Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams), the Alerts page is not available to Leads, and they cannot create or edit alerts.
 
 ---
 
@@ -40,13 +40,20 @@ In the Insights sidebar, under **Data**, click **Alerts**. The page lists your a
 ## Create an alert
 
 1. On the Alerts page, click **New alert**. You can also open **Create alert** from the **⋯** menu on a chart that supports alerts; the dialog then starts with that chart's metric and the page's team and repository filters.
-2. In **Metric**, pick what to watch: **Cycle time**, **Change lead time**, **First response time**, **PRs per developer**, **Reviews per PR**, **Merged without review**, or **Abandoned PRs**.
+2. In **Metric**, pick what to watch: **Cycle time**, **Change lead time**, **First response time**, **PRs per developer**, **Reviews per PR**, **Merged without review**, **Abandoned PRs**, **Claude Code spend**, or **Claude Code rate limits**.
 3. Enter a **Title**, and optionally a **Description** that tells recipients what to do when the alert fires.
 4. If the metric has more than one measure, pick it in **Metric dimension**, for example **Review** for the review phase of cycle time.
-5. Under **Threshold**, choose a comparison and enter a value. The unit, such as days, hours, or PRs, follows the metric.
-6. Optionally narrow the alert with **Repositories** and **Team**. With neither set, it covers all repositories and all teams.
+5. Optionally narrow the alert with **Repositories** and **Team**. With neither set, it covers all repositories and all teams. Neither Claude Code metric has a **Repositories** field.
+6. Under **Threshold**, choose a comparison and enter a value. The unit, such as days, hours, PRs, or USD, follows the metric. To see what the value is compared against, hover the info icon beside **Threshold**.
 7. In **Recipients**, add the members or teams who should get the digest. Picking a team adds its current members, not people who join it later.
 8. Click **Create alert**.
+
+The Claude Code metrics watch your developers' Claude Code use:
+
+* **Claude Code spend** compares your Claude Code spend so far this calendar month, in USD, with the threshold. It emails once a month: when spend first passes the threshold, or at the first check if spend has already passed it.
+* **Claude Code rate limits** counts Claude Code rate-limit episodes each day.
+
+Both offer only the **Greater than** and **Greater than or equal to** comparisons. You create them with **New alert**, not from a chart.
 
 ## Manage alerts
 
@@ -57,3 +64,5 @@ In the Insights sidebar, under **Data**, click **Alerts**. The page lists your a
 ## See alerts on charts
 
 Charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review on the Board Metrics and Throughput & Quality pages, draw each alert's threshold as a dashed line. To hide those lines for yourself, open the chart's **⋯** menu and clear **Show alerts**. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+
+When your organization limits Leads to their assigned teams, a Lead still sees the alert lines and can use **Show alerts**. The chart's **⋯** menu has no **Create alert** for them, and an alert's details on the chart have no **Manage alerts** link or edit option.

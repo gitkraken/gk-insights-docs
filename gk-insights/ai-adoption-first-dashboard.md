@@ -137,7 +137,7 @@ Shown when your organization uses GitHub Copilot and has credit data. The premiu
 
 **Choose and size columns.** Open **Columns** above the table to show or hide columns; **Show all** brings every column back. Drag a column edge to resize it, and use **Reset widths** to undo. Your browser remembers the choices for each table. The same **Columns** menu appears on the other Insights tables, such as Developers and Repositories, and in drill-downs. Hiding and resizing are not available on narrow screens.
 
-Below the table, the **Score Tiers** card and the score explainers show how the tiers and scores are calculated.
+Below the table, the **Score Tiers** card and the score explainers show how the tiers and scores are calculated. Open the **How is the Output Score calculated?** card to see the weights your organization gives merged PRs, direct commits, and reviews, and whether Chore work counts.
 
 ### Expand a row to drill in
 
@@ -163,7 +163,7 @@ The full developer roster for that team with individual Adoption Scores, Output 
 
 #### Releases
 
-The team's releases.
+The team's releases in the selected date range. When the **Repositories** or **Org** filter is set, the list shows only the releases that match it.
 
 ### What to look at first
 

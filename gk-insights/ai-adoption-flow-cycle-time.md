@@ -20,11 +20,11 @@ custom_fields:
     page_type: content
     rank_math_description: "Read Cycle Time in GitKraken Insights by phase to see whether Coding, Pickup, or Review is what slows your pull requests down."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Cycle Time
 
-> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review, plus a Deploy phase when release detection is configured. It is the headline operational health metric._
+> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. Charts add a Deploy phase after the merge when release detection is configured. It is the headline operational health metric._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
 
@@ -35,24 +35,24 @@ Cycle Time is the single most informative operational metric in the dashboard. I
 ### Formula
 
 ```
-Cycle Time = Coding + Pickup + Review  (+ Deploy, when available)
+PR Cycle Time = work start → merge
 
   Coding  = work start → PR open
   Pickup  = PR open → first review
   Review  = first review → merge
-  Deploy  = merge → production deploy (if release detection is configured)
+  Deploy  = merge → production deploy (if release detection is configured; not part of Cycle Time)
 ```
 
-For a team or org view, Cycle Time is shown as the median across PRs merged in the window, with phase contributions visualized as a stacked bar or area. A single PR's cycle time — the **Total** column in the PR drill-down — runs from when work started until the PR merged. Deploy is an optional extra phase that charts show only when release detection is available.
+A single PR's cycle time, the **Total** column in the PR drill-down, runs from when work started until the PR merged. For a team or org view, Cycle Time is the median of those per-PR times across the PRs merged in the window. Charts show the phases as a stacked bar or area. Each phase shows its own median, so the phases do not add up exactly to the Cycle Time median. Deploy is an optional extra phase that charts show only when release detection is available.
 
 ### How GitKraken Insights calculates it
 
-**The four phases.** Cycle Time is made of four phases. For each PR, GitKraken Insights adds up the time spent in each one:
+**The four phases.** GitKraken Insights splits each PR's time into four phases. Coding, Pickup, and Review run from work start to merge and make up the PR's cycle time. Deploy comes after the merge:
 
 1. **Coding** — from when work started to when the PR was opened. The [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting decides when work starts. Captures "writing the code before showing anyone."
 2. **Pickup** — from PR open to its first review: an approval, a changes-requested review, or a review comment. Captures "PR is waiting for someone to look at it." On GitHub, only a submitted review ends Pickup; plain comments on the pull request do not. On GitLab, Bitbucket, and Azure DevOps, a review comment also counts.
 3. **Review** — from the first review to merge. Captures the back-and-forth time.
-4. **Deploy** — from merge to the production deploy. Only populated when release detection is configured for the repo. When release detection is not set up, the Deploy phase is omitted from the total rather than substituted with anything else. A PR's **Total** in the drill-down ends at merge and does not include Deploy.
+4. **Deploy** — from merge to the production deploy. Only populated when release detection is configured for the repo. Deploy is not part of Cycle Time: a PR's **Total** in the drill-down and the Cycle Time median both end at merge.
 
 **PRs merged without a qualifying review.** A PR that merges without a qualifying review has no Pickup or Review time. In the PR drill-down, those two columns show a dash, and the time from PR open to merge appears under **Unattributed** instead. That way Coding + Pickup + Review + Unattributed still adds up to the PR's Total when work started before the PR was opened. Sort by Unattributed to find PRs that merged without review.
 
@@ -71,7 +71,7 @@ While the setting is not set, Cycle Time starts at in progress. The headline Cyc
 
 **What the headline times.** The [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) setting decides whether the headline Cycle Time times each pull request (the default) or each resolved issue across its linked PRs. With **Issue**, Cycle Time ends when the issue is resolved, and the headline card reads **Median work start to issue resolved**. Breakdowns, drill-downs, and scores always use pull requests.
 
-**Aggregation.** For a team or org row, GitKraken Insights takes the median across all PRs merged in the window. Drafts and PRs by excluded developers are left out (most bot accounts are excluded automatically).
+**Aggregation.** For a team or org row, GitKraken Insights takes the median of each PR's own cycle time, work start to merge, across the PRs merged in the window. Drafts and PRs by excluded developers are left out (most bot accounts are excluded automatically).
 
 **Outlier handling.** PRs whose work-start-to-merge duration exceeds the org's [Cycle Time Max Days](/gk-insights/ai-adoption-settings#cycle-time-max-days) setting (default 30 days) are left out of Cycle Time. Within that cap, the metric does not trim outliers, but because it reports the median, one PR that sat open for 25 days moves it far less than it would move an average. The phase-breakdown views and the PR drill-down show the distribution so you can spot the long tail.
 
@@ -108,11 +108,11 @@ Median industry numbers for typical web and services engineering teams:
 * **/insights/throughput-quality** — two side-by-side Cycle Time cards: left = trend stacked by phase, right = breakdown. The Issue Cycle Time card sits below them.
 * **/insights/flow-delivery** — Team Lead Insights: Cycle Time as a KPI card, and the Cycle Time chart by phase on the Flow tab.
 * **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card.
-* **/insights/board-metrics** — the Cycle Time trend card. Its header shows the median and the PR count; select the PR count to open every PR behind the chart.
+* **/insights/board-metrics** — the Cycle Time trend card. Its header shows the median and the number of PRs Cycle Time counts; select that count to list those PRs.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the trend with phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
-* **PR drill-down** — click a point on a Cycle Time chart to open the PRs behind it: a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed.
+* **PR drill-down** — click the PR count in a Cycle Time card's header, or a point on its trend, to open the PRs Cycle Time counts: merged in the period, within Cycle Time Max Days, and not set to **Report** → **Excluded**. **Report** is the field in an expanded PR row that keeps a PR in or out of reports. The drill-down shows a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed. To see the rest, narrow the dashboard filters or date range.
 
 On the breakdown cards, the **Totals / Trends** switch in the card header toggles between totals and a trend over time. To change what the card breaks Cycle Time down by, open the card's **⋯** menu and choose **View**. Besides Team, Department, Business Unit, Change Size, Author, Repo, and Category, the picker offers **By Day Opened**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, so you can compare Cycle Time across AI adoption levels.
 
@@ -170,7 +170,7 @@ The **Issue Cycle Time** card on Throughput & Quality measures the same journey 
 
 The card covers issues resolved in the window, grouped by the date they were resolved, across every connected tracker. Use the pickers to narrow it to one tracker (Jira, Linear, Azure Boards, or Azure DevOps Server) or one issue type (Bugs, Stories, Tasks, or Epics). The header shows the median and how many of the window's issues had an In Progress phase. Lower is better.
 
-**Org-scoped.** The team and repository filters do not apply to Issue Cycle Time. It always covers the whole organization's issues.
+**Org-scoped.** The team and repository filters do not apply to Issue Cycle Time. It covers the whole organization's issues. When an owner or admin turns on **Limit Leads' data visibility to their assigned teams' activity** in [Settings → Data visibility](/gk-insights/ai-adoption-settings#data-visibility-settings), a Lead sees only the issues with a linked PR from a developer on their assigned teams.
 
 <figure>
   <img src="/wp-content/uploads/gki-issue-cycle-time-card-01-v4@2x.png" class="help-center-img img-bordered" alt="The Issue Cycle Time card in GitKraken Insights showing a 55h median and 79 of 86 issues with an in-progress phase, All trackers and All issue types pickers, a chart of Backlog and Active time from Jun 1 to Jun 22 with a Claude Code rolled out to Mobile annotation, and when issues were last synced" />

@@ -51,7 +51,7 @@ Where:
 
 * **PR effort** = the effort score of each PR the developer authored and merged in the window, summed. A PR that has not been scored yet adds nothing. A merged PR's effort is shared among the developers who authored its commits.
 * **Direct commit effort** = the same effort score, summed over direct commits the developer authored in the window.
-* **Reviewed-PR effort** = the same effort score, summed over PRs where the developer left a formal review (**Approve** or **Request changes**). Each PR counts once per reviewer.
+* **Reviewed-PR effort** = the same effort score, summed over merged PRs where the developer left a formal review (**Approve** or **Request changes**). Each PR counts once per reviewer.
 * **Merged PR Weight** = the Merged PR Weight setting (default 1; range 0 to 1). Set to 0 to score on direct commits and reviews only.
 * **Direct Commit Weight** = the Direct Commit Weight setting (default 0.5; range 0 to 1).
 * **Review Weight** = the Review Weight setting (default 0.5; range 0 to 1). Set to 0 to turn off the review-credit term entirely.
@@ -75,7 +75,7 @@ An AI model assigns each effort score automatically. Scores are read-only: Data 
 
 1. Sum effort across their authored merged PRs (drafts and bots excluded; optionally Chore-excluded). A merged PR's effort is shared among the developers who authored its commits.
 2. Sum effort across their authored direct commits (bots and empty commits excluded; optionally Chore-excluded).
-3. Sum effort across PRs they formally reviewed (**Approve** or **Request changes**; the same PR can credit multiple reviewers).
+3. Sum effort across merged PRs they formally reviewed (**Approve** or **Request changes**; the same PR can credit multiple reviewers).
 4. Multiply the PR sum by **Merged PR Weight**, the direct-commit sum by **Direct Commit Weight**, and the review sum by **Review Weight**.
 5. Add the three terms.
 6. Divide by the developer's working weeks in the window (PTO excluded) to get the per-week rate, shown in effort points as **N pts/wk**. It is not a PR count, so it is not expected to match [Throughput](/gk-insights/ai-adoption-output-throughput), which counts merged PRs and direct commits.
@@ -119,6 +119,8 @@ For teams, compare the per-week rate directly. A team averaging an Output Score 
 * **/insights/teams** — **Output Score (pts/wk)** column, sortable. The breakdown under each score reads "from X merged · Y direct · Z review credits". Hover a team's score to see its merged PRs, direct commits, review credits, members, and working weeks. Each reviewer earns one review credit per PR, so a PR reviewed by two teammates counts twice and review credits can exceed the number of merged PRs. Click the breakdown to open the team's Output Score drill-down.
 * **/insights/ai-tools-comparison** — cohort comparison uses Output Score as a key metric.
 * **/insights/capex** — Output Score with CapEx vs OpEx classification for the capitalization grid.
+
+**See your organization's settings in the score.** Below the table on the Developers and Teams pages, the **How is the Output Score calculated?** card explains the score with your organization's current settings: the weights for **Merged PRs**, **Direct commits**, and **Reviews**, how effort is scored, whether Chore work counts, and how working weeks are counted. The card is collapsed until you click its title. It stays open or closed the way you leave it. An admin changes the weights and the Chore setting in **Settings → General** (see [Settings that affect it](#settings-that-affect-it)).
 
 <figure>
   <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />

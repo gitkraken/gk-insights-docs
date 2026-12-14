@@ -41,6 +41,7 @@ The rest are on other Settings tabs:
 
 * **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, and unmatched names
 * **Settings → Departments** — your organization structure and the default department
+* **Settings → Data visibility** — limiting each Lead to the teams you assign them
 * **Settings → Categorization** — work categories
 * **Settings → Repositories** — repository teams and readiness checks
 
@@ -286,6 +287,8 @@ _In Settings UI: yes._ Settings → General, under **Output score**.
 Enter at least one branch, title, or author; a field left empty matches anything. Use `*` to match any characters. As you fill in the rule, the form shows how many merged pull requests it matches over the last 90 days and lists the most recently merged ones, each with a link to the pull request, its title, its author, and its merge date. Click **Save rule**.
 
 **Managing rules.** The rules table lists each rule's name, its **Conditions** (branches, title, and author), repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
+
+**Seeing who changed a rule.** Owners and admins see a **Change history** button on each rule. It lists the rule's changes, newest first, with who made each change, when, and what changed. Select **Open the audit log** to go to the [Audit Log](/gk-insights/ai-adoption-audit-log).
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
 
@@ -557,14 +560,16 @@ _In Settings UI: yes._ Settings → Developers, in the **Visibility** column —
 
 |  |  |
 | --- | --- |
-| **Default** | Included |
+| **Default** | Included; developers inactive at your first import can start Hidden (below) |
 | **Type** | One of Included, Hidden, or Excluded, per developer |
 
 **What it does.** Controls whether a developer appears in lists and counts in metrics:
 
 * **Included** — the developer appears in lists and counts in metrics.
-* **Hidden** — the developer is kept out of lists but still counts in metrics. In drill-downs, their pull requests and commits still appear, with the author shown as **Hidden**.
+* **Hidden** — the developer is kept out of lists but still counts in metrics. Their pull requests and commits still appear in drill-downs and [Data Explorer](/gk-insights/ai-adoption-data-explorer), with the author shown as **Hidden**. Data Explorer's search and **Author** filter do not match hidden developers. In the **Developer Breakdown** on the [CapEx / OpEx page](/gk-insights/ai-adoption-impact-cost-capex-opex#where-it-appears), each hidden developer is a **Hidden** row that keeps its numbers but has no per-developer breakdown.
 * **Excluded** — the developer is dropped from both lists and metrics. Use it for accounts that are not people, such as AI code-review bots.
+
+**Inactive developers start Hidden.** When your organization's first import from its git providers finishes, Insights can set developers with no recent activity in the imported history to **Hidden**. Developers whose visibility you already set, and developers on a team, keep their visibility. Hidden developers still count in metrics. To show one in lists again, set it to **Included**.
 
 **Bot accounts.** Most bot accounts are excluded automatically. In the roster, a **Bot** badge marks each account that is not a person: a bot, AI agent, service account, or AI tool activity that cannot be attributed to anyone. If a bot account has no badge and you do not want its work to count, exclude it yourself.
 
@@ -591,9 +596,17 @@ When one person shows up as several developer records — for example, a differe
 * **Ready to merge** — groups that match exactly. Their records are already selected.
 * **Needs your review** — likely matches for you to check.
 
-Each suggestion shows the evidence for it, such as the same email, the same login on a provider, or a similar name. Select the groups you want, click **Merge selected**, then confirm with **Merge records**. Merging keeps one record and permanently removes the others. **Merges cannot be undone.**
+Each suggestion shows the evidence for it, such as the same email, the same login on a provider, or a similar name. Select the groups you want, click **Merge selected**, then confirm with **Merge records**. Merging keeps one record and folds the others into it. An owner or admin can undo a merge later (see **Undoing a merge**, below).
 
 **Approving assignee suggestions.** In the review sheet, **Issue tracker assignee suggestions** lists each suggested match: the **Issue tracker assignee** email, the **Suggested developer**, and an **Example issue**. Click **Approve** to map the email to that developer, the same as mapping it under [Unmatched names](#unmatched-names).
+
+**Undoing a merge.** Owners and admins can separate a merged developer again:
+
+1. In Settings → Developers, open the kept developer with **Edit**. Under **Merged developers**, each record merged into it is listed with its merge date.
+2. Click **Unmerge** on a record.
+3. Click **Unmerge** again to confirm.
+
+That developer becomes separate again. Their pull requests, commits, reviews, teams, and other activity move back to them, and AI usage for both developers updates within the hour. Merges made before unmerging was available cannot be undone, and have no **Unmerge** button.
 
 **Bots and people cannot be merged.** When you merge a bot account with a person, Insights stops the merge and tells you why. When the bot account is really that person, select **Mark as not a bot** on it first (see [Developer visibility](#developer-visibility)), then merge.
 
@@ -664,6 +677,53 @@ _In Settings UI: yes._ Settings → Departments, in a department's menu. Owners 
 **When to set it.** Use this to anchor the dashboard to the largest, most-watched department in your org. Engineering leadership usually picks "Engineering" or the equivalent rolled-up group.
 
 **Affects:** The initial view on **By Team**, **By Developer**, **Executive View**, and every page with a team filter.
+
+---
+
+## Data visibility settings
+
+On Settings → Data visibility, owners and admins can limit each Lead to data for the teams they assign that Lead. Owners and admins always see data for the entire organization.
+
+### Limit Leads to their assigned teams
+
+Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on the Data visibility tab. _In Settings UI: yes._ The tab appears only for users who can change settings (organization owners and admins).
+
+|  |  |
+| --- | --- |
+| **Default** | Off |
+| **Type** | Toggle |
+
+**What it does.** While it is off, every member with the Lead role can see all data, and the tab notes that visibility controls are not active. When it is on, each Lead sees only data for the teams assigned to them. Pages that cannot be limited to assigned teams are hidden from Leads.
+
+**How to turn it on.** On the Data visibility tab:
+
+1. Assign each Lead's teams (see [Lead team assignments](#lead-team-assignments)).
+2. Turn on the toggle.
+3. Click **Turn on** to confirm. If any Lead has no team assignments, the confirmation warns you that they will see no team data.
+
+**How to turn it off.** To stop limiting Leads:
+
+1. Turn off the toggle.
+2. Click **Turn off** to confirm.
+
+Team assignments are kept, and they apply again when you turn the setting back on.
+
+**Affects:** What Leads can see across GitKraken Insights. See [Who can view Insights](/gk-insights/ai-adoption-security-permissions#who-can-view-insights).
+
+### Lead team assignments
+
+The **Leads** list on the Data visibility tab shows every member with the Lead role. For each Lead it shows:
+
+* **Assignment** — the business units, departments, and teams assigned to the Lead.
+* **Sees** — the number of teams the Lead sees. For a Lead with no teams assigned, it shows **Whole organization** while the setting is off and **No teams** while it is on.
+
+To give someone the Lead role, select **Manage roles on Users**.
+
+**How to assign teams.** In the **Leads** list:
+
+1. On the Lead's row, click **Assign teams**, or **Edit assignments** for a Lead who already has some.
+2. Pick any mix of business units, departments, and teams. Selecting a business unit or department also gives the Lead every team within it, including teams added later. The dialog shows which teams the Lead will see.
+3. Click **Save**.
 
 ---
 

@@ -33,7 +33,7 @@ You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on 
 
 ### Your weekly home: `/insights/teams`
 
-Open `/insights/teams` with the date range set to the last 14 days. The team table is your dashboard. Expand your team's row and you get a per-team detail view with the three things you care about:
+Open `/insights/teams` with the date range set to the last 14 days. The team table is your dashboard. Expand your team's row and you get a per-team detail view with the 3 things you care about:
 
 1. **Per-developer roster** — Adoption Score, Output Score, AI Tier, and direct commits for every developer on the team. A clickable Tier badge shows the live tier composite for each person.
 2. **System Metrics** — the **Cycle Time** chart by phase and the **Average Changes per Developer** chart, with a picker that breaks both down by a dimension such as **By Author**, **By Category**, or **By AI Tier**. The Cycle Time phase breakdown is where you spend most of your time.
@@ -51,7 +51,7 @@ Cycle Time starts when work starts, as set by the [Cycle Time Start Signal](/gk-
 
 ### Team Lead Insights tabs
 
-Team Lead Insights (**Reporting** → **Team Lead Insights** in the sidebar) splits its content across three tabs below the KPI cards. The **Flow** tab holds the Cycle Time chart by phase and Changes Volume by Dimension.
+Team Lead Insights (**Reporting** → **Team Lead Insights** in the sidebar) splits its content across 3 tabs below the KPI cards. The **Flow** tab holds the Cycle Time chart by phase and Changes Volume by Dimension.
 
 #### Team tab
 
@@ -69,7 +69,7 @@ The **Team** tab shows how each developer on your team is shipping and using AI:
 
 #### Review tab
 
-The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and how many are stale (open more than three days). Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
+The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and how many are stale (open more than 3 days). Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
 
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 
@@ -77,6 +77,17 @@ To see PRs opened before the window, widen the timeframe or check your repositor
   <img src="/wp-content/uploads/gki-team-lead-review-tab-01-v2@2x.png" class="help-center-img img-bordered" alt="The Review tab of Team Lead Insights: the Open PRs card with its open and stale (>3d) counts and a Columns menu, listing non-draft pull requests oldest first with their PR title and repository, Author, Age, Size, Status, Cycles, and Category, and a pager." />
   <figcaption>The Review tab: open PRs, oldest first, with their review status.</figcaption>
 </figure>
+
+### If your view is limited to your teams
+
+An owner or admin can limit what Leads see in GitKraken Insights to the teams assigned to them, with **Limit Leads' data visibility to their assigned teams' activity** in [Settings → Data visibility](/gk-insights/ai-adoption-settings#data-visibility-settings). The setting is off by default. While it is on:
+
+* **Your teams.** A **Viewing:** pill in the page header shows how many teams you see, for example **Viewing: 3 teams**. Click it to open **Your visibility**, which lists those teams by business unit and department.
+* **Pages you can open.** The Reporting pages (Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality), the Agent Leaderboard pages, AI Impact, CapEx / OpEx, Surveys, and Data Explorer stay open and show your teams' data. A section that cannot be limited to your teams says so. Annotations also stays open. Other pages, such as Alerts and Settings, are removed from your sidebar, and opening one shows **This page isn't available to Leads**.
+* **Drill-downs.** A drill-down that can reach beyond one team or developer says **Results are limited to your assigned teams.**
+* **Percentile bands.** When you select **Percentiles** on a trend chart, an **Org-wide** tag beside it shows that the bands cover every developer in your organization, not only your teams.
+
+If no teams are assigned to you yet, the pill reads **Viewing: no teams**. Pages show **No teams are currently assigned to you** until an owner or admin updates your assignments. Annotations stays open.
 
 ### What to look at when
 
@@ -100,7 +111,7 @@ A 15-minute Monday review:
 3. **Walk your team's open PR queue** on the [Review tab](#review-tab) of Team Lead Insights, or in your repo's PR list for PRs opened before the window. Look at the oldest 5. For each, decide: ship, deadline, or close.
 4. **Spot the outlier.** Did anyone have a noticeably high or low Output Score this week? Five-second mention to yourself, not a public callout. Worth a check-in if it persists into next week.
 
-That is it. Closing five stale PRs per week is the single most effective flow improvement most teams can make.
+That is it. Closing 5 stale PRs per week is the single most effective flow improvement most teams can make.
 
 ### How to interpret the numbers fairly
 
@@ -111,7 +122,7 @@ A few rules of thumb:
 | **Cycle Time** | Under 24h is excellent for small teams. 1–3 days is fine. 4+ days deserves investigation. |
 | **First-Pass Rate** | 60–80% is healthy. Higher than 85% can mean reviewers are rubber-stamping. Lower than 50% means PRs are too big or specs are too thin. |
 | **Review Cycles** | Average 0–1 is healthy. 2+ usually means PRs are too big. |
-| **WIP** | Rule of thumb: 1.5–2× the number of active developers. If your team of six has 25 open PRs, you have a WIP problem. |
+| **WIP** | Rule of thumb: 1.5–2× the number of active developers. If your team of 6 has 25 open PRs, you have a WIP problem. |
 | **AI Adoption** | Compare to other teams of similar size and maturity, not to an absolute number. |
 
 These are starting points, not laws. Your team's context can move the bar.

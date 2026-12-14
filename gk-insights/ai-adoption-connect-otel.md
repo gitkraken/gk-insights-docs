@@ -41,7 +41,7 @@ To come back to the setup view later, click **View setup** on the Agent OTel Dat
 The setup view has 3 parts:
 
 - **Your org auth token** — the **Collector endpoint** telemetry is sent to, and the **Authentication token** for your organization. One token is shared by every agent, so if you've already set up one agent, the others reuse the same credential.
-- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, or **GitHub Copilot** (plus **Gemini CLI** and **OpenCode**, if they're enabled for your organization) to see its config. Each card also shows that agent's sync status.
+- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **OpenCode** (if it's enabled for your organization), **GitHub Copilot**, or **Gemini CLI** to see its config. Each card also shows that agent's sync status.
 - **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
 
 <figure>
@@ -227,16 +227,19 @@ Paste the snippet, then save. New Codex sessions start sending telemetry automat
 
 ## Gemini CLI
 
-> **Note — available on request.** Gemini CLI telemetry is not turned on for every organization. To enable it, contact your GitKraken account team. After it is enabled, **Gemini CLI** appears under **Choose your agent** in the Agent OTel Data setup view.
+Gemini CLI reports through environment variables that each developer sets once on their machine.
 
-Gemini CLI reports through environment variables in each developer's shell profile.
-
-1. In the setup view, choose **Gemini CLI** and copy the **Gemini CLI config** snippet.
-2. Add the variables to each developer's shell profile, or push them to every machine through MDM.
+1. In the setup view, choose **Gemini CLI**.
+2. Above the **Gemini CLI config** snippet, pick the developer's operating system: **Windows** (selected first), **macOS**, or **Linux**. Copy the snippet.
 3. Replace `DEVELOPER_EMAIL` with each developer's own email. If you leave one shared email, all of their usage is attributed to the same person.
-4. For scripts and CI, also set `GEMINI_CLI_TRUST_WORKSPACE=true`.
+4. Set the variables on each developer's machine, or push them to every machine through MDM:
+   - **Windows:** run the commands in PowerShell.
+   - **macOS:** add the lines to `~/.zshrc`, or to the profile of the shell the developer uses.
+   - **Linux:** add the lines to `~/.bashrc`, or to the profile of the shell the developer uses.
+5. Restart the terminal so Gemini CLI loads the variables.
+6. For scripts and CI, also set `GEMINI_CLI_TRUST_WORKSPACE=true`.
 
-The snippet looks like this, with your own token filled in:
+The macOS and Linux snippet looks like this, with your own token filled in. The Windows tab gives the same variables as one PowerShell command each.
 
 ```bash
 export GEMINI_TELEMETRY_ENABLED=true
@@ -318,7 +321,16 @@ The managed settings deliberately carry no developer identity. Each device still
 
 ### CLI env vars
 
-Add the **CLI environment block** to each developer's shell environment before starting Copilot CLI. Replace `DEVELOPER_EMAIL` with that developer's work email, the one their Git commits use, so the telemetry joins the same developer record.
+Each developer sets the **CLI environment block** once on their machine, before starting Copilot CLI. VS Code needs the same variables. Replace `DEVELOPER_EMAIL` with that developer's work email, the one their Git commits use, so the telemetry joins the same developer record.
+
+Above the block, pick the developer's operating system: **Windows** (selected first), **macOS**, or **Linux**. Each tab says where the block goes:
+
+- **Windows:** run the commands in PowerShell. They save the variables to the developer's Windows user account, so they apply to every app the developer starts, including other apps that send OpenTelemetry data. To remove a variable, run `[Environment]::SetEnvironmentVariable('VARIABLE_NAME', $null, 'User')`.
+- **macOS:** add the lines to `~/.zshrc`, or to the profile of the shell the developer uses.
+- **Linux:** add the lines to `~/.bashrc`, or to the profile of the shell the developer uses.
+- **WSL:** WSL has its own environment. If Copilot runs on both Windows and WSL, set the variables inside WSL too.
+
+The macOS and Linux block looks like this, with your own token filled in. The Windows tab gives the same variables as one PowerShell command each.
 
 ```bash
 export COPILOT_OTEL_ENABLED=true
@@ -329,14 +341,7 @@ export OTEL_RESOURCE_ATTRIBUTES="user.email=DEVELOPER_EMAIL"
 export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=false
 ```
 
-Where to put the block depends on the developer's system:
-
-- **zsh:** add it to `~/.zshenv`.
-- **bash:** add it to `~/.bashrc` on Linux or `~/.bash_profile` on macOS.
-- **Windows:** set each variable as a persistent *user* environment variable, either in PowerShell with `[Environment]::SetEnvironmentVariable("COPILOT_OTEL_ENABLED", "true", "User")` (one line per variable) or under **User variables** in the Environment Variables dialog. Then sign out of Windows and back in.
-- **WSL:** WSL has its own environment. If Copilot runs on both Windows and WSL, set the variables inside WSL too.
-
-On macOS and Linux, run `source` on the file you edited, or open a new terminal.
+Afterwards, restart the terminal, Copilot CLI, and VS Code so they load the variables.
 
 To check the setup, open a new terminal and run `echo $COPILOT_OTEL_ENABLED` and `echo $OTEL_RESOURCE_ATTRIBUTES` (in PowerShell, `$env:COPILOT_OTEL_ENABLED` and `$env:OTEL_RESOURCE_ATTRIBUTES`). They should print `true` and `user.email=` followed by the developer's own address. If you still see `DEVELOPER_EMAIL`, the placeholder was not replaced.
 
@@ -384,7 +389,7 @@ If an agent sends no telemetry, find the symptom below:
 | **No Claude Cowork telemetry** | Claude Desktop is older than the minimum version, or no one has used Cowork since the settings were saved | Update Claude Desktop (1.1.4173 or later for local sessions, 1.22209.3 or later for cloud sessions), and allow 24 hours of active Cowork use |
 | **No Codex telemetry** | The snippet is in the wrong path, Notepad saved it as `config.toml.txt`, or the developer is running a pre-release build of the Codex desktop app | Verify the per-OS `config.toml` path and the file extension, and have developers run a stable Codex build. Pre-release and alpha builds can drop OTel events |
 | **All Copilot telemetry is attributed to one person** | One shared email was set for every device | Set `OTEL_RESOURCE_ATTRIBUTES` to `user.email=<developer email>` per device, not in managed settings |
-| **No Copilot telemetry from VS Code** | Only the settings toggle is set, or VS Code was not restarted | Set the environment variables where VS Code starts, then quit VS Code completely and start it again (on Windows, sign out and back in first) |
+| **No Copilot telemetry from VS Code** | Only the settings toggle is set, or VS Code was not restarted | Set the environment variables where VS Code starts, restart the terminal and Copilot CLI, then quit VS Code completely and start it again |
 
 For general connection troubleshooting, see [Troubleshooting setup](/gk-insights/ai-adoption-connect-your-data#troubleshooting-setup) on the Connect Your Data overview.
 

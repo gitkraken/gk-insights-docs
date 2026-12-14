@@ -33,7 +33,7 @@ The Developers page is a coaching view. Use it to find who needs help forming an
 
 ## Open the Developers page
 
-In the Insights sidebar, under **Agent Leaderboard**, click **By Developer**. The page opens with a filter bar, four KPI cards, an insight banner, and the **All Developers** table. Below the table, three explainer cards describe the scores: **Score Tiers**, **How is the Agent Adoption Score calculated?**, and **What is the Agent Autonomy Score?**
+In the Insights sidebar, under **Agent Leaderboard**, click **By Developer**. The page opens with a filter bar, four KPI cards, an insight banner, and the **All Developers** table. Below the table, four explainer cards describe the scores: **Score Tiers**, **How is the Agent Adoption Score calculated?**, **What is the Agent Autonomy Score?**, and **How is the Output Score calculated?** Each card is collapsed until you open it. The Output Score card shows your organization's current Output Score weights and Chore setting.
 
 <figure>
   <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />
@@ -49,7 +49,7 @@ Open **Filters** to add a filter. The menu lists these filters:
 * **Team**, **Org**, **Workspace**, and **Repositories**, which narrow the page to part of your organization.
 * **Developer**, which picks individual developers.
 * **AI Tier**, which keeps developers in the tiers you choose.
-* **AI Tool**, which keeps developers by the combination of AI tools they used in the window, such as **Claude Code** on its own or **Claude + Cursor**. The cohorts follow the same tool combinations as [By AI Tool & Model](/gk-insights/ai-adoption-ai-tools-comparison). Cohorts that include Devin or OpenCode appear only for organizations where those tools are enabled. Devin and OpenCode are available on request. To enable them, contact your GitKraken account team.
+* **AI Tool**, which keeps developers by the combination of AI tools they used in the window, such as **Claude Code** on its own or **Claude + Cursor**. The cohorts follow the same tool combinations as [By AI Tool & Model](/gk-insights/ai-adoption-ai-tools-comparison). The list offers only the combinations your organization's developers used in the selected timeframe. It counts the whole organization, so team and repository filters do not shorten it. Devin and OpenCode are available on request. To enable them, contact your GitKraken account team.
 * **AI Model**, which keeps a developer when they used any of the models you select in the window, not only their main model. **None** keeps developers with no model data.
 
 <figure>
@@ -145,9 +145,9 @@ The **Overview** tab is a coaching scorecard. It opens with the **Agent Adoption
 Below the insight card, the tab shows these panels:
 
 * **Activity heatmap.** One cell per day, shaded by the number of hours with AI activity. The heading names the span the data covers: **Activity (last N days)** when the data reaches today, or a date range when the latest sync trails behind. Days off show as **Day off**.
-* **Cost Breakdown.** The developer's total spend for the window, split by model under **By Model**. The total matches the developer's **Token Usage Value** in the table. With the **Claude** filter set, the total covers only that surface, so it can be lower than **Token Usage Value**. Spend that a tool reports without a per-model split appears as **Other**. Only tools with spend in the window appear. Copilot spend from the GitHub Copilot connection is an estimate from the seat price and AI credits, plus CLI token usage on days GitHub reports no credits. It adds to the Copilot total without a per-model split. Copilot cost appears only when your organization has a GitHub Copilot or Agent OTel Data connection.
+* **Cost Breakdown.** The developer's total spend for the window, split by model under **By Model**. The total matches the developer's **Token Usage Value** in the table. With the **Claude** filter set, the total covers only that surface, so it can be lower than **Token Usage Value**. Spend that a tool reports without a per-model split appears as **Other**. Only tools with spend in the window appear. Whether a developer's Copilot cost comes from the GitHub Copilot connection depends on the [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source). When it does, the cost appears below **By Model** in its own **Copilot API** section, without a per-model split. The section shows the estimate's total and, when the split is available, its **Seat**, **AI credits**, and **CLI token usage** amounts, each with a short note on how it is priced. Copilot amounts are labeled **Estimate** or **Reported cost** when Insights knows which applies. Copilot cost appears only when your organization has a GitHub Copilot or Agent OTel Data connection.
 * **Agent Adoption**, **Agent Autonomy**, and **Output** cards, each with its share of the tier score and a short explanation of what it measures.
-* **Tier** and the score list. The **Tier** row shows the developer's tier and score out of 100. Below it, **Agent Adoption**, **Agent Autonomy**, and **Output /wk** each show a short verdict and a tick for the org's 90th percentile (P90). Click any score to see the method behind it.
+* **Tier** and the score list. The **Tier** row shows the developer's tier and score out of 100. Below it, **Agent Adoption**, **Agent Autonomy**, and **Output /wk** each show a short verdict and a marker for the org's 90th percentile (P90). Click any score to see the method behind it.
 
 The detail pane changes with the score you click:
 
@@ -251,10 +251,10 @@ Click the bulb on the **Environment Insight** card to generate an AI-written rea
 
 The **System Metrics** tab shows the developer's pull request activity from your connected git providers:
 
-* **Cycle Time** — median cycle time broken into coding, pickup, and review. See [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time).
+* **Cycle Time** — on **Trends**, two lines for the developer's merged pull requests: **Cycle time**, the median time from work start to merge, and **Coding time**, the median time from work start to pull request open. Work start follows the [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting. The other views break cycle time down into coding, pickup, and review. See [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time).
 * **PR Volume** — pull requests the developer opened and merged.
 
-Dashed lines show the org-wide P50 and P90 for context. Use the dimension picker to break either chart down. The picker offers only the dimensions that make sense for one developer: **Trends**, **By Repo**, **By Size**, **By Day Opened**, **By Category**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**.
+When org-wide figures are available, the Cycle Time chart shows **Org p50** and **Org p90** values above it. On **Trends**, it also draws **Org p50** as a dashed line and **Org p90** as a dotted line. Both show org-wide total cycle time for context. The PR Volume chart has no org lines. Use the dimension picker to break either chart down. The picker offers only the dimensions that make sense for one developer: **Trends**, **By Repo**, **By Size**, **By Day Opened**, **By Category**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**.
 
 ## Related pages
 
