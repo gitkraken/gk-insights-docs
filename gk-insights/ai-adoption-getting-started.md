@@ -56,7 +56,7 @@ The **Agent Leaderboard** pages in the sidebar each look at AI adoption from one
 | [By AI Tool & Model](/gk-insights/ai-adoption-ai-tools-comparison) | Side-by-side cohorts of developers by AI tool and by model. |
 | [By AI Sessions](/gk-insights/ai-adoption-ai-sessions) | Every AI coding session, and how sessions roll up into pull requests and issues. |
 
-[Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Also under **Data**, the [Audit Log](/gk-insights/ai-adoption-audit-log) shows Owners and Admins who changed settings, connections, and other organization data, and when. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
+[Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Also under **Data**, Owners and Admins can open the [Audit Log](/gk-insights/ai-adoption-audit-log) to see who changed settings, connections, the roster, dashboards, alerts, and surveys, and when. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
 
 ## Adjust table columns
 

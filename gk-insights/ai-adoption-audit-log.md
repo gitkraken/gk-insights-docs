@@ -28,7 +28,7 @@ custom_fields:
 
 The Audit Log in GitKraken Insights records who changed your organization's settings, connections, roster, dashboards, alerts, and surveys, and when. You can filter it by date, category, and author, and export the filtered log as a CSV file.
 
-> **Who can see it:** The Audit Log is available to **Owners** and **Admins**. Other members do not see it in the sidebar, and opening it shows **The audit log is not available**.
+> **Who can see it:** The Audit Log is available to **Owners** and **Admins**. Other roles do not see it in the sidebar and cannot open it.
 
 ---
 

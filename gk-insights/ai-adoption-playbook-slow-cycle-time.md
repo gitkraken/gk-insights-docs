@@ -36,7 +36,7 @@ Three views, in order:
 
 Open **Team Lead Insights** (`/insights/flow-delivery`). Set the timeframe to the period that triggered the concern (typically the last 14 days).
 
-On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**. To see the Deploy phase too, use the Cycle Time trend card on **Throughput & Quality** (`/insights/throughput-quality`), which adds Deploy when release detection is configured for your repos.
+On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**. The Cycle Time trend card on **Throughput & Quality** (`/insights/throughput-quality`) can also show a Deploy phase when deploy times are available.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 

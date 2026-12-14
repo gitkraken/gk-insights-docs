@@ -712,12 +712,12 @@ Team assignments are kept, and they apply again when you turn the setting back o
 
 ### Lead team assignments
 
-The **Leads** list on the Data visibility tab shows every member with the Lead role. For each Lead it shows:
+The **Leads** list on the Data visibility tab shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
 
 * **Assignment** — the business units, departments, and teams assigned to the Lead.
 * **Sees** — the number of teams the Lead sees. For a Lead with no teams assigned, it shows **Whole organization** while the setting is off and **No teams** while it is on.
 
-To give someone the Lead role, select **Manage roles on Users**.
+To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the tab shows **No Leads yet** with a **Go to Users** button instead.
 
 **How to assign teams.** In the **Leads** list:
 

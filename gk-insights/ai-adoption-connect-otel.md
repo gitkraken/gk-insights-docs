@@ -242,11 +242,11 @@ Gemini CLI reports through environment variables that each developer sets once o
 The macOS and Linux snippet looks like this, with your own token filled in. The Windows tab gives the same variables as one PowerShell command each.
 
 ```bash
-export GEMINI_TELEMETRY_ENABLED=true
-export GEMINI_TELEMETRY_TARGET=local
+export GEMINI_TELEMETRY_ENABLED="true"
+export GEMINI_TELEMETRY_TARGET="local"
 export GEMINI_TELEMETRY_OTLP_ENDPOINT="https://otel-devex.gitkraken.com"
-export GEMINI_TELEMETRY_OTLP_PROTOCOL=http
-export GEMINI_TELEMETRY_LOG_PROMPTS=false
+export GEMINI_TELEMETRY_OTLP_PROTOCOL="http"
+export GEMINI_TELEMETRY_LOG_PROMPTS="false"
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <YOUR_ORG_AUTH_TOKEN>"
 export OTEL_RESOURCE_ATTRIBUTES="user.email=DEVELOPER_EMAIL"
 ```
@@ -328,17 +328,18 @@ Above the block, pick the developer's operating system: **Windows** (selected fi
 - **Windows:** run the commands in PowerShell. They save the variables to the developer's Windows user account, so they apply to every app the developer starts, including other apps that send OpenTelemetry data. To remove a variable, run `[Environment]::SetEnvironmentVariable('VARIABLE_NAME', $null, 'User')`.
 - **macOS:** add the lines to `~/.zshrc`, or to the profile of the shell the developer uses.
 - **Linux:** add the lines to `~/.bashrc`, or to the profile of the shell the developer uses.
-- **WSL:** WSL has its own environment. If Copilot runs on both Windows and WSL, set the variables inside WSL too.
+
+WSL has its own environment. If Copilot runs on both Windows and WSL, set the variables inside WSL too.
 
 The macOS and Linux block looks like this, with your own token filled in. The Windows tab gives the same variables as one PowerShell command each.
 
 ```bash
-export COPILOT_OTEL_ENABLED=true
+export COPILOT_OTEL_ENABLED="true"
 export OTEL_EXPORTER_OTLP_ENDPOINT="https://otel-devex.gitkraken.com"
-export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+export OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic <YOUR_ORG_AUTH_TOKEN>"
 export OTEL_RESOURCE_ATTRIBUTES="user.email=DEVELOPER_EMAIL"
-export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=false
+export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="false"
 ```
 
 Afterwards, restart the terminal, Copilot CLI, and VS Code so they load the variables.

@@ -24,7 +24,7 @@ custom_fields:
 
 ## Cycle Time
 
-> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. Charts add a Deploy phase after the merge when release detection is configured. It is the headline operational health metric._
+> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. Charts can add a Deploy phase after the merge when deploy times are available. It is the headline operational health metric._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
 
@@ -40,19 +40,19 @@ PR Cycle Time = work start → merge
   Coding  = work start → PR open
   Pickup  = PR open → first review
   Review  = first review → merge
-  Deploy  = merge → production deploy (if release detection is configured; not part of Cycle Time)
+  Deploy  = merge → production deploy (shown only when deploy times are available; not part of Cycle Time)
 ```
 
-A single PR's cycle time, the **Total** column in the PR drill-down, runs from when work started until the PR merged. For a team or org view, Cycle Time is the median of those per-PR times across the PRs merged in the window. Charts show the phases as a stacked bar or area. Each phase shows its own median, so the phases do not add up exactly to the Cycle Time median. Deploy is an optional extra phase that charts show only when release detection is available.
+A single PR's cycle time, the **Total** column in the PR drill-down, runs from when work started until the PR merged. For a team or org view, Cycle Time is the median of those per-PR times across the PRs merged in the window. Charts show the phases as a stacked bar or area. Each phase shows its own median, so the phases do not add up exactly to the Cycle Time median. Deploy is an optional extra phase that charts show only when deploy times are available.
 
 ### How GitKraken Insights calculates it
 
-**The four phases.** GitKraken Insights splits each PR's time into four phases. Coding, Pickup, and Review run from work start to merge and make up the PR's cycle time. Deploy comes after the merge:
+**The phases.** GitKraken Insights splits each PR's cycle time into 3 phases, Coding, Pickup, and Review, which run from work start to merge. Charts can also show a Deploy phase after the merge when deploy times are available:
 
 1. **Coding** — from when work started to when the PR was opened. The [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting decides when work starts. Captures "writing the code before showing anyone."
 2. **Pickup** — from PR open to its first review: an approval, a changes-requested review, or a review comment. Captures "PR is waiting for someone to look at it." On GitHub, only a submitted review ends Pickup; plain comments on the pull request do not. On GitLab, Bitbucket, and Azure DevOps, a review comment also counts.
 3. **Review** — from the first review to merge. Captures the back-and-forth time.
-4. **Deploy** — from merge to the production deploy. Only populated when release detection is configured for the repo. Deploy is not part of Cycle Time: a PR's **Total** in the drill-down and the Cycle Time median both end at merge.
+4. **Deploy** — from merge to the production deploy. Charts show it only when deploy times are available. Deploy is not part of Cycle Time: a PR's **Total** in the drill-down and the Cycle Time median both end at merge.
 
 **PRs merged without a qualifying review.** A PR that merges without a qualifying review has no Pickup or Review time. In the PR drill-down, those two columns show a dash, and the time from PR open to merge appears under **Unattributed** instead. That way Coding + Pickup + Review + Unattributed still adds up to the PR's Total when work started before the PR was opened. Sort by Unattributed to find PRs that merged without review.
 
@@ -126,7 +126,6 @@ On the breakdown cards, the **Totals / Trends** switch in the card header toggle
 * [**Cycle Time Start Signal**](/gk-insights/ai-adoption-settings#cycle-time-start-signal) (Settings → General) — when the clock starts: In progress, First commit, or Created. Not set by default, which starts Cycle Time at in progress.
 * [**Cycle Time Unit of Work**](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) (Settings → General) — whether the headline Cycle Time times each pull request or each resolved issue. Default: Pull request.
 * **Issue tracker integration** — the In progress start signal reads when a PR's linked issue moved to in progress. Without linked issues, work starts at the first commit.
-* **Release detection** — without configured releases, the Deploy phase is omitted.
 * [**Cycle Time Max Days**](/gk-insights/ai-adoption-settings#cycle-time-max-days) (Settings → General) — PRs whose work-start-to-merge duration exceeds this many days are excluded. Default 30, range 1 to 365.
 * [**Ignore reviews from bot accounts**](/gk-insights/ai-adoption-settings#ignore-reviews-from-bot-accounts) (Settings → General) — when on, reviews from bot accounts do not stop the clock on pickup, review, or cycle time. Default off.
 
@@ -158,7 +157,7 @@ Listed by impact, highest first:
 * **PRs merged without review have no Pickup or Review time.** Their open-to-merge time shows under Unattributed in the PR drill-down instead. Pair Cycle Time with [Review Cycles](/gk-insights/ai-adoption-flow-review-cycles) and the Merged Without Review card on Throughput & Quality before you read a short Pickup phase as fast review.
 * **Cycle Time cannot see commits before the PR is opened that are not on a tracked branch.** If a developer codes for three days on a local branch with no pushes, their Coding phase reads as \~0.
 * **The In progress start signal requires discipline.** If your team marks issues "In Progress" inconsistently, the Coding phase becomes noisy. In that case, ask your admin to set the start signal to **First commit**.
-* **Deploy phase is binary — present or absent.** Without release detection configured, the Deploy phase is just omitted.
+* **Deploy phase is binary — present or absent.** When deploy times are not available, the Deploy phase is just omitted.
 * **Drafts and PRs by excluded developers are left out.** Most bot accounts are excluded automatically, so auto-merged dependency upgrades from bots do not pull down the median.
 
 ### Issue Cycle Time

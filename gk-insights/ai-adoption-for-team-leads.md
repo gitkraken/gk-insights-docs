@@ -33,9 +33,9 @@ You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on 
 
 ### Your weekly home: `/insights/teams`
 
-Open `/insights/teams` with the date range set to the last 14 days. The team table is your dashboard. Expand your team's row and you get a per-team detail view with the 3 things you care about:
+Open `/insights/teams` with the date range set to the last 14 days. The team table is your dashboard. Expand your team's row and you get a per-team detail view with **Repos**, **Developers**, **System Metrics**, and **Releases** tabs. The 3 you use most:
 
-1. **Per-developer roster** — Adoption Score, Output Score, AI Tier, and direct commits for every developer on the team. A clickable Tier badge shows the live tier composite for each person.
+1. **Developers** — **Tier**, **Agent Adoption Score**, **Agent Autonomy Score**, and **Output Score** for the team's developers, with direct commits in the Output Score breakdown. Hover a Tier badge to see that person's tier score composite, or **On PTO override** for someone on PTO for the whole window.
 2. **System Metrics** — the **Cycle Time** chart by phase and the **Average Changes per Developer** chart, with a picker that breaks both down by a dimension such as **By Author**, **By Category**, or **By AI Tier**. The Cycle Time phase breakdown is where you spend most of your time.
 3. **Repos** — per-repo readiness scores for every repository that belongs to your team. A repository belongs to the teams an admin assigned it to, or, with none assigned, to the team that contributed the most to it recently, so a shared repository can appear under several teams. Useful when one specific repo needs a config update.
 
@@ -51,7 +51,7 @@ Cycle Time starts when work starts, as set by the [Cycle Time Start Signal](/gk-
 
 ### Team Lead Insights tabs
 
-Team Lead Insights (**Reporting** → **Team Lead Insights** in the sidebar) splits its content across 3 tabs below the KPI cards. The **Flow** tab holds the Cycle Time chart by phase and Changes Volume by Dimension.
+Team Lead Insights (**Reporting** → **Team Lead Insights** in the sidebar) splits its content across 3 tabs below the KPI cards. The **Flow** tab holds the Cycle Time chart by phase, **Avg Changes / Developer** (**Changes Volume by Dimension** when you switch it to **Totals**), **Work Distribution**, and **Customer Bugs**.
 
 #### Team tab
 
@@ -69,7 +69,7 @@ The **Team** tab shows how each developer on your team is shipping and using AI:
 
 #### Review tab
 
-The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and how many are stale (open more than 3 days). Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
+The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are, how many are stale (open more than 3 days). Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
 
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 
@@ -82,7 +82,7 @@ To see PRs opened before the window, widen the timeframe or check your repositor
 
 An owner or admin can limit what Leads see in GitKraken Insights to the teams assigned to them, with **Limit Leads' data visibility to their assigned teams' activity** in [Settings → Data visibility](/gk-insights/ai-adoption-settings#data-visibility-settings). The setting is off by default. While it is on:
 
-* **Your teams.** A **Viewing:** pill in the page header shows how many teams you see, for example **Viewing: 3 teams**. Click it to open **Your visibility**, which lists those teams by business unit and department.
+* **Your teams.** A **Viewing:** pill in the page header shows how many teams you see, for example **Viewing: 3 teams**. Click it to open **Your visibility**, which lists those teams, grouped by business unit and department when your organization uses them.
 * **Pages you can open.** The Reporting pages (Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality), the Agent Leaderboard pages, AI Impact, CapEx / OpEx, Surveys, and Data Explorer stay open and show your teams' data. A section that cannot be limited to your teams says so. Annotations also stays open. Other pages, such as Alerts and Settings, are removed from your sidebar, and opening one shows **This page isn't available to Leads**.
 * **Drill-downs.** A drill-down that can reach beyond one team or developer says **Results are limited to your assigned teams.**
 * **Percentile bands.** When you select **Percentiles** on a trend chart, an **Org-wide** tag beside it shows that the bands cover every developer in your organization, not only your teams.

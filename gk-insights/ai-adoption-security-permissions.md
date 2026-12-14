@@ -79,7 +79,7 @@ Insights stores the minimum it needs to run each integration:
 | **Cursor** | Team API key | None |
 | **Devin** (available on request) | Service-user API key | Devin organization IDs |
 | **BambooHR** | The authenticated Who's Out iCal feed URL | None |
-| **Agent OTel Data** (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry) | None you provide — GitKraken generates your organization's auth token | None |
+| **Agent OTel Data** (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry; OpenCode available on request) | None you provide — GitKraken generates your organization's auth token | None |
 
 ---
 
