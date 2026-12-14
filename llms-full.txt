@@ -488,7 +488,7 @@ Team Lead Insights — flow KPI cards above the Cycle Time chart by phase and Ch
 
 Open `/insights/teams` with the date range set to the last 14 days. The team table is your dashboard. Expand your team's row and you get a per-team detail view with **Repos**, **Developers**, **System Metrics**, and **Releases** tabs. The 3 you use most:
 
-1. **Developers** — **Tier**, **Agent Adoption Score**, **Agent Autonomy Score**, and **Output Score** for the team's developers, with direct commits in the Output Score breakdown. Hover a Tier badge to see that person's tier score composite, or **On PTO override** for someone on PTO for the whole window.
+1. **Developers** — the team's developers with their scores, including **Tier**, **Agent Adoption Score**, **Agent Autonomy Score**, and **Output Score**, with direct commits in the Output Score breakdown. Hover a Tier badge to see that person's tier score composite, or **On PTO override** for someone on PTO for the whole window.
 2. **System Metrics** — the **Cycle Time** chart by phase and the **Average Changes per Developer** chart, with a picker that breaks both down by a dimension such as **By Author**, **By Category**, or **By AI Tier**. The Cycle Time phase breakdown is where you spend most of your time.
 3. **Repos** — per-repo readiness scores for every repository that belongs to your team. A repository belongs to the teams an admin assigned it to, or, with none assigned, to the team that contributed the most to it recently, so a shared repository can appear under several teams. Useful when one specific repo needs a config update.
 
@@ -519,7 +519,7 @@ The Team tab: Agent Adoption above the Developer Activity table.
 
 #### Review tab
 
-The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are, how many are stale (open more than 3 days). Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
+The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are stale (open more than 3 days), how many. Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
 
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 
@@ -710,7 +710,7 @@ The Developers page is a coaching view. Use it to find who needs help forming an
 
 ## Open the Developers page
 
-In the Insights sidebar, under **Agent Leaderboard**, click **By Developer**. The page opens with a filter bar, four KPI cards, an insight banner, and the **All Developers** table. Below the table, four explainer cards describe the scores: **Score Tiers**, **How is the Agent Adoption Score calculated?**, **What is the Agent Autonomy Score?**, and **How is the Output Score calculated?** Each card is collapsed until you open it. The Output Score card shows your organization's current Output Score weights and Chore setting.
+In the Insights sidebar, under **Agent Leaderboard**, click **By Developer**. The page opens with a filter bar, four KPI cards, an insight banner, and the **All Developers** table. Below the table, four explainer cards describe the scores: **Score Tiers**, **How is the Agent Adoption Score calculated?**, **What is the Agent Autonomy Score?**, and **How is the Output Score calculated?** Each card starts collapsed and stays the way you leave it. The Output Score card shows your organization's current Output Score weights and Chore setting.
 
 The Developers page: filter bar, KPI cards, insight banner, and the All Developers table.
 
@@ -1544,7 +1544,7 @@ Last updated: December 2026
 
 An alert in GitKraken Insights tells you when a metric crosses a threshold you set, such as change lead time over 2.5 days. Insights checks your alerts every hour and sends what fired to the alert's recipients as a daily email digest.
 
-> **Who can see it:** The Alerts page is available to **Owners**, **Admins**, and **Leads**. Owners and admins see and edit every alert in the organization. Leads see and edit the alerts they created. When an owner or admin [limits Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams), the Alerts page is not available to Leads, and they cannot create or edit alerts.
+> **Who can see it:** The Alerts page is available to **Owners**, **Admins**, and **Leads**. Owners and admins see and edit every alert in the organization. Leads see and edit the alerts they created. When an owner or admin [limits Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams), the Alerts page is not available to Leads, and they cannot create or edit alerts. Alerts a Lead created are not checked, and send no emails, while Leads are limited to their teams.
 
 ---
 
@@ -1608,7 +1608,7 @@ In the Insights sidebar, under **Data**, click **Audit Log**. The log opens on t
 The filters above the table narrow the log:
 
 * **Date range.** Pick a start and end date, or a preset: **Last 7 days**, **Last 30 days**, or **Last 90 days**.
-* **Category.** Choose **All categories**, **Settings**, **Connection**, **Content**, or **Override**.
+* **Category.** Choose **All categories**, **Settings**, **Connection**, **Content**, or **Override**. **Override** covers changes to individual pull requests and direct commits, such as keeping one in or out of reports.
 * **Author.** Choose a member to see only their changes.
 
 If nothing matches, the log shows **No audit events in this period**. Widen the date range or clear the filters.
@@ -1757,18 +1757,18 @@ Setups stall most often when the person doing the setup lacks a permission they 
 | **Claude Code** | The **Owner** of your Anthropic organization — *admins cannot do this* — or whoever runs your Claude apps gateway |
 | **Claude Cowork** | An **Admin** of your Claude organization |
 | **OpenAI Codex** | Whoever manages your MDM, or each developer |
-| **Gemini CLI** (available on request) | Whoever manages your MDM, or each developer |
+| **Gemini CLI** | Whoever manages your MDM, or each developer |
 | **OpenCode** (available on request) | Each developer, who sets their own email in the config |
 | **GitHub Copilot** | An organization or enterprise owner, or a member with permission to view Copilot metrics. For Copilot telemetry, whoever manages your GitHub Enterprise managed settings, or each developer |
 | **Cursor** | A Cursor **team admin** |
 | **Devin** (available on request) | An admin of your Devin organization, to provision a service user with the **Admin** role |
-| **Jira** or **Jira Data Center** (optional; Jira Data Center is available on request) | A Jira admin |
+| **Jira** or **Jira Data Center** (optional) | A Jira admin |
 | **Linear** (optional) | A Linear account that can see the teams you want to sync, to create a personal API key |
 | **YouTrack** or **YouTrack Server** (optional) | A YouTrack account that can see the projects you want to sync, to create a permanent token |
 | **ClickUp** (optional) | A ClickUp account that can see the spaces you want to sync, to create a personal API token |
 | **BambooHR** (optional) | Someone who sees the whole company's Who's Out calendar |
 
-> **Note — some connections are available on request:** Devin, OpenCode, Gemini CLI, Jira Data Center, and the GitHub App. To enable one for your organization, contact your GitKraken account team.
+> **Note — some connections are available on request:** Devin and OpenCode. To enable one for your organization, contact your GitKraken account team.
 
 > **Start your git-provider token request now.** In larger orgs, getting approval can take days. Request it before anything else.
 
@@ -1795,7 +1795,7 @@ Owners and admins can also set a [Default Department](/gk-insights/ai-adoption-s
 
 After your git provider has been processing for about 12 hours, open **Settings → Developers**. Review detected identities, merge duplicates, and add missing emails. You can also exclude AI code-review bots, such as GitHub Copilot review and Rovo, from the roster here.
 
-* **Review suggested merges.** When several records look like the same person, Settings → Developers shows owners and admins **N suggested merges · Review**, and owners and admins see a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested and your organization has GitKraken AI features turned on, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. An owner or admin can undo a merge later with **Unmerge** in the kept developer's **Edit developer** window, except older merges made before unmerging was available.
+* **Review suggested merges.** When several records look like the same person, Settings → Developers shows owners and admins **N suggested merges · Review** and a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested and your organization has GitKraken AI features turned on, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. An owner or admin can undo a merge later with **Unmerge** in the kept developer's **Edit developer** window, except older merges made before unmerging was available.
 * **Approve assignee suggestions.** When Insights can match an unmatched issue tracker assignee to a developer, the button also counts **assignee suggestions**. Click **Approve** on a suggestion in the review sheet to map that assignee to the developer.
 * **Dismiss the banner.** Click **×** on the suggested-merges banner to hide it. It comes back when more records become mergeable, and the count stays on Settings → Developers.
 * **Check visibility.** Each developer is **Included** (appears in lists and counts in metrics), **Hidden** (kept out of lists but still counts in metrics), or **Excluded** (dropped from both). The roster shows Included and Hidden developers by default. To find an excluded developer again, for example a bot you want to re-include, add **Excluded** to the **Visibility** filter.
@@ -1894,7 +1894,7 @@ Your git provider is the foundation of Insights: it powers every pull request, c
 
 **Why.** Syncs repositories, pull requests, and contributors from GitHub organizations on github.com, including GitHub Enterprise Cloud.
 
-**You need.** The GitKraken Insights GitHub App installed on your organization, or a personal access token with read-only permissions. The App is recommended: it has no token to create or rotate. The App is available on request: your GitKraken account team enables it, and until then GitHub connects with a token.
+**You need.** The GitKraken Insights GitHub App installed on your organization, or a personal access token with read-only permissions. The App is recommended: it has no token to create or rotate.
 
 **Who.** A GitHub organization owner installs the App. A member can request it, and an owner approves the request. A token needs someone who can create a token with access to the organization's repositories.
 
@@ -2084,7 +2084,7 @@ Insights measures AI adoption from your AI coding tools, so connect at least one
 
 ### Gemini CLI
 
-**Why.** Sends Gemini CLI usage from each developer's sessions. There is no backfill. Gemini CLI is available on request: your GitKraken account team enables it.
+**Why.** Sends Gemini CLI usage from each developer's sessions. There is no backfill.
 
 **You need.** Environment variables in each developer's shell profile, each with that developer's own email so usage is attributed to the right person.
 
@@ -2199,7 +2199,7 @@ Issue trackers are optional. They add cycle-time start signals, link issues to p
 
 ### Jira Data Center
 
-**Why.** Syncs issues from a Jira server you run yourself, and can flag customer bugs for Change Failure Rate. Jira Data Center is available on request: your GitKraken account team enables it.
+**Why.** Syncs issues from a Jira server you run yourself, and can flag customer bugs for Change Failure Rate.
 
 **You need.** A Jira personal access token, and the server reachable from GitKraken at an `https` URL.
 
@@ -2397,8 +2397,6 @@ Connect GitHub Cloud or GitHub Enterprise Server to sync repository, pull reques
    - **Personal access token** — paste a GitHub token for the organizations you want to sync. See [Connect with a personal access token](#connect-with-a-personal-access-token).
 
 You can connect more than one GitHub organization, and a connected organization appears as **GitHub App** or **GitHub PAT** depending on how it was connected.
-
-> **Note — the GitHub App is available on request.** The GitHub App connection is not turned on for every organization. To enable it, contact your GitKraken account team. Until it is enabled, clicking **+** next to **GitHub** opens the personal access token form directly.
 
 ---
 
@@ -3415,8 +3413,6 @@ To connect Jira Cloud:
 > **Scoped tokens are not supported yet.** Jira's newer "API token with scopes" option does not work. Use the plain **Create API token** option. The link in step 1 opens the Atlassian token page directly.
 
 ### Connect Jira Data Center
-
-> **Note — available on request.** The Jira Data Center connection is not turned on for every organization. To enable it, contact your GitKraken account team. After it is enabled, **Jira Data Center** appears under **Add data source**.
 
 Jira Data Center connects with a **personal access token** instead of an API token and account email. Each connection covers one server; to sync another server, add another **Jira Data Center** connection.
 
@@ -5096,14 +5092,14 @@ Where the Output family asks "how much shipped?", Flow asks "how smooth was the 
 
 | Metric | What it captures |
 | --- | --- |
-| [**Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time) | Median hours from work start to merge — the headline flow metric. Charts break it into phases: Coding, Pickup, and Review, plus Deploy when deploy times are available. |
+| [**Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time) | Median hours from work start to merge — the headline flow metric. Charts break it into phases: Coding, Pickup, and Review. |
 | [**Review Cycles**](/gk-insights/ai-adoption-flow-review-cycles) | Average rounds of "changes requested" per PR before merge. A signal of PR size and review fit. |
 | [**First-Pass Rate**](/gk-insights/ai-adoption-flow-first-pass-rate) | Percent of PRs merged with zero "changes requested" reviews. The clean-merge rate. |
 | [**WIP**](/gk-insights/ai-adoption-flow-wip) | Number of currently open PRs. The work-in-progress backlog. |
 
 ---
 
-## The four cycle phases
+## The cycle phases
 
 When you see Cycle Time broken down, these are the phases:
 
@@ -5112,7 +5108,6 @@ When you see Cycle Time broken down, these are the phases:
 | **Coding** | Work start to PR open. The "writing the code" time. |
 | **Pickup** | PR open to first review. The "PR sitting unattended" time. |
 | **Review** | First review to merge. The "back and forth" time. |
-| **Deploy** | Merge to production deploy (shown only when deploy times are available). |
 
 Reading Cycle Time _by phase_ tells you more than reading the total. A 5-day Cycle Time that is 80% Pickup tells you something very different than a 5-day Cycle Time that is 80% Coding.
 
@@ -5138,7 +5133,7 @@ From top to bottom, the page shows these cards:
 
 | Card | What it shows |
 | --- | --- |
-| **Cycle Time** (trend) | Median PR [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) per bucket, stacked into Coding, Pickup, Review, and Deploy when available. |
+| **Cycle Time** (trend) | Median PR [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) per bucket, stacked into Coding, Pickup, and Review. |
 | **Cycle Time** (breakdown) | Cycle Time split by a dimension you choose from the card's **⋯** menu → **View**, with a **Totals / Trends** switch. |
 | [**Issue Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time#issue-cycle-time) | Median time from issue creation to resolution, split into Backlog and Active phases; click a point or the issue count to list the issues behind it. Org-scoped: the team and repository filters do not apply. |
 | **First Response Time** | Median hours from PR open to its first review (a comment, approval, or change request), leaving out PRs not yet reviewed. Lower means faster review pickup. |
@@ -5193,7 +5188,7 @@ Last updated: December 2026
 
 ## Cycle Time
 
-> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. Charts can add a Deploy phase after the merge when deploy times are available. It is the headline operational health metric._
+> _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. It is the headline operational health metric._
 
 **Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
 
@@ -5209,19 +5204,17 @@ PR Cycle Time = work start → merge
   Coding  = work start → PR open
   Pickup  = PR open → first review
   Review  = first review → merge
-  Deploy  = merge → production deploy (shown only when deploy times are available; not part of Cycle Time)
 ```
 
-A single PR's cycle time, the **Total** column in the PR drill-down, runs from when work started until the PR merged. For a team or org view, Cycle Time is the median of those per-PR times across the PRs merged in the window. Charts show the phases as a stacked bar or area. Each phase shows its own median, so the phases do not add up exactly to the Cycle Time median. Deploy is an optional extra phase that charts show only when deploy times are available.
+A single PR's cycle time, the **Total** column in the PR drill-down, runs from when work started until the PR merged. For a team or org view, Cycle Time is the median of those per-PR times across the PRs merged in the window. Charts show the phases as a stacked bar or area. Each phase shows its own median, so the phases do not add up exactly to the Cycle Time median.
 
 ### How GitKraken Insights calculates it
 
-**The phases.** GitKraken Insights splits each PR's cycle time into 3 phases, Coding, Pickup, and Review, which run from work start to merge. Charts can also show a Deploy phase after the merge when deploy times are available:
+**The phases.** GitKraken Insights splits each PR's cycle time into 3 phases, Coding, Pickup, and Review, which run from work start to merge:
 
 1. **Coding** — from when work started to when the PR was opened. The [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting decides when work starts. Captures "writing the code before showing anyone."
 2. **Pickup** — from PR open to its first review: an approval, a changes-requested review, or a review comment. Captures "PR is waiting for someone to look at it." On GitHub, only a submitted review ends Pickup; plain comments on the pull request do not. On GitLab, Bitbucket, and Azure DevOps, a review comment also counts.
 3. **Review** — from the first review to merge. Captures the back-and-forth time.
-4. **Deploy** — from merge to the production deploy. Charts show it only when deploy times are available. Deploy is not part of Cycle Time: a PR's **Total** in the drill-down and the Cycle Time median both end at merge.
 
 **PRs merged without a qualifying review.** A PR that merges without a qualifying review has no Pickup or Review time. In the PR drill-down, those two columns show a dash, and the time from PR open to merge appears under **Unattributed** instead. That way Coding + Pickup + Review + Unattributed still adds up to the PR's Total when work started before the PR was opened. Sort by Unattributed to find PRs that merged without review.
 
@@ -5320,7 +5313,6 @@ Listed by impact, highest first:
 * **PRs merged without review have no Pickup or Review time.** Their open-to-merge time shows under Unattributed in the PR drill-down instead. Pair Cycle Time with [Review Cycles](/gk-insights/ai-adoption-flow-review-cycles) and the Merged Without Review card on Throughput & Quality before you read a short Pickup phase as fast review.
 * **Cycle Time cannot see commits before the PR is opened that are not on a tracked branch.** If a developer codes for three days on a local branch with no pushes, their Coding phase reads as \~0.
 * **The In progress start signal requires discipline.** If your team marks issues "In Progress" inconsistently, the Coding phase becomes noisy. In that case, ask your admin to set the start signal to **First commit**.
-* **Deploy phase is binary — present or absent.** When deploy times are not available, the Deploy phase is just omitted.
 * **Drafts and PRs by excluded developers are left out.** Most bot accounts are excluded automatically, so auto-merged dependency upgrades from bots do not pull down the median.
 
 ### Issue Cycle Time
@@ -6563,7 +6555,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 
 ### Where it appears
 
-* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, **CapEx / OpEx by Project** groups merged PRs and direct commits by the issue tracker projects they link to. Below that, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart, with each item's linked issue keys beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. A developer set to **Hidden** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) appears as a **Hidden** row that keeps its numbers. The row has no per-developer breakdown: it does not expand, and its **Items** count does not open a list. In the item list for a team's CapEx or OpEx segment, a hidden developer's items show **Hidden** as the developer and are still counted. **Export CSV** downloads the page's figures, including a **By project** section.
+* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, **CapEx / OpEx by Project** groups merged PRs and direct commits by the issue tracker projects they link to. Below that, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart, with each item's linked issue keys beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. A developer set to **Hidden** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) appears as a **Hidden** row that keeps its numbers. The row has no per-developer breakdown: it does not expand, and its **Items** count does not open a list. In the item list for a team's or project's CapEx or OpEx segment, a hidden developer's items show **Hidden** as the developer and are still counted. **Export CSV** downloads the page's figures, including a **By project** section.
 
 **CapEx by project.** The **CapEx / OpEx by Project** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
 
@@ -6992,7 +6984,7 @@ Three views, in order:
 
 Open **Team Lead Insights** (`/insights/flow-delivery`). Set the timeframe to the period that triggered the concern (typically the last 14 days).
 
-On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**. The Cycle Time trend card on **Throughput & Quality** (`/insights/throughput-quality`) can also show a Deploy phase when deploy times are available.
+On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 
@@ -7001,7 +6993,6 @@ On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pic
 | **Coding** | Either deep work (legit) or stalled work (problem). Cross-check with WIP and the developer-level System Metrics tab. |
 | **Pickup** | Review queue is backed up because reviewers are overloaded or absent. Almost always the cause for teams over 3 days. |
 | **Review** | PRs too big, or specs too thin. Check Review Cycles. |
-| **Deploy** | Manual deploy gate or release embargo. Talk to ops. |
 
 If two phases are roughly tied, both need attention — but tackle the biggest one first.
 
@@ -7048,11 +7039,6 @@ Pick **one** intervention from the most likely cause. Do not try to fix everythi
 * **Cross-check with developer activity.** /insights/developers expanded detail shows recent activity. A developer with the high-Coding PR who has not committed in 4 days is stuck. Talk to them.
 * **Consider AI-assisted scaffolding.** If developers are taking days on the boilerplate-heavy part of new work, AI can compress it.
 
-### If Deploy dominates
-
-* **Talk to ops or release engineering.** Insights surfaces the symptom; the fix is process-side.
-* **Consider continuous delivery.** If your team batches deploys, moving to merge-deploys can cut the Deploy phase to near zero.
-
 ## What to expect
 
 A reasonable expectation, having intervened on the dominant phase:
@@ -7063,7 +7049,7 @@ A reasonable expectation, having intervened on the dominant phase:
 
 ## Common mistakes
 
-* **Trying to fix all four phases at once.** You will not know what worked. One lever at a time.
+* **Trying to fix all 3 phases at once.** You will not know what worked. One lever at a time.
 * **Reading a single week.** Cycle Time has 2–3 week natural cycles. A bad week could be Christmas-week noise; a bad month is a signal.
 * **Blaming individual developers.** The cycle time of a team is mostly the team's process, not its individuals. Process interventions work; finger-pointing does not.
 * **Focusing on Total Cycle Time when one phase tells the story.** Always look at the breakdown.
@@ -7471,7 +7457,7 @@ Enter at least one branch, title, or author; a field left empty matches anything
 
 **Managing rules.** The rules table lists each rule's name, its **Conditions** (branches, title, and author), repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
 
-**Seeing who changed a rule.** Owners and admins see a **Change history** button on each rule. It lists the rule's changes, newest first, with who made each change, when, and what changed. Select **Open the audit log** to go to the [Audit Log](/gk-insights/ai-adoption-audit-log).
+**Seeing who changed a rule.** Owners and admins see a **Change history** button (clock icon) on each rule. It lists the rule's changes, newest first, with who made each change, when, and what changed. Select **Open the audit log** to go to the [Audit Log](/gk-insights/ai-adoption-audit-log).
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
 
@@ -7882,7 +7868,7 @@ Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on 
 
 1. Assign each Lead's teams (see [Lead team assignments](#lead-team-assignments)).
 2. Turn on the toggle.
-3. Click **Turn on** to confirm. If any Lead has no team assignments, the confirmation warns you that they will see no team data.
+3. Click **Turn on** to confirm. If any Lead's assignments include no teams, the confirmation warns you that they will see no team data.
 
 **How to turn it off.** To stop limiting Leads:
 
@@ -7898,7 +7884,7 @@ Team assignments are kept, and they apply again when you turn the setting back o
 The **Leads** list on the Data visibility tab shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
 
 * **Assignment** — the business units, departments, and teams assigned to the Lead.
-* **Sees** — the number of teams the Lead sees. For a Lead with no teams assigned, it shows **Whole organization** while the setting is off and **No teams** while it is on.
+* **Sees** — the number of teams the Lead sees. For a Lead whose assignments include no teams, it shows **Whole organization** while the setting is off and **No teams** while it is on.
 
 To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the tab shows **No Leads yet** with a **Go to Users** button instead.
 
@@ -8197,7 +8183,7 @@ Insights encrypts every connection's credential before storing it, using industr
 
 The org-wide Insights pages, which show data for every team, developer, and repository, are available to the **Owners**, **Admins**, and **Leads** of your GitKraken organization. Other members cannot open them.
 
-An owner or admin can [limit Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams). The setting is off by default. While it is on, a Lead sees only their assigned teams' data, and a **Viewing:** pill in the page header shows which teams they see. Pages that cannot be limited to teams, such as Alerts and Settings, are then not available to Leads. Owners and admins always see the entire organization. For what a limited Lead sees, see [If your view is limited to your teams](/gk-insights/ai-adoption-for-team-leads#if-your-view-is-limited-to-your-teams).
+An owner or admin can [limit Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams). The setting is off by default. While it is on, a Lead sees only their assigned teams' data, and a **Viewing:** pill in the page header shows how many teams they see. Pages that cannot be limited to teams, such as Alerts and Settings, are then not available to Leads. Owners and admins always see the entire organization. For what a limited Lead sees, see [If your view is limited to your teams](/gk-insights/ai-adoption-for-team-leads#if-your-view-is-limited-to-your-teams).
 
 When an owner or admin turns on [GitKraken Insights for Developers](/gk-insights/ai-adoption-settings#gitkraken-insights-for-developers), members without org-wide access land on their own [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page instead. That page shows only the member's own data. Owners, Admins, and Leads do not get the personal page, because they use the org-wide pages.
 
