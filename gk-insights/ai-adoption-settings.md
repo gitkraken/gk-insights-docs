@@ -288,7 +288,7 @@ Enter at least one branch, title, or author; a field left empty matches anything
 
 **Managing rules.** The rules table lists each rule's name, its **Conditions** (branches, title, and author), repositories, and who last updated it. Use the **On** toggle to turn a rule off without deleting it, and **Edit** or **Delete** to change or remove it. Changes save immediately — no **Save changes** click needed — and apply to every time period, not just new activity. A rule limited to selected repositories whose repositories have all been removed matches nothing; open **Edit** and pick repositories to use it again.
 
-**Seeing who changed a rule.** Owners and admins see a **Change history** button on each rule. It lists the rule's changes, newest first, with who made each change, when, and what changed. Select **Open the audit log** to go to the [Audit Log](/gk-insights/ai-adoption-audit-log).
+**Seeing who changed a rule.** Owners and admins see a **Change history** button (clock icon) on each rule. It lists the rule's changes, newest first, with who made each change, when, and what changed. Select **Open the audit log** to go to the [Audit Log](/gk-insights/ai-adoption-audit-log).
 
 **Seeing what a rule excluded.** In the [Output Score](/gk-insights/ai-adoption-output-output-score) drill-down, a pull request that a rule leaves out carries an **Excluded** badge. Hover the badge to see the name of the rule.
 
@@ -699,7 +699,7 @@ Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on 
 
 1. Assign each Lead's teams (see [Lead team assignments](#lead-team-assignments)).
 2. Turn on the toggle.
-3. Click **Turn on** to confirm. If any Lead has no team assignments, the confirmation warns you that they will see no team data.
+3. Click **Turn on** to confirm. If any Lead's assignments include no teams, the confirmation warns you that they will see no team data.
 
 **How to turn it off.** To stop limiting Leads:
 
@@ -715,7 +715,7 @@ Team assignments are kept, and they apply again when you turn the setting back o
 The **Leads** list on the Data visibility tab shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
 
 * **Assignment** — the business units, departments, and teams assigned to the Lead.
-* **Sees** — the number of teams the Lead sees. For a Lead with no teams assigned, it shows **Whole organization** while the setting is off and **No teams** while it is on.
+* **Sees** — the number of teams the Lead sees. For a Lead whose assignments include no teams, it shows **Whole organization** while the setting is off and **No teams** while it is on.
 
 To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the tab shows **No Leads yet** with a **Go to Users** button instead.
 

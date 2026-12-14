@@ -41,7 +41,7 @@ In the Insights sidebar, under **Data**, click **Audit Log**. The log opens on t
 The filters above the table narrow the log:
 
 * **Date range.** Pick a start and end date, or a preset: **Last 7 days**, **Last 30 days**, or **Last 90 days**.
-* **Category.** Choose **All categories**, **Settings**, **Connection**, **Content**, or **Override**.
+* **Category.** Choose **All categories**, **Settings**, **Connection**, **Content**, or **Override**. **Override** covers changes to individual pull requests and direct commits, such as keeping one in or out of reports.
 * **Author.** Choose a member to see only their changes.
 
 If nothing matches, the log shows **No audit events in this period**. Widen the date range or clear the filters.

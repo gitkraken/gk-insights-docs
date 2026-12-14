@@ -53,8 +53,6 @@ To connect Jira Cloud:
 
 ### Connect Jira Data Center
 
-> **Note — available on request.** The Jira Data Center connection is not turned on for every organization. To enable it, contact your GitKraken account team. After it is enabled, **Jira Data Center** appears under **Add data source**.
-
 Jira Data Center connects with a **personal access token** instead of an API token and account email. Each connection covers one server; to sync another server, add another **Jira Data Center** connection.
 
 The server must be reachable from GitKraken at an `https` URL. For a Jira Cloud site on `atlassian.net`, use the **Jira** tile instead.

@@ -44,7 +44,7 @@ Your git provider is the foundation of Insights: it powers every pull request, c
 
 **Why.** Syncs repositories, pull requests, and contributors from GitHub organizations on github.com, including GitHub Enterprise Cloud.
 
-**You need.** The GitKraken Insights GitHub App installed on your organization, or a personal access token with read-only permissions. The App is recommended: it has no token to create or rotate. The App is available on request: your GitKraken account team enables it, and until then GitHub connects with a token.
+**You need.** The GitKraken Insights GitHub App installed on your organization, or a personal access token with read-only permissions. The App is recommended: it has no token to create or rotate.
 
 **Who.** A GitHub organization owner installs the App. A member can request it, and an owner approves the request. A token needs someone who can create a token with access to the organization's repositories.
 
@@ -234,7 +234,7 @@ Insights measures AI adoption from your AI coding tools, so connect at least one
 
 ### Gemini CLI
 
-**Why.** Sends Gemini CLI usage from each developer's sessions. There is no backfill. Gemini CLI is available on request: your GitKraken account team enables it.
+**Why.** Sends Gemini CLI usage from each developer's sessions. There is no backfill.
 
 **You need.** Environment variables in each developer's shell profile, each with that developer's own email so usage is attributed to the right person.
 
@@ -349,7 +349,7 @@ Issue trackers are optional. They add cycle-time start signals, link issues to p
 
 ### Jira Data Center
 
-**Why.** Syncs issues from a Jira server you run yourself, and can flag customer bugs for Change Failure Rate. Jira Data Center is available on request: your GitKraken account team enables it.
+**Why.** Syncs issues from a Jira server you run yourself, and can flag customer bugs for Change Failure Rate.
 
 **You need.** A Jira personal access token, and the server reachable from GitKraken at an `https` URL.
 

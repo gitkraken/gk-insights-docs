@@ -35,7 +35,7 @@ You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on 
 
 Open `/insights/teams` with the date range set to the last 14 days. The team table is your dashboard. Expand your team's row and you get a per-team detail view with **Repos**, **Developers**, **System Metrics**, and **Releases** tabs. The 3 you use most:
 
-1. **Developers** — **Tier**, **Agent Adoption Score**, **Agent Autonomy Score**, and **Output Score** for the team's developers, with direct commits in the Output Score breakdown. Hover a Tier badge to see that person's tier score composite, or **On PTO override** for someone on PTO for the whole window.
+1. **Developers** — the team's developers with their scores, including **Tier**, **Agent Adoption Score**, **Agent Autonomy Score**, and **Output Score**, with direct commits in the Output Score breakdown. Hover a Tier badge to see that person's tier score composite, or **On PTO override** for someone on PTO for the whole window.
 2. **System Metrics** — the **Cycle Time** chart by phase and the **Average Changes per Developer** chart, with a picker that breaks both down by a dimension such as **By Author**, **By Category**, or **By AI Tier**. The Cycle Time phase breakdown is where you spend most of your time.
 3. **Repos** — per-repo readiness scores for every repository that belongs to your team. A repository belongs to the teams an admin assigned it to, or, with none assigned, to the team that contributed the most to it recently, so a shared repository can appear under several teams. Useful when one specific repo needs a config update.
 
@@ -69,7 +69,7 @@ The **Team** tab shows how each developer on your team is shipping and using AI:
 
 #### Review tab
 
-The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are, how many are stale (open more than 3 days). Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
+The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are stale (open more than 3 days), how many. Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
 
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 

@@ -34,14 +34,14 @@ Where the Output family asks "how much shipped?", Flow asks "how smooth was the 
 
 | Metric | What it captures |
 | --- | --- |
-| [**Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time) | Median hours from work start to merge — the headline flow metric. Charts break it into phases: Coding, Pickup, and Review, plus Deploy when deploy times are available. |
+| [**Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time) | Median hours from work start to merge — the headline flow metric. Charts break it into phases: Coding, Pickup, and Review. |
 | [**Review Cycles**](/gk-insights/ai-adoption-flow-review-cycles) | Average rounds of "changes requested" per PR before merge. A signal of PR size and review fit. |
 | [**First-Pass Rate**](/gk-insights/ai-adoption-flow-first-pass-rate) | Percent of PRs merged with zero "changes requested" reviews. The clean-merge rate. |
 | [**WIP**](/gk-insights/ai-adoption-flow-wip) | Number of currently open PRs. The work-in-progress backlog. |
 
 ---
 
-## The four cycle phases
+## The cycle phases
 
 When you see Cycle Time broken down, these are the phases:
 
@@ -50,7 +50,6 @@ When you see Cycle Time broken down, these are the phases:
 | **Coding** | Work start to PR open. The "writing the code" time. |
 | **Pickup** | PR open to first review. The "PR sitting unattended" time. |
 | **Review** | First review to merge. The "back and forth" time. |
-| **Deploy** | Merge to production deploy (shown only when deploy times are available). |
 
 Reading Cycle Time _by phase_ tells you more than reading the total. A 5-day Cycle Time that is 80% Pickup tells you something very different than a 5-day Cycle Time that is 80% Coding.
 
@@ -79,7 +78,7 @@ From top to bottom, the page shows these cards:
 
 | Card | What it shows |
 | --- | --- |
-| **Cycle Time** (trend) | Median PR [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) per bucket, stacked into Coding, Pickup, Review, and Deploy when available. |
+| **Cycle Time** (trend) | Median PR [Cycle Time](/gk-insights/ai-adoption-flow-cycle-time) per bucket, stacked into Coding, Pickup, and Review. |
 | **Cycle Time** (breakdown) | Cycle Time split by a dimension you choose from the card's **⋯** menu → **View**, with a **Totals / Trends** switch. |
 | [**Issue Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time#issue-cycle-time) | Median time from issue creation to resolution, split into Backlog and Active phases; click a point or the issue count to list the issues behind it. Org-scoped: the team and repository filters do not apply. |
 | **First Response Time** | Median hours from PR open to its first review (a comment, approval, or change request), leaving out PRs not yet reviewed. Lower means faster review pickup. |

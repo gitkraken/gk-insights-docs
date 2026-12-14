@@ -46,18 +46,18 @@ Setups stall most often when the person doing the setup lacks a permission they 
 | **Claude Code** | The **Owner** of your Anthropic organization — *admins cannot do this* — or whoever runs your Claude apps gateway |
 | **Claude Cowork** | An **Admin** of your Claude organization |
 | **OpenAI Codex** | Whoever manages your MDM, or each developer |
-| **Gemini CLI** (available on request) | Whoever manages your MDM, or each developer |
+| **Gemini CLI** | Whoever manages your MDM, or each developer |
 | **OpenCode** (available on request) | Each developer, who sets their own email in the config |
 | **GitHub Copilot** | An organization or enterprise owner, or a member with permission to view Copilot metrics. For Copilot telemetry, whoever manages your GitHub Enterprise managed settings, or each developer |
 | **Cursor** | A Cursor **team admin** |
 | **Devin** (available on request) | An admin of your Devin organization, to provision a service user with the **Admin** role |
-| **Jira** or **Jira Data Center** (optional; Jira Data Center is available on request) | A Jira admin |
+| **Jira** or **Jira Data Center** (optional) | A Jira admin |
 | **Linear** (optional) | A Linear account that can see the teams you want to sync, to create a personal API key |
 | **YouTrack** or **YouTrack Server** (optional) | A YouTrack account that can see the projects you want to sync, to create a permanent token |
 | **ClickUp** (optional) | A ClickUp account that can see the spaces you want to sync, to create a personal API token |
 | **BambooHR** (optional) | Someone who sees the whole company's Who's Out calendar |
 
-> **Note — some connections are available on request:** Devin, OpenCode, Gemini CLI, Jira Data Center, and the GitHub App. To enable one for your organization, contact your GitKraken account team.
+> **Note — some connections are available on request:** Devin and OpenCode. To enable one for your organization, contact your GitKraken account team.
 
 > **Start your git-provider token request now.** In larger orgs, getting approval can take days. Request it before anything else.
 
@@ -84,7 +84,7 @@ Owners and admins can also set a [Default Department](/gk-insights/ai-adoption-s
 
 After your git provider has been processing for about 12 hours, open **Settings → Developers**. Review detected identities, merge duplicates, and add missing emails. You can also exclude AI code-review bots, such as GitHub Copilot review and Rovo, from the roster here.
 
-* **Review suggested merges.** When several records look like the same person, Settings → Developers shows owners and admins **N suggested merges · Review**, and owners and admins see a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested and your organization has GitKraken AI features turned on, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. An owner or admin can undo a merge later with **Unmerge** in the kept developer's **Edit developer** window, except older merges made before unmerging was available.
+* **Review suggested merges.** When several records look like the same person, Settings → Developers shows owners and admins **N suggested merges · Review** and a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested and your organization has GitKraken AI features turned on, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. An owner or admin can undo a merge later with **Unmerge** in the kept developer's **Edit developer** window, except older merges made before unmerging was available.
 * **Approve assignee suggestions.** When Insights can match an unmatched issue tracker assignee to a developer, the button also counts **assignee suggestions**. Click **Approve** on a suggestion in the review sheet to map that assignee to the developer.
 * **Dismiss the banner.** Click **×** on the suggested-merges banner to hide it. It comes back when more records become mergeable, and the count stays on Settings → Developers.
 * **Check visibility.** Each developer is **Included** (appears in lists and counts in metrics), **Hidden** (kept out of lists but still counts in metrics), or **Excluded** (dropped from both). The roster shows Included and Hidden developers by default. To find an excluded developer again, for example a bot you want to re-include, add **Excluded** to the **Visibility** filter.
