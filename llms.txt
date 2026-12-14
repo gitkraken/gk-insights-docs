@@ -22,6 +22,7 @@
 - [Data Explorer in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-data-explorer/): Data Explorer lists the records behind GitKraken Insights charts, from pull requests to AI events, and lets you correct how a pull request is classified.
 - [Annotations in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-annotations/): Mark events such as a tool rollout or a release on GitKraken Insights charts with annotations, sort them into types, and filter charts by type.
 - [Alerts in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-alerts/): Set metric alerts in GitKraken Insights, so you and your team get a daily email digest when a metric such as cycle time crosses a threshold.
+- [Audit Log in GitKraken Insights](https://help.gitkraken.com/gk-insights/ai-adoption-audit-log/): See who changed settings, connections, your roster, dashboards, alerts, and surveys in GitKraken Insights, and when, in the Audit Log for Owners and Admins.
 - [GitKraken Insights for Developers](https://help.gitkraken.com/gk-insights/ai-adoption-insights-for-developers/): Once an Owner or Admin turns it on, GitKraken Insights for Developers shows each member their own AI spend, sessions, models, and repository readiness.
 
 ## Connect Your Data
