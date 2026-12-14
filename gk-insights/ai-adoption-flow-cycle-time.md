@@ -57,7 +57,7 @@ A single PR's cycle time, the **Total** column in the PR drill-down, runs from w
 **PRs merged without a qualifying review.** A PR that merges without a qualifying review has no Pickup or Review time. In the PR drill-down, those two columns show a dash, and the time from PR open to merge appears under **Unattributed** instead. That way Coding + Pickup + Review + Unattributed still adds up to the PR's Total when work started before the PR was opened. Sort by Unattributed to find PRs that merged without review.
 
 <figure>
-  <img src="/wp-content/uploads/gki-cycle-time-pr-drilldown-01-v3@2x.png" class="help-center-img img-bordered" alt="The All PRs Cycle Time drill-down in GitKraken Insights with a 22.6h median, Search, State and Category filters, the Slower, Average, Fast and Elite scatterplot, and the PR table sorted by Unattributed: merged PRs without a qualifying review show a dash under Pickup and Review and their time under Unattributed, above reviewed PRs with Coding, Pickup, Review and Total times, with Columns and Export CSV" />
+  <img src="/wp-content/uploads/gki-cycle-time-pr-drilldown-01-v4@2x.png" class="help-center-img img-bordered" alt="The All PRs Cycle Time drill-down in GitKraken Insights listing 155 PRs, with Search, State and Category filters, the Slower, Average, Fast and Elite scatterplot, Pull Requests and Direct Commits tabs, and the PR table sorted by Unattributed: merged PRs without a qualifying review show a dash under Pickup and Review and their time under Unattributed, above reviewed PRs with Coding, Pickup, Review and Total times, with Columns and Export CSV" />
   <figcaption>The PR drill-down sorted by Unattributed: PRs merged without a qualifying review show a dash under Pickup and Review.</figcaption>
 </figure>
 
@@ -173,7 +173,7 @@ The card covers issues resolved in the window, grouped by the date they were res
 **Org-scoped.** The team and repository filters do not apply to Issue Cycle Time. It covers the whole organization's issues. When an owner or admin turns on **Limit Leads' data visibility to their assigned teams' activity** in [Settings → Data visibility](/gk-insights/ai-adoption-settings#data-visibility-settings), a Lead sees only the issues with a linked PR from a developer on their assigned teams.
 
 <figure>
-  <img src="/wp-content/uploads/gki-issue-cycle-time-card-01-v4@2x.png" class="help-center-img img-bordered" alt="The Issue Cycle Time card in GitKraken Insights showing a 55h median and 79 of 86 issues with an in-progress phase, All trackers and All issue types pickers, a chart of Backlog and Active time from Jun 1 to Jun 22 with a Claude Code rolled out to Mobile annotation, and when issues were last synced" />
+  <img src="/wp-content/uploads/gki-issue-cycle-time-card-01-v5@2x.png" class="help-center-img img-bordered" alt="The Issue Cycle Time card in GitKraken Insights showing a 55h median and 79 of 86 issues with an in-progress phase, All trackers and All issue types pickers, a chart of Backlog and Active time from Jun 1 to Jun 22 with a Claude Code rolled out to Mobile annotation, and when issues were last synced" />
   <figcaption>The Issue Cycle Time card, split into Backlog and Active time.</figcaption>
 </figure>
 
