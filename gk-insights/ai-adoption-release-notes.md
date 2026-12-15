@@ -26,6 +26,49 @@ Each entry lists what changed in GitKraken Insights during the week before its d
 
 ---
 
+<a id="release-2026-12-14"></a>
+## Monday, December 14, 2026
+
+Changes from December 7 to December 13, 2026.
+
+### New
+
+- **Undo a developer merge.** Owners and admins can now undo a developer merge. Open the kept developer's Edit developer window in Settings → Developers, find the developer under Merged developers, click Unmerge, and confirm to make it separate again. Some older merges cannot be undone, and the list marks them.
+- **CapEx / OpEx by project.** Report capitalization per project. A new CapEx / OpEx by Project chart groups merged pull requests and direct commits by the issue tracker projects they link to, with each project's CapEx share; select a project to list its items. Item lists now show Linked issues and have their own Export CSV button. Find the chart on the CapEx / OpEx page.
+- **Choose your Copilot cost source.** Owners and admins can now choose which GitHub Copilot connection drives Copilot cost figures: Copilot API (PAT) or OpenTelemetry. Find it under Copilot cost in Settings → General once your organization has a GitHub Copilot connection and Copilot OpenTelemetry data. Until you choose, each developer's Copilot cost comes from OpenTelemetry when they have any in the selected period, and from the Copilot API estimate otherwise.
+- **Alerts for Claude Code spend and rate limits.** Alerts can now watch Claude Code spend for the month to date, in US dollars, and Claude Code rate-limit episodes each day. Both trigger when the value reaches or passes your threshold and can be narrowed to a team, though not to repositories; spend alerts email at most once a month. Choose them under Metric when you create an alert on the Alerts page.
+
+### Improvements
+
+- **Filtered AI Sessions show the full totals.** With a team, developer, AI tool, or AI tier filter set, a pull request or issue that others also worked on now shows this view's sessions and usage value beside its full totals. Expanded rows end with an Outside this view line that totals everyone else's work. See it on the Pull Requests and Issues tabs of By AI Sessions.
+- **Clearer ClickUp connection errors.** When a ClickUp connection cannot be saved because Insights cannot find a skipped list, or a defect rule's list or custom field, the error now appears on that entry and names it. The error also tells you when your token can see more than one item with the same name, so you can rename one in ClickUp. Edit connections in Settings → Data Connections.
+- **Know when your settings take effect.** After you change release detection in Settings → Releases, metrics switch to the new signal right away, and releases it newly matches are counted within about 2 hours. A tracker connection's defect rules now note that saving a change re-imports the past year of defects, and that defect counts read low until it finishes.
+- **Team credit in shared repositories.** In a repository assigned to several teams, each team now gets only its own members' pull requests, commits, reviews, and releases, so teams that share repositories may see lower figures. Readiness, ownership, and coverage still count for every assigned team. Assign teams to repositories in Settings → Repositories.
+- **Count an excluded pull request anyway.** When an exclusion rule leaves a GitHub or Bitbucket pull request out of Output Score, you can now count it anyway. In the Output Score drill-down, select Count anyway beside the Excluded badge; Apply rule leaves it out again. Each change is recorded in the pull request's PR decision history.
+- **See when a connection change is applied.** After you save a change to a connection that has already synced in Settings → Data Connections, Insights pages show an Applying your changes banner and an Updating data label while your data is reprocessed, and your dashboards refresh when it finishes. If a rate limit pauses syncing, the banner says when it resumes.
+- **Setup commands for Windows, macOS, and Linux.** The CLI env vars setup for GitHub Copilot and the Gemini CLI setup now come in Windows, macOS, and Linux tabs, with ready-to-run PowerShell commands for Windows. Each developer sets the variables once on their machine, then restarts their terminal. For GitHub Copilot, they also restart Copilot CLI and VS Code. Find them under Choose your agent in Settings → Data Connections → Agent OTel Data.
+- **Copilot API cost, itemized.** A developer's Cost Breakdown now shows Copilot API cost in its own section, split into Seat, AI credits, and CLI token usage, and labels each Copilot cost as Estimate or Reported cost. See it in the Cost Breakdown on a developer's Overview tab and in Agent Adoption on your GitKraken Insights for Developers page.
+- **See how Output Score is calculated.** A new How is the Output Score calculated? card below the table on By Developer and By Team shows how merged pull requests, direct commits, and reviews count under your organization's current settings, whether chores are left out, and how the score feeds into the tier. Expand it to read the details.
+- **AI Tool filter lists only the tools you use.** The AI Tool filter on By Developer and By AI Sessions now lists only the combinations of AI tools your organization's developers used in the selected period, instead of every possible combination.
+- **Lint Config check recognizes more config files.** Repositories with an Oxlint or Oxfmt config, or an ESLint or Prettier config file name it did not recognize before, now pass the Lint Config readiness check, and the check's file list now includes Oxlint and Oxfmt configs. See readiness checks for each repository on By Repository.
+- **Link Azure Boards work items with AB#.** GitHub, GitLab, and Bitbucket pull requests that name an Azure Boards work item as AB# followed by its ID, in their title or branch name, now link to that work item when your organization has a single Azure Boards connection. These links count wherever linked issues do, such as the Linked to an issue filter.
+
+### Fixes
+
+- Fixed an issue where Cycle Time charts at Hourly granularity plotted hours in the wrong place, so a clicked point could open the wrong hour, and drill-downs from a Cycle Time or PR Volume chart point showed the whole period's figure without the point's date.
+- Fixed an issue where a developer who renamed their GitHub login appeared twice on By Developer and had their reviews counted twice; Insights now merges the new login into their existing developer.
+- Fixed an issue where cards that use releases, such as Deployment Frequency, Change Lead Time, and Customer Bugs & Change Failure Rate, did not show their Data through date when release data stopped short of the selected range.
+- Fixed an issue where a Jira issue moved to another project stopped updating in Insights.
+- Fixed an issue where the Customer Bugs & Change Failure Rate chart could fail to load for organizations with many releases.
+- Fixed an issue where the PR count on Cycle Time cards, and the list it opens, included merged pull requests that Cycle Time does not count, such as those over Cycle Time Max Days or excluded from reports, so they did not match the chart.
+- Fixed an issue where clicking a point on a PR Volume chart listed only merged pull requests; an Opened point now lists the pull requests opened in that period, a Merged point those merged, and a Direct commits point opens the commits.
+- Fixed an issue where the Releases tab of an expanded team on By Team ignored the page's repository and organization filters.
+- Fixed an issue where an issue tracker or release sync that fell behind showed a Data through date on cards that do not use its data.
+- Fixed an issue where an expanded developer row on CapEx / OpEx could list work that was not yet classified and include work from teams outside the page's team filter, so its monthly chart and Pull Requests & Commits list did not match the row's totals.
+- Fixed an issue where the Cycle Time chart on a developer's System Metrics tab labeled its median coding time line Cycle Time (h) instead of Coding time.
+- Fixed an issue where pull requests and direct commits that failed to be classified, for example while a Git connection lacked access, could stay unclassified after you fixed its credentials; saving new credentials in Settings → Data Connections now tries them again right away.
+- Fixed an issue where a calendar name containing a slash could not be mapped to a developer or dismissed under Unmatched time-off names in Settings → Developers.
+
 <a id="release-2026-12-07"></a>
 ## Monday, December 7, 2026
 
