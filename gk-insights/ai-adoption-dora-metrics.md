@@ -22,7 +22,7 @@ custom_fields:
     page_type: index
     rank_math_description: "GitKraken Insights tracks the four DORA metrics from your releases and customer bugs, and shows Deployment Frequency, Lead Time, and CFR on Board Metrics."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 The DORA & Quality family in GitKraken Insights measures delivery speed and stability with the four industry-standard DORA metrics (Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery), plus the customer-bug volume that powers CFR and MTTR.
 
@@ -87,7 +87,7 @@ The KPI tiles across the top show **Cycle Time**, **Change Lead Time**, **Deploy
 
 The charts below show:
 
-* **Cycle Time** — median cycle time, summing the coding, pickup, and review phases. The header shows the median and the PR count; select the PR count, or a point on the chart, to open the PRs behind it. A previous-period point opens that period's PRs.
+* **Cycle Time** (**PR Cycle Time** when [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) is set to **Issue**) — the median of each PR's own cycle time, from work start to merge. The header shows the median and the PR count; select the PR count, or a point on the chart, to open the PRs behind it. A previous-period point opens that period's PRs.
 * **Deployment Frequency** — production releases per week, against the previous period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
 * **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). On Board Metrics this card always shows all defect definitions, so it matches the CFR tile. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
 * **Avg Changes / Developer** — average merged PRs plus direct commits per active developer per week, compared against the previous period. With **Linked to an issue** on, it counts only merged PRs linked to an issue. Select the merged and direct count in the header, or a bar, to open the changes behind it.

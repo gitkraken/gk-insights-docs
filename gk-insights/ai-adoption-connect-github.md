@@ -38,8 +38,6 @@ Connect GitHub Cloud or GitHub Enterprise Server to sync repository, pull reques
 
 You can connect more than one GitHub organization, and a connected organization appears as **GitHub App** or **GitHub PAT** depending on how it was connected.
 
-> **Note — the GitHub App is available on request.** The GitHub App connection is not turned on for every organization. To enable it, contact your GitKraken account team. Until it is enabled, clicking **+** next to **GitHub** opens the personal access token form directly.
-
 ---
 
 ## Connect with the GitHub App

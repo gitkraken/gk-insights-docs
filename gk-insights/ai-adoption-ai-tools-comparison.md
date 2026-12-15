@@ -62,7 +62,7 @@ On the **AI Tools** tab, the cards are grouped under **Single tools** and **Tool
 * **Autonomy** — the average [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score).
 * **Median Cycle Time** — the median time from start of work to pull request merge, for pull requests of 30 days or less. Lower is better.
 * **PRs / Dev / Week** — merged pull requests per developer per week.
-* **Changes / Dev / Week** — merged pull requests plus direct commits per developer per week.
+* **Changes / Dev / Week** — commits in merged pull requests plus direct commits, per developer per week.
 
 <figure>
   <img src="/wp-content/uploads/gki-ai-tools-comparison-by-tool-01-v6@2x.png" class="help-center-img img-bordered" alt="The AI Tools Comparison page with its AI Tools tab selected: a Single tools section with the Claude Code cohort card, a Stacking effect card reading Best combination +12% (Claude + Codex, 4.25 PRs / dev / week vs Claude Code) and Average combination +3%, a Tool combinations section with Claude + Cursor and Claude + Codex cards, each card listing Developers, Adoption, Autonomy, Median Cycle Time, PRs / Dev / Week and Changes / Dev / Week, a Show 8 empty cohorts link, and an AI Insight banner comparing the cohorts' throughput." />
@@ -125,7 +125,7 @@ In the drill-down:
 The **Productivity Metrics** table puts the cohorts side by side, one column per cohort, with these rows:
 
 * **PRs Merged / Dev / Week**
-* **Total Changes / Dev / Week**
+* **Total Changes / Dev / Week**, commits in merged pull requests plus direct commits
 * **Avg PR Size**, in lines changed per pull request
 * **Median Cycle Time**, from start of work to merge
 * **Median Coding Time / PR**, from start of work to pull request open

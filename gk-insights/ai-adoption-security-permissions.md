@@ -21,7 +21,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Before you connect a data source to GitKraken Insights, check how its credential is protected, who can manage connections, and the scopes it needs."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 When you connect a data source in **Settings → Data Connections**, GitKraken Insights stores the credential it needs to sync that source. Insights encrypts each credential before storing it and decrypts it only when a sync needs it. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
 
@@ -43,7 +43,9 @@ Insights encrypts every connection's credential before storing it, using industr
 
 The org-wide Insights pages, which show data for every team, developer, and repository, are available to the **Owners**, **Admins**, and **Leads** of your GitKraken organization. Other members cannot open them.
 
-When an owner or admin turns on [GitKraken Insights for Developers](/gk-insights/ai-adoption-settings#gitkraken-insights-for-developers), members without org-wide access land on their own [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page instead. That page shows only the member's own data. Owners, Admins, and Leads do not get the personal page, because they already see everyone's data on the org-wide pages.
+An owner or admin can [limit Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams). The setting is off by default. While it is on, a Lead sees only their assigned teams' data, and a **Viewing:** pill in the page header shows how many teams they see. Pages that cannot be limited to teams, such as Alerts and Settings, are then not available to Leads. Owners and admins always see the entire organization. For what a limited Lead sees, see [If your view is limited to your teams](/gk-insights/ai-adoption-for-team-leads#if-your-view-is-limited-to-your-teams).
+
+When an owner or admin turns on [GitKraken Insights for Developers](/gk-insights/ai-adoption-settings#gitkraken-insights-for-developers), members without org-wide access land on their own [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers) page instead. That page shows only the member's own data. Owners, Admins, and Leads do not get the personal page, because they use the org-wide pages.
 
 If part of a page needs access that your role does not include, that part shows a message saying so, and asks you to have an organization admin update your access.
 
@@ -74,10 +76,10 @@ Insights stores the minimum it needs to run each integration:
 | **Linear** | Personal API key | Workspace URL, team keys to sync and to skip, and defect detection settings |
 | **YouTrack / YouTrack Server** | Permanent token | Instance URL, projects to sync and to skip, in-progress states, and defect detection settings |
 | **ClickUp** | Personal API token | Workspace, spaces to sync, lists to skip, and defect detection settings |
-| **Cursor** | Team API key | — |
+| **Cursor** | Team API key | None |
 | **Devin** (available on request) | Service-user API key | Devin organization IDs |
-| **BambooHR** | The authenticated Who's Out iCal feed URL | — |
-| **Agent OTel Data** (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry) | None you provide — GitKraken generates your organization's auth token | — |
+| **BambooHR** | The authenticated Who's Out iCal feed URL | None |
+| **Agent OTel Data** (Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, and OpenCode telemetry; OpenCode available on request) | None you provide — GitKraken generates your organization's auth token | None |
 
 ---
 

@@ -36,7 +36,7 @@ Three views, in order:
 
 Open **Team Lead Insights** (`/insights/flow-delivery`). Set the timeframe to the period that triggered the concern (typically the last 14 days).
 
-On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**. To see the Deploy phase too, use the Cycle Time trend card on **Throughput & Quality** (`/insights/throughput-quality`), which adds Deploy when release detection is configured for your repos.
+On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 
@@ -45,7 +45,6 @@ On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pic
 | **Coding** | Either deep work (legit) or stalled work (problem). Cross-check with WIP and the developer-level System Metrics tab. |
 | **Pickup** | Review queue is backed up because reviewers are overloaded or absent. Almost always the cause for teams over 3 days. |
 | **Review** | PRs too big, or specs too thin. Check Review Cycles. |
-| **Deploy** | Manual deploy gate or release embargo. Talk to ops. |
 
 If two phases are roughly tied, both need attention — but tackle the biggest one first.
 
@@ -92,11 +91,6 @@ Pick **one** intervention from the most likely cause. Do not try to fix everythi
 * **Cross-check with developer activity.** /insights/developers expanded detail shows recent activity. A developer with the high-Coding PR who has not committed in 4 days is stuck. Talk to them.
 * **Consider AI-assisted scaffolding.** If developers are taking days on the boilerplate-heavy part of new work, AI can compress it.
 
-### If Deploy dominates
-
-* **Talk to ops or release engineering.** Insights surfaces the symptom; the fix is process-side.
-* **Consider continuous delivery.** If your team batches deploys, moving to merge-deploys can cut the Deploy phase to near zero.
-
 ## What to expect
 
 A reasonable expectation, having intervened on the dominant phase:
@@ -107,7 +101,7 @@ A reasonable expectation, having intervened on the dominant phase:
 
 ## Common mistakes
 
-* **Trying to fix all four phases at once.** You will not know what worked. One lever at a time.
+* **Trying to fix all 3 phases at once.** You will not know what worked. One lever at a time.
 * **Reading a single week.** Cycle Time has 2–3 week natural cycles. A bad week could be Christmas-week noise; a bad month is a signal.
 * **Blaming individual developers.** The cycle time of a team is mostly the team's process, not its individuals. Process interventions work; finger-pointing does not.
 * **Focusing on Total Cycle Time when one phase tells the story.** Always look at the breakdown.

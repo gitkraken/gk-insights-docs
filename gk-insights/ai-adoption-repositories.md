@@ -122,7 +122,7 @@ The **Closest to next tier** card suggests the checks that would move the reposi
 | **CODEOWNERS** | Dev Hygiene | A CODEOWNERS file, at the root or in .github. |
 | **Branch Protection** | Dev Hygiene | Branch protection on the repository. |
 | **Test Config** | Content Quality | A test framework config, such as vitest.config.*, jest.config.*, pytest.ini, a Go test setup, or Elixir's test_helper.exs. |
-| **Lint Config** | Content Quality | A linter or formatter config, such as eslint.config.*, .prettierrc, biome.json, golangci-lint, or Elixir's .formatter.exs. |
+| **Lint Config** | Content Quality | A linter or formatter config, such as eslint.config.*, .prettierrc, biome.json, .oxlintrc.json, .oxfmtrc.json, golangci-lint, or Elixir's .formatter.exs. |
 | **Skills / Commands** | Content Quality | Skill or command definitions for the agent tool your team uses, in .claude/commands, .claude/skills, .claude/agents, .cursor/commands, .cursor/skills, or .agents. |
 
 Skills managed outside the repository, such as in dev containers or user-level config, cannot be detected. For those repositories, an organization admin can turn the **Skills / Commands** check off under **Settings → Repositories → Edit checks**. A check that's turned off no longer counts toward the repository's tier. A repository with every check turned off shows as **Not scored**. See [Readiness checks](/gk-insights/ai-adoption-settings#readiness-checks).
