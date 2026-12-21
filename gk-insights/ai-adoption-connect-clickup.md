@@ -63,7 +63,7 @@ To connect ClickUp:
 8. Optionally, set up [defect detection](#detect-defects-for-change-failure-rate).
 9. Click **Connect**. GitKraken checks the token and confirms that it can see the workspace and every listed space. If it cannot, the form names the workspace or space so you can fix the spelling or remove it.
 
-The connection sees only the spaces, lists, and tasks that the token's account can access. Tasks in a list or folder that was already archived in ClickUp when you connected are not imported. To include them, unarchive the list or folder, or move the tasks to an active list.
+The connection sees only the spaces, lists, and tasks that the token's account can access. While a list or folder is archived in ClickUp, its tasks are not imported. To include them, unarchive the list or folder, or move the tasks to an active list.
 
 ## Detect defects for Change Failure Rate
 

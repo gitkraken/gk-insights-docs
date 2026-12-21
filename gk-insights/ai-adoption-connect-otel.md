@@ -381,11 +381,11 @@ Both report as **GitHub Copilot** in Insights. To set up the API connection, see
 
 ## Link AI sessions to pull requests
 
-The GitKraken CLI links Claude Code and GitHub Copilot CLI sessions to their pull requests, commits, and issues on [AI Sessions](/gk-insights/ai-adoption-ai-sessions). Agent telemetry alone records what happened in a session, not which repository, branch, or commit it worked on. Each developer sets up the GitKraken CLI on their own machine. The AI tool's own telemetry must already reach Insights through Agent OTel Data.
+The GitKraken CLI links Claude Code and GitHub Copilot CLI sessions to their pull requests, commits, and issues on [AI Sessions](/gk-insights/ai-adoption-ai-sessions). Agent telemetry alone records what happened in a session, not which repository, branch, or commit it worked on. Each developer sets up the GitKraken CLI on their own machine. First, [enable Agent OTel Data](#enable-agent-otel-data) for your organization. The AI tool's own telemetry must already reach Insights through it.
 
 1. Install the GitKraken CLI with `npm install -g @gitkraken/gk`. This needs Node.js and npm.
 2. Install the GitKraken hook for each AI tool the developer uses: `gk ai hook install claude-code` for Claude Code, and `gk ai hook install copilot` for GitHub Copilot CLI.
-3. Run `gk insights setup --token <YOUR_ORG_AUTH_TOKEN> --email <DEVELOPER_EMAIL>`. Use the **Authentication token** from the Agent OTel Data setup view and the email the developer uses in Insights.
+3. Run `gk insights setup --token <YOUR_ORG_AUTH_TOKEN> --email <DEVELOPER_EMAIL>`. Use the **Authentication token** from the Agent OTel Data setup view and the email the developer uses in Insights. Setup also configures telemetry for the supported AI tools it finds on the machine and sends a test record to Insights.
 4. Check the setup with `gk insights status --check`. The **Git context** line in its output shows whether git context is sent to Insights, and for which AI tools.
 5. Start a new Claude Code or Copilot CLI session.
 
