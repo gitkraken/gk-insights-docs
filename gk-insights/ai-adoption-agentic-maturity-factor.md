@@ -78,7 +78,7 @@ Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.
 * **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** These include By Developer, By Team, Executive View, By AI Tool & Model, and AI Impact.
 
 <figure>
-  <img src="/wp-content/uploads/gki-settings-general-01-v3@2x.png" class="help-center-img img-bordered" alt="The General tab of Settings in GitKraken Insights, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), and Ignore reviews from bot accounts" />
+  <img src="/wp-content/uploads/gki-settings-general-01-v4@2x.png" class="help-center-img img-bordered" alt="The General settings page, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), Ignore reviews from bot accounts, and, last, Count direct commits in PRs / Dev / Week with Direct commits counted checked." />
   <figcaption>Settings → General — the Scoring baseline group, with Maturity Factor (Company AI Readiness %), Developer Hourly Rate, Baseline Period, and the Cycle Time Start Signal and Cycle Time Unit of Work settings.</figcaption>
 </figure>
 

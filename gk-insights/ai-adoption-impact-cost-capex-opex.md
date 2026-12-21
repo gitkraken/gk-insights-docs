@@ -86,7 +86,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 **CapEx by project.** The **By project** view of the **CapEx / OpEx breakdown** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
 
 <figure>
-  <img src="/wp-content/uploads/gki-capex-project-rollup-01-v2@2x.png" class="help-center-img img-bordered" alt="The CapEx / OpEx by Project card, noting that 98% of merged PRs and direct commits have a classification, with a stacked bar of CapEx and OpEx changed lines and its % CapEx for each Jira project (PLAT Platform, GRO Growth, MOB Mobile, PAY Payments), followed by Unmatched issue links and No linked issue rows." />
+  <img src="/wp-content/uploads/gki-capex-project-rollup-01-v3@2x.png" class="help-center-img img-bordered" alt="The CapEx / OpEx breakdown card with By project selected, noting that 98% of merged PRs and direct commits have a classification. A stacked bar of CapEx and OpEx changed lines with its % CapEx for each Jira project (PLAT Platform, GRO Growth, MOB Mobile, PAY Payments) is followed by Unmatched issue links and No linked issue rows." />
   <figcaption>The CapEx / OpEx breakdown card's By project view on /insights/capex, with each project's CapEx share.</figcaption>
 </figure>
 
@@ -95,7 +95,7 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 Under each item's classification, its source shows whether it was set automatically (**Auto**) or by an override (**Manual**). **Classification history** lists each change: who made it, when, the classification before and after, and the reason given (older changes read **No reason recorded**). **Refresh classifications**, beside **Export CSV**, reloads the listed items' classifications. The CSV includes the classification history.
 
 <figure>
-  <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v5@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down for Jun 1 to Jun 28, 2026, listing her 29 items newest first. Each pull request or direct commit shows its title and repository, type, CapEx, OpEx or Mixed classification, developer, date, changed lines and linked issue keys, with a pager and an Export CSV button below." />
+  <img src="/wp-content/uploads/gki-capex-items-drilldown-01-v6@2x.png" class="help-center-img img-bordered" alt="The Sarah Chen: Items drill-down for Jun 1 to Jun 28, 2026, with a search box and Category, Type, Classification and Linked issue filters above her 29 items. Each pull request or direct commit shows its title and repository, type, CapEx, OpEx or Mixed classification with its Auto or Manual source and a history button, category, developer, date, changed lines and linked issue keys, with a pager, Export CSV and Refresh classifications below." />
   <figcaption>A developer's items on /insights/capex, opened from the Items count in the grid.</figcaption>
 </figure>
 

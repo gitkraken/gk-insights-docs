@@ -50,7 +50,7 @@ The rest are on other pages in the Settings sidebar:
 ---
 
 <figure>
-  <img src="/wp-content/uploads/gki-settings-general-01-v3@2x.png" class="help-center-img img-bordered" alt="The General tab of Settings in GitKraken Insights, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), and Ignore reviews from bot accounts" />
+  <img src="/wp-content/uploads/gki-settings-general-01-v4@2x.png" class="help-center-img img-bordered" alt="The General settings page, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), Ignore reviews from bot accounts, and, last, Count direct commits in PRs / Dev / Week with Direct commits counted checked." />
   <figcaption>Settings → General — the Scoring baseline fields, from Company AI Readiness (%) to Count direct commits in PRs / Dev / Week, including Cycle Time Start Signal and Cycle Time Unit of Work.</figcaption>
 </figure>
 
