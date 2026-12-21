@@ -32,7 +32,7 @@ New organizations get a **Setup** checklist in the sidebar that tracks the setup
 
 The checklist has these steps, in order. The first 5 are required; you can dismiss the last 2, which are optional:
 
-- [ ] **Connect a Git provider.** Connect a Git provider such as GitHub, Bitbucket, or Azure DevOps in Settings → Data Connections. Pull-request, commit, and contributor metrics all come from it.
+- [ ] **Connect a Git provider.** Connect a Git provider such as GitHub, Bitbucket, or Azure DevOps in Settings → Data connections. Pull-request, commit, and contributor metrics all come from it.
 - [ ] **Connect AI tools.** Connect at least one AI coding tool, such as Claude Code, Cursor, Codex, or OpenCode (available on request).
 - [ ] **Set organization settings.** Set a **Developer Hourly Rate** and a **Baseline Period** in Settings → General.
 - [ ] **Identify team members.** In Settings → Developers, give every tracked contributor an email, and review any records that look like duplicates of someone already on your roster. While duplicates are waiting, the step shows how many suggested merges are left, and it stays open until you've reviewed them. See [Suggested merges](/gk-insights/ai-adoption-settings#suggested-merges).
@@ -66,7 +66,7 @@ AI tools can report events late, and Insights adds them to time ranges it has al
 
 ### Bugs assigned to unmatched Jira assignees
 
-A customer bug counts toward the team its issue tracker project is assigned to, whoever the bug is assigned to. Outside an assigned project, a bug assigned to someone GitKraken Insights cannot match to a roster developer cannot be tied to a release, so it is not counted in Change Failure Rate. The CFR readouts show how many, with a note such as "3 bugs not attributed to a team", and **Status** on the Jira connection (Settings → Data Connections) shows the number of unmatched assignees.
+A customer bug counts toward the team its issue tracker project is assigned to, whoever the bug is assigned to. Outside an assigned project, a bug assigned to someone GitKraken Insights cannot match to a roster developer cannot be tied to a release, so it is not counted in Change Failure Rate. The CFR readouts show how many, with a note such as "3 bugs not attributed to a team". **Status** on the Jira connection (Settings → Data connections) shows the number of unmatched assignees.
 
 To get these bugs counted, do one of the following:
 

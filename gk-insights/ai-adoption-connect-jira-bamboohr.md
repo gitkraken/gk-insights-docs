@@ -39,7 +39,7 @@ To connect Jira Cloud:
 
 1. Go to [**id.atlassian.com → Security → API tokens**](https://id.atlassian.com/manage-profile/security/api-tokens).
 2. Click **Create API token** — **not** "Create API token with scopes."
-3. In **Data Connections**, click **+** next to **Jira** and enter:
+3. In **Data connections**, click **+** next to **Jira** and enter:
    - the **API token**,
    - the **account email** the token was created for,
    - your **Jira Cloud instance URL**: the `https` address of your Atlassian site, for example `https://myorg.atlassian.net`.
@@ -58,7 +58,7 @@ Jira Data Center connects with a **personal access token** instead of an API tok
 The server must be reachable from GitKraken at an `https` URL. For a Jira Cloud site on `atlassian.net`, use the **Jira** tile instead.
 
 1. In Jira Data Center, open your profile → **Personal Access Tokens** and create a token.
-2. In **Data Connections**, click **+** next to **Jira Data Center**.
+2. In **Data connections**, click **+** next to **Jira Data Center**.
 3. Optionally, enter a **Name** for the connection.
 4. Paste the token into **Personal access token**.
 5. Enter the **Server URL**: the `https` address of your Jira Data Center server, including its context path if it uses one, for example `https://jira.example.com`. You cannot change the server URL after you save the connection.
@@ -80,7 +80,7 @@ CFR can read customer bugs from any connected issue tracker with defect detectio
 
 CFR needs two pieces of configuration: defect detection on an issue tracker (for Jira, below) and release tracking (see [Track releases for Change Failure Rate](#track-releases-for-change-failure-rate)). Until defect detection is set up, the CFR tile reads **Not set up** and the CFR charts read "Change Failure Rate isn't measured yet," even when Jira is connected and healthy. Until releases are tracked, the tile reads **No releases tracked in this period**.
 
-**Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data Connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
+**Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
 
 1. Select **Enable defect detection**.
 2. Under **Match by**, choose how GitKraken identifies Jira issues that count as customer-impacting defects:
@@ -136,7 +136,7 @@ BambooHR syncs your team's paid time off so analytics exclude vacation days. Ins
 2. On the **Home** page, find the **Who's Out** widget and click **Full Calendar**.
 3. In the calendar view, open the **action menu (gears)** in the top-right corner and select **iCal Feeds**.
 4. Copy the feed URL — it looks like `https://yourcompany.bamboohr.com/feeds/ical/...`.
-5. In **Data Connections**, click **+** next to **BambooHR**, optionally name the connection, and paste the URL into **BambooHR Who's Out iCal URL**. The URL must use `https`.
+5. In **Data connections**, click **+** next to **BambooHR**, optionally name the connection, and paste the URL into **BambooHR Who's Out iCal URL**. The URL must use `https`.
 6. Click **Connect**. GitKraken fetches the URL and verifies it serves a live iCalendar feed before saving. If the check fails, the 2 usual causes are a feed URL that was reset or deleted in BambooHR, or a URL that points at a BambooHR page instead of the iCal feed itself.
 
 > **Generate the feed with an account that sees everyone.** A feed only contains what its generating user can see in their own Who's Out widget — typically that means an HR admin or someone with company-wide calendar visibility. Otherwise part of the team's PTO will be missing.

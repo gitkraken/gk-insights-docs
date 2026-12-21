@@ -49,7 +49,7 @@ Every chart card in GitKraken Insights has a **⋯** (chart options) menu in its
 
 ### Choose a granularity
 
-The **Granularity** control beside the timeframe sets how charts group their data over time: **Auto**, **Hourly**, **Daily**, **Weekly**, or **Monthly**. Auto picks a granularity that suits the selected timeframe and shows it in parentheses, for example **Auto (Weekly)**. If you pick a granularity the current timeframe cannot show readably, Insights adjusts the timeframe to keep the chart readable. When you click a chart point, the drill-down covers just that bucket. The control does not appear on the AI Impact, CapEx/OpEx, or Repositories pages.
+The **Granularity** control beside the timeframe sets how charts group their data over time: **Auto**, **Hourly**, **Daily**, **Weekly**, or **Monthly**. Auto picks a granularity that suits the selected timeframe and shows it in parentheses, for example **Auto (Weekly)**. If you pick a granularity the current timeframe cannot show readably, Insights adjusts the timeframe to keep the chart readable. When you click a chart point, the drill-down covers just that bucket. On the [CapEx / OpEx](/gk-insights/ai-adoption-impact-cost-capex-opex) page, it offers **Auto**, **Daily**, **Weekly**, and **Monthly**. There it sets only the chart in an expanded developer row, and the **Developer Breakdown** grid stays monthly. The control does not appear on the AI Impact or Repositories pages.
 
 When the last bar or point covers a period that is still in progress, the chart draws it hatched (bars) or dashed (lines) and adds **Current period (in progress)** to the legend, because its numbers are not final yet.
 

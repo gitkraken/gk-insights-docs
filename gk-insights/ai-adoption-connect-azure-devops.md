@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "If your repositories live in Azure DevOps or Azure DevOps Server, connect them to GitKraken Insights with a PAT and optionally sync Azure Boards work items."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Connect Azure DevOps Cloud or Azure DevOps Server to sync repository, pull request, and contributor activity into GitKraken Insights. Your git provider powers every PR, commit, contributor, and cycle-time metric.
 
@@ -35,7 +35,7 @@ Connect Azure DevOps if your repositories live in an Azure DevOps organization. 
 1. Sign in at `https://dev.azure.com/{yourOrgName}`, open **user settings** (top right) → **Personal access tokens**, and select **+ New Token**. Direct link: `https://dev.azure.com/{yourOrgName}/_usersSettings/tokens`.
 2. Name the token, select the **organization** it applies to, set an expiration, and select the **Code → Read** and **Build → Read** scopes (add **Work Items → Read** if you sync work items). If you do not see a section, click **Show all scopes**.
 3. Select **Create**, then copy the token immediately — Azure DevOps shows it only once.
-4. In gitkraken.dev, open **Insights → Settings → Data Connections** and, under **Add data source**, click **+** next to **Azure DevOps**.
+4. In gitkraken.dev, open **Insights → Settings → Data connections** and, under **Add data source**, click **+** next to **Azure DevOps**.
 5. Optionally give the connection a **Name**, enter the **Host domain** — your organization URL, for example `https://dev.azure.com/yourOrgName` — paste the **Azure API token**, and click **Validate**. The **View all your organizations** link next to Host domain lists the organizations your Azure DevOps account belongs to.
 6. Optionally choose **Projects (optional)**. Leave it empty to include every project.
 7. Optionally, under **Repository selection**, choose **Include only these repositories** to sync only the repositories you list (repositories created later are not added), or **Skip these repositories** to sync every other repository, including new ones. Type a full `<org>/<project>/<repo>` path or pick from the list. Skipped repositories are excluded from sync and PR classification. If a repository stops syncing, Insights keeps the data it already collected from it.
@@ -50,7 +50,7 @@ Connect Azure DevOps if your repositories live in an Azure DevOps organization. 
 
 > **Note — Projects (optional) does not change what syncs.** Leave it empty to include every project. Projects you add there filter the repository list you browse under **Repository selection**; if you sync work items, they scope the work-item sync instead. Either way, they do not change which repositories are synced. Use **Repository selection** for that.
 
-> **Tip — change the project scope later.** Edit the connection to add or remove projects. If you do not validate a new token, type each project name and press Enter. The connection's row on **Data Connections** lists its projects after the organization.
+> **Tip — change the project scope later.** Edit the connection to add or remove projects. If you do not validate a new token, type each project name and press Enter. The connection's row on **Data connections** lists its projects after the organization.
 
 > **Keep the PAT private.** It authenticates as your user account — treat it like a password.
 
@@ -71,7 +71,7 @@ Connect Azure DevOps Server to pull activity from a self-hosted collection.
 - **Azure DevOps Server 2022 or newer**, reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - A personal access token with **Code (Read)** and **Build (Read)** — plus **Work Items (Read)** if you sync work items. Create it the same way as for Azure DevOps above.
 
-1. In **Data Connections**, click **+** next to **Azure DevOps Server**.
+1. In **Data connections**, click **+** next to **Azure DevOps Server**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://azuredevops.yourcompany.com`.
 3. Enter the **Collection** — `DefaultCollection` unless your server uses a different one.
 4. Paste the **Azure API token** and click **Validate**.

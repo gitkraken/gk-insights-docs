@@ -33,7 +33,7 @@ Connect the tools GitKraken reads through their APIs: Cursor, GitHub Copilot, an
 
 ## Agent telemetry (OpenTelemetry)
 
-Claude Code, OpenAI Codex, GitHub Copilot, and Gemini CLI telemetry share one connection, **Agent OTel Data**. [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) has the setup for each agent: the org auth token, each agent's config, and what the telemetry contains.
+Claude Code, OpenAI Codex, GitHub Copilot, and Gemini CLI telemetry share one connection, **Agent OTel Data**. [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) has the setup for each agent: the org auth token and each agent's config. For what the telemetry contains, see [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
 
 - [Claude Code](/gk-insights/ai-adoption-connect-otel#claude-code) — team config or Claude apps gateway
 - [Claude Cowork](/gk-insights/ai-adoption-connect-otel#claude-cowork) — 4 fields in the Claude admin console, set once by an organization Admin
@@ -57,7 +57,7 @@ GitKraken pulls Cursor usage centrally through the Cursor Teams API, using a **t
 1. Go to your Cursor dashboard's API section: [cursor.com/dashboard/api → Team API keys](https://cursor.com/dashboard/api?section=team-keys#team-api-keys). The **Get your API key** link in GitKraken's connection dialog opens the same page.
 2. Create a new **team** API key and give it a name that describes its purpose, for example "GitKraken Insights."
 3. Copy the key immediately and store it somewhere secure, such as a password manager — Cursor shows it only once. Team API keys start with `sk-…`.
-4. In **Data Connections**, click **+** next to **Cursor**, optionally give the connection a **Name**, paste the **Cursor API key**, and click **Connect**.
+4. In **Data connections**, click **+** next to **Cursor**, optionally give the connection a **Name**, paste the **Cursor API key**, and click **Connect**.
 
 > **It must be a team key, not a personal one.** GitKraken reads team-scoped endpoints, and a personal key cannot see them.
 
@@ -86,7 +86,7 @@ Devin usage comes through the Devin API, authenticated with a **service-user API
 1. Log in at [devin.ai](https://devin.ai) and open your **organization's settings** in the top left.
 2. Go to the **Devin API** section and click **Provision Service User**. Provision a user with the **Admin** role and set an expiration — pick the longest expiry your policy allows, and set a reminder to rotate it.
 3. Copy the generated token and store it securely. While you're on this page, note the **Organization ID** shown at the top.
-4. In **Data Connections**, click **+** next to **Devin**, give the connection a name, enter the **Devin API key** and your **Devin organization ID** — type each ID and press **Enter** to add it — then click **Connect**.
+4. In **Data connections**, click **+** next to **Devin**, give the connection a name, enter the **Devin API key** and your **Devin organization ID** — type each ID and press **Enter** to add it — then click **Connect**.
 
 > **Keep the API key private.** It grants API access to your Devin organization — treat it like a password.
 
@@ -106,7 +106,7 @@ If nothing appears after 24 hours, re-check the API key, confirm it belongs to a
 
 Connect GitHub Copilot to pull Copilot usage metrics for your organization or enterprise from GitHub's Copilot metrics API. Copilot returns a narrower set of data than Claude Code, Codex, or Cursor, so some metrics will be partial.
 
-> **Note — Copilot telemetry is a separate connection.** To also capture per-session telemetry from developers' Copilot CLI and VS Code, set up GitHub Copilot under **Agent OTel Data**. You can use either or both — see [Copilot telemetry and the GitHub Copilot connection](/gk-insights/ai-adoption-connect-otel#copilot-telemetry-and-the-github-copilot-connection).
+> **Note — Copilot telemetry is a separate connection.** To also capture per-session telemetry from developers' Copilot CLI, Copilot desktop app, and VS Code, set up GitHub Copilot under **Agent OTel Data**. You can use either or both — see [Copilot telemetry and the GitHub Copilot connection](/gk-insights/ai-adoption-connect-otel#copilot-telemetry-and-the-github-copilot-connection).
 
 You can connect at **organization** or **enterprise** level. The connection modal's **Required scopes** panel has a tab for each, and your choice changes both the token scope and the last field you fill in:
 
@@ -146,7 +146,7 @@ Classic tokens start with `ghp_…`.
 
 **3. Connect in GitKraken:**
 
-1. In **Data Connections**, click **+** next to **GitHub Copilot**.
+1. In **Data connections**, click **+** next to **GitHub Copilot**.
 2. In **Required scopes**, select the **Organization** or **Enterprise** tab to match your token.
 3. Optionally give the connection a **Name**, then enter the **GitHub personal access token**.
 4. Enter the last field for your level:
