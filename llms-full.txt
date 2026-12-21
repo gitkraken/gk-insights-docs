@@ -3368,11 +3368,11 @@ Both report as **GitHub Copilot** in Insights. To set up the API connection, see
 
 ## Link AI sessions to pull requests
 
-The GitKraken CLI links Claude Code and GitHub Copilot CLI sessions to their pull requests, commits, and issues on [AI Sessions](/gk-insights/ai-adoption-ai-sessions). Agent telemetry alone records what happened in a session, not which repository, branch, or commit it worked on. Each developer sets up the GitKraken CLI on their own machine. The AI tool's own telemetry must already reach Insights through Agent OTel Data.
+The GitKraken CLI links Claude Code and GitHub Copilot CLI sessions to their pull requests, commits, and issues on [AI Sessions](/gk-insights/ai-adoption-ai-sessions). Agent telemetry alone records what happened in a session, not which repository, branch, or commit it worked on. Each developer sets up the GitKraken CLI on their own machine. First, [enable Agent OTel Data](#enable-agent-otel-data) for your organization. The AI tool's own telemetry must already reach Insights through it.
 
 1. Install the GitKraken CLI with `npm install -g @gitkraken/gk`. This needs Node.js and npm.
 2. Install the GitKraken hook for each AI tool the developer uses: `gk ai hook install claude-code` for Claude Code, and `gk ai hook install copilot` for GitHub Copilot CLI.
-3. Run `gk insights setup --token <YOUR_ORG_AUTH_TOKEN> --email <DEVELOPER_EMAIL>`. Use the **Authentication token** from the Agent OTel Data setup view and the email the developer uses in Insights.
+3. Run `gk insights setup --token <YOUR_ORG_AUTH_TOKEN> --email <DEVELOPER_EMAIL>`. Use the **Authentication token** from the Agent OTel Data setup view and the email the developer uses in Insights. Setup also configures telemetry for the supported AI tools it finds on the machine and sends a test record to Insights.
 4. Check the setup with `gk insights status --check`. The **Git context** line in its output shows whether git context is sent to Insights, and for which AI tools.
 5. Start a new Claude Code or Copilot CLI session.
 
@@ -3736,7 +3736,7 @@ To connect ClickUp:
 8. Optionally, set up [defect detection](#detect-defects-for-change-failure-rate).
 9. Click **Connect**. GitKraken checks the token and confirms that it can see the workspace and every listed space. If it cannot, the form names the workspace or space so you can fix the spelling or remove it.
 
-The connection sees only the spaces, lists, and tasks that the token's account can access. Tasks in a list or folder that was already archived in ClickUp when you connected are not imported. To include them, unarchive the list or folder, or move the tasks to an active list.
+The connection sees only the spaces, lists, and tasks that the token's account can access. While a list or folder is archived in ClickUp, its tasks are not imported. To include them, unarchive the list or folder, or move the tasks to an active list.
 
 ## Detect defects for Change Failure Rate
 
@@ -6025,7 +6025,7 @@ CFR = count(releases with ≥1 customer bug) / count(releases in window) × 100%
 
 **Customer bugs.** GitKraken Insights reads issues from each connected tracker that has defect detection turned on — Jira, Linear, YouTrack, Azure Boards, or ClickUp — and keeps the ones that match the connection's defect rules. It keeps each bug's priority, assignee, and created and resolved times. One tracker with defect detection is enough for CFR.
 
-**The integration requires defect detection.** On the tracker connection in **Settings → Data Connections**, select **Enable defect detection** and choose how to **Match by**. Without it, CFR is not measured: the CFR cards show "Change Failure Rate isn't measured yet" and a **Configure defect detection** button that opens that connection's defect-detection settings.
+**The integration requires defect detection.** On the tracker connection in **Settings → Data connections**, select **Enable defect detection** and choose how to **Match by**. Without it, CFR is not measured: the CFR cards show "Change Failure Rate isn't measured yet" and a **Configure defect detection** button that opens that connection's defect-detection settings.
 
 **Matching bugs to releases.** A release counts as failed when a customer bug is matched to it, within the selected period:
 
@@ -6073,7 +6073,7 @@ The Customer Bugs & Change Failure Rate card — the rate with failed and total 
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to five named rules per connection, each with its own **Match by**. Name each rule so you can tell them apart in the **Definition** picker; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**. Name each rule so you can tell them apart in the **Definition** picker; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
 * **More than one defect source** — each tracker connection, and each Jira instance, has its own defect rules.
 * **Release tracking** (Settings → Releases, or the Manual Releases API) — CFR is failing releases ÷ total releases, so it needs releases to divide by.
 * [**Issue tracker projects**](/gk-insights/ai-adoption-connect-your-data#organize-your-teams) (Settings → Teams → edit a team) — bugs from a project assigned to a team belong to that team, whoever they are assigned to, in the **Customer Bugs by Team** breakdown and when a bug with no linked pull request is matched to its team's release. A bug linked to a fix counts against the release of the fix's repo instead. A project belongs to one team at a time.
