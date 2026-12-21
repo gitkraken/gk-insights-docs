@@ -53,7 +53,7 @@ If part of a page needs access that your role does not include, that part shows 
 
 ## Who can manage connections
 
-Only **Owners** and **Admins** of your GitKraken organization can create, update, view, or delete data connections. The same applies to the **GitKraken Insights for Developers** access toggle in **Settings → General**. The **AI cost rates** section and the **Settings → Categorization** page appear only to people who can edit settings. Other members see a read-only notice on the **Data connections** page asking them to contact an organization admin or owner.
+Only **Owners** and **Admins** of your GitKraken organization can create, update, or delete data connections. The same applies to the **GitKraken Insights for Developers** access toggle in **Settings → General**. The **AI cost rates** section and the **Settings → Categorization** page appear only to people who can edit settings. Other members see a read-only notice on the **Data connections** page asking them to contact an organization admin or owner.
 
 ---
 

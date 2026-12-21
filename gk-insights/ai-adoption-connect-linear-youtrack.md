@@ -103,7 +103,7 @@ Insights links an issue to a pull request when the issue's ID, for example `ENG-
 
 ## Verify the connection
 
-After you connect, open the connection's **Status** in **Data connections**. The **Linear Issues** or **YouTrack Issues** pipeline shows how many issues have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
+After you connect, open the connection's **Status** in **Data connections**. The **Linear Issues**, **YouTrack Issues**, or **YouTrack Server Issues** pipeline shows how many issues have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
 
 To change a connection later, open it and click **Save changes** after you edit. To keep the current key or token, leave its field blank.
 

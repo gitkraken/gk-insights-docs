@@ -32,7 +32,7 @@ custom_fields:
 
 The Maturity Factor is a single percentage — entered in Settings as **Company AI Readiness (%)**, 1 to 100 — that scales every P90-normalized score in the dashboard. At its default of 100% (a factor of 1.00), a developer at the org's 90th percentile scores 100. At 75% (0.75), the same developer scores 75 — leaving headroom to grow into the Power User band (≥80), so a much smaller chunk of your team lands in Power User. The setting exists so you can match the tier ceiling to where your org actually is in its AI rollout.
 
-Changing it shifts the tier distribution for everyone in your org overnight, so discuss it with your team before you change it.
+Changing it shifts the tier distribution for everyone in your org as soon as you save it, so discuss it with your team before you change it.
 
 ### Formula
 
@@ -93,7 +93,7 @@ Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.
 
 ### How to use it
 
-* **Announce before you change.** Lowering Maturity Factor from 0.85 → 0.75 will move a chunk of Regulars down to Explorer overnight. Tell people _before_ the next By Team snapshot is taken.
+* **Announce before you change.** Lowering Maturity Factor from 0.85 → 0.75 moves a chunk of Regulars down to Explorer as soon as you save. Tell people _before_ you change it.
 * **Pair changes with milestones.** "We have hit 70% Regular+. We are raising the Maturity Factor to 0.85 to reflect that the bar has been reached. Some of you will drop a tier; that is by design — we are raising the ceiling because you have earned it."
 * **Do not change it more than twice a year.** It is a strategic setting, not a tactical knob.
 
