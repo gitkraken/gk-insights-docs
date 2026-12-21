@@ -102,8 +102,8 @@ Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.
 * **It scales scores, not tier thresholds.** Lowering Maturity Factor lowers everyone's scores; it does _not_ shift the tier cutoffs (25 / 55 / 80). So a 10-point Maturity Factor change will move some developers between tiers.
 * **Power User % drops linearly with Maturity Factor changes.** Roughly, lowering from 1.0 → 0.75 cuts your Power User % by \~25% to 35% as developers near the 80 threshold drop below it.
 * **The setting is org-wide.** You cannot have one Maturity Factor for the Backend team and a different one for Mobile.
-* **No retroactive recalculation.** Changing Maturity Factor immediately affects current-window scores, but does not rewrite historical snapshots. Trend lines will show the discontinuity.
-* **Cohort comparisons stay valid across changes.** Tier mix ratios within a single window are unaffected by Maturity Factor changes — the _gap_ between teams is what matters; the absolute number shifts.
+* **Past periods change too.** Insights applies the current Maturity Factor to every period you view, so scores and trend lines for earlier windows move with it. A trend line shows no step at the date you changed the setting.
+* **Comparisons between teams stay valid.** Every team is scored with the same Maturity Factor, so a change scales all their scores by the same proportion and keeps their order. Each team's tier mix can still change, because the tier cutoffs stay fixed.
 
 ### FAQ
 
