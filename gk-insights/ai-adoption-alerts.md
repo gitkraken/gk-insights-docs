@@ -30,7 +30,7 @@ An alert in GitKraken Insights tells you when a metric crosses a threshold you s
 
 ## Open Alerts
 
-In the Insights sidebar, under **Data**, click **Alerts**. The page lists your alerts with each one's **Metric**, its **Threshold**, and an **Enabled** toggle. Under an alert's name, you see its description and the repositories or team it covers.
+In the Insights sidebar, under **Data**, click **Alerts**. The page lists your alerts with each one's **Metric**, its **Threshold**, and an **Enabled** toggle. Under an alert's name, you see its description and what it covers, such as its team and repositories. For a Claude Code alert, this line shows the scope and whom the threshold applies to, such as **Any one developer** or **3 developers**.
 
 <figure>
   <img src="/wp-content/uploads/gki-alerts-page-01-v2@2x.png" class="help-center-img img-bordered" alt="The Alerts page in GitKraken Insights with a New alert button and a list of four alerts showing each alert's name, description and scope, its Metric, a Threshold pill, an Enabled toggle, and Edit and Delete buttons" />
@@ -43,15 +43,19 @@ In the Insights sidebar, under **Data**, click **Alerts**. The page lists your a
 2. In **Metric**, pick what to watch: **Cycle time**, **Change lead time**, **First response time**, **PRs per developer**, **Reviews per PR**, **Merged without review**, **Abandoned PRs**, **Claude Code spend**, or **Claude Code rate limits**.
 3. Enter a **Title**, and optionally a **Description** that tells recipients what to do when the alert fires.
 4. If the metric has more than one measure, pick it in **Metric dimension**, for example **Review** for the review phase of cycle time.
-5. Optionally narrow the alert with **Repositories** and **Team**. With neither set, it covers all repositories and all teams. Neither Claude Code metric has a **Repositories** field.
+5. Optionally narrow the alert with **Repositories** and **Team**. With neither set, it covers all repositories and all teams. The Claude Code metrics have no **Repositories** field, and they use **Scope** in place of **Team**:
+   * In **Scope**, pick **Organization**, **Team**, or **Developers**. For **Team**, pick the team. For **Developers**, choose them under **Developers**. Only developers set to **Included** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) are offered.
+   * In **Apply threshold to**, pick the scope's combined total (**Combined spend** or **Combined episodes**), or any one team or developer in it, such as **Any one developer**.
 6. Under **Threshold**, choose a comparison and enter a value. The unit, such as days, hours, PRs, or USD, follows the metric. To see what the value is compared against, hover the info icon beside **Threshold**.
 7. In **Recipients**, add the members or teams who should get the digest. Picking a team adds its current members, not people who join it later.
 8. Click **Create alert**.
 
 The Claude Code metrics watch your developers' Claude Code use:
 
-* **Claude Code spend** compares your Claude Code spend so far this calendar month, in USD, with the threshold. It emails once a month: when spend first passes the threshold, or at the first check if spend has already passed it.
-* **Claude Code rate limits** counts Claude Code rate-limit episodes each day.
+* **Claude Code spend** compares your Claude Code spend so far this calendar month, in USD, with the threshold. It emails once a month: when spend first passes the threshold, or at the first check if spend has already passed it. When the threshold applies to any one team or developer, it emails once a month for each team or developer whose spend passes the threshold.
+* **Claude Code rate limits** counts Claude Code rate-limit episodes each day. When the threshold applies to any one team or developer, it emails when one team's or developer's episodes pass the threshold, naming each with its highest count.
+
+When the threshold applies to any one developer, excluded developers are not counted. Only developers marked Included are named. The note under **Threshold** describes when the alert emails for the choice you made.
 
 Both offer only the **Greater than** and **Greater than or equal to** comparisons. You create them with **New alert**, not from a chart.
 

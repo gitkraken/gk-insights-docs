@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Turn four numbers from the Executive View in GitKraken Insights into a three-line monthly report on AI adoption, cycle time, and throughput."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## For executives
 
@@ -59,7 +59,7 @@ Median time from work start to merge. The start follows the [Cycle Time Start Si
 
 #### 4. Throughput
 
-Merged PRs plus direct commits per week, normalized per active developer. The card's sparkline plots the same figure over the window. With **Filters** → **Linked to an issue** on, the card counts only merged PRs linked to an issue and reads **Count of merged PRs linked to an issue per dev per week**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+Merged PRs plus direct commits per week, normalized per active developer. Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, the card counts merged PRs only and reads **Count of merged PRs per dev per week**. The card's sparkline plots the same figure over the window. With **Filters** → **Linked to an issue** on, the card counts only merged PRs linked to an issue and reads **Count of merged PRs linked to an issue per dev per week**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 **Read it as:** volume of shipped work. Read alongside Output Score (effort-weighted) — Throughput is "how many things"; Output Score is "how much stuff."
 

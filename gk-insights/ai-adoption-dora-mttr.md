@@ -74,7 +74,7 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
 
 ### Related metrics
 

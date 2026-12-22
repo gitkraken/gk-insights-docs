@@ -53,7 +53,7 @@ Before you connect, gather these:
 
 To connect ClickUp:
 
-1. In **Data Connections**, under **Add data source**, click **+** next to **ClickUp**.
+1. In **Data connections**, under **Add data source**, click **+** next to **ClickUp**.
 2. Optionally, enter a **Name** for the connection.
 3. Paste the token into **ClickUp API token**.
 4. In **Workspace**, enter the workspace name. Insights matches it exactly, including case.
@@ -63,7 +63,7 @@ To connect ClickUp:
 8. Optionally, set up [defect detection](#detect-defects-for-change-failure-rate).
 9. Click **Connect**. GitKraken checks the token and confirms that it can see the workspace and every listed space. If it cannot, the form names the workspace or space so you can fix the spelling or remove it.
 
-The connection sees only the spaces, lists, and tasks that the token's account can access.
+The connection sees only the spaces, lists, and tasks that the token's account can access. While a list or folder is archived in ClickUp, its tasks are not imported. To include them, unarchive the list or folder, or move the tasks to an active list.
 
 ## Detect defects for Change Failure Rate
 
@@ -98,7 +98,7 @@ ClickUp does not record when a task changes status. Insights counts a task as st
 
 ## Verify the connection
 
-After you connect, open the connection's **Status** in **Data Connections**. The **ClickUp Tasks** pipeline shows how many tasks have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
+After you connect, open the connection's **Status** in **Data connections**. The **ClickUp Tasks** pipeline shows how many tasks have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
 
 To change the connection later, open it and click **Save changes** after you edit. To keep the current token, leave **ClickUp API token** blank.
 

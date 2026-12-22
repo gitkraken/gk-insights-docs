@@ -57,7 +57,7 @@ Not every AI tool reports every metric. When a card covers fewer tools than the 
 A notice below the metric strip explains two things the figures cannot show on their own:
 
 * **Which AI tools report sessions.** Sessions cover Claude Code, Codex, Devin, OpenCode, Gemini, and GitHub Copilot through OpenTelemetry. Cursor, and GitHub Copilot connected without OpenTelemetry, report usage that is not grouped into sessions. Their activity appears on the other Insights pages instead.
-* **When delivery is linked.** Pull requests, commits, and issues are linked to a session from the point each developer connects their environment onward. A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
+* **When delivery is linked.** Pull requests, commits, and issues are linked to a session from the point each developer connects their environment onward. To set this up, see [Link AI sessions to pull requests](/gk-insights/ai-adoption-connect-otel#link-ai-sessions-to-pull-requests). A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, contact your GitKraken account team.
 

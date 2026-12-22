@@ -98,7 +98,7 @@ The **AI Sessions** view shows the same metric strip and the same **Overview**, 
 
 * Sessions cover Claude Code, Codex, Devin, OpenCode, Gemini, and GitHub Copilot through OpenTelemetry.
 * Cursor, and GitHub Copilot connected without OpenTelemetry, report usage that is not grouped into sessions. Their activity appears in **Agent Adoption** instead.
-* Pull requests, commits, and issues are linked to a session from the point you connect your environment onward. A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
+* Pull requests, commits, and issues are linked to a session from the point you connect your environment onward. To set this up, see [Link AI sessions to pull requests](/gk-insights/ai-adoption-connect-otel#link-ai-sessions-to-pull-requests). A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
 
 For what each card, tab, and column means, see [AI Sessions](/gk-insights/ai-adoption-ai-sessions).
 

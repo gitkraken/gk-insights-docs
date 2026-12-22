@@ -76,13 +76,21 @@ Click the arrow at the start of a row to see every field the record has, includi
 
 ### Override a pull request's category or CapEx / OpEx
 
-When the automatic classification of a pull request is wrong, correct it on the **Pull Requests** tab:
+When the automatic classification of a pull request is wrong, correct it on the **Pull Requests** tab. To change its category:
 
 1. Expand the pull request's row.
 2. Under **Override category**, pick the right category, or **Auto** to go back to the automatic one.
-3. Under **Override CapEx / OpEx**, pick **CapEx**, **OpEx**, or **Mixed**, or **Auto** to go back to the automatic one.
 
-The change saves right away and applies wherever Insights uses the classification, such as the [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex). Overrides work on GitHub and Bitbucket pull requests; for other providers the controls are turned off, and hovering one shows that overrides are not supported. Direct commits keep their automatic classification.
+The category change saves right away.
+
+To change its CapEx / OpEx classification:
+
+1. Expand the pull request's row.
+2. Under **Override CapEx / OpEx**, pick **CapEx**, **OpEx**, or **Mixed**, or **Auto** to go back to the automatic one.
+3. In the **Change CapEx / OpEx classification** dialog, enter a **Reason**.
+4. Click **Save**.
+
+An override applies wherever Insights uses the classification, such as the [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex). Overrides work on GitHub and Bitbucket pull requests; for other providers the controls are turned off, and hovering one shows that overrides are not supported. Direct commits keep their automatic classification.
 
 ---
 

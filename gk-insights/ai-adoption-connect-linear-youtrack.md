@@ -41,7 +41,7 @@ Before you connect, gather these:
 
 To connect Linear:
 
-1. In **Data Connections**, under **Add data source**, click **+** next to **Linear**.
+1. In **Data connections**, under **Add data source**, click **+** next to **Linear**.
 2. Optionally, enter a **Name** for the connection.
 3. Paste the key into **Linear API key** and enter the **Workspace URL**.
 4. In **Team keys**, list the teams to pull, separated by commas. Insights pulls only these teams. List at least 1 team and at most 50.
@@ -67,7 +67,7 @@ Before you connect, gather these:
 
 To connect YouTrack or YouTrack Server:
 
-1. In **Data Connections**, under **Add data source**, click **+** next to **YouTrack** or **YouTrack Server**.
+1. In **Data connections**, under **Add data source**, click **+** next to **YouTrack** or **YouTrack Server**.
 2. Optionally, enter a **Name** for the connection.
 3. Paste the token into **Permanent token** and enter the **Instance URL**.
 4. In **Projects**, list the project short names to pull, separated by commas. Insights pulls only these projects. List at least 1 project and at most 50.
@@ -103,7 +103,7 @@ Insights links an issue to a pull request when the issue's ID, for example `ENG-
 
 ## Verify the connection
 
-After you connect, open the connection's **Status** in **Data Connections**. The **Linear Issues** or **YouTrack Issues** pipeline shows how many issues have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
+After you connect, open the connection's **Status** in **Data connections**. The **Linear Issues**, **YouTrack Issues**, or **YouTrack Server Issues** pipeline shows how many issues have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
 
 To change a connection later, open it and click **Save changes** after you edit. To keep the current key or token, leave its field blank.
 

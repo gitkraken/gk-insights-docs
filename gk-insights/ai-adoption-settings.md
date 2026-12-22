@@ -27,9 +27,9 @@ Use the admin settings to change how GitKraken Insights calculates scores and me
 
 For product-wide administration — loading the developer roster, defining teams, wiring up Jira for CFR, and syncing BambooHR PTO — see [For Admins](/gk-insights/ai-adoption-for-admins) in Getting Started.
 
-**Where these settings live.** You change most per-org settings in the Settings → General form. The form groups them into these sections:
+**Where these settings live.** Settings opens with its own sidebar, which groups its pages under **Organization**, **Data & classification**, **Sources**, and **Account**. **Back to app** at the top of the sidebar returns to Insights. You change most per-org settings in the Settings → General form. The form groups them into these sections:
 
-* **Scoring baseline** — Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal, Cycle Time Unit of Work, AI Correlation Window (minutes), and Ignore reviews from bot accounts
+* **Scoring baseline** — Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal, Cycle Time Unit of Work, AI Correlation Window (minutes), Ignore reviews from bot accounts, and Count direct commits in PRs / Dev / Week
 * **Benchmarks**
 * **Output score** — Merged PR Weight, Direct Commit Weight, Review Weight, Exclude Chore from Output Score, and Exclusion rules
 * **Access to Insights**
@@ -37,7 +37,7 @@ For product-wide administration — loading the developer roster, defining teams
 * **AI cost rates**
 * **Copilot cost**
 
-The rest are on other Settings tabs:
+The rest are on other pages in the Settings sidebar:
 
 * **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, and unmatched names
 * **Settings → Departments** — your organization structure and the default department
@@ -50,8 +50,8 @@ The rest are on other Settings tabs:
 ---
 
 <figure>
-  <img src="/wp-content/uploads/gki-settings-general-01-v3@2x.png" class="help-center-img img-bordered" alt="The General tab of Settings in GitKraken Insights, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), and Ignore reviews from bot accounts" />
-  <figcaption>Settings → General — the Scoring baseline fields, from Company AI Readiness (%) to Ignore reviews from bot accounts, including Cycle Time Start Signal and Cycle Time Unit of Work.</figcaption>
+  <img src="/wp-content/uploads/gki-settings-general-01-v4@2x.png" class="help-center-img img-bordered" alt="The General settings page, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), Ignore reviews from bot accounts, and, last, Count direct commits in PRs / Dev / Week with Direct commits counted checked." />
+  <figcaption>Settings → General — the Scoring baseline fields, from Company AI Readiness (%) to Count direct commits in PRs / Dev / Week, including Cycle Time Start Signal and Cycle Time Unit of Work.</figcaption>
 </figure>
 
 ## General settings
@@ -60,7 +60,7 @@ These settings change how scores are calculated for every developer in your org.
 
 ### Maturity Factor
 
-Labeled **"Company AI Readiness (%)"** in the General tab, under **Scoring baseline**. _In Settings UI: yes._
+Labeled **"Company AI Readiness (%)"** on Settings → General, under **Scoring baseline**. _In Settings UI: yes._
 
 |  |  |
 | --- | --- |
@@ -308,7 +308,7 @@ _In Settings UI: yes._
 | **Range** | 1 to 60 minutes |
 | **Type** | Whole number (minutes) |
 
-Labeled **"AI Correlation Window (minutes)"** in the General tab, under **Scoring baseline**.
+Labeled **"AI Correlation Window (minutes)"** on Settings → General, under **Scoring baseline**.
 
 **What it does.** Sets how close an AI coding session must be to a commit for that work to count as AI-assisted. A direct commit is flagged AI-assisted when its author had AI activity within this window of the commit. A PR is flagged when the author of any of its commits had AI activity within this window of that commit; AI activity elsewhere in the PR's life does not count. A wider window links more activity to AI; a narrower one is stricter. Two signals ignore this window: an AI co-author trailer, and GitHub Copilot code (from the GitHub Copilot connection) that the author accepted or added on the commit's UTC day.
 
@@ -341,9 +341,29 @@ Turning the setting on recalculates those times for past PRs as well as new ones
 
 ---
 
+### Count direct commits in PRs / Dev / Week
+
+_In Settings UI: yes._ Settings → General, under **Scoring baseline**. Only users who can change settings can turn it on or off. Others see it read-only.
+
+|  |  |
+| --- | --- |
+| **Default** | On |
+| **Type** | Checkbox |
+
+**What it does.** Sets whether direct commits count in these figures:
+
+* **On** (the default): Throughput, PRs / Dev / Week, and Avg Changes / Developer include direct commits alongside merged PRs.
+* **Off**: Throughput, PRs / Dev / Week, and Avg Changes / Developer count merged PRs only, and charts hide their **Direct commits** series.
+
+With the [**Linked to an issue**](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first) filter on, they count merged PRs only either way. The change applies when you click **Save changes**.
+
+**Affects:** [Throughput](/gk-insights/ai-adoption-output-throughput), and the **PRs / Dev / Week** tile and **Avg Changes / Developer** chart on [Board Metrics](/gk-insights/ai-adoption-dora-metrics).
+
+---
+
 ### Developer Hourly Rate
 
-Labeled **"Developer Hourly Rate ($)"** in the General tab, under **Scoring baseline**. _In Settings UI: yes._
+Labeled **"Developer Hourly Rate ($)"** on Settings → General, under **Scoring baseline**. _In Settings UI: yes._
 
 |  |  |
 | --- | --- |
@@ -598,6 +618,16 @@ When one person shows up as several developer records — for example, a differe
 
 Each suggestion shows the evidence for it, such as the same email, the same login on a provider, or a similar name. Select the groups you want, click **Merge selected**, then confirm with **Merge records**. Merging keeps one record and folds the others into it. An owner or admin can undo a merge later (see **Undoing a merge**, below).
 
+**Dismissing a suggestion.** Owners and admins can dismiss a group that is not the same person, so it stops being suggested. In the review sheet, click **Dismiss suggestion** (the crossed-out eye) on the group. **Suggestion dismissed** appears at the bottom of the list, with **Undo** for your most recent dismissal.
+
+**Restoring a dismissed suggestion.** Owners and admins can bring back an earlier dismissal:
+
+1. Close the review sheet.
+2. On Settings → Developers, click **Dismissed suggestions (N)**. The link shows only while at least one suggestion is dismissed.
+3. Click **Restore** on the group. It is suggested again the next time you review suggested merges.
+
+Each dismissal and restore appears in the [Audit Log](/gk-insights/ai-adoption-audit-log) as **Dismissed** or **Restored**.
+
 **Approving assignee suggestions.** In the review sheet, **Issue tracker assignee suggestions** lists each suggested match: the **Issue tracker assignee** email, the **Suggested developer**, and an **Example issue**. Click **Approve** to map the email to that developer, the same as mapping it under [Unmatched names](#unmatched-names).
 
 **Undoing a merge.** Owners and admins can separate a merged developer again:
@@ -686,16 +716,16 @@ On Settings → Data visibility, owners and admins can limit each Lead to data f
 
 ### Limit Leads to their assigned teams
 
-Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on the Data visibility tab. _In Settings UI: yes._ The tab appears only for users who can change settings (organization owners and admins).
+Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on Settings → Data visibility. _In Settings UI: yes._ The page appears in the Settings sidebar only for users who can change settings (organization owners and admins).
 
 |  |  |
 | --- | --- |
 | **Default** | Off |
 | **Type** | Toggle |
 
-**What it does.** While it is off, every member with the Lead role can see all data, and the tab notes that visibility controls are not active. When it is on, each Lead sees only data for the teams assigned to them. Pages that cannot be limited to assigned teams are hidden from Leads.
+**What it does.** While it is off, every member with the Lead role can see all data, and the page notes that visibility controls are not active. When it is on, each Lead sees only data for the teams assigned to them. Pages that cannot be limited to assigned teams are hidden from Leads.
 
-**How to turn it on.** On the Data visibility tab:
+**How to turn it on.** On Settings → Data visibility:
 
 1. Assign each Lead's teams (see [Lead team assignments](#lead-team-assignments)).
 2. Turn on the toggle.
@@ -712,12 +742,12 @@ Team assignments are kept, and they apply again when you turn the setting back o
 
 ### Lead team assignments
 
-The **Leads** list on the Data visibility tab shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
+The **Leads** list on Settings → Data visibility shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
 
 * **Assignment** — the business units, departments, and teams assigned to the Lead.
 * **Sees** — the number of teams the Lead sees. For a Lead whose assignments include no teams, it shows **Whole organization** while the setting is off and **No teams** while it is on.
 
-To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the tab shows **No Leads yet** with a **Go to Users** button instead.
+To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the page shows **No Leads yet** with a **Go to Users** button instead.
 
 **How to assign teams.** In the **Leads** list:
 
@@ -733,7 +763,7 @@ On Settings → Categorization, define the work categories that GitKraken Insigh
 
 ### Work categories
 
-_In Settings UI: yes._ Settings → Categorization. The tab appears only for users who can change settings.
+_In Settings UI: yes._ Settings → Categorization. The page appears in the Settings sidebar only for users who can change settings.
 
 |  |  |
 | --- | --- |
@@ -751,7 +781,7 @@ In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is 
 
 **Changing the list.** Rename or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
 
-**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the tab shows how many items are still being re-classified, and charts update as items finish.
+**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish.
 
 **Affects:** [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex), [Output Score](/gk-insights/ai-adoption-output-output-score) (through the Chore flag), and the category shown on PRs and commits throughout the dashboard.
 
@@ -785,7 +815,7 @@ If the repository currently appears under a team only because of contribution hi
 
 **Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects you log manually for the repository are recorded under that team, so they count toward its change failure rate and bug escape rate. Otherwise, each assigned team gets only its own members' pull requests, commits, reviews, and releases. Readiness, ownership, and coverage count for every assigned team. Being the Defect owner adds no release credit. Leave it on **No override — use contribution** to let contributions decide.
 
-**Who can assign teams.** Anyone who can manage Insights data, including Leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
+**Who can assign teams.** Anyone who can manage Insights data, including Leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the page read-only, with a note to ask an organization admin or owner.
 
 **Affects:** Which teams get credit for each repository's work in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 

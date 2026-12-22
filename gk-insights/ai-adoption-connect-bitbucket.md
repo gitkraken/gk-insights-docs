@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Bitbucket Cloud connects to GitKraken Insights with a scoped Atlassian API token, and Bitbucket Data Center connects with an HTTP access token."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Connect Bitbucket Cloud or Bitbucket Data Center to sync repository, pull request, and contributor activity into GitKraken Insights. Your git provider powers every PR, commit, contributor, and cycle-time metric.
 
@@ -32,7 +32,7 @@ Connect Bitbucket Cloud or Bitbucket Data Center to sync repository, pull reques
 
 Connect Bitbucket if your repositories live in a Bitbucket workspace. Like GitHub, it powers every PR, commit, contributor, and cycle-time metric.
 
-1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
+1. In gitkraken.dev, open **Insights → Settings → Data connections**.
 2. Under **Add data source**, click **+** next to **Bitbucket**.
 3. In the **Connect Bitbucket** modal, optionally give the connection a **Name**, then enter your **Atlassian account email** and a **Bitbucket API token** (see scopes below). The **Create a token** link beside the token field opens Atlassian's API tokens page.
 4. Click **Validate**. Insights lists the workspaces the token can see.
@@ -76,7 +76,7 @@ Connect Bitbucket Data Center to sync activity from a Bitbucket instance you run
 - The server must be reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - An HTTP access token with read access to the projects and repositories you want to sync.
 
-1. In **Data Connections**, click **+** next to **Bitbucket Data Center**.
+1. In **Data connections**, click **+** next to **Bitbucket Data Center**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://bitbucket.yourcompany.com`.
 3. Paste the **Bitbucket HTTP access token** and click **Validate**.
 4. Under **Projects to sync**, select the projects to include. If a project is not listed, type its key to add it.

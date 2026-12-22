@@ -1,8 +1,8 @@
 ---
 title: Output & Throughput Metrics in GitKraken Insights
-description: "Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included."
+description: "Compare what each developer and team ships in GitKraken Insights, by effort with Output Score or by count with Throughput, direct commits included by default."
 post_date: "2026-06-09 22:49:39"
-post_excerpt: "Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included."
+post_excerpt: "Compare what each developer and team ships in GitKraken Insights, by effort with Output Score or by count with Throughput, direct commits included by default."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -20,7 +20,7 @@ custom_fields:
     nav_order: 20
     nav_parent: ai-adoption-metrics
     page_type: index
-    rank_math_description: "Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included."
+    rank_math_description: "Compare what each developer and team ships in GitKraken Insights, by effort with Output Score or by count with Throughput, direct commits included by default."
 ---
 <kbd>Last updated: December 2026</kbd>
 
@@ -36,9 +36,9 @@ It is the dashboard's "delivered output" lens — distinct from Flow (how fast?)
 | Metric | What it captures |
 | --- | --- |
 | [**Output Score**](/gk-insights/ai-adoption-output-output-score) | The headline: an effort-weighted shipping rate per developer or per team. Replaces the older raw "Velocity" count. |
-| [**Throughput**](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs plus direct commits per week, per developer or per team. |
+| [**Throughput**](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs per week, per developer or per team, plus direct commits while **Count direct commits in PRs / Dev / Week** is on in Settings → General (the default). |
 | [**Direct Commits**](/gk-insights/ai-adoption-output-direct-commits) | Commits pushed straight to a default branch without a PR. Counted as output with a configurable weight. |
-| [**Effort Score (Complexity)**](/gk-insights/ai-adoption-output-effort-score) | The 0.1–0.9 per-PR / per-commit complexity estimate that powers Output Score. |
+| [**Effort Score (Complexity)**](/gk-insights/ai-adoption-output-effort-score) | The 0.1 to 0.9 per-PR / per-commit complexity estimate that powers Output Score. |
 
 ---
 

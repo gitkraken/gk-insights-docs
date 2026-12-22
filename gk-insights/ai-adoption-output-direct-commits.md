@@ -76,12 +76,13 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 * **/insights/teams** — per-team direct-commit counts inside the developer sub-table.
 * **/insights/capex** — direct commits carry CapEx vs OpEx categorization the same as PRs.
 * **/insights/data-explorer** — Direct Commits tab shows every commit with full metadata.
-* **/insights/executive** — direct commits count toward the Throughput tile ("Count of merged PRs + direct commits per dev per week") and its sparkline.
+* **/insights/executive** — while **Count direct commits in PRs / Dev / Week** is on (the default), direct commits count toward the Throughput tile ("Count of merged PRs + direct commits per dev per week") and its sparkline.
 
 ### Settings that affect it
 
 * [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — the multiplier. 0 = ignore direct commits in Output. 1 = treat equally to PRs.
 * [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — affects whether Chore-category direct commits contribute to the effort sum.
+* [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) — on by default. With it off, Throughput, **PRs / Dev / Week**, and **Avg Changes / Developer** count merged PRs only, and the **Avg Changes / Developer** chart hides its direct commits series. Output Score still counts direct commits at the **Direct Commit Weight**.
 
 ### Related metrics
 
@@ -89,7 +90,7 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 | --- | --- |
 | [Output Score](/gk-insights/ai-adoption-output-output-score) | Direct commits are the direct-commit term of the formula, scaled by **Direct Commit Weight**. |
 | [Effort Score](/gk-insights/ai-adoption-output-effort-score) | Each direct commit gets one. |
-| [Throughput](/gk-insights/ai-adoption-output-throughput) | Throughput counts merged PRs plus direct commits per active developer per week, so every direct commit adds to it at full count, without effort weighting. |
+| [Throughput](/gk-insights/ai-adoption-output-throughput) | While **Count direct commits in PRs / Dev / Week** is on (the default), Throughput counts merged PRs plus direct commits per active developer per week, so every direct commit adds to it at full count, without effort weighting. |
 
 ### How to use the weight
 

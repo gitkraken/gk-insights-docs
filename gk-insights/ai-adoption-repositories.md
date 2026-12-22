@@ -82,6 +82,8 @@ Below the chart, the **All repos** table lists every repository, 25 per page. Us
 | **AI activity** | The share of the repository's pull requests and direct commits in the window that were AI-assisted, leaving out activity by excluded developers (most bot accounts are excluded automatically), with the volume underneath. Hover for the split by pull requests and direct commits. |
 | **Last active** | The most recent pull request or direct commit on the default branch in the window. |
 
+When a repository that is not archived has not been scanned recently, a **Last scanned** note under its **Repo Tier** says how long ago its last scan was.
+
 <figure>
   <img src="/wp-content/uploads/gki-repositories-table-01-v5@2x.png" class="help-center-img img-bordered" alt="The All Repos table below its filters, listing example-org repositories with their team, Repo Tier, readiness check counts, and AI activity." />
   <figcaption>The All repos table on By Repository.</figcaption>
@@ -97,7 +99,7 @@ The **Team** filter and the team selection under **Filters** match every team a 
 
 ## Check a repository's readiness
 
-Click a repository's row to expand its **Readiness breakdown**. The header shows the repository's team or teams, its tier, and its score. Below it, the checks are grouped in three sections, each with a count of passing checks:
+Click a repository's row to expand its **Readiness breakdown**. The header shows the repository's team or teams, its tier, and its score. When the repository has a **Last scanned** note, the header shows it too. If you can change organization settings, the note ends with a **Check data connections** link to Settings → Data connections. Below it, the checks are grouped in three sections, each with a count of passing checks:
 
 * **AI Instructions** — CLAUDE.md, AGENTS.md, .cursor/rules, or Copilot instructions. Quality matters more than quantity.
 * **Dev Hygiene** — CI/CD, README, CODEOWNERS, and branch protection: the safety net for merging AI-assisted changes quickly.

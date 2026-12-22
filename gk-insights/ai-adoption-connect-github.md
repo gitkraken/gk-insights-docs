@@ -30,7 +30,7 @@ Connect GitHub Cloud or GitHub Enterprise Server to sync repository, pull reques
 
 ## GitHub
 
-1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
+1. In gitkraken.dev, open **Insights → Settings → Data connections**.
 2. Under **Add data source**, click **+** next to **GitHub**.
 3. In the **Connect GitHub** dialog, choose how to connect:
    - **GitHub App** (Recommended) — install the GitKraken Insights GitHub App on your organization. There's no token to create or rotate, and you manage repository access on GitHub. See [Connect with the GitHub App](#connect-with-the-github-app).
@@ -58,7 +58,7 @@ The App is installed on the GitHub organization itself, and it only ever request
 1. Follow steps 1 to 5 above. Instead of **Install & Authorize**, GitHub shows **Authorize & Request** — click it. GitHub records a request rather than installing the App.
 2. GitKraken tells you GitHub is waiting for an organization owner to approve the installation. This is expected — click **Close** and let an owner know.
 3. **Owner:** GitHub emails the organization's owners about the request. Open the review link in that email, adjust the repository selection if needed, and click **Approve, Install, & Authorize**. GitHub returns you to GitKraken, which confirms **GitHub App installed**.
-4. **Requester:** back in **Data Connections**, click **+** next to **GitHub** again, choose **GitHub App**, and select your organization under **Choose an organization**.
+4. **Requester:** back in **Data connections**, click **+** next to **GitHub** again, choose **GitHub App**, and select your organization under **Choose an organization**.
 
 > **If an owner rejects the request,** the App cannot be connected for that organization. Ask an owner to install it, or use the [personal access token](#connect-with-a-personal-access-token) option instead.
 
@@ -111,7 +111,7 @@ Create the token at **GitHub → Settings → Developer settings → Personal ac
 
 If your organization requires approval for fine-grained tokens, an owner must approve the token before it can read private repositories.
 
-<!-- FLAG FOR HUMAN REVIEW: the GitHub PAT form's scopes panel does not list the Members organization permission below; neither does the credential-security source doc. Kept from the existing page — confirm it is still recommended. -->
+<!-- FLAG FOR HUMAN REVIEW: the GitHub PAT form's scopes panel does not list the Members organization permission below; neither does the credential-security source doc. Kept from the existing page; confirm it is still recommended. -->
 **Recommended — Organization permissions (Read-only):**
 
 - **Members** — *Read* — lets Insights match GitHub identities to people on your roster, which makes [identity mapping](/gk-insights/ai-adoption-connect-your-data#map-developer-identities) far smoother.
@@ -133,7 +133,7 @@ Connect GitHub Enterprise Server to sync activity from a self-hosted GitHub inst
 - The server must be reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - A personal access token with the **`repo`** and **`read:org`** scopes.
 
-1. In **Data Connections**, click **+** next to **GitHub Enterprise Server**.
+1. In **Data connections**, click **+** next to **GitHub Enterprise Server**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://github.yourcompany.com`.
 3. Paste the **GitHub Enterprise token** and click **Validate**.
 4. Under **Organizations to sync**, choose the organizations to include.
@@ -150,7 +150,7 @@ Connect GitHub Enterprise Server to sync activity from a self-hosted GitHub inst
 | **GitHub App: "GitHub is waiting for an organization owner to approve this installation"** | You are not an owner of the GitHub organization, so your install became a request | Ask an owner to approve it from GitHub's email, then connect again — see [Connect with the GitHub App](#connect-with-the-github-app) |
 | **GitHub App connection stopped syncing** | The App was uninstalled from the organization on GitHub | Install the App again and reconnect the organization |
 | **GitHub App doesn't see a repository** | The installation is limited to selected repositories | On GitHub, open **Organization settings → Third-party Access → GitHub Apps → GitKraken Insights → Configure** and add the repository |
-| **Saving a fine-grained token fails: the token can only see public repositories** | The token is still waiting for an organization owner's approval, its **Resource owner** is not the organization, or its repository access does not include private repositories | Have an owner approve the token in the organization's **Settings → Personal access tokens → Pending requests**, check the **Resource owner** and repository access, then save again. If the organization only has public repositories, click **Connect anyway (this organization only has public repositories)**, in Data Connections or the setup wizard |
+| **Saving a fine-grained token fails: the token can only see public repositories** | The token is still waiting for an organization owner's approval, its **Resource owner** is not the organization, or its repository access does not include private repositories | Have an owner approve the token in the organization's **Settings → Personal access tokens → Pending requests**, check the **Resource owner** and repository access, then save again. If the organization only has public repositories, click **Connect anyway (this organization only has public repositories)**, in Data connections or the setup wizard |
 | **The GitHub connection shows Error and data stops updating** | The personal access token was revoked or has expired | Create a new token with the same permissions. Edit the connection, paste the new token, click **Validate**, and choose your organizations under **Organizations to sync** again, because a new token clears them |
 | **GitHub Enterprise Server does not validate** | GitKraken cannot reach it, or its certificate is not publicly trusted | Confirm the **Server URL** is reachable over `https` from outside your network with a publicly-trusted certificate — self-signed and internal CAs do not work |
 

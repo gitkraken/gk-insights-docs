@@ -30,7 +30,7 @@ Answer a few questions about the services your organization uses, and this page 
 
 Setups stall most often when the person doing the setup lacks a permission they need. Line up the right people before you begin. In larger organizations, approval for a git-provider token can take days, so request it first.
 
-Adding data connections in **Insights → Settings → Data Connections** needs an **Owner** or **Admin** of your GitKraken organization. Anyone else sees the page as read-only.
+Adding data connections in **Insights → Settings → Data connections** needs an **Owner** or **Admin** of your GitKraken organization. Anyone else sees the page as read-only.
 
 **Who to ask.** Each step names the person who has the access it needs.
 
@@ -258,7 +258,7 @@ Insights measures AI adoption from your AI coding tools, so connect at least one
 
 ### GitHub Copilot telemetry
 
-**Why.** Sends per-session telemetry from each developer's Copilot CLI and VS Code, with per-model cost. It works on its own or alongside the GitHub Copilot usage metrics connection.
+**Why.** Sends per-session telemetry from each developer's Copilot CLI, Copilot desktop app, and VS Code, with per-model cost. It works on its own or alongside the GitHub Copilot usage metrics connection.
 
 **You need.** A developer identity on every device: each developer's own email, the one on their Git commits.
 

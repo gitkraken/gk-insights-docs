@@ -78,7 +78,7 @@ An AI model assigns each effort score automatically. Scores are read-only: Data 
 3. Sum effort across merged PRs they formally reviewed (**Approve** or **Request changes**; the same PR can credit multiple reviewers).
 4. Multiply the PR sum by **Merged PR Weight**, the direct-commit sum by **Direct Commit Weight**, and the review sum by **Review Weight**.
 5. Add the three terms.
-6. Divide by the developer's working weeks in the window (PTO excluded) to get the per-week rate, shown in effort points as **N pts/wk**. It is not a PR count, so it is not expected to match [Throughput](/gk-insights/ai-adoption-output-throughput), which counts merged PRs and direct commits.
+6. Divide by the developer's working weeks in the window (PTO excluded) to get the per-week rate, shown in effort points as **N pts/wk**. It is not a PR count, so it is not expected to match [Throughput](/gk-insights/ai-adoption-output-throughput). Throughput counts merged PRs, plus direct commits while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on (the default).
 
 Hover a developer's Output Score on the Developers table to see this calculation for that developer: each effort term, the working weeks minus PTO, the per-week rate, and how it's normalized to a 0 to 100 scale for Output Norm.
 
@@ -173,7 +173,7 @@ If a developer has no authored changes in the period, the drill-down says the sc
 | Metric | Relationship |
 | --- | --- |
 | [Effort Score](/gk-insights/ai-adoption-output-effort-score) | The per-PR / per-commit weights that Output Score sums over. |
-| [Throughput](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs and direct commits, for same-team trend reading. Output Score is for cross-team comparison. |
+| [Throughput](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs, plus direct commits by default, for same-team trend reading. Output Score is for cross-team comparison. |
 | [Direct Commits](/gk-insights/ai-adoption-output-direct-commits) | The direct-commit term of the formula. |
 | [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Output Norm is the Output leg of the composite. |
 | [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex) | Categorizes the same effort sums for capitalization accounting. |

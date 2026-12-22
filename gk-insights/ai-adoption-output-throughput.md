@@ -1,8 +1,8 @@
 ---
 title: "Throughput in GitKraken Insights"
-description: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week."
+description: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs, plus direct commits by default, per active developer per week."
 post_date: "2026-09-01 22:19:44"
-post_excerpt: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week."
+post_excerpt: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs, plus direct commits by default, per active developer per week."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,19 +18,19 @@ custom_fields:
     nav_order: 22
     nav_parent: ai-adoption-output-metrics
     page_type: content
-    rank_math_description: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week."
+    rank_math_description: "For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs, plus direct commits by default, per active developer per week."
 ---
 <kbd>Last updated: December 2026</kbd>
 
 ## Throughput
 
-> _Throughput counts merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
+> _Throughput counts merged PRs in the window, plus direct commits by default, per active developer per week for cross-team comparison._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
 
 ### At a glance
 
-Throughput is the raw count metric — how many changes your team shipped, counting merged PRs and direct commits. It is the simpler, older sibling of [Output Score](/gk-insights/ai-adoption-output-output-score). Output Score is generally a better metric for cross-team or cross-window comparison because it weights for effort. Throughput is better when you want a clean count over time _for the same team_ (where effort distribution is roughly constant) or when you need a quick check.
+Throughput is the raw count metric — how many changes your team shipped, counting merged PRs and, by default, direct commits. It is the simpler, older sibling of [Output Score](/gk-insights/ai-adoption-output-output-score). Output Score is generally a better metric for cross-team or cross-window comparison because it weights for effort. Throughput is better when you want a clean count over time _for the same team_ (where effort distribution is roughly constant) or when you need a quick check.
 
 ### Formula
 
@@ -39,13 +39,15 @@ Throughput (per active dev per week) = (merged PRs + direct commits) / active de
 Throughput (team total)              = SUM(merged PRs + direct commits in window)
 ```
 
-Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out. The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", and its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
+Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, Throughput counts merged PRs only. Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out.
+
+The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. Its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
 
 ### How GitKraken Insights calculates it
 
-**Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. Add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
+**Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. While **Count direct commits in PRs / Dev / Week** is on (the default), add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
 
-**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
+**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is the count per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
 
 **Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
 
@@ -79,7 +81,9 @@ The "right" number depends on PR size discipline. A team shipping 0.5-effort PRs
 
 ### Settings that affect it
 
-None. Throughput is a raw count — no admin knobs change it. If you want effort-weighted shipping with knobs, see [Output Score](/gk-insights/ai-adoption-output-output-score).
+* [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) — on by default, so Throughput counts merged PRs plus direct commits. Turn it off to count merged PRs only. With **Filters** → **Linked to an issue** on, Throughput counts only merged PRs linked to an issue, whether this setting is on or off.
+
+Otherwise Throughput is a raw count with no weights. For effort-weighted shipping with weights you can set, see [Output Score](/gk-insights/ai-adoption-output-output-score).
 
 ### Related metrics
 

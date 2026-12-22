@@ -32,7 +32,7 @@ Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report 
 
 ## Enable Agent OTel Data
 
-1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
+1. In gitkraken.dev, open **Insights → Settings → Data connections**.
 2. Under **Add data source**, in the **AI Coding Agents** group, click **+** next to **Agent OTel Data**.
 3. Click **Enable**. GitKraken generates your collector endpoint and token and opens the **Agent OTel Data setup** view.
 
@@ -41,8 +41,8 @@ To come back to the setup view later, click **View setup** on the Agent OTel Dat
 The setup view has 3 parts:
 
 - **Your org auth token** — the **Collector endpoint** telemetry is sent to, and the **Authentication token** for your organization. One token is shared by every agent, so if you've already set up one agent, the others reuse the same credential.
-- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **OpenCode** (if it's enabled for your organization), **GitHub Copilot**, or **Gemini CLI** to see its config. Each card also shows that agent's sync status.
-- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
+- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **OpenCode** (if it's enabled for your organization), **GitHub Copilot**, or **Gemini CLI** to see its config. Each card also shows that agent's sync status. The **Claude Code** card reads **Includes Cowork**.
+- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork uses the same endpoint and token as Claude Code. The **Cowork** section under the Claude Code config gives the values to enter in claude.ai (see [Claude Cowork](#claude-cowork)).
 
 <figure>
   <img src="/wp-content/uploads/claude-code-codex-setup.png" class="help-center-img img-bordered" alt="The Claude Code and Codex setup page in GitKraken Insights, showing the shared org auth token with its Collector endpoint and masked Authentication token, followed by a masked Claude Code config field and a masked OpenAI Codex config field, each with reveal and copy buttons" />
@@ -146,7 +146,7 @@ Claude Cowork has OpenTelemetry export built in. An organization **Admin** confi
 
 Cowork events use the same schema as Claude Code, so Cowork usage appears in Insights alongside Claude Code and is tagged as Cowork activity. After Cowork data arrives, the **Filters** menu on the Teams and Developers pages offers a **Claude** filter with **Claude Code** and **Cowork**. Choosing one adds a chip, such as **Claude: Cowork**, and narrows the expanded developer detail, including its Adoption, Autonomy, and tier scores. Output and the list and team tables still include all activity. Clear the chip to see all activity again. See [Developers](/gk-insights/ai-adoption-developers).
 
-Cowork has no card of its own under **Choose your agent**. It takes the same endpoint and token as the Claude Code config, entered into 4 fields instead of pasted as JSON:
+Under **Choose your agent**, the **Claude Code** card covers Cowork and reads **Includes Cowork**. Cowork takes the same endpoint and token as the Claude Code config, entered into 4 fields instead of pasted as JSON. The **Cowork** section below the Claude Code config shows the first 3 values ready to copy:
 
 | Field | Value |
 | --- | --- |
@@ -155,14 +155,15 @@ Cowork has no card of its own under **Choose your agent**. It takes the same end
 | **OTLP headers** | `Authorization=Basic <YOUR_ORG_AUTH_TOKEN>` |
 | **Resource attributes** | Leave blank |
 
-The **OTLP headers** value is the same string as `OTEL_EXPORTER_OTLP_LOGS_HEADERS` in the Claude Code config snippet. Always copy the token from the setup view rather than retyping it.
+The **OTLP headers** value is the same string as `OTEL_EXPORTER_OTLP_LOGS_HEADERS` in the Claude Code config snippet. Its token is masked until you reveal it. Always copy the values from the setup view rather than retyping them.
 
-1. In the Agent OTel Data setup view, choose **Claude Code** and copy your **Authentication token** (or the `OTEL_EXPORTER_OTLP_LOGS_HEADERS` value from the Claude Code config).
-2. As an organization Admin, open **Admin Settings → Cowork** in claude.ai ([claude.ai/admin-settings/cowork](https://claude.ai/admin-settings/cowork)).
-3. Scroll to **Monitoring** and click **Manage** in **Data and privacy**.
-4. Under **Monitoring**, open the **Cowork, Cowork in the cloud, and unified chat and Cowork** section.
-5. Fill in the 4 fields from the table.
-6. Save.
+1. In the Agent OTel Data setup view, choose **Claude Code**.
+2. In the **Cowork** section below the Claude Code config, copy the **OTLP endpoint**, **OTLP protocol**, and **OTLP headers** values.
+3. As an organization Admin, open **Admin Settings → Cowork** in claude.ai ([claude.ai/admin-settings/cowork](https://claude.ai/admin-settings/cowork)).
+4. Scroll to **Monitoring** and click **Manage** in **Data and privacy**.
+5. Under **Monitoring**, open the **Cowork, Cowork in the cloud, and unified chat and Cowork** section.
+6. Fill in the 4 fields from the table.
+7. Save.
 
 Every member of your Claude organization who uses Cowork is connected. Developers do not need to change anything.
 
@@ -203,7 +204,7 @@ exporter = { otlp-http = {
 3. Push the profile to your fleet with your MDM tool: Jamf, Kandji, or Intune for macOS; Intune, Group Policy, or your endpoint manager for Windows.
 4. Confirm the file landed on a sample machine.
 
-**Option B — individual developer setup.** Any developer can connect their own machine in under a minute.
+**Option B — individual developer setup.** Any developer can connect their own machine.
 
 On macOS or Linux:
 
@@ -294,7 +295,7 @@ The snippet looks like this, with your own token filled in. If the plugin's inst
 
 ## GitHub Copilot (OpenTelemetry)
 
-GitHub Copilot can send its own telemetry from each developer's Copilot CLI and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
+GitHub Copilot can send its own telemetry from each developer's Copilot CLI, Copilot desktop app, and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
 
 In the setup view, choose **GitHub Copilot**, then pick a method: **Managed settings (Enterprise)**, **CLI env vars**, or **VS Code settings**.
 
@@ -321,7 +322,7 @@ The managed settings deliberately carry no developer identity. Each device still
 
 ### CLI env vars
 
-Each developer sets the **CLI environment block** once on their machine, before starting Copilot CLI. VS Code needs the same variables. Replace `DEVELOPER_EMAIL` with that developer's work email, the one their Git commits use, so the telemetry joins the same developer record.
+Each developer sets the **CLI environment block** once on their machine, before starting Copilot CLI. The Copilot desktop app and VS Code need the same variables. Replace `DEVELOPER_EMAIL` with that developer's work email, the one their Git commits use, so the telemetry joins the same developer record.
 
 Above the block, pick the developer's operating system: **Windows** (selected first), **macOS**, or **Linux**. Each tab says where the block goes:
 
@@ -342,7 +343,7 @@ export OTEL_RESOURCE_ATTRIBUTES="user.email=DEVELOPER_EMAIL"
 export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="false"
 ```
 
-Afterwards, restart the terminal, Copilot CLI, and VS Code so they load the variables.
+Afterwards, restart the terminal, Copilot CLI, the Copilot desktop app, and VS Code so they load the variables. Copilot CLI and desktop app sessions appear together in Insights.
 
 To check the setup, open a new terminal and run `echo $COPILOT_OTEL_ENABLED` and `echo $OTEL_RESOURCE_ATTRIBUTES` (in PowerShell, `$env:COPILOT_OTEL_ENABLED` and `$env:OTEL_RESOURCE_ATTRIBUTES`). They should print `true` and `user.email=` followed by the developer's own address. If you still see `DEVELOPER_EMAIL`, the placeholder was not replaced.
 
@@ -369,12 +370,26 @@ GitHub Copilot has two separate connections, and you can connect either or both:
 | | **GitHub Copilot** connection (API) | **Agent OTel Data** — GitHub Copilot |
 | --- | --- | --- |
 | **Set up with** | A personal access token (classic, or fine-grained for an organization), in the **GitHub Copilot** tile | The Copilot config from the Agent OTel Data setup view, on each device or through managed settings |
-| **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI and VS Code, grouped into sessions |
+| **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI, Copilot desktop app, and VS Code, grouped into sessions |
 | **History** | Up to the last 90 days | None: data starts with each developer's next session |
 | **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. By default, this cost replaces the API connection's estimate for developers who report it; to pick one source for everyone, see [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) |
 | **[AI Sessions](/gk-insights/ai-adoption-ai-sessions)** | Not grouped into sessions, so its activity appears on the other Insights pages | Included |
 
 Both report as **GitHub Copilot** in Insights. To set up the API connection, see [GitHub Copilot](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) on the AI Coding Tools page.
+
+---
+
+## Link AI sessions to pull requests
+
+The GitKraken CLI links Claude Code and GitHub Copilot CLI sessions to their pull requests, commits, and issues on [AI Sessions](/gk-insights/ai-adoption-ai-sessions). Agent telemetry alone records what happened in a session, not which repository, branch, or commit it worked on. Each developer sets up the GitKraken CLI on their own machine. First, [enable Agent OTel Data](#enable-agent-otel-data) for your organization. The AI tool's own telemetry must already reach Insights through it.
+
+1. Install the GitKraken CLI with `npm install -g @gitkraken/gk`. This needs Node.js and npm.
+2. Install the GitKraken hook for each AI tool the developer uses: `gk ai hook install claude-code` for Claude Code, and `gk ai hook install copilot` for GitHub Copilot CLI.
+3. Run `gk insights setup --token <YOUR_ORG_AUTH_TOKEN> --email <DEVELOPER_EMAIL>`. Use the **Authentication token** from the Agent OTel Data setup view and the email the developer uses in Insights. Setup also configures telemetry for the supported AI tools it finds on the machine and sends a test record to Insights.
+4. Check the setup with `gk insights status --check`. The **Git context** line in its output shows whether git context is sent to Insights, and for which AI tools.
+5. Start a new Claude Code or Copilot CLI session.
+
+Only sessions started after setup are linked. Earlier sessions stay unlinked. Allow up to 24 hours for links to appear. A session is linked once the pull request or commit it worked on has also synced from your git provider.
 
 ---
 

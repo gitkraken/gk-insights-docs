@@ -82,7 +82,7 @@ From top to bottom, the page shows these cards:
 | **Cycle Time** (breakdown) | Cycle Time split by a dimension you choose from the card's **⋯** menu → **View**, with a **Totals / Trends** switch. |
 | [**Issue Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time#issue-cycle-time) | Median time from issue creation to resolution, split into Backlog and Active phases; click a point or the issue count to list the issues behind it. Org-scoped: the team and repository filters do not apply. |
 | **First Response Time** | Median hours from PR open to its first review (a comment, approval, or change request), leaving out PRs not yet reviewed. Lower means faster review pickup. |
-| **Avg Changes / Developer** | Average PRs opened and merged per active developer per bucket, with direct commits as a separate series. With **Linked to an issue** on, only linked PRs count and the direct commits series is hidden. |
+| **Avg Changes / Developer** | Average PRs opened and merged per active developer per bucket, with direct commits as a separate series while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General (the default) and **Linked to an issue** is off. With **Linked to an issue** on, only linked PRs count. |
 | **PR Volume** (breakdown) | PR volume split by a dimension you choose, with a **Totals / Trends** switch. |
 | **Customer Bugs & Change Failure Rate** | The [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) trend with the customer bugs behind it. |
 | **Customer Bugs by dimension** | Customer bug counts grouped by a dimension you pick on the card, with a **Totals / Trends** switch. |

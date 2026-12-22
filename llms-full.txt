@@ -2,7 +2,7 @@
 
 > GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. Its help center covers connecting your data, the AI Adoption metrics (adoption and agentic use, output, flow, DORA and quality, impact and cost), playbooks, and admin settings.
 
-Generated: 2026-12-15
+Generated: 2026-12-22
 
 ---
 
@@ -305,7 +305,7 @@ Pick your next page based on what you saw on the Teams page:
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-for-executives/
 Description: Turn four numbers from the Executive View in GitKraken Insights into a three-line monthly report on AI adoption, cycle time, and throughput.
 
-Last updated: November 2026
+Last updated: December 2026
 
 ## For executives
 
@@ -341,7 +341,7 @@ Median time from work start to merge. The start follows the [Cycle Time Start Si
 
 #### 4. Throughput
 
-Merged PRs plus direct commits per week, normalized per active developer. The card's sparkline plots the same figure over the window. With **Filters** → **Linked to an issue** on, the card counts only merged PRs linked to an issue and reads **Count of merged PRs linked to an issue per dev per week**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+Merged PRs plus direct commits per week, normalized per active developer. Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, the card counts merged PRs only and reads **Count of merged PRs per dev per week**. The card's sparkline plots the same figure over the window. With **Filters** → **Linked to an issue** on, the card counts only merged PRs linked to an issue and reads **Count of merged PRs linked to an issue per dev per week**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 **Read it as:** volume of shipped work. Read alongside Output Score (effort-weighted) — Throughput is "how many things"; Output Score is "how much stuff."
 
@@ -605,7 +605,7 @@ New organizations get a **Setup** checklist in the sidebar that tracks the setup
 
 The checklist has these steps, in order. The first 5 are required; you can dismiss the last 2, which are optional:
 
-- [ ] **Connect a Git provider.** Connect a Git provider such as GitHub, Bitbucket, or Azure DevOps in Settings → Data Connections. Pull-request, commit, and contributor metrics all come from it.
+- [ ] **Connect a Git provider.** Connect a Git provider such as GitHub, Bitbucket, or Azure DevOps in Settings → Data connections. Pull-request, commit, and contributor metrics all come from it.
 - [ ] **Connect AI tools.** Connect at least one AI coding tool, such as Claude Code, Cursor, Codex, or OpenCode (available on request).
 - [ ] **Set organization settings.** Set a **Developer Hourly Rate** and a **Baseline Period** in Settings → General.
 - [ ] **Identify team members.** In Settings → Developers, give every tracked contributor an email, and review any records that look like duplicates of someone already on your roster. While duplicates are waiting, the step shows how many suggested merges are left, and it stays open until you've reviewed them. See [Suggested merges](/gk-insights/ai-adoption-settings#suggested-merges).
@@ -639,7 +639,7 @@ AI tools can report events late, and Insights adds them to time ranges it has al
 
 ### Bugs assigned to unmatched Jira assignees
 
-A customer bug counts toward the team its issue tracker project is assigned to, whoever the bug is assigned to. Outside an assigned project, a bug assigned to someone GitKraken Insights cannot match to a roster developer cannot be tied to a release, so it is not counted in Change Failure Rate. The CFR readouts show how many, with a note such as "3 bugs not attributed to a team", and **Status** on the Jira connection (Settings → Data Connections) shows the number of unmatched assignees.
+A customer bug counts toward the team its issue tracker project is assigned to, whoever the bug is assigned to. Outside an assigned project, a bug assigned to someone GitKraken Insights cannot match to a roster developer cannot be tied to a release, so it is not counted in Change Failure Rate. The CFR readouts show how many, with a note such as "3 bugs not attributed to a team". **Status** on the Jira connection (Settings → Data connections) shows the number of unmatched assignees.
 
 To get these bugs counted, do one of the following:
 
@@ -988,6 +988,8 @@ Below the chart, the **All repos** table lists every repository, 25 per page. Us
 | **AI activity** | The share of the repository's pull requests and direct commits in the window that were AI-assisted, leaving out activity by excluded developers (most bot accounts are excluded automatically), with the volume underneath. Hover for the split by pull requests and direct commits. |
 | **Last active** | The most recent pull request or direct commit on the default branch in the window. |
 
+When a repository that is not archived has not been scanned recently, a **Last scanned** note under its **Repo Tier** says how long ago its last scan was.
+
 The All repos table on By Repository.
 
 The readiness tier comes from a readiness score from 0 to 100: Exemplary at 80 and above, Good at 55 and above, Basic at 25 and above, and Not Ready below 25. The score weights AI instructions at 40%, dev hygiene at 30%, and content quality at 30%.
@@ -1000,7 +1002,7 @@ The **Team** filter and the team selection under **Filters** match every team a 
 
 ## Check a repository's readiness
 
-Click a repository's row to expand its **Readiness breakdown**. The header shows the repository's team or teams, its tier, and its score. Below it, the checks are grouped in three sections, each with a count of passing checks:
+Click a repository's row to expand its **Readiness breakdown**. The header shows the repository's team or teams, its tier, and its score. When the repository has a **Last scanned** note, the header shows it too. If you can change organization settings, the note ends with a **Check data connections** link to Settings → Data connections. Below it, the checks are grouped in three sections, each with a count of passing checks:
 
 * **AI Instructions** — CLAUDE.md, AGENTS.md, .cursor/rules, or Copilot instructions. Quality matters more than quantity.
 * **Dev Hygiene** — CI/CD, README, CODEOWNERS, and branch protection: the safety net for merging AI-assisted changes quickly.
@@ -1087,7 +1089,7 @@ Not every AI tool reports every metric. When a card covers fewer tools than the 
 A notice below the metric strip explains two things the figures cannot show on their own:
 
 * **Which AI tools report sessions.** Sessions cover Claude Code, Codex, Devin, OpenCode, Gemini, and GitHub Copilot through OpenTelemetry. Cursor, and GitHub Copilot connected without OpenTelemetry, report usage that is not grouped into sessions. Their activity appears on the other Insights pages instead.
-* **When delivery is linked.** Pull requests, commits, and issues are linked to a session from the point each developer connects their environment onward. A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
+* **When delivery is linked.** Pull requests, commits, and issues are linked to a session from the point each developer connects their environment onward. To set this up, see [Link AI sessions to pull requests](/gk-insights/ai-adoption-connect-otel#link-ai-sessions-to-pull-requests). A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
 
 > **Note: Devin and OpenCode are available on request.** These connections are not turned on for every organization. To enable them, contact your GitKraken account team.
 
@@ -1464,13 +1466,21 @@ Click the arrow at the start of a row to see every field the record has, includi
 
 ### Override a pull request's category or CapEx / OpEx
 
-When the automatic classification of a pull request is wrong, correct it on the **Pull Requests** tab:
+When the automatic classification of a pull request is wrong, correct it on the **Pull Requests** tab. To change its category:
 
 1. Expand the pull request's row.
 2. Under **Override category**, pick the right category, or **Auto** to go back to the automatic one.
-3. Under **Override CapEx / OpEx**, pick **CapEx**, **OpEx**, or **Mixed**, or **Auto** to go back to the automatic one.
 
-The change saves right away and applies wherever Insights uses the classification, such as the [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex). Overrides work on GitHub and Bitbucket pull requests; for other providers the controls are turned off, and hovering one shows that overrides are not supported. Direct commits keep their automatic classification.
+The category change saves right away.
+
+To change its CapEx / OpEx classification:
+
+1. Expand the pull request's row.
+2. Under **Override CapEx / OpEx**, pick **CapEx**, **OpEx**, or **Mixed**, or **Auto** to go back to the automatic one.
+3. In the **Change CapEx / OpEx classification** dialog, enter a **Reason**.
+4. Click **Save**.
+
+An override applies wherever Insights uses the classification, such as the [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex). Overrides work on GitHub and Bitbucket pull requests; for other providers the controls are turned off, and hovering one shows that overrides are not supported. Direct commits keep their automatic classification.
 
 ---
 
@@ -1550,7 +1560,7 @@ An alert in GitKraken Insights tells you when a metric crosses a threshold you s
 
 ## Open Alerts
 
-In the Insights sidebar, under **Data**, click **Alerts**. The page lists your alerts with each one's **Metric**, its **Threshold**, and an **Enabled** toggle. Under an alert's name, you see its description and the repositories or team it covers.
+In the Insights sidebar, under **Data**, click **Alerts**. The page lists your alerts with each one's **Metric**, its **Threshold**, and an **Enabled** toggle. Under an alert's name, you see its description and what it covers, such as its team and repositories. For a Claude Code alert, this line shows the scope and whom the threshold applies to, such as **Any one developer** or **3 developers**.
 
 The Alerts page, with an alert's metric, threshold, and Enabled toggle on each row.
 
@@ -1560,15 +1570,19 @@ The Alerts page, with an alert's metric, threshold, and Enabled toggle on each r
 2. In **Metric**, pick what to watch: **Cycle time**, **Change lead time**, **First response time**, **PRs per developer**, **Reviews per PR**, **Merged without review**, **Abandoned PRs**, **Claude Code spend**, or **Claude Code rate limits**.
 3. Enter a **Title**, and optionally a **Description** that tells recipients what to do when the alert fires.
 4. If the metric has more than one measure, pick it in **Metric dimension**, for example **Review** for the review phase of cycle time.
-5. Optionally narrow the alert with **Repositories** and **Team**. With neither set, it covers all repositories and all teams. Neither Claude Code metric has a **Repositories** field.
+5. Optionally narrow the alert with **Repositories** and **Team**. With neither set, it covers all repositories and all teams. The Claude Code metrics have no **Repositories** field, and they use **Scope** in place of **Team**:
+   * In **Scope**, pick **Organization**, **Team**, or **Developers**. For **Team**, pick the team. For **Developers**, choose them under **Developers**. Only developers set to **Included** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) are offered.
+   * In **Apply threshold to**, pick the scope's combined total (**Combined spend** or **Combined episodes**), or any one team or developer in it, such as **Any one developer**.
 6. Under **Threshold**, choose a comparison and enter a value. The unit, such as days, hours, PRs, or USD, follows the metric. To see what the value is compared against, hover the info icon beside **Threshold**.
 7. In **Recipients**, add the members or teams who should get the digest. Picking a team adds its current members, not people who join it later.
 8. Click **Create alert**.
 
 The Claude Code metrics watch your developers' Claude Code use:
 
-* **Claude Code spend** compares your Claude Code spend so far this calendar month, in USD, with the threshold. It emails once a month: when spend first passes the threshold, or at the first check if spend has already passed it.
-* **Claude Code rate limits** counts Claude Code rate-limit episodes each day.
+* **Claude Code spend** compares your Claude Code spend so far this calendar month, in USD, with the threshold. It emails once a month: when spend first passes the threshold, or at the first check if spend has already passed it. When the threshold applies to any one team or developer, it emails once a month for each team or developer whose spend passes the threshold.
+* **Claude Code rate limits** counts Claude Code rate-limit episodes each day. When the threshold applies to any one team or developer, it emails when one team's or developer's episodes pass the threshold, naming each with its highest count.
+
+When the threshold applies to any one developer, excluded developers are not counted. Only developers marked Included are named. The note under **Threshold** describes when the alert emails for the choice you made.
 
 Both offer only the **Greater than** and **Greater than or equal to** comparisons. You create them with **New alert**, not from a chart.
 
@@ -1715,7 +1729,7 @@ The **AI Sessions** view shows the same metric strip and the same **Overview**, 
 
 * Sessions cover Claude Code, Codex, Devin, OpenCode, Gemini, and GitHub Copilot through OpenTelemetry.
 * Cursor, and GitHub Copilot connected without OpenTelemetry, report usage that is not grouped into sessions. Their activity appears in **Agent Adoption** instead.
-* Pull requests, commits, and issues are linked to a session from the point you connect your environment onward. A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
+* Pull requests, commits, and issues are linked to a session from the point you connect your environment onward. To set this up, see [Link AI sessions to pull requests](/gk-insights/ai-adoption-connect-otel#link-ai-sessions-to-pull-requests). A session that ran before that point shows no delivery activity. Devin sessions are linked through the pull requests Devin opens, not by branch name.
 
 For what each card, tab, and column means, see [AI Sessions](/gk-insights/ai-adoption-ai-sessions).
 
@@ -1796,6 +1810,7 @@ Owners and admins can also set a [Default Department](/gk-insights/ai-adoption-s
 After your git provider has been processing for about 12 hours, open **Settings → Developers**. Review detected identities, merge duplicates, and add missing emails. You can also exclude AI code-review bots, such as GitHub Copilot review and Rovo, from the roster here.
 
 * **Review suggested merges.** When several records look like the same person, Settings → Developers shows owners and admins **N suggested merges · Review** and a suggested-merges banner on the other Insights pages. Click **Review** to open the suggestions. Groups under **Ready to merge** are already selected; groups under **Needs your review** show the evidence for each match, such as the same email or a similar name. When nothing is suggested and your organization has GitKraken AI features turned on, **Find merges** uses GitKraken AI to process your developer records and find more possible merges. An owner or admin can undo a merge later with **Unmerge** in the kept developer's **Edit developer** window, except older merges made before unmerging was available.
+* **Dismiss a wrong suggestion.** Owners and admins can dismiss a suggestion that is not the same person with **Dismiss suggestion** in the review sheet. To bring one back later, open **Dismissed suggestions** on Settings → Developers and click **Restore**.
 * **Approve assignee suggestions.** When Insights can match an unmatched issue tracker assignee to a developer, the button also counts **assignee suggestions**. Click **Approve** on a suggestion in the review sheet to map that assignee to the developer.
 * **Dismiss the banner.** Click **×** on the suggested-merges banner to hide it. It comes back when more records become mergeable, and the count stays on Settings → Developers.
 * **Check visibility.** Each developer is **Included** (appears in lists and counts in metrics), **Hidden** (kept out of lists but still counts in metrics), or **Excluded** (dropped from both). The roster shows Included and Hidden developers by default. To find an excluded developer again, for example a bot you want to re-include, add **Excluded** to the **Visibility** filter.
@@ -1833,10 +1848,11 @@ From the gk.dev sidebar, open **Users** → **Add users**. Give each person at l
 
 * **Git data:** the last month typically appears within a few hours, and older history follows within one to two days. How far back the first import reaches depends on your git provider.
 * **AI tool data:** depends on the tool — telemetry starts with each developer's next session, while Cursor, GitHub Copilot, and Devin backfill recent history. See [When your AI tool data appears](#when-your-ai-tool-data-appears).
-* **Sync status:** each connection on Data Connections shows health. A degraded status during the first sync is usually normal (API rate limits during backfill).
-* **Applying a saved change:** after someone saves a change to a connection that has already synced, Insights pages show an **Applying your changes** banner and an **Updating data** pill in the header until the change is processed. Your dashboard updates automatically when it finishes. Click the pill to show or hide the banner. If a rate limit pauses the sync, the banner reads **Syncing is paused** with the time it resumes. Its **View in Data Connections** link takes you to Settings → Data Connections.
-* **Data through dates:** when the data behind a card or table stops short of the range you selected, that card shows a **Data through** date with how far its data reaches. Each card reflects only the sources it reads, so one connection that falls behind flags only the cards that use it. Check that connection's **Status** on **Data Connections**.
-* **Ranges ahead of the data:** if the whole range you select is later than the available data, views such as an expanded developer show **This range is ahead of the available data**, with the date the data reaches. Choose an earlier range.
+* **Sync status:** each connection on Data connections shows health. A degraded status during the first sync is usually normal (API rate limits during backfill).
+* **Applying a saved change:** after someone saves a change to a connection that has already synced, Insights pages show an **Applying your changes** banner and an **Updating data** pill in the header until the change is processed. Your dashboard updates automatically when it finishes. Click the pill to show or hide the banner. If a rate limit pauses the sync, the banner reads **Syncing is paused** with the time it resumes. Its **View in Data Connections** link takes you to Settings → Data connections.
+* **Data through dates:** when the data behind a card or table stops short of the range you selected, that card shows a **Data through** date with how far its data reaches. Each card reflects only the sources it reads, so one connection that falls behind flags only the cards that use it. Check that connection's **Status** on **Data connections**.
+* **Named sources:** when a single source holds a card back, some cards name that source instead, for example **Source control data through** a date. These cards include Cycle Time, Change Lead Time, Customer Bugs, Customer Bugs & Change Failure Rate, and the **By project** view of the **CapEx / OpEx breakdown** card. Owners, Admins, and Leads who see the whole organization also get a **View Data Connections** link there.
+* **Ranges ahead of the data:** if the whole range you select is later than the available data, views such as an expanded developer show **This range is ahead of the available data**, with the date the data reaches. Choose an earlier range. The cards that name a source show this message, with the source that is behind, only when the whole range is later than the data and they have no results for it. Otherwise they keep showing their measured results.
 
 ### When your AI tool data appears
 
@@ -1851,14 +1867,14 @@ Telemetry-based tools report as developers work, so nothing appears until they s
 
 * **Telemetry needs a fresh session.** Claude Code picks up its OpenTelemetry config on the next full restart. A Codex session that was already running when the config was added does not report. Restart VS Code after adding the Copilot settings. If developers have not started a fresh session, nothing is being sent yet — check that first. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 * **Copilot's lag is expected.** GitKraken waits for GitHub's daily usage report to settle before pulling it, so neither today nor yesterday appears. GitHub also returns no data for a day when the organization had fewer than **five members with active Copilot licenses** — those days are missing by design.
-* **Give it a full 24 hours** before treating an empty dashboard as a problem — a large first backfill can take that long, and for Copilot that's on top of the reporting lag. To check sooner, open the connection's **Status** on **Data Connections**: a rate limit or a failed sync shows there right away.
+* **Give it a full 24 hours** before treating an empty dashboard as a problem — a large first backfill can take that long, and for Copilot that's on top of the reporting lag. To check sooner, open the connection's **Status** on **Data connections**: a rate limit or a failed sync shows there right away.
 * **Still nothing after 24 hours?** For telemetry, confirm developers have actively used the tool since restarting. For Cursor, confirm the key is a **team** key and has not been revoked. For Devin, confirm the API key belongs to a service user with the **Admin** role, and check the organization ID. For Copilot, re-check the usage-metrics policy, the token owner's permission to view Copilot metrics, SAML authorization if your organization uses SSO, and the organization slug. If everything looks right, contact your GitKraken account team.
 
 ## Troubleshooting setup
 
 | Symptom | Fix |
 | --- | --- |
-| **Read-only banner** on Data Connections | Ask an org Owner or Admin to connect, or grant you access |
+| **Read-only banner** on Data connections | Ask an org Owner or Admin to connect, or grant you access |
 | **"Degraded" during first sync** | Usually rate-limit throttling during backfill — let it finish |
 | **"Not yet synced"** | Expected right after connecting; for Agent OTel Data, confirm each agent's config is applied and developers have started a fresh session |
 | **Developer appears twice** | Review suggested merges in Settings → Developers, or merge the records yourself — see [Map developer identities](#map-developer-identities) |
@@ -1880,7 +1896,7 @@ Answer a few questions about the services your organization uses, and this page 
 
 Setups stall most often when the person doing the setup lacks a permission they need. Line up the right people before you begin. In larger organizations, approval for a git-provider token can take days, so request it first.
 
-Adding data connections in **Insights → Settings → Data Connections** needs an **Owner** or **Admin** of your GitKraken organization. Anyone else sees the page as read-only.
+Adding data connections in **Insights → Settings → Data connections** needs an **Owner** or **Admin** of your GitKraken organization. Anyone else sees the page as read-only.
 
 **Who to ask.** Each step names the person who has the access it needs.
 
@@ -2108,7 +2124,7 @@ Insights measures AI adoption from your AI coding tools, so connect at least one
 
 ### GitHub Copilot telemetry
 
-**Why.** Sends per-session telemetry from each developer's Copilot CLI and VS Code, with per-model cost. It works on its own or alongside the GitHub Copilot usage metrics connection.
+**Why.** Sends per-session telemetry from each developer's Copilot CLI, Copilot desktop app, and VS Code, with per-model cost. It works on its own or alongside the GitHub Copilot usage metrics connection.
 
 **You need.** A developer identity on every device: each developer's own email, the one on their Git commits.
 
@@ -2390,7 +2406,7 @@ Connect GitHub Cloud or GitHub Enterprise Server to sync repository, pull reques
 
 ## GitHub
 
-1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
+1. In gitkraken.dev, open **Insights → Settings → Data connections**.
 2. Under **Add data source**, click **+** next to **GitHub**.
 3. In the **Connect GitHub** dialog, choose how to connect:
    - **GitHub App** (Recommended) — install the GitKraken Insights GitHub App on your organization. There's no token to create or rotate, and you manage repository access on GitHub. See [Connect with the GitHub App](#connect-with-the-github-app).
@@ -2418,7 +2434,7 @@ The App is installed on the GitHub organization itself, and it only ever request
 1. Follow steps 1 to 5 above. Instead of **Install & Authorize**, GitHub shows **Authorize & Request** — click it. GitHub records a request rather than installing the App.
 2. GitKraken tells you GitHub is waiting for an organization owner to approve the installation. This is expected — click **Close** and let an owner know.
 3. **Owner:** GitHub emails the organization's owners about the request. Open the review link in that email, adjust the repository selection if needed, and click **Approve, Install, & Authorize**. GitHub returns you to GitKraken, which confirms **GitHub App installed**.
-4. **Requester:** back in **Data Connections**, click **+** next to **GitHub** again, choose **GitHub App**, and select your organization under **Choose an organization**.
+4. **Requester:** back in **Data connections**, click **+** next to **GitHub** again, choose **GitHub App**, and select your organization under **Choose an organization**.
 
 > **If an owner rejects the request,** the App cannot be connected for that organization. Ask an owner to install it, or use the [personal access token](#connect-with-a-personal-access-token) option instead.
 
@@ -2492,7 +2508,7 @@ Connect GitHub Enterprise Server to sync activity from a self-hosted GitHub inst
 - The server must be reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - A personal access token with the **`repo`** and **`read:org`** scopes.
 
-1. In **Data Connections**, click **+** next to **GitHub Enterprise Server**.
+1. In **Data connections**, click **+** next to **GitHub Enterprise Server**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://github.yourcompany.com`.
 3. Paste the **GitHub Enterprise token** and click **Validate**.
 4. Under **Organizations to sync**, choose the organizations to include.
@@ -2509,7 +2525,7 @@ Connect GitHub Enterprise Server to sync activity from a self-hosted GitHub inst
 | **GitHub App: "GitHub is waiting for an organization owner to approve this installation"** | You are not an owner of the GitHub organization, so your install became a request | Ask an owner to approve it from GitHub's email, then connect again — see [Connect with the GitHub App](#connect-with-the-github-app) |
 | **GitHub App connection stopped syncing** | The App was uninstalled from the organization on GitHub | Install the App again and reconnect the organization |
 | **GitHub App doesn't see a repository** | The installation is limited to selected repositories | On GitHub, open **Organization settings → Third-party Access → GitHub Apps → GitKraken Insights → Configure** and add the repository |
-| **Saving a fine-grained token fails: the token can only see public repositories** | The token is still waiting for an organization owner's approval, its **Resource owner** is not the organization, or its repository access does not include private repositories | Have an owner approve the token in the organization's **Settings → Personal access tokens → Pending requests**, check the **Resource owner** and repository access, then save again. If the organization only has public repositories, click **Connect anyway (this organization only has public repositories)**, in Data Connections or the setup wizard |
+| **Saving a fine-grained token fails: the token can only see public repositories** | The token is still waiting for an organization owner's approval, its **Resource owner** is not the organization, or its repository access does not include private repositories | Have an owner approve the token in the organization's **Settings → Personal access tokens → Pending requests**, check the **Resource owner** and repository access, then save again. If the organization only has public repositories, click **Connect anyway (this organization only has public repositories)**, in Data connections or the setup wizard |
 | **The GitHub connection shows Error and data stops updating** | The personal access token was revoked or has expired | Create a new token with the same permissions. Edit the connection, paste the new token, click **Validate**, and choose your organizations under **Organizations to sync** again, because a new token clears them |
 | **GitHub Enterprise Server does not validate** | GitKraken cannot reach it, or its certificate is not publicly trusted | Confirm the **Server URL** is reachable over `https` from outside your network with a publicly-trusted certificate — self-signed and internal CAs do not work |
 
@@ -2532,7 +2548,7 @@ Once your connection is active, continue with the remaining setup steps on the [
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-bitbucket/
 Description: Bitbucket Cloud connects to GitKraken Insights with a scoped Atlassian API token, and Bitbucket Data Center connects with an HTTP access token.
 
-Last updated: November 2026
+Last updated: December 2026
 
 Connect Bitbucket Cloud or Bitbucket Data Center to sync repository, pull request, and contributor activity into GitKraken Insights. Your git provider powers every PR, commit, contributor, and cycle-time metric.
 
@@ -2544,7 +2560,7 @@ Connect Bitbucket Cloud or Bitbucket Data Center to sync repository, pull reques
 
 Connect Bitbucket if your repositories live in a Bitbucket workspace. Like GitHub, it powers every PR, commit, contributor, and cycle-time metric.
 
-1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
+1. In gitkraken.dev, open **Insights → Settings → Data connections**.
 2. Under **Add data source**, click **+** next to **Bitbucket**.
 3. In the **Connect Bitbucket** modal, optionally give the connection a **Name**, then enter your **Atlassian account email** and a **Bitbucket API token** (see scopes below). The **Create a token** link beside the token field opens Atlassian's API tokens page.
 4. Click **Validate**. Insights lists the workspaces the token can see.
@@ -2585,7 +2601,7 @@ Connect Bitbucket Data Center to sync activity from a Bitbucket instance you run
 - The server must be reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - An HTTP access token with read access to the projects and repositories you want to sync.
 
-1. In **Data Connections**, click **+** next to **Bitbucket Data Center**.
+1. In **Data connections**, click **+** next to **Bitbucket Data Center**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://bitbucket.yourcompany.com`.
 3. Paste the **Bitbucket HTTP access token** and click **Validate**.
 4. Under **Projects to sync**, select the projects to include. If a project is not listed, type its key to add it.
@@ -2624,7 +2640,7 @@ After your connection is active, continue with the remaining setup steps on the 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-azure-devops/
 Description: If your repositories live in Azure DevOps or Azure DevOps Server, connect them to GitKraken Insights with a PAT and optionally sync Azure Boards work items.
 
-Last updated: November 2026
+Last updated: December 2026
 
 Connect Azure DevOps Cloud or Azure DevOps Server to sync repository, pull request, and contributor activity into GitKraken Insights. Your git provider powers every PR, commit, contributor, and cycle-time metric.
 
@@ -2639,7 +2655,7 @@ Connect Azure DevOps if your repositories live in an Azure DevOps organization. 
 1. Sign in at `https://dev.azure.com/{yourOrgName}`, open **user settings** (top right) → **Personal access tokens**, and select **+ New Token**. Direct link: `https://dev.azure.com/{yourOrgName}/_usersSettings/tokens`.
 2. Name the token, select the **organization** it applies to, set an expiration, and select the **Code → Read** and **Build → Read** scopes (add **Work Items → Read** if you sync work items). If you do not see a section, click **Show all scopes**.
 3. Select **Create**, then copy the token immediately — Azure DevOps shows it only once.
-4. In gitkraken.dev, open **Insights → Settings → Data Connections** and, under **Add data source**, click **+** next to **Azure DevOps**.
+4. In gitkraken.dev, open **Insights → Settings → Data connections** and, under **Add data source**, click **+** next to **Azure DevOps**.
 5. Optionally give the connection a **Name**, enter the **Host domain** — your organization URL, for example `https://dev.azure.com/yourOrgName` — paste the **Azure API token**, and click **Validate**. The **View all your organizations** link next to Host domain lists the organizations your Azure DevOps account belongs to.
 6. Optionally choose **Projects (optional)**. Leave it empty to include every project.
 7. Optionally, under **Repository selection**, choose **Include only these repositories** to sync only the repositories you list (repositories created later are not added), or **Skip these repositories** to sync every other repository, including new ones. Type a full `<org>/<project>/<repo>` path or pick from the list. Skipped repositories are excluded from sync and PR classification. If a repository stops syncing, Insights keeps the data it already collected from it.
@@ -2651,7 +2667,7 @@ The Azure DevOps user settings menu — Personal access tokens is near the botto
 
 > **Note — Projects (optional) does not change what syncs.** Leave it empty to include every project. Projects you add there filter the repository list you browse under **Repository selection**; if you sync work items, they scope the work-item sync instead. Either way, they do not change which repositories are synced. Use **Repository selection** for that.
 
-> **Tip — change the project scope later.** Edit the connection to add or remove projects. If you do not validate a new token, type each project name and press Enter. The connection's row on **Data Connections** lists its projects after the organization.
+> **Tip — change the project scope later.** Edit the connection to add or remove projects. If you do not validate a new token, type each project name and press Enter. The connection's row on **Data connections** lists its projects after the organization.
 
 > **Keep the PAT private.** It authenticates as your user account — treat it like a password.
 
@@ -2672,7 +2688,7 @@ Connect Azure DevOps Server to pull activity from a self-hosted collection.
 - **Azure DevOps Server 2022 or newer**, reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - A personal access token with **Code (Read)** and **Build (Read)** — plus **Work Items (Read)** if you sync work items. Create it the same way as for Azure DevOps above.
 
-1. In **Data Connections**, click **+** next to **Azure DevOps Server**.
+1. In **Data connections**, click **+** next to **Azure DevOps Server**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://azuredevops.yourcompany.com`.
 3. Enter the **Collection** — `DefaultCollection` unless your server uses a different one.
 4. Paste the **Azure API token** and click **Validate**.
@@ -2731,7 +2747,7 @@ After your connection is active, continue with the remaining setup steps on the 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-connect-gitlab/
 Description: GitKraken Insights syncs your GitLab Cloud or GitLab Self-Managed groups through a legacy or fine-grained personal access token.
 
-Last updated: November 2026
+Last updated: December 2026
 
 Connect GitLab Cloud or GitLab Self-Managed to sync repository, pull request, and contributor activity into GitKraken Insights. Your git provider powers every PR, commit, contributor, and cycle-time metric.
 
@@ -2743,7 +2759,7 @@ Connect GitLab Cloud or GitLab Self-Managed to sync repository, pull request, an
 
 Connect GitLab to pull activity for your GitLab groups. It connects with a **personal access token**, either a legacy token or a fine-grained token. See [Choose a token type](#choose-a-token-type) for the permissions each one needs.
 
-1. In **Data Connections**, click **+** next to **GitLab**.
+1. In **Data connections**, click **+** next to **GitLab**.
 2. Optionally name the connection, then create the token — the modal's **Create a token** link opens GitLab's token form for you.
 3. Paste the **GitLab personal access token** and click **Validate**.
 4. Under **Groups to sync**, select the groups to sync. If a group is not listed, type its full path to add it.
@@ -2780,7 +2796,7 @@ Connect GitLab Self-Managed to sync activity from a GitLab instance you run your
 - The server must be reachable from GitKraken over `https` with a **publicly-trusted certificate**.
 - A personal access token: a legacy token with the **`read_api`** scope, or a fine-grained token with the permissions in [Choose a token type](#choose-a-token-type). Fine-grained tokens require GitLab 18.10 or later.
 
-1. In **Data Connections**, click **+** next to **GitLab Self-Managed**.
+1. In **Data connections**, click **+** next to **GitLab Self-Managed**.
 2. Optionally name the connection, then enter the **Server URL** — for example `https://gitlab.yourcompany.com`.
 3. Paste the **GitLab personal access token** and click **Validate**.
 4. Select the groups under **Groups to sync**, optionally set **Repository selection** as for GitLab Cloud, then click **Connect**.
@@ -2830,7 +2846,7 @@ Connect the tools GitKraken reads through their APIs: Cursor, GitHub Copilot, an
 
 ## Agent telemetry (OpenTelemetry)
 
-Claude Code, OpenAI Codex, GitHub Copilot, and Gemini CLI telemetry share one connection, **Agent OTel Data**. [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) has the setup for each agent: the org auth token, each agent's config, and what the telemetry contains.
+Claude Code, OpenAI Codex, GitHub Copilot, and Gemini CLI telemetry share one connection, **Agent OTel Data**. [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel) has the setup for each agent: the org auth token and each agent's config. For what the telemetry contains, see [What GitKraken collects from agent telemetry](/gk-insights/ai-adoption-data-collection#what-gitkraken-collects-from-agent-telemetry).
 
 - [Claude Code](/gk-insights/ai-adoption-connect-otel#claude-code) — team config or Claude apps gateway
 - [Claude Cowork](/gk-insights/ai-adoption-connect-otel#claude-cowork) — 4 fields in the Claude admin console, set once by an organization Admin
@@ -2850,7 +2866,7 @@ GitKraken pulls Cursor usage centrally through the Cursor Teams API, using a **t
 1. Go to your Cursor dashboard's API section: [cursor.com/dashboard/api → Team API keys](https://cursor.com/dashboard/api?section=team-keys#team-api-keys). The **Get your API key** link in GitKraken's connection dialog opens the same page.
 2. Create a new **team** API key and give it a name that describes its purpose, for example "GitKraken Insights."
 3. Copy the key immediately and store it somewhere secure, such as a password manager — Cursor shows it only once. Team API keys start with `sk-…`.
-4. In **Data Connections**, click **+** next to **Cursor**, optionally give the connection a **Name**, paste the **Cursor API key**, and click **Connect**.
+4. In **Data connections**, click **+** next to **Cursor**, optionally give the connection a **Name**, paste the **Cursor API key**, and click **Connect**.
 
 > **It must be a team key, not a personal one.** GitKraken reads team-scoped endpoints, and a personal key cannot see them.
 
@@ -2879,7 +2895,7 @@ Devin usage comes through the Devin API, authenticated with a **service-user API
 1. Log in at [devin.ai](https://devin.ai) and open your **organization's settings** in the top left.
 2. Go to the **Devin API** section and click **Provision Service User**. Provision a user with the **Admin** role and set an expiration — pick the longest expiry your policy allows, and set a reminder to rotate it.
 3. Copy the generated token and store it securely. While you're on this page, note the **Organization ID** shown at the top.
-4. In **Data Connections**, click **+** next to **Devin**, give the connection a name, enter the **Devin API key** and your **Devin organization ID** — type each ID and press **Enter** to add it — then click **Connect**.
+4. In **Data connections**, click **+** next to **Devin**, give the connection a name, enter the **Devin API key** and your **Devin organization ID** — type each ID and press **Enter** to add it — then click **Connect**.
 
 > **Keep the API key private.** It grants API access to your Devin organization — treat it like a password.
 
@@ -2899,7 +2915,7 @@ If nothing appears after 24 hours, re-check the API key, confirm it belongs to a
 
 Connect GitHub Copilot to pull Copilot usage metrics for your organization or enterprise from GitHub's Copilot metrics API. Copilot returns a narrower set of data than Claude Code, Codex, or Cursor, so some metrics will be partial.
 
-> **Note — Copilot telemetry is a separate connection.** To also capture per-session telemetry from developers' Copilot CLI and VS Code, set up GitHub Copilot under **Agent OTel Data**. You can use either or both — see [Copilot telemetry and the GitHub Copilot connection](/gk-insights/ai-adoption-connect-otel#copilot-telemetry-and-the-github-copilot-connection).
+> **Note — Copilot telemetry is a separate connection.** To also capture per-session telemetry from developers' Copilot CLI, Copilot desktop app, and VS Code, set up GitHub Copilot under **Agent OTel Data**. You can use either or both — see [Copilot telemetry and the GitHub Copilot connection](/gk-insights/ai-adoption-connect-otel#copilot-telemetry-and-the-github-copilot-connection).
 
 You can connect at **organization** or **enterprise** level. The connection modal's **Required scopes** panel has a tab for each, and your choice changes both the token scope and the last field you fill in:
 
@@ -2939,7 +2955,7 @@ Classic tokens start with `ghp_…`.
 
 **3. Connect in GitKraken:**
 
-1. In **Data Connections**, click **+** next to **GitHub Copilot**.
+1. In **Data connections**, click **+** next to **GitHub Copilot**.
 2. In **Required scopes**, select the **Organization** or **Enterprise** tab to match your token.
 3. Optionally give the connection a **Name**, then enter the **GitHub personal access token**.
 4. Enter the last field for your level:
@@ -3006,7 +3022,7 @@ Claude Code, Claude Cowork, OpenAI Codex, GitHub Copilot, and Gemini CLI report 
 
 ## Enable Agent OTel Data
 
-1. In gitkraken.dev, open **Insights → Settings → Data Connections**.
+1. In gitkraken.dev, open **Insights → Settings → Data connections**.
 2. Under **Add data source**, in the **AI Coding Agents** group, click **+** next to **Agent OTel Data**.
 3. Click **Enable**. GitKraken generates your collector endpoint and token and opens the **Agent OTel Data setup** view.
 
@@ -3015,8 +3031,8 @@ To come back to the setup view later, click **View setup** on the Agent OTel Dat
 The setup view has 3 parts:
 
 - **Your org auth token** — the **Collector endpoint** telemetry is sent to, and the **Authentication token** for your organization. One token is shared by every agent, so if you've already set up one agent, the others reuse the same credential.
-- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **OpenCode** (if it's enabled for your organization), **GitHub Copilot**, or **Gemini CLI** to see its config. Each card also shows that agent's sync status.
-- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork has no card of its own; it uses the Claude Code endpoint and token (see [Claude Cowork](#claude-cowork)).
+- **Choose your agent** — pick **Claude Code**, **OpenAI Codex**, **OpenCode** (if it's enabled for your organization), **GitHub Copilot**, or **Gemini CLI** to see its config. Each card also shows that agent's sync status. The **Claude Code** card reads **Includes Cowork**.
+- **The agent's config** — a ready-to-paste snippet with your endpoint and token already filled in. The token is masked on screen; **Show token** reveals it, and **Copy** copies the complete snippet. Claude Code and GitHub Copilot offer more than one setup method. Pick the method above the snippet. Claude Cowork uses the same endpoint and token as Claude Code. The **Cowork** section under the Claude Code config gives the values to enter in claude.ai (see [Claude Cowork](#claude-cowork)).
 
 The setup page — one org auth token, plus a ready-to-copy config for each agent.
 
@@ -3117,7 +3133,7 @@ Claude Cowork has OpenTelemetry export built in. An organization **Admin** confi
 
 Cowork events use the same schema as Claude Code, so Cowork usage appears in Insights alongside Claude Code and is tagged as Cowork activity. After Cowork data arrives, the **Filters** menu on the Teams and Developers pages offers a **Claude** filter with **Claude Code** and **Cowork**. Choosing one adds a chip, such as **Claude: Cowork**, and narrows the expanded developer detail, including its Adoption, Autonomy, and tier scores. Output and the list and team tables still include all activity. Clear the chip to see all activity again. See [Developers](/gk-insights/ai-adoption-developers).
 
-Cowork has no card of its own under **Choose your agent**. It takes the same endpoint and token as the Claude Code config, entered into 4 fields instead of pasted as JSON:
+Under **Choose your agent**, the **Claude Code** card covers Cowork and reads **Includes Cowork**. Cowork takes the same endpoint and token as the Claude Code config, entered into 4 fields instead of pasted as JSON. The **Cowork** section below the Claude Code config shows the first 3 values ready to copy:
 
 | Field | Value |
 | --- | --- |
@@ -3126,14 +3142,15 @@ Cowork has no card of its own under **Choose your agent**. It takes the same end
 | **OTLP headers** | `Authorization=Basic <YOUR_ORG_AUTH_TOKEN>` |
 | **Resource attributes** | Leave blank |
 
-The **OTLP headers** value is the same string as `OTEL_EXPORTER_OTLP_LOGS_HEADERS` in the Claude Code config snippet. Always copy the token from the setup view rather than retyping it.
+The **OTLP headers** value is the same string as `OTEL_EXPORTER_OTLP_LOGS_HEADERS` in the Claude Code config snippet. Its token is masked until you reveal it. Always copy the values from the setup view rather than retyping them.
 
-1. In the Agent OTel Data setup view, choose **Claude Code** and copy your **Authentication token** (or the `OTEL_EXPORTER_OTLP_LOGS_HEADERS` value from the Claude Code config).
-2. As an organization Admin, open **Admin Settings → Cowork** in claude.ai ([claude.ai/admin-settings/cowork](https://claude.ai/admin-settings/cowork)).
-3. Scroll to **Monitoring** and click **Manage** in **Data and privacy**.
-4. Under **Monitoring**, open the **Cowork, Cowork in the cloud, and unified chat and Cowork** section.
-5. Fill in the 4 fields from the table.
-6. Save.
+1. In the Agent OTel Data setup view, choose **Claude Code**.
+2. In the **Cowork** section below the Claude Code config, copy the **OTLP endpoint**, **OTLP protocol**, and **OTLP headers** values.
+3. As an organization Admin, open **Admin Settings → Cowork** in claude.ai ([claude.ai/admin-settings/cowork](https://claude.ai/admin-settings/cowork)).
+4. Scroll to **Monitoring** and click **Manage** in **Data and privacy**.
+5. Under **Monitoring**, open the **Cowork, Cowork in the cloud, and unified chat and Cowork** section.
+6. Fill in the 4 fields from the table.
+7. Save.
 
 Every member of your Claude organization who uses Cowork is connected. Developers do not need to change anything.
 
@@ -3174,7 +3191,7 @@ exporter = { otlp-http = {
 3. Push the profile to your fleet with your MDM tool: Jamf, Kandji, or Intune for macOS; Intune, Group Policy, or your endpoint manager for Windows.
 4. Confirm the file landed on a sample machine.
 
-**Option B — individual developer setup.** Any developer can connect their own machine in under a minute.
+**Option B — individual developer setup.** Any developer can connect their own machine.
 
 On macOS or Linux:
 
@@ -3265,7 +3282,7 @@ The snippet looks like this, with your own token filled in. If the plugin's inst
 
 ## GitHub Copilot (OpenTelemetry)
 
-GitHub Copilot can send its own telemetry from each developer's Copilot CLI and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
+GitHub Copilot can send its own telemetry from each developer's Copilot CLI, Copilot desktop app, and VS Code. Set it up one of two ways: deploy **managed settings** across the organization (GitHub Enterprise), or have each developer configure the **CLI** and **VS Code**. Either way, every device must identify its developer. See [Set a developer identity on every device](#set-a-developer-identity-on-every-device).
 
 In the setup view, choose **GitHub Copilot**, then pick a method: **Managed settings (Enterprise)**, **CLI env vars**, or **VS Code settings**.
 
@@ -3292,7 +3309,7 @@ The managed settings deliberately carry no developer identity. Each device still
 
 ### CLI env vars
 
-Each developer sets the **CLI environment block** once on their machine, before starting Copilot CLI. VS Code needs the same variables. Replace `DEVELOPER_EMAIL` with that developer's work email, the one their Git commits use, so the telemetry joins the same developer record.
+Each developer sets the **CLI environment block** once on their machine, before starting Copilot CLI. The Copilot desktop app and VS Code need the same variables. Replace `DEVELOPER_EMAIL` with that developer's work email, the one their Git commits use, so the telemetry joins the same developer record.
 
 Above the block, pick the developer's operating system: **Windows** (selected first), **macOS**, or **Linux**. Each tab says where the block goes:
 
@@ -3313,7 +3330,7 @@ export OTEL_RESOURCE_ATTRIBUTES="user.email=DEVELOPER_EMAIL"
 export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="false"
 ```
 
-Afterwards, restart the terminal, Copilot CLI, and VS Code so they load the variables.
+Afterwards, restart the terminal, Copilot CLI, the Copilot desktop app, and VS Code so they load the variables. Copilot CLI and desktop app sessions appear together in Insights.
 
 To check the setup, open a new terminal and run `echo $COPILOT_OTEL_ENABLED` and `echo $OTEL_RESOURCE_ATTRIBUTES` (in PowerShell, `$env:COPILOT_OTEL_ENABLED` and `$env:OTEL_RESOURCE_ATTRIBUTES`). They should print `true` and `user.email=` followed by the developer's own address. If you still see `DEVELOPER_EMAIL`, the placeholder was not replaced.
 
@@ -3340,12 +3357,26 @@ GitHub Copilot has two separate connections, and you can connect either or both:
 | | **GitHub Copilot** connection (API) | **Agent OTel Data** — GitHub Copilot |
 | --- | --- | --- |
 | **Set up with** | A personal access token (classic, or fine-grained for an organization), in the **GitHub Copilot** tile | The Copilot config from the Agent OTel Data setup view, on each device or through managed settings |
-| **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI and VS Code, grouped into sessions |
+| **What it reports** | GitHub's daily Copilot usage metrics for an organization or enterprise | Telemetry from each developer's Copilot CLI, Copilot desktop app, and VS Code, grouped into sessions |
 | **History** | Up to the last 90 days | None: data starts with each developer's next session |
 | **Cost** | An estimate: a daily share of the seat price plus AI credits, with CLI tokens priced only on days without credits. No per-model Copilot spend is shown | Per-model cost for the usage it captures. By default, this cost replaces the API connection's estimate for developers who report it; to pick one source for everyone, see [Copilot cost source](/gk-insights/ai-adoption-settings#copilot-cost-source) |
 | **[AI Sessions](/gk-insights/ai-adoption-ai-sessions)** | Not grouped into sessions, so its activity appears on the other Insights pages | Included |
 
 Both report as **GitHub Copilot** in Insights. To set up the API connection, see [GitHub Copilot](/gk-insights/ai-adoption-connect-ai-tools#github-copilot) on the AI Coding Tools page.
+
+---
+
+## Link AI sessions to pull requests
+
+The GitKraken CLI links Claude Code and GitHub Copilot CLI sessions to their pull requests, commits, and issues on [AI Sessions](/gk-insights/ai-adoption-ai-sessions). Agent telemetry alone records what happened in a session, not which repository, branch, or commit it worked on. Each developer sets up the GitKraken CLI on their own machine. First, [enable Agent OTel Data](#enable-agent-otel-data) for your organization. The AI tool's own telemetry must already reach Insights through it.
+
+1. Install the GitKraken CLI with `npm install -g @gitkraken/gk`. This needs Node.js and npm.
+2. Install the GitKraken hook for each AI tool the developer uses: `gk ai hook install claude-code` for Claude Code, and `gk ai hook install copilot` for GitHub Copilot CLI.
+3. Run `gk insights setup --token <YOUR_ORG_AUTH_TOKEN> --email <DEVELOPER_EMAIL>`. Use the **Authentication token** from the Agent OTel Data setup view and the email the developer uses in Insights. Setup also configures telemetry for the supported AI tools it finds on the machine and sends a test record to Insights.
+4. Check the setup with `gk insights status --check`. The **Git context** line in its output shows whether git context is sent to Insights, and for which AI tools.
+5. Start a new Claude Code or Copilot CLI session.
+
+Only sessions started after setup are linked. Earlier sessions stay unlinked. Allow up to 24 hours for links to appear. A session is linked once the pull request or commit it worked on has also synced from your git provider.
 
 ---
 
@@ -3400,7 +3431,7 @@ To connect Jira Cloud:
 
 1. Go to [**id.atlassian.com → Security → API tokens**](https://id.atlassian.com/manage-profile/security/api-tokens).
 2. Click **Create API token** — **not** "Create API token with scopes."
-3. In **Data Connections**, click **+** next to **Jira** and enter:
+3. In **Data connections**, click **+** next to **Jira** and enter:
    - the **API token**,
    - the **account email** the token was created for,
    - your **Jira Cloud instance URL**: the `https` address of your Atlassian site, for example `https://myorg.atlassian.net`.
@@ -3419,7 +3450,7 @@ Jira Data Center connects with a **personal access token** instead of an API tok
 The server must be reachable from GitKraken at an `https` URL. For a Jira Cloud site on `atlassian.net`, use the **Jira** tile instead.
 
 1. In Jira Data Center, open your profile → **Personal Access Tokens** and create a token.
-2. In **Data Connections**, click **+** next to **Jira Data Center**.
+2. In **Data connections**, click **+** next to **Jira Data Center**.
 3. Optionally, enter a **Name** for the connection.
 4. Paste the token into **Personal access token**.
 5. Enter the **Server URL**: the `https` address of your Jira Data Center server, including its context path if it uses one, for example `https://jira.example.com`. You cannot change the server URL after you save the connection.
@@ -3441,7 +3472,7 @@ CFR can read customer bugs from any connected issue tracker with defect detectio
 
 CFR needs two pieces of configuration: defect detection on an issue tracker (for Jira, below) and release tracking (see [Track releases for Change Failure Rate](#track-releases-for-change-failure-rate)). Until defect detection is set up, the CFR tile reads **Not set up** and the CFR charts read "Change Failure Rate isn't measured yet," even when Jira is connected and healthy. Until releases are tracked, the tile reads **No releases tracked in this period**.
 
-**Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data Connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
+**Tell Insights which Jira issues are customer bugs.** The setting is in Insights → **Settings → Data connections** → the **Jira** or **Jira Data Center** connection → **Edit** → **Enable defect detection**, under each Jira instance URL.
 
 1. Select **Enable defect detection**.
 2. Under **Match by**, choose how GitKraken identifies Jira issues that count as customer-impacting defects:
@@ -3497,7 +3528,7 @@ BambooHR syncs your team's paid time off so analytics exclude vacation days. Ins
 2. On the **Home** page, find the **Who's Out** widget and click **Full Calendar**.
 3. In the calendar view, open the **action menu (gears)** in the top-right corner and select **iCal Feeds**.
 4. Copy the feed URL — it looks like `https://yourcompany.bamboohr.com/feeds/ical/...`.
-5. In **Data Connections**, click **+** next to **BambooHR**, optionally name the connection, and paste the URL into **BambooHR Who's Out iCal URL**. The URL must use `https`.
+5. In **Data connections**, click **+** next to **BambooHR**, optionally name the connection, and paste the URL into **BambooHR Who's Out iCal URL**. The URL must use `https`.
 6. Click **Connect**. GitKraken fetches the URL and verifies it serves a live iCalendar feed before saving. If the check fails, the 2 usual causes are a feed URL that was reset or deleted in BambooHR, or a URL that points at a BambooHR page instead of the iCal feed itself.
 
 > **Generate the feed with an account that sees everyone.** A feed only contains what its generating user can see in their own Who's Out widget — typically that means an HR admin or someone with company-wide calendar visibility. Otherwise part of the team's PTO will be missing.
@@ -3568,7 +3599,7 @@ Before you connect, gather these:
 
 To connect Linear:
 
-1. In **Data Connections**, under **Add data source**, click **+** next to **Linear**.
+1. In **Data connections**, under **Add data source**, click **+** next to **Linear**.
 2. Optionally, enter a **Name** for the connection.
 3. Paste the key into **Linear API key** and enter the **Workspace URL**.
 4. In **Team keys**, list the teams to pull, separated by commas. Insights pulls only these teams. List at least 1 team and at most 50.
@@ -3594,7 +3625,7 @@ Before you connect, gather these:
 
 To connect YouTrack or YouTrack Server:
 
-1. In **Data Connections**, under **Add data source**, click **+** next to **YouTrack** or **YouTrack Server**.
+1. In **Data connections**, under **Add data source**, click **+** next to **YouTrack** or **YouTrack Server**.
 2. Optionally, enter a **Name** for the connection.
 3. Paste the token into **Permanent token** and enter the **Instance URL**.
 4. In **Projects**, list the project short names to pull, separated by commas. Insights pulls only these projects. List at least 1 project and at most 50.
@@ -3630,7 +3661,7 @@ Insights links an issue to a pull request when the issue's ID, for example `ENG-
 
 ## Verify the connection
 
-After you connect, open the connection's **Status** in **Data Connections**. The **Linear Issues** or **YouTrack Issues** pipeline shows how many issues have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
+After you connect, open the connection's **Status** in **Data connections**. The **Linear Issues**, **YouTrack Issues**, or **YouTrack Server Issues** pipeline shows how many issues have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
 
 To change a connection later, open it and click **Save changes** after you edit. To keep the current key or token, leave its field blank.
 
@@ -3695,7 +3726,7 @@ Before you connect, gather these:
 
 To connect ClickUp:
 
-1. In **Data Connections**, under **Add data source**, click **+** next to **ClickUp**.
+1. In **Data connections**, under **Add data source**, click **+** next to **ClickUp**.
 2. Optionally, enter a **Name** for the connection.
 3. Paste the token into **ClickUp API token**.
 4. In **Workspace**, enter the workspace name. Insights matches it exactly, including case.
@@ -3705,7 +3736,7 @@ To connect ClickUp:
 8. Optionally, set up [defect detection](#detect-defects-for-change-failure-rate).
 9. Click **Connect**. GitKraken checks the token and confirms that it can see the workspace and every listed space. If it cannot, the form names the workspace or space so you can fix the spelling or remove it.
 
-The connection sees only the spaces, lists, and tasks that the token's account can access.
+The connection sees only the spaces, lists, and tasks that the token's account can access. While a list or folder is archived in ClickUp, its tasks are not imported. To include them, unarchive the list or folder, or move the tasks to an active list.
 
 ## Detect defects for Change Failure Rate
 
@@ -3740,7 +3771,7 @@ ClickUp does not record when a task changes status. Insights counts a task as st
 
 ## Verify the connection
 
-After you connect, open the connection's **Status** in **Data Connections**. The **ClickUp Tasks** pipeline shows how many tasks have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
+After you connect, open the connection's **Status** in **Data connections**. The **ClickUp Tasks** pipeline shows how many tasks have synced. When defect detection is on, the **Change Failure Rate** pipeline shows how many incidents it found.
 
 To change the connection later, open it and click **Save changes** after you edit. To keep the current token, leave **ClickUp API token** blank.
 
@@ -3801,7 +3832,7 @@ An alert's dashed threshold line on Change Lead Time, with Show alerts checked i
 
 ### Choose a granularity
 
-The **Granularity** control beside the timeframe sets how charts group their data over time: **Auto**, **Hourly**, **Daily**, **Weekly**, or **Monthly**. Auto picks a granularity that suits the selected timeframe and shows it in parentheses, for example **Auto (Weekly)**. If you pick a granularity the current timeframe cannot show readably, Insights adjusts the timeframe to keep the chart readable. When you click a chart point, the drill-down covers just that bucket. The control does not appear on the AI Impact, CapEx/OpEx, or Repositories pages.
+The **Granularity** control beside the timeframe sets how charts group their data over time: **Auto**, **Hourly**, **Daily**, **Weekly**, or **Monthly**. Auto picks a granularity that suits the selected timeframe and shows it in parentheses, for example **Auto (Weekly)**. If you pick a granularity the current timeframe cannot show readably, Insights adjusts the timeframe to keep the chart readable. When you click a chart point, the drill-down covers just that bucket. On the [CapEx / OpEx](/gk-insights/ai-adoption-impact-cost-capex-opex) page, it offers **Auto**, **Daily**, **Weekly**, and **Monthly**. There it sets only the chart in an expanded developer row, and the **Developer Breakdown** grid stays monthly. The control does not appear on the AI Impact or Repositories pages.
 
 When the last bar or point covers a period that is still in progress, the chart draws it hatched (bars) or dashed (lines) and adds **Current period (in progress)** to the legend, because its numbers are not final yet.
 
@@ -4297,13 +4328,13 @@ Last updated: December 2026
 
 > _The Maturity Factor is an org-wide setting, labeled Company AI Readiness (%) in Settings with a default of 100%, that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
 
-**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on /insights/developers, /insights/teams, /insights/executive
+**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on By Developer, By Team, and Executive View
 
 ### At a glance
 
-The Maturity Factor is a single percentage — entered in Settings as **Company AI Readiness (%)**, 1–100 — that scales every P90-normalized score in the dashboard. At its default of 100% (a factor of 1.00), a developer at the org's 90th percentile scores 100. At 75% (0.75), the same developer scores 75 — leaving headroom to grow into the Power User band (≥80), so a much smaller chunk of your team lands in Power User. The setting exists so you can match the tier ceiling to where your org actually is in its AI rollout.
+The Maturity Factor is a single percentage — entered in Settings as **Company AI Readiness (%)**, 1 to 100 — that scales every P90-normalized score in the dashboard. At its default of 100% (a factor of 1.00), a developer at the org's 90th percentile scores 100. At 75% (0.75), the same developer scores 75 — leaving headroom to grow into the Power User band (≥80), so a much smaller chunk of your team lands in Power User. The setting exists so you can match the tier ceiling to where your org actually is in its AI rollout.
 
-It is the single most consequential admin setting in the product. Changing it shifts the entire tier distribution for everyone in your org overnight, so it should be discussed before you change it.
+Changing it shifts the tier distribution for everyone in your org as soon as you save it, so discuss it with your team before you change it.
 
 ### Formula
 
@@ -4336,17 +4367,17 @@ It is the dial that prevents premature "everyone is a Power User!" inflation in 
 
 | Value | What you are saying about your org |
 | --- | --- |
-| **0.50 – 0.65** | "We are early, and most of our team is still adopting. The Power User band should be hard to reach." |
-| **0.70 – 0.80** | "We are in active rollout. The top tier is achievable but should require real effort." |
-| **0.80 – 0.90** | "We are mature. Our top 10% genuinely are world-class AI users." |
-| **0.95 – 1.00** | "We have fully internalized AI. The Power User band is the working baseline." |
+| **0.50 to 0.65** | "We are early, and most of our team is still adopting. The Power User band should be hard to reach." |
+| **0.70 to 0.80** | "We are in active rollout. The top tier is achievable but should require real effort." |
+| **0.80 to 0.90** | "We are mature. Our top 10% genuinely are world-class AI users." |
+| **0.95 to 1.00** | "We have fully internalized AI. The Power User band is the working baseline." |
 
 Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.00), which applies no scaling; lower it to the row that describes where your org is.
 
 ### Where it appears
 
 * **Settings → General → Scoring baseline → "Company AI Readiness (%)"** — the input that controls it. The value you enter is the maximum possible score: a "perfect" developer scores this percentage, not 100.
-* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** Including /insights/developers, /insights/teams, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact.
+* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** These include By Developer, By Team, Executive View, By AI Tool & Model, and AI Impact.
 
 Settings → General — the Scoring baseline group, with Maturity Factor (Company AI Readiness %), Developer Hourly Rate, Baseline Period, and the Cycle Time Start Signal and Cycle Time Unit of Work settings.
 
@@ -4361,17 +4392,17 @@ Settings → General — the Scoring baseline group, with Maturity Factor (Compa
 
 ### How to use it
 
-* **Announce before you change.** Lowering Maturity Factor from 0.85 → 0.75 will move a chunk of Regulars down to Explorer overnight. Tell people _before_ the next /insights/teams snapshot is taken.
+* **Announce before you change.** Lowering Maturity Factor from 0.85 → 0.75 moves a chunk of Regulars down to Explorer as soon as you save. Tell people _before_ you change it.
 * **Pair changes with milestones.** "We have hit 70% Regular+. We are raising the Maturity Factor to 0.85 to reflect that the bar has been reached. Some of you will drop a tier; that is by design — we are raising the ceiling because you have earned it."
 * **Do not change it more than twice a year.** It is a strategic setting, not a tactical knob.
 
 ### Limitations and gotchas
 
 * **It scales scores, not tier thresholds.** Lowering Maturity Factor lowers everyone's scores; it does _not_ shift the tier cutoffs (25 / 55 / 80). So a 10-point Maturity Factor change will move some developers between tiers.
-* **Power User % drops linearly with Maturity Factor changes.** Roughly, lowering from 1.0 → 0.75 cuts your Power User % by \~25–35% as developers near the 80 threshold drop below it.
+* **Power User % drops linearly with Maturity Factor changes.** Roughly, lowering from 1.0 → 0.75 cuts your Power User % by \~25% to 35% as developers near the 80 threshold drop below it.
 * **The setting is org-wide.** You cannot have one Maturity Factor for the Backend team and a different one for Mobile.
-* **No retroactive recalculation.** Changing Maturity Factor immediately affects current-window scores, but does not rewrite historical snapshots. Trend lines will show the discontinuity.
-* **Cohort comparisons stay valid across changes.** Tier mix ratios within a single window are unaffected by Maturity Factor changes — the _gap_ between teams is what matters; the absolute number shifts.
+* **Past periods change too.** Insights applies the current Maturity Factor to every period you view, so scores and trend lines for earlier windows move with it. A trend line shows no step at the date you changed the setting.
+* **Comparisons between teams stay valid.** Every team is scored with the same Maturity Factor, so a change scales all their scores by the same proportion and keeps their order. Each team's tier mix can still change, because the tier cutoffs stay fixed.
 
 ### FAQ
 
@@ -4385,7 +4416,7 @@ A: When your team's working baseline genuinely is high-autonomy, daily-use AI in
 A: Possibly, if you do not announce it. Always frame the change as "we are raising the bar because you have earned it" rather than "you have all dropped a tier."
 
 **Q: Is there a per-team Maturity Factor?**
-A: No. It is intentionally one global value. Per-team Maturity Factor would defeat the point of comparing teams against a common bar.
+A: No. Your organization has one value, and every team is scored against it.
 
 ---
 
@@ -4499,7 +4530,7 @@ A: In Settings → General → **Tier and provider weights**, and on the "How is
 ## Output & Throughput Metrics in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-metrics/
-Description: Compare what each developer and team ships in GitKraken Insights, weighted by effort with Output Score or counted with Throughput, direct commits included.
+Description: Compare what each developer and team ships in GitKraken Insights, by effort with Output Score or by count with Throughput, direct commits included by default.
 
 Last updated: December 2026
 
@@ -4514,9 +4545,9 @@ It is the dashboard's "delivered output" lens — distinct from Flow (how fast?)
 | Metric | What it captures |
 | --- | --- |
 | [**Output Score**](/gk-insights/ai-adoption-output-output-score) | The headline: an effort-weighted shipping rate per developer or per team. Replaces the older raw "Velocity" count. |
-| [**Throughput**](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs plus direct commits per week, per developer or per team. |
+| [**Throughput**](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs per week, per developer or per team, plus direct commits while **Count direct commits in PRs / Dev / Week** is on in Settings → General (the default). |
 | [**Direct Commits**](/gk-insights/ai-adoption-output-direct-commits) | Commits pushed straight to a default branch without a PR. Counted as output with a configurable weight. |
-| [**Effort Score (Complexity)**](/gk-insights/ai-adoption-output-effort-score) | The 0.1–0.9 per-PR / per-commit complexity estimate that powers Output Score. |
+| [**Effort Score (Complexity)**](/gk-insights/ai-adoption-output-effort-score) | The 0.1 to 0.9 per-PR / per-commit complexity estimate that powers Output Score. |
 
 ---
 
@@ -4656,7 +4687,7 @@ An AI model assigns each effort score automatically. Scores are read-only: Data 
 3. Sum effort across merged PRs they formally reviewed (**Approve** or **Request changes**; the same PR can credit multiple reviewers).
 4. Multiply the PR sum by **Merged PR Weight**, the direct-commit sum by **Direct Commit Weight**, and the review sum by **Review Weight**.
 5. Add the three terms.
-6. Divide by the developer's working weeks in the window (PTO excluded) to get the per-week rate, shown in effort points as **N pts/wk**. It is not a PR count, so it is not expected to match [Throughput](/gk-insights/ai-adoption-output-throughput), which counts merged PRs and direct commits.
+6. Divide by the developer's working weeks in the window (PTO excluded) to get the per-week rate, shown in effort points as **N pts/wk**. It is not a PR count, so it is not expected to match [Throughput](/gk-insights/ai-adoption-output-throughput). Throughput counts merged PRs, plus direct commits while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on (the default).
 
 Hover a developer's Output Score on the Developers table to see this calculation for that developer: each effort term, the working weeks minus PTO, the per-week rate, and how it's normalized to a 0 to 100 scale for Output Norm.
 
@@ -4736,7 +4767,7 @@ A team's Output Score drill-down, with a pull request expanded to show the effor
 | Metric | Relationship |
 | --- | --- |
 | [Effort Score](/gk-insights/ai-adoption-output-effort-score) | The per-PR / per-commit weights that Output Score sums over. |
-| [Throughput](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs and direct commits, for same-team trend reading. Output Score is for cross-team comparison. |
+| [Throughput](/gk-insights/ai-adoption-output-throughput) | Raw count of merged PRs, plus direct commits by default, for same-team trend reading. Output Score is for cross-team comparison. |
 | [Direct Commits](/gk-insights/ai-adoption-output-direct-commits) | The direct-commit term of the formula. |
 | [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier) | Output Norm is the Output leg of the composite. |
 | [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex) | Categorizes the same effort sums for capitalization accounting. |
@@ -4779,19 +4810,19 @@ A: Yes. In [Data Explorer](/gk-insights/ai-adoption-data-explorer), the **Pull R
 ## Throughput in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-output-throughput/
-Description: For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs plus direct commits per active developer per week.
+Description: For a quick count of shipped work, Throughput in GitKraken Insights tallies merged PRs, plus direct commits by default, per active developer per week.
 
 Last updated: December 2026
 
 ## Throughput
 
-> _Throughput counts merged PRs plus direct commits in the window, expressed per active developer per week for cross-team comparison._
+> _Throughput counts merged PRs in the window, plus direct commits by default, per active developer per week for cross-team comparison._
 
 **Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
 
 ### At a glance
 
-Throughput is the raw count metric — how many changes your team shipped, counting merged PRs and direct commits. It is the simpler, older sibling of [Output Score](/gk-insights/ai-adoption-output-output-score). Output Score is generally a better metric for cross-team or cross-window comparison because it weights for effort. Throughput is better when you want a clean count over time _for the same team_ (where effort distribution is roughly constant) or when you need a quick check.
+Throughput is the raw count metric — how many changes your team shipped, counting merged PRs and, by default, direct commits. It is the simpler, older sibling of [Output Score](/gk-insights/ai-adoption-output-output-score). Output Score is generally a better metric for cross-team or cross-window comparison because it weights for effort. Throughput is better when you want a clean count over time _for the same team_ (where effort distribution is roughly constant) or when you need a quick check.
 
 ### Formula
 
@@ -4800,13 +4831,15 @@ Throughput (per active dev per week) = (merged PRs + direct commits) / active de
 Throughput (team total)              = SUM(merged PRs + direct commits in window)
 ```
 
-Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out. The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", and its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
+Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, Throughput counts merged PRs only. Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out.
+
+The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. Its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
 
 ### How GitKraken Insights calculates it
 
-**Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. Add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
+**Step 1.** Count merged PRs in the window. A PR is "in the window" if it was merged on or after the window's start and before its end. Leave out drafts and PRs by excluded developers. While **Count direct commits in PRs / Dev / Week** is on (the default), add the [direct commits](/gk-insights/ai-adoption-output-direct-commits) pushed in the same window.
 
-**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is merged PRs plus direct commits per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
+**Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is the count per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
 
 **Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
 
@@ -4840,7 +4873,9 @@ The "right" number depends on PR size discipline. A team shipping 0.5-effort PRs
 
 ### Settings that affect it
 
-None. Throughput is a raw count — no admin knobs change it. If you want effort-weighted shipping with knobs, see [Output Score](/gk-insights/ai-adoption-output-output-score).
+* [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) — on by default, so Throughput counts merged PRs plus direct commits. Turn it off to count merged PRs only. With **Filters** → **Linked to an issue** on, Throughput counts only merged PRs linked to an issue, whether this setting is on or off.
+
+Otherwise Throughput is a raw count with no weights. For effort-weighted shipping with weights you can set, see [Output Score](/gk-insights/ai-adoption-output-output-score).
 
 ### Related metrics
 
@@ -4937,12 +4972,13 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 * **/insights/teams** — per-team direct-commit counts inside the developer sub-table.
 * **/insights/capex** — direct commits carry CapEx vs OpEx categorization the same as PRs.
 * **/insights/data-explorer** — Direct Commits tab shows every commit with full metadata.
-* **/insights/executive** — direct commits count toward the Throughput tile ("Count of merged PRs + direct commits per dev per week") and its sparkline.
+* **/insights/executive** — while **Count direct commits in PRs / Dev / Week** is on (the default), direct commits count toward the Throughput tile ("Count of merged PRs + direct commits per dev per week") and its sparkline.
 
 ### Settings that affect it
 
 * [**Direct Commit Weight**](/gk-insights/ai-adoption-settings#direct-commit-weight) — the multiplier. 0 = ignore direct commits in Output. 1 = treat equally to PRs.
 * [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) — affects whether Chore-category direct commits contribute to the effort sum.
+* [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) — on by default. With it off, Throughput, **PRs / Dev / Week**, and **Avg Changes / Developer** count merged PRs only, and the **Avg Changes / Developer** chart hides its direct commits series. Output Score still counts direct commits at the **Direct Commit Weight**.
 
 ### Related metrics
 
@@ -4950,7 +4986,7 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 | --- | --- |
 | [Output Score](/gk-insights/ai-adoption-output-output-score) | Direct commits are the direct-commit term of the formula, scaled by **Direct Commit Weight**. |
 | [Effort Score](/gk-insights/ai-adoption-output-effort-score) | Each direct commit gets one. |
-| [Throughput](/gk-insights/ai-adoption-output-throughput) | Throughput counts merged PRs plus direct commits per active developer per week, so every direct commit adds to it at full count, without effort weighting. |
+| [Throughput](/gk-insights/ai-adoption-output-throughput) | While **Count direct commits in PRs / Dev / Week** is on (the default), Throughput counts merged PRs plus direct commits per active developer per week, so every direct commit adds to it at full count, without effort weighting. |
 
 ### How to use the weight
 
@@ -5137,7 +5173,7 @@ From top to bottom, the page shows these cards:
 | **Cycle Time** (breakdown) | Cycle Time split by a dimension you choose from the card's **⋯** menu → **View**, with a **Totals / Trends** switch. |
 | [**Issue Cycle Time**](/gk-insights/ai-adoption-flow-cycle-time#issue-cycle-time) | Median time from issue creation to resolution, split into Backlog and Active phases; click a point or the issue count to list the issues behind it. Org-scoped: the team and repository filters do not apply. |
 | **First Response Time** | Median hours from PR open to its first review (a comment, approval, or change request), leaving out PRs not yet reviewed. Lower means faster review pickup. |
-| **Avg Changes / Developer** | Average PRs opened and merged per active developer per bucket, with direct commits as a separate series. With **Linked to an issue** on, only linked PRs count and the direct commits series is hidden. |
+| **Avg Changes / Developer** | Average PRs opened and merged per active developer per bucket, with direct commits as a separate series while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General (the default) and **Linked to an issue** is off. With **Linked to an issue** on, only linked PRs count. |
 | **PR Volume** (breakdown) | PR volume split by a dimension you choose, with a **Totals / Trends** switch. |
 | **Customer Bugs & Change Failure Rate** | The [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) trend with the customer bugs behind it. |
 | **Customer Bugs by dimension** | Customer bug counts grouped by a dimension you pick on the card, with a **Totals / Trends** switch. |
@@ -5706,7 +5742,7 @@ The charts below show:
 * **Cycle Time** (**PR Cycle Time** when [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) is set to **Issue**) — the median of each PR's own cycle time, from work start to merge. The header shows the median and the PR count; select the PR count, or a point on the chart, to open the PRs behind it. A previous-period point opens that period's PRs.
 * **Deployment Frequency** — production releases per week, against the previous period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
 * **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). On Board Metrics this card always shows all defect definitions, so it matches the CFR tile. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
-* **Avg Changes / Developer** — average merged PRs plus direct commits per active developer per week, compared against the previous period. With **Linked to an issue** on, it counts only merged PRs linked to an issue. Select the merged and direct count in the header, or a bar, to open the changes behind it.
+* **Avg Changes / Developer** — average merged PRs plus direct commits per active developer per week, compared against the previous period. With [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) off in Settings → General (it is on by default), it counts merged PRs only. The **PRs / Dev / Week** tile follows the same setting. With **Linked to an issue** on, the chart counts only merged PRs linked to an issue. Select the counts in the header, or a bar, to open the changes behind it.
 * **Agent Adoption** — how many developers fall in each AI tier. Select a tier to open **Developers by adoption tier**, which lists the developers in that tier and links on to By Developer.
 * **Change Lead Time** — the full-width chart at the bottom of the page. It shows the median time from a change's work start to the release that delivered it. Select a point to see the changes behind it, with each change's merge and release dates and lead time. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases behind it instead.
 
@@ -5989,7 +6025,7 @@ CFR = count(releases with ≥1 customer bug) / count(releases in window) × 100%
 
 **Customer bugs.** GitKraken Insights reads issues from each connected tracker that has defect detection turned on — Jira, Linear, YouTrack, Azure Boards, or ClickUp — and keeps the ones that match the connection's defect rules. It keeps each bug's priority, assignee, and created and resolved times. One tracker with defect detection is enough for CFR.
 
-**The integration requires defect detection.** On the tracker connection in **Settings → Data Connections**, select **Enable defect detection** and choose how to **Match by**. Without it, CFR is not measured: the CFR cards show "Change Failure Rate isn't measured yet" and a **Configure defect detection** button that opens that connection's defect-detection settings.
+**The integration requires defect detection.** On the tracker connection in **Settings → Data connections**, select **Enable defect detection** and choose how to **Match by**. Without it, CFR is not measured: the CFR cards show "Change Failure Rate isn't measured yet" and a **Configure defect detection** button that opens that connection's defect-detection settings.
 
 **Matching bugs to releases.** A release counts as failed when a customer bug is matched to it, within the selected period:
 
@@ -6037,7 +6073,7 @@ The Customer Bugs & Change Failure Rate card — the rate with failed and total 
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to five named rules per connection, each with its own **Match by**. Name each rule so you can tell them apart in the **Definition** picker; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**. Name each rule so you can tell them apart in the **Definition** picker; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
 * **More than one defect source** — each tracker connection, and each Jira instance, has its own defect rules.
 * **Release tracking** (Settings → Releases, or the Manual Releases API) — CFR is failing releases ÷ total releases, so it needs releases to divide by.
 * [**Issue tracker projects**](/gk-insights/ai-adoption-connect-your-data#organize-your-teams) (Settings → Teams → edit a team) — bugs from a project assigned to a team belong to that team, whoever they are assigned to, in the **Customer Bugs by Team** breakdown and when a bug with no linked pull request is matched to its team's release. A bug linked to a fix counts against the release of the fix's repo instead. A project belongs to one team at a time.
@@ -6144,7 +6180,7 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data Connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
 
 ### Related metrics
 
@@ -6555,13 +6591,15 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 
 ### Where it appears
 
-* **/insights/capex** — primary surface. **Team CapEx / OpEx Breakdown** charts each team's changed lines, split CapEx and OpEx. Below it, **CapEx / OpEx by Project** groups merged PRs and direct commits by the issue tracker projects they link to. Below that, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a per-month chart, with each item's linked issue keys beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. A developer set to **Hidden** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) appears as a **Hidden** row that keeps its numbers. The row has no per-developer breakdown: it does not expand, and its **Items** count does not open a list. In the item list for a team's or project's CapEx or OpEx segment, a hidden developer's items show **Hidden** as the developer and are still counted. **Export CSV** downloads the page's figures, including a **By project** section.
+* **/insights/capex** — primary surface. The **CapEx / OpEx breakdown** card charts changed lines, split CapEx and OpEx, in two views: **By team** groups merged PRs by team, and **By project** groups merged PRs and direct commits by the issue tracker projects they link to. The card opens on **By team** and remembers the view you pick. It replaces the earlier Team CapEx / OpEx Breakdown and CapEx / OpEx by Project cards. Below it, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a CapEx / OpEx chart. The chart follows the period you set in **Granularity** (**Auto**, **Daily**, **Weekly**, or **Monthly**), and the grid stays monthly. Each item's linked issue keys appear beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. A developer set to **Hidden** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) appears as a **Hidden** row that keeps its numbers. The row has no per-developer breakdown: it does not expand, and its **Items** count does not open a list. In the item list for a team's or project's CapEx or OpEx segment, a hidden developer's PRs show **Hidden** as the developer and are still counted. Direct commits in a project's list show no developer. **Export CSV** downloads the page's figures, including a **By project** section.
 
-**CapEx by project.** The **CapEx / OpEx by Project** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
+**CapEx by project.** The **By project** view of the **CapEx / OpEx breakdown** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. Changed lines classified **Mixed** are left out of the bar but still count toward the percentage, so a label can be lower than the bar suggests. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
 
-CapEx / OpEx by Project on /insights/capex, with each project's CapEx share.
+The CapEx / OpEx breakdown card's By project view on /insights/capex, with each project's CapEx share.
 
-**See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. On **Team CapEx / OpEx Breakdown**, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Developer**, **Date**, **Changed lines**, and **Linked issues** (the keys of the issues it links to), newest first, and each item links to the PR or commit. **Export CSV** below the list downloads the listed items.
+**See the items behind a number.** Select a developer's **Items** count to list their PRs and direct commits. In the **By team** view of the **CapEx / OpEx breakdown** card, select a team's CapEx or OpEx segment to list that team's PRs on that side. The list shows each item's **Type**, **Classification**, **Category**, **Developer**, **Date**, **Changed lines**, and **Linked issues** (the keys of the issues it links to), newest first, and each item links to the PR or commit. To narrow the list, use **Search** and the **Category**, **Type**, **Classification**, and **Linked issue** filters above it, or **Clear all** to reset them. Filters that the segment you selected already sets are left out, and filtering applies to the items already loaded. **Export CSV** below the list downloads the listed items.
+
+Under each item's classification, its source shows whether it was set automatically (**Auto**) or by an override (**Manual**). An item with no classification yet shows **Pending**, with **Unclassified** as its source. **Classification history** lists each change: who made it, when, the classification before and after, and the reason given (older changes read **No reason recorded**). **Refresh classifications**, beside **Export CSV**, reloads the listed items' classifications. The CSV includes the classification history.
 
 A developer's items on /insights/capex, opened from the Items count in the grid.
 
@@ -6570,7 +6608,7 @@ A developer's items on /insights/capex, opened from the Items count in the grid.
 ### Settings that affect it
 
 * [**Work categories**](/gk-insights/ai-adoption-settings#work-categories) (Settings → Categorization) — the categories PRs and commits are sorted into, and which of them count as CapEx (the **CapEx** and **Customer evidence** flags).
-* **Manual override per pull request** — when the automatic classification is wrong, set the PR's **CapEx** value in a developer's expanded row, or expand the PR's row in [Data Explorer](/gk-insights/ai-adoption-data-explorer) and use **Override CapEx / OpEx** (**Auto**, **CapEx**, **OpEx**, or **Mixed**). Overrides work on GitHub and Bitbucket pull requests; direct commits keep their automatic classification.
+* **Manual override per pull request** — when the automatic classification is wrong, set the PR's **CapEx** value in a developer's expanded row, or expand the PR's row in [Data Explorer](/gk-insights/ai-adoption-data-explorer) and use **Override CapEx / OpEx** (**Auto**, **CapEx**, **OpEx**, or **Mixed**). Either way, the **Change CapEx / OpEx classification** dialog opens: enter a **Reason** and click **Save**. On this page, **Auto** is offered only for a PR that already has a manual override. Overrides work on GitHub and Bitbucket pull requests; direct commits keep their automatic classification.
 
 ### Related metrics
 
@@ -6580,8 +6618,8 @@ A developer's items on /insights/capex, opened from the Items count in the grid.
 
 ### How to use it
 
-* **Reconcile monthly with finance.** Export the CSV at the end of each month. Hand it to your accounting team. They can trace each figure back to individual PRs.
-* **Report capitalization by project.** Use **CapEx / OpEx by Project** when finance tracks capitalization per project. Link PRs to issues consistently so that less work lands in **No linked issue**.
+* **Reconcile monthly with finance.** Export the CSV at the end of each month. Hand it to your accounting team. They can trace each figure back to individual PRs. An item list's CSV also includes its classification history, with the reason for each override.
+* **Report capitalization by project.** Switch the **CapEx / OpEx breakdown** card to **By project** when finance tracks capitalization per project. Link PRs to issues consistently so that less work lands in **No linked issue**.
 * **Adjust the category mapping if your accounting requires it.** The defaults reflect US GAAP-style "new functionality is capitalizable, maintenance is not." If your jurisdiction or accounting standard is different, an admin can change which categories count as CapEx — or add categories of your own — in [Settings → Categorization](/gk-insights/ai-adoption-settings#work-categories).
 * **Use manual overrides for edge cases.** A "refactor" that is really maintenance-flavored work should be overridden to **OpEx**. A "bug fix" that is actually a new feature flag launch can be the reverse.
 * **Do not treat the auto-classification as final without review.** For high-dollar-value capitalization decisions, sample a few PRs per month and verify the auto-category is right.
@@ -6601,10 +6639,10 @@ A developer's items on /insights/capex, opened from the Items count in the grid.
 A: As a starting point, yes — the per-PR audit trail is the strongest feature. Have your accounting team sample and review the auto-categorization before booking, especially the first time, and correct the PRs it gets wrong with manual overrides.
 
 **Q: We want to track CapEx by project, not by developer. Is that possible?**
-A: Yes. **CapEx / OpEx by Project** on /insights/capex groups merged PRs and direct commits by the issue tracker projects they link to, and the page's CSV export includes a **By project** section. Work with no linked issue is grouped in **No linked issue**. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them, so the project totals count its lines once.
+A: Yes. On /insights/capex, the **By project** view of the **CapEx / OpEx breakdown** card groups merged PRs and direct commits by the issue tracker projects they link to, and the page's CSV export includes a **By project** section. Work with no linked issue is grouped in **No linked issue**. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them, so the project totals count its lines once.
 
 **Q: My PR is misclassified as CapEx but it's really maintenance. How do I fix it?**
-A: On /insights/capex, expand the developer's row and set the PR's **CapEx** value to **OpEx**. Or, in [Data Explorer](/gk-insights/ai-adoption-data-explorer), open the **Pull Requests** tab, expand the PR's row, and set **Override CapEx / OpEx** to **OpEx**. The change saves right away. Overrides work on GitHub and Bitbucket pull requests only.
+A: On /insights/capex, expand the developer's row and set the PR's **CapEx** value to **OpEx**. Or, in [Data Explorer](/gk-insights/ai-adoption-data-explorer), open the **Pull Requests** tab, expand the PR's row, and set **Override CapEx / OpEx** to **OpEx**. In the **Change CapEx / OpEx classification** dialog, enter a **Reason** and click **Save**. The reason is kept in the item's **Classification history**. Overrides work on GitHub and Bitbucket pull requests only.
 
 ---
 
@@ -7199,9 +7237,9 @@ Use the admin settings to change how GitKraken Insights calculates scores and me
 
 For product-wide administration — loading the developer roster, defining teams, wiring up Jira for CFR, and syncing BambooHR PTO — see [For Admins](/gk-insights/ai-adoption-for-admins) in Getting Started.
 
-**Where these settings live.** You change most per-org settings in the Settings → General form. The form groups them into these sections:
+**Where these settings live.** Settings opens with its own sidebar, which groups its pages under **Organization**, **Data & classification**, **Sources**, and **Account**. **Back to app** at the top of the sidebar returns to Insights. You change most per-org settings in the Settings → General form. The form groups them into these sections:
 
-* **Scoring baseline** — Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal, Cycle Time Unit of Work, AI Correlation Window (minutes), and Ignore reviews from bot accounts
+* **Scoring baseline** — Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal, Cycle Time Unit of Work, AI Correlation Window (minutes), Ignore reviews from bot accounts, and Count direct commits in PRs / Dev / Week
 * **Benchmarks**
 * **Output score** — Merged PR Weight, Direct Commit Weight, Review Weight, Exclude Chore from Output Score, and Exclusion rules
 * **Access to Insights**
@@ -7209,7 +7247,7 @@ For product-wide administration — loading the developer roster, defining teams
 * **AI cost rates**
 * **Copilot cost**
 
-The rest are on other Settings tabs:
+The rest are on other pages in the Settings sidebar:
 
 * **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, and unmatched names
 * **Settings → Departments** — your organization structure and the default department
@@ -7221,7 +7259,7 @@ The rest are on other Settings tabs:
 
 ---
 
-Settings → General — the Scoring baseline fields, from Company AI Readiness (%) to Ignore reviews from bot accounts, including Cycle Time Start Signal and Cycle Time Unit of Work.
+Settings → General — the Scoring baseline fields, from Company AI Readiness (%) to Count direct commits in PRs / Dev / Week, including Cycle Time Start Signal and Cycle Time Unit of Work.
 
 ## General settings
 
@@ -7229,7 +7267,7 @@ These settings change how scores are calculated for every developer in your org.
 
 ### Maturity Factor
 
-Labeled **"Company AI Readiness (%)"** in the General tab, under **Scoring baseline**. _In Settings UI: yes._
+Labeled **"Company AI Readiness (%)"** on Settings → General, under **Scoring baseline**. _In Settings UI: yes._
 
 |  |  |
 | --- | --- |
@@ -7477,7 +7515,7 @@ _In Settings UI: yes._
 | **Range** | 1 to 60 minutes |
 | **Type** | Whole number (minutes) |
 
-Labeled **"AI Correlation Window (minutes)"** in the General tab, under **Scoring baseline**.
+Labeled **"AI Correlation Window (minutes)"** on Settings → General, under **Scoring baseline**.
 
 **What it does.** Sets how close an AI coding session must be to a commit for that work to count as AI-assisted. A direct commit is flagged AI-assisted when its author had AI activity within this window of the commit. A PR is flagged when the author of any of its commits had AI activity within this window of that commit; AI activity elsewhere in the PR's life does not count. A wider window links more activity to AI; a narrower one is stricter. Two signals ignore this window: an AI co-author trailer, and GitHub Copilot code (from the GitHub Copilot connection) that the author accepted or added on the commit's UTC day.
 
@@ -7510,9 +7548,29 @@ Turning the setting on recalculates those times for past PRs as well as new ones
 
 ---
 
+### Count direct commits in PRs / Dev / Week
+
+_In Settings UI: yes._ Settings → General, under **Scoring baseline**. Only users who can change settings can turn it on or off. Others see it read-only.
+
+|  |  |
+| --- | --- |
+| **Default** | On |
+| **Type** | Checkbox |
+
+**What it does.** Sets whether direct commits count in these figures:
+
+* **On** (the default): Throughput, PRs / Dev / Week, and Avg Changes / Developer include direct commits alongside merged PRs.
+* **Off**: Throughput, PRs / Dev / Week, and Avg Changes / Developer count merged PRs only, and charts hide their **Direct commits** series.
+
+With the [**Linked to an issue**](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first) filter on, they count merged PRs only either way. The change applies when you click **Save changes**.
+
+**Affects:** [Throughput](/gk-insights/ai-adoption-output-throughput), and the **PRs / Dev / Week** tile and **Avg Changes / Developer** chart on [Board Metrics](/gk-insights/ai-adoption-dora-metrics).
+
+---
+
 ### Developer Hourly Rate
 
-Labeled **"Developer Hourly Rate ($)"** in the General tab, under **Scoring baseline**. _In Settings UI: yes._
+Labeled **"Developer Hourly Rate ($)"** on Settings → General, under **Scoring baseline**. _In Settings UI: yes._
 
 |  |  |
 | --- | --- |
@@ -7767,6 +7825,16 @@ When one person shows up as several developer records — for example, a differe
 
 Each suggestion shows the evidence for it, such as the same email, the same login on a provider, or a similar name. Select the groups you want, click **Merge selected**, then confirm with **Merge records**. Merging keeps one record and folds the others into it. An owner or admin can undo a merge later (see **Undoing a merge**, below).
 
+**Dismissing a suggestion.** Owners and admins can dismiss a group that is not the same person, so it stops being suggested. In the review sheet, click **Dismiss suggestion** (the crossed-out eye) on the group. **Suggestion dismissed** appears at the bottom of the list, with **Undo** for your most recent dismissal.
+
+**Restoring a dismissed suggestion.** Owners and admins can bring back an earlier dismissal:
+
+1. Close the review sheet.
+2. On Settings → Developers, click **Dismissed suggestions (N)**. The link shows only while at least one suggestion is dismissed.
+3. Click **Restore** on the group. It is suggested again the next time you review suggested merges.
+
+Each dismissal and restore appears in the [Audit Log](/gk-insights/ai-adoption-audit-log) as **Dismissed** or **Restored**.
+
 **Approving assignee suggestions.** In the review sheet, **Issue tracker assignee suggestions** lists each suggested match: the **Issue tracker assignee** email, the **Suggested developer**, and an **Example issue**. Click **Approve** to map the email to that developer, the same as mapping it under [Unmatched names](#unmatched-names).
 
 **Undoing a merge.** Owners and admins can separate a merged developer again:
@@ -7855,16 +7923,16 @@ On Settings → Data visibility, owners and admins can limit each Lead to data f
 
 ### Limit Leads to their assigned teams
 
-Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on the Data visibility tab. _In Settings UI: yes._ The tab appears only for users who can change settings (organization owners and admins).
+Labeled **"Limit Leads' data visibility to their assigned teams' activity"** on Settings → Data visibility. _In Settings UI: yes._ The page appears in the Settings sidebar only for users who can change settings (organization owners and admins).
 
 |  |  |
 | --- | --- |
 | **Default** | Off |
 | **Type** | Toggle |
 
-**What it does.** While it is off, every member with the Lead role can see all data, and the tab notes that visibility controls are not active. When it is on, each Lead sees only data for the teams assigned to them. Pages that cannot be limited to assigned teams are hidden from Leads.
+**What it does.** While it is off, every member with the Lead role can see all data, and the page notes that visibility controls are not active. When it is on, each Lead sees only data for the teams assigned to them. Pages that cannot be limited to assigned teams are hidden from Leads.
 
-**How to turn it on.** On the Data visibility tab:
+**How to turn it on.** On Settings → Data visibility:
 
 1. Assign each Lead's teams (see [Lead team assignments](#lead-team-assignments)).
 2. Turn on the toggle.
@@ -7881,12 +7949,12 @@ Team assignments are kept, and they apply again when you turn the setting back o
 
 ### Lead team assignments
 
-The **Leads** list on the Data visibility tab shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
+The **Leads** list on Settings → Data visibility shows every member with the Lead role who has joined your organization. An invited Lead appears once they accept the invitation. For each Lead it shows:
 
 * **Assignment** — the business units, departments, and teams assigned to the Lead.
 * **Sees** — the number of teams the Lead sees. For a Lead whose assignments include no teams, it shows **Whole organization** while the setting is off and **No teams** while it is on.
 
-To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the tab shows **No Leads yet** with a **Go to Users** button instead.
+To give someone the Lead role, select **Manage roles on Users**. While your organization has no Leads, the page shows **No Leads yet** with a **Go to Users** button instead.
 
 **How to assign teams.** In the **Leads** list:
 
@@ -7902,7 +7970,7 @@ On Settings → Categorization, define the work categories that GitKraken Insigh
 
 ### Work categories
 
-_In Settings UI: yes._ Settings → Categorization. The tab appears only for users who can change settings.
+_In Settings UI: yes._ Settings → Categorization. The page appears in the Settings sidebar only for users who can change settings.
 
 |  |  |
 | --- | --- |
@@ -7920,7 +7988,7 @@ In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is 
 
 **Changing the list.** Rename or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
 
-**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the tab shows how many items are still being re-classified, and charts update as items finish.
+**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish.
 
 **Affects:** [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex), [Output Score](/gk-insights/ai-adoption-output-output-score) (through the Chore flag), and the category shown on PRs and commits throughout the dashboard.
 
@@ -7951,7 +8019,7 @@ If the repository currently appears under a team only because of contribution hi
 
 **Defect owner.** When a repository is assigned to more than one team, pick one of them in **Defect owner**. Critical defects you log manually for the repository are recorded under that team, so they count toward its change failure rate and bug escape rate. Otherwise, each assigned team gets only its own members' pull requests, commits, reviews, and releases. Readiness, ownership, and coverage count for every assigned team. Being the Defect owner adds no release credit. Leave it on **No override — use contribution** to let contributions decide.
 
-**Who can assign teams.** Anyone who can manage Insights data, including Leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the tab read-only, with a note to ask an organization admin or owner.
+**Who can assign teams.** Anyone who can manage Insights data, including Leads who cannot change organization settings. Editing readiness checks still requires permission to manage organization settings. Without either, you see the page read-only, with a note to ask an organization admin or owner.
 
 **Affects:** Which teams get credit for each repository's work in team filters and breakdowns, on the [Repositories](/gk-insights/ai-adoption-repositories) page, and in delivery metrics such as releases and [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 
@@ -8163,7 +8231,7 @@ Description: Before you connect a data source to GitKraken Insights, check how i
 
 Last updated: December 2026
 
-When you connect a data source in **Settings → Data Connections**, GitKraken Insights stores the credential it needs to sync that source. Insights encrypts each credential before storing it and decrypts it only when a sync needs it. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
+When you connect a data source in **Settings → Data connections**, GitKraken Insights stores the credential it needs to sync that source. Insights encrypts each credential before storing it and decrypts it only when a sync needs it. For setup steps, see [Connect Your Data](/gk-insights/ai-adoption-connect-your-data).
 
 ---
 
@@ -8193,7 +8261,7 @@ If part of a page needs access that your role does not include, that part shows 
 
 ## Who can manage connections
 
-Only **Owners** and **Admins** of your GitKraken organization can create, update, view, or delete data connections. The same applies to the **GitKraken Insights for Developers** access toggle in **Settings → General**; the **AI cost rates** section and the **Categorization** tab appear only to people who can edit settings. Other members see a read-only notice on Data Connections asking them to contact an organization admin or owner.
+Only **Owners** and **Admins** of your GitKraken organization can create, update, or delete data connections. The same applies to the **GitKraken Insights for Developers** access toggle in **Settings → General**. The **AI cost rates** section and the **Settings → Categorization** page appear only to people who can edit settings. Other members see a read-only notice on the **Data connections** page asking them to contact an organization admin or owner.
 
 ---
 
