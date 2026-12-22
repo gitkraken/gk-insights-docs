@@ -26,6 +26,47 @@ Each entry lists what changed in GitKraken Insights during the week before its d
 
 ---
 
+<a id="release-2026-12-21"></a>
+## Monday, December 21, 2026
+
+Changes from December 14 to December 20, 2026.
+
+### New
+
+- **Audit Log.** Owners and admins can now see who changed settings, connections, your roster, alerts, surveys, and manual overrides, and when. Open Audit Log under Data in the sidebar to filter by date range, category, and author, and export the list as CSV. They also see a Change history button on each Output Score exclusion rule in Settings → General.
+- **Limit Leads to their assigned teams.** People who can manage organization settings can now limit what Leads see. In Settings → Data visibility, turn on Limit Leads' data visibility to their assigned teams' activity and assign each Lead's business units, departments, and teams. Those Leads then see only their teams' data, except percentile bands on trend charts, which are labeled Org-wide. Pages that cannot be limited to their teams are hidden from them.
+- **Gemini CLI for every organization.** Gemini CLI telemetry is now available to every organization. Set it up under Choose your agent in the Agent OTel Data setup in Settings → Data connections.
+- **GitHub App and Jira Data Center for everyone.** Every organization can now connect GitHub with the GitHub App, and connect Jira Data Center. Find both in Settings → Data connections.
+- **Choose whether direct commits count.** A new Count direct commits in PRs / Dev / Week setting decides whether Throughput, PRs / Dev / Week, and Avg Changes / Developer include direct commits. It is on by default. With it off, or with the Linked to an issue filter on, they count merged pull requests only. People who can manage organization settings change it in Settings → General.
+- **Reasons and history for CapEx / OpEx changes.** Changing a pull request's CapEx / OpEx classification now asks for a Reason before you save, on the CapEx / OpEx page and in Data Explorer. In a CapEx / OpEx item list, each classification shows whether it is Auto or Manual, and Classification history lists who changed it, when, and why. The list's CSV export includes the classification history.
+
+### Improvements
+
+- **Cycle Time follows each pull request's own time.** Cycle Time now measures each pull request from work start to merge, as the Board Metrics tooltip says, so figures can change. This applies on Board Metrics, on trend charts and sparklines, and on AI Impact. If Cycle Time Unit of Work is set to Issue, the headline Cycle Time still measures resolved issues. A developer's Cycle Time chart on the System Metrics tab also adds a Cycle time line.
+- **Hidden developers stay hidden in more places.** Data Explorer, the CapEx / OpEx Developer Breakdown, and a developer's Output Score drill-downs now show a hidden developer's work with the author as Hidden, and searching or filtering by author no longer finds them. Tool usage lists and team top contributors leave hidden developers out, breakdowns by author show them as one Hidden bar, and their work still counts. Choose who is hidden in Settings → Developers.
+- **Inactive developers start hidden.** When a new organization's first import finishes, developers with no recent activity who are not on a team or linked to a GitKraken account now start as Hidden. They still count in metrics, and you can include them again in Settings → Developers. Organizations that already had data are not affected.
+- **Triggered alerts in your notifications.** Alert recipients now also see triggered alerts in Notifications on gitkraken.dev, as well as by email. A notification lists each triggered alert with its current value against the value you set and its scope, and has a View alert button, or View alerts when several trigger together.
+- **Azure Boards links to GitHub pull requests.** When exactly one connection in your organization syncs Azure Boards work items, GitHub pull request links added on a work item now link that work item to the pull request. This works in connected GitHub repositories where a pull request both references a work item with AB# and is linked on that same work item. These links count wherever linked issues do, such as the Linked to an issue filter.
+- **See when a readiness score is out of date.** When Insights has not been able to scan a repository's readiness for a while, By Repository now shows a Last scanned note with the scan's age beside its score, so an old score no longer looks current. People who can manage organization settings also get a Check data connections link in the repository's details.
+- **Settings in its own sidebar.** Settings now opens in its own sidebar, with its pages grouped under Organization, Data & classification, Sources, and Account, and each page headed by its name. Select Back to app to return to Insights.
+- **One CapEx / OpEx breakdown, with item filters.** The team and project charts are now one CapEx / OpEx breakdown card with By team and By project views, and By project also groups work linked to ClickUp tasks and Azure Boards work items. Item lists add Search, Category, Type, Classification, and Linked issue filters where they apply, and a Category column. A new Granularity filter sets the period of the chart in a developer's expanded row.
+- **Cards name the data source that is behind.** When one data source is behind the others, the Cycle Time, Change Lead Time, and Customer Bugs & Change Failure Rate cards now name it and the date its data runs through, and keep their results. A card says This range is ahead of the available data only when the whole range is past that date and it has no results. See it on Board Metrics.
+- **Claude Code alerts for teams and developers.** Claude Code spend and rate-limit alerts now have a Scope of Organization, Team, or Developers, and each alert can watch the scope's combined total or any one team or developer in it. Set them when you create or edit an alert on the Alerts page.
+- **Dismiss merge suggestions.** Owners and admins can now dismiss a suggested developer merge they do not want, with Undo for the latest one. Restore a dismissed suggestion from Dismissed suggestions in Settings → Developers. Dismissals and restores appear in the Audit Log.
+- **Set up Cowork with Claude Code.** The Claude Code setup in Agent OTel Data now includes Cowork, with the OTLP endpoint, protocol, and headers to enter in claude.ai. Cowork uses the same collector and token as Claude Code. People who can manage organization settings open it with View setup in Settings → Data connections.
+- **Connection names follow their configuration.** When Insights generated a connection's name from its configuration, such as its organization or workspace, the name now updates when you edit that configuration. A name you typed is kept, and so is a generated name that Insights numbered to keep it unique, such as one ending in +1. Edit connections in Settings → Data connections.
+
+### Fixes
+
+- Fixed an issue where the Change Failure Rate drill-down could fail to load for organizations with many releases.
+- Fixed an issue where a developer's Cost Breakdown chart could leave out Cursor cost on days that also had Claude Code usage.
+- Fixed an issue where usage of some AI models added nothing to Token Usage Value because those models had no price.
+- Fixed an issue where one customer bug could count against a release in several of a team's repositories, so Change Failure Rate figures can change, including for past periods.
+- Fixed an issue where sorting AI Events by cost in Data Explorer could fail to load for large organizations.
+- Fixed an issue where a ClickUp task or Azure Boards work item that failed to save during a sync could be left out of later syncs.
+- Fixed an issue where readiness checks and releases for large Bitbucket Cloud workspaces could fail to finish.
+- Fixed an issue where time-off calendar names that differed only in capitalization or in leading or trailing spaces were listed separately under Unmatched time-off names in Settings → Developers.
+
 <a id="release-2026-12-14"></a>
 ## Monday, December 14, 2026
 
