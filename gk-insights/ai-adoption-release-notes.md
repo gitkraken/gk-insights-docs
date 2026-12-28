@@ -26,6 +26,32 @@ Each entry lists what changed in GitKraken Insights during the week before its d
 
 ---
 
+<a id="release-2026-12-28"></a>
+## Monday, December 28, 2026
+
+Changes from December 21 to December 27, 2026.
+
+### New
+
+- **See who has set up agent telemetry.** In Settings → Developers, expand a developer to see, for each agent your organization collects Agent OTel Data from, whether they are Sending data, Not set up, or Dismissed. Filter the list by OTel setup to find the gaps. Owners and admins can Dismiss a gap that is intentional, or Restore it, and the Audit Log records the change.
+- **Map unmatched issue keys to a project.** Owners and admins can now choose the project an unmatched issue key counts under on CapEx / OpEx. Click a linked issue key with a dotted underline, pick a project, and select Map: every unmatched key with that prefix then counts under that project, in past and future work. Review or undo mappings from Mapped keys on the By project view.
+
+### Improvements
+
+- **GitHub Copilot desktop app in Copilot telemetry.** The GitHub Copilot setup now covers the Copilot desktop app: developers set the same variables for it as for Copilot CLI and VS Code, and its sessions appear together with Copilot CLI sessions. On a developer's Developer Environment tab, the GitHub Copilot card now names the editor: Copilot CLI or app, or VS Code. Find the setup under Choose your agent in Settings → Data connections.
+- **Open drill-downs from the keyboard.** Charts that open a drill-down when you click them now work from the keyboard too. Tab to the chart, move between its points or bars with the arrow keys, and press Enter or Space to open the same drill-down. This works on charts such as Cycle Time, PR Volume, and Deployment Frequency.
+- **See when settings changes finish applying.** After you save a release signal in Settings → Releases or change categories in Settings → Categorization, the Applying your changes banner shows Releases or Categorization until your data is updated. Once nothing is left applying, the header shows Updated and the time the latest change finished, for a day after that change was saved.
+- **Names for newer AI models.** Newer AI models that showed as model IDs, such as Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Carbon, now show their names, for example on By AI Tool & Model.
+
+### Fixes
+
+- Fixed an issue where usage of some AI models, such as Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra, GPT-4o, Gemini 4 Carbon, and Gemini 3.6 Flash, added nothing to Token Usage Value.
+- Fixed an issue where Customer Bugs by Assignee left out unassigned bugs and bugs whose assignee matched no developer, which now appear under Unknown or the assignee's email.
+- Fixed an issue where one Bitbucket repository whose pull requests took too long to sync could keep the repositories after it from updating.
+- Fixed an issue where, after a connection's credentials were rejected, its status details in Settings → Data connections could still show a data feed as Healthy instead of Error.
+- Fixed an issue where a ClickUp task updated at the exact moment one sync ended and the next began could be missed.
+- Fixed an issue where the Issues tab and the metrics at the top of AI Sessions could fail to load for large organizations over long date ranges.
+
 <a id="release-2026-12-21"></a>
 ## Monday, December 21, 2026
 
