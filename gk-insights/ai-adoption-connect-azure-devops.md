@@ -93,7 +93,7 @@ Azure DevOps and Azure DevOps Server connections can also sync work items from A
    - **Field + value** — a work item field reference name, such as `Custom.CustomerBug`, and the values that mark a defect.
 4. Click **Connect**, or save the connection if you're editing it.
 
-To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same work items.
+To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same work items.
 
 If **Enable defect detection** is cleared, the connection does not count toward Change Failure Rate. See [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 

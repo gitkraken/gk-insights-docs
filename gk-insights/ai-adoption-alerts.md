@@ -39,7 +39,7 @@ In the Insights sidebar, under **Data**, click **Alerts**. The page lists your a
 
 ## Create an alert
 
-1. On the Alerts page, click **New alert**. You can also open **Create alert** from the **⋯** menu on a chart that supports alerts; the dialog then starts with that chart's metric and the page's team and repository filters.
+1. On the Alerts page, click **New alert**. You can also open **Create alert** from the **⋯** menu on a report chart that supports alerts; the dialog then starts with that chart's metric and the report's team and repository filters.
 2. In **Metric**, pick what to watch: **Cycle time**, **Change lead time**, **First response time**, **PRs per developer**, **Reviews per PR**, **Merged without review**, **Abandoned PRs**, **Claude Code spend**, or **Claude Code rate limits**.
 3. Enter a **Title**, and optionally a **Description** that tells recipients what to do when the alert fires.
 4. If the metric has more than one measure, pick it in **Metric dimension**, for example **Review** for the review phase of cycle time.
@@ -67,6 +67,6 @@ Both offer only the **Greater than** and **Greater than or equal to** comparison
 
 ## See alerts on charts
 
-Charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review on the Board Metrics and Throughput & Quality pages, draw each alert's threshold as a dashed line. To hide those lines for yourself, open the chart's **⋯** menu and clear **Show alerts**. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+On a [report](/gk-insights/ai-adoption-reports), charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review, draw an alert's threshold as a dashed line; alerts a chart cannot draw are listed from a marker in its top-left corner. To hide those lines, open the chart's **⋯** menu and clear **Show alerts**. This hides that metric's alert lines on every chart, in this browser only. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
 
 When your organization limits Leads to their assigned teams, a Lead still sees the alert lines and can use **Show alerts**. The chart's **⋯** menu has no **Create alert** for them, and an alert's details on the chart have no **Manage alerts** link or edit option.

@@ -43,7 +43,7 @@ Insights connects your git provider, your AI coding tool telemetry, your Jira cu
 | --- | --- |
 | **/insights/teams** | Weekly leadership review. Team-by-team adoption and delivery, side by side. |
 | **/insights/developers** _(the default landing)_ | When you want to drill into individuals: who's a Power User, who's struggling to adopt, who needs onboarding. |
-| **/insights/executive** | Monthly or quarterly reports up the chain. Pre-shaped for execs with hero KPIs and trend lines. |
+| **Executive View** report, under [Reports](/gk-insights/ai-adoption-reports) | Monthly or quarterly reports up the chain. Pre-shaped for execs with KPI cards and trend lines; if you do not have one yet, [create it from the Executive View template](/gk-insights/ai-adoption-reports#create-a-report). |
 
 ## Explore by developer, repository, tool, and session
 
@@ -56,7 +56,7 @@ The **Agent Leaderboard** pages in the sidebar each look at AI adoption from one
 | [By AI Tool & Model](/gk-insights/ai-adoption-ai-tools-comparison) | Side-by-side cohorts of developers by AI tool and by model. |
 | [By AI Sessions](/gk-insights/ai-adoption-ai-sessions) | Every AI coding session, and how sessions roll up into pull requests and issues. |
 
-[Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Also under **Data**, Owners and Admins can open the [Audit Log](/gk-insights/ai-adoption-audit-log) to see who changed settings, connections, the roster, dashboards, alerts, and surveys, and when. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
+[Reports](/gk-insights/ai-adoption-reports) holds the reports you can open: the ones you create, the ones shared with you, and any organization-wide reports. [Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Also under **Data**, Owners and Admins can open the [Audit Log](/gk-insights/ai-adoption-audit-log) to see who changed settings, connections, the roster, dashboards, alerts, and surveys, and when. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
 
 ## Adjust table columns
 

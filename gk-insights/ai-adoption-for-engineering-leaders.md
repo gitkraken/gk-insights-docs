@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "Engineering leaders can scan their teams in GitKraken Insights each week, run a quarterly review, and check the three settings that drift over time."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## For engineering leaders
 
@@ -42,13 +42,13 @@ A 45-minute structured review using four pages. Do this once per quarter with yo
 
 #### Step 1 — Org-level AI rollout health (5 min)
 
-Open `/insights/executive`. Note: AI Adoption % current vs. last quarter, Power User % current vs. last quarter, AI-Assisted % current vs. last quarter.
+Open the **Executive View** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If you have no **Executive View** report, [create it from the Executive View template](/gk-insights/ai-adoption-reports#create-a-report). Note **AI Adoption** and **AI-Assisted %** for this quarter, then set the timeframe to last quarter to compare them, because these two cards show no change from the previous period. Also note the Power User count on the **Agent Adoption** card.
 
 **Question to answer:** Did we move the rollout forward this quarter? If yes, by how much and on which teams? If no, what's blocking us?
 
 #### Step 2 — Delivery health (10 min)
 
-Stay on `/insights/executive`. Look at Cycle Time, Throughput, Deploy Frequency, and CFR trends.
+Stay on the Executive View report. Look at the Cycle Time, Throughput, and Deploy Frequency trends, and at the **Customer Bugs by Team** chart, which shows Change Failure Rate in its header.
 
 **Question to answer:** Did delivery health improve, hold, or regress alongside AI adoption? You're testing the thesis "AI use should compound into better flow."
 

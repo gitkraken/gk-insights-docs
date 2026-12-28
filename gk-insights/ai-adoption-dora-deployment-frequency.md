@@ -26,7 +26,7 @@ custom_fields:
 
 > _Deployment Frequency is how often your team ships to production, which GitKraken Insights counts as release events per window. It is one of the two DORA velocity metrics._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** /insights/board-metrics, /insights/executive
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Board Metrics and Executive View reports
 
 ### At a glance
 
@@ -70,7 +70,7 @@ Release detection is set per repository in **Settings → Releases**. Leave it o
 - **Bitbucket Pipelines** and **Bitbucket Deployments (Production)** need no workflow entry. Pipelines counts every successful run on the default branch; Deployments (Production) counts every successful deployment to a Production-type environment.
 - **Git tags** can be narrowed with an optional tag pattern. **Release branch merge** needs a base branch and is set one repo at a time.
 - **Branch pattern (regex)** optionally narrows **Release branch merge** to merges whose source branch matches a case-sensitive regular expression, not a wildcard. The pattern matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. If a pattern looks like a wildcard or is not anchored, the field warns you and offers a corrected pattern.
-- After you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours.
+- After you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After you save a signal other than **Skip**, people who can edit Insights settings see a **Releases** row in the **Applying your changes** banner on Insights pages. The row stays until Insights has checked those repositories for releases, for up to 3 hours.
 - **Skip** turns off release detection for a repo — its deployments do not count toward Deployment Frequency, Lead Time, or CFR.
 
 ### Why it matters
@@ -96,8 +96,10 @@ Read the trend, not the band. A team that moved from Medium to High in six month
 
 ### Where it appears
 
-* **/insights/board-metrics** — primary surface for DORA. The Deployment Frequency tile and chart, against the previous period. Select the tile's value to list every release in the period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
-* **/insights/executive** — the Deploy Frequency card, by team or repository as bars, or as a trend line. Select the card's value to list every release in the period, or select a bar or a point on the overall trend line to see the releases behind it. While the previous period is showing, select a **Previous Period** point to list that earlier period's releases.
+The Board Metrics and Executive View reports come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Board Metrics report** — primary surface for DORA. The Deployment Frequency tile and chart, against the previous period. Select the tile's value to list every release in the period. Select a bar to list the releases in that period, or a **Previous Period** bar to list the releases of the matching earlier period.
+* **Executive View report** — the Deploy Frequency card, by team or repository as bars, or as a trend line. Select the **Deploy Freq** value in the Executive KPIs row to list every release in the period, or select a bar or a point on the card's overall trend line to see the releases behind it. While the previous period is showing, select a **Previous Period** point to list that earlier period's releases.
 * **Release list** — the drill-down shows each release's **Repo**, **Triggering rule** (the release type, with the source and workflow name that detected it), **Deployed at** time, and **Tag / Branch**.
 
 ### Settings that affect it
@@ -136,4 +138,4 @@ A: Only if each deploy also produces a release artifact Insights can read. If yo
 A: Yes — the revert ships and is captured as a release event. Some teams find this over-counts; the metric keeps it because reverts genuinely are deploys (they go through the same pipeline).
 
 **Q: How do I see deploys per team?**
-A: Apply a team filter on /insights/board-metrics, or set the team scope on /insights/executive.
+A: Apply a team filter on the Board Metrics report, or show the Executive View report's Deploy Frequency card by team.

@@ -61,7 +61,7 @@ The 0.5 default reflects empirical reality: direct commits skew smaller and less
 
 ### How to read it
 
-Read direct commits as part of the Output Score breakdown, not in isolation. The /insights/developers cell shows the count as part of "X opened · Y merged · Z direct · W reviewed."
+Read direct commits as part of the Output Score breakdown, not in isolation. On /insights/developers, the Output Score cell shows the count beside a commit icon, next to the opened, merged, and reviewed counts.
 
 | Pattern | What it suggests |
 | --- | --- |
@@ -76,7 +76,7 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 * **/insights/teams** — per-team direct-commit counts inside the developer sub-table.
 * **/insights/capex** — direct commits carry CapEx vs OpEx categorization the same as PRs.
 * **/insights/data-explorer** — Direct Commits tab shows every commit with full metadata.
-* **/insights/executive** — while **Count direct commits in PRs / Dev / Week** is on (the default), direct commits count toward the Throughput tile ("Count of merged PRs + direct commits per dev per week") and its sparkline.
+* **Executive View report** — while **Count direct commits in PRs / Dev / Week** is on (the default) and **Linked to an issue** is off in **Filters**, direct commits count toward the **Throughput** KPI card ("Count of merged PRs + direct commits per dev per week") and its sparkline. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 ### Settings that affect it
 

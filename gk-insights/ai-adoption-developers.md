@@ -36,7 +36,7 @@ The Developers page is a coaching view. Use it to find who needs help forming an
 In the Insights sidebar, under **Agent Leaderboard**, click **By Developer**. The page opens with a filter bar, four KPI cards, an insight banner, and the **All Developers** table. Below the table, four explainer cards describe the scores: **Score Tiers**, **How is the Agent Adoption Score calculated?**, **What is the Agent Autonomy Score?**, and **How is the Output Score calculated?** Each card starts collapsed and stays the way you leave it. The Output Score card shows your organization's current Output Score weights and Chore setting.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />
+  <img src="/wp-content/uploads/gki-developers-table-01-v8@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />
   <figcaption>The Developers page: filter bar, KPI cards, insight banner, and the All Developers table.</figcaption>
 </figure>
 
@@ -95,12 +95,12 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 
 | Column | What it shows |
 | --- | --- |
-| **Developer** | The developer's name. When the developer's composite tier score moved against the previous period, a chip beside the name shows the change, such as **↑ 5 pts vs prev**. |
+| **Developer** | The developer's name. When the developer's composite tier score moved against the previous period, a chip under the name shows the change, such as **+5 pts vs prev**. |
 | **Team** | The developer's team. |
 | **Tier** | The developer's [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier), from a weighted blend of Agent Adoption, Agent Autonomy, and Output. |
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
-| **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
+| **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**), weighted by effort, so it is not a pull request count and is not expected to match Throughput. Icons with counts under it show the pull requests the developer opened and merged, their direct commits, and the pull requests they reviewed (hover one for its label); a developer with none of these in the window shows a dash, and a developer on time off for the whole window shows **Not applicable** instead. |
 | **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, when a developer's Copilot cost is reported through Agent OTel Data, that cost replaces the GitHub Copilot connection's estimate for that developer. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
@@ -111,7 +111,7 @@ A row labeled **Automation** collects activity from automated accounts. It has n
 
 Hidden developers are not listed in the table. A note under the table counts them, such as **3 hidden developers not shown. They still count in the metrics.** To hide or show a developer, see [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility).
 
-Hover a score for its breakdown by AI tool. For GitHub Copilot, the breakdown labels which source scored it: **OTEL** or **PAT**. To open the breakdown of the pull requests and commits behind an **Output Score (pts/wk)** value, click it.
+Hover a score for its breakdown by AI tool. For GitHub Copilot, the breakdown labels which source scored it: **OTEL** or **PAT**. To open the breakdown of the pull requests and commits behind an **Output Score (pts/wk)** value, click the icon counts under it.
 
 Read **$ / Output** as cost efficiency: a lower figure means more shipped effort per AI dollar. **$0.00** means the developer shipped output without billed AI usage. A dash means no scored output for the window, for example a developer on time off for the whole window or the Automation row. Very small ratios read **<$0.01**. **$ / Output** is also in the CSV export.
 

@@ -72,7 +72,7 @@ A private view for each developer of their own AI sessions, model choices, and s
 * **/insights/ai-tools-comparison** — cohort comparisons (e.g. team A vs. team B, or Claude vs. Codex users).
 * **/insights/sessions** — every AI coding session, rolled up into pull requests and issues. See [AI Sessions](/gk-insights/ai-adoption-ai-sessions).
 * **/insights/me** — each developer's own page, for members without org-wide access. See [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
-* **/insights/executive** — hero KPI ("AI Adoption %") and trend lines.
+* **/insights/reports** — your reports, such as the **Executive View** report with its AI Adoption KPI and trend lines, and the **Board Metrics** report. See [Reports](/gk-insights/ai-adoption-reports).
 * **/insights/ai-impact** — autonomy deep dive and Business Impact / ROI.
 * **/insights/capex** — CapEx / OpEx split as the primary surface.
-* Adjacent surfaces in the same nav family: **/insights/board-metrics**, **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.
+* Adjacent surfaces in the same nav family: **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.

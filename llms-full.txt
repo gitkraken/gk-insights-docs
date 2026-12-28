@@ -2,7 +2,7 @@
 
 > GitKraken Insights gives engineering leaders a single view of how AI tools, code delivery, and team capacity work together. Its help center covers connecting your data, the AI Adoption metrics (adoption and agentic use, output, flow, DORA and quality, impact and cost), playbooks, and admin settings.
 
-Generated: 2026-12-22
+Generated: 2026-12-28
 
 ---
 
@@ -62,10 +62,10 @@ A private view for each developer of their own AI sessions, model choices, and s
 * **/insights/ai-tools-comparison** — cohort comparisons (e.g. team A vs. team B, or Claude vs. Codex users).
 * **/insights/sessions** — every AI coding session, rolled up into pull requests and issues. See [AI Sessions](/gk-insights/ai-adoption-ai-sessions).
 * **/insights/me** — each developer's own page, for members without org-wide access. See [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers).
-* **/insights/executive** — hero KPI ("AI Adoption %") and trend lines.
+* **/insights/reports** — your reports, such as the **Executive View** report with its AI Adoption KPI and trend lines, and the **Board Metrics** report. See [Reports](/gk-insights/ai-adoption-reports).
 * **/insights/ai-impact** — autonomy deep dive and Business Impact / ROI.
 * **/insights/capex** — CapEx / OpEx split as the primary surface.
-* Adjacent surfaces in the same nav family: **/insights/board-metrics**, **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.
+* Adjacent surfaces in the same nav family: **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.
 
 ---
 
@@ -96,7 +96,7 @@ Insights connects your git provider, your AI coding tool telemetry, your Jira cu
 | --- | --- |
 | **/insights/teams** | Weekly leadership review. Team-by-team adoption and delivery, side by side. |
 | **/insights/developers** _(the default landing)_ | When you want to drill into individuals: who's a Power User, who's struggling to adopt, who needs onboarding. |
-| **/insights/executive** | Monthly or quarterly reports up the chain. Pre-shaped for execs with hero KPIs and trend lines. |
+| **Executive View** report, under [Reports](/gk-insights/ai-adoption-reports) | Monthly or quarterly reports up the chain. Pre-shaped for execs with KPI cards and trend lines; if you do not have one yet, [create it from the Executive View template](/gk-insights/ai-adoption-reports#create-a-report). |
 
 ## Explore by developer, repository, tool, and session
 
@@ -109,7 +109,7 @@ The **Agent Leaderboard** pages in the sidebar each look at AI adoption from one
 | [By AI Tool & Model](/gk-insights/ai-adoption-ai-tools-comparison) | Side-by-side cohorts of developers by AI tool and by model. |
 | [By AI Sessions](/gk-insights/ai-adoption-ai-sessions) | Every AI coding session, and how sessions roll up into pull requests and issues. |
 
-[Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Also under **Data**, Owners and Admins can open the [Audit Log](/gk-insights/ai-adoption-audit-log) to see who changed settings, connections, the roster, dashboards, alerts, and surveys, and when. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
+[Reports](/gk-insights/ai-adoption-reports) holds the reports you can open: the ones you create, the ones shared with you, and any organization-wide reports. [Surveys](/gk-insights/ai-adoption-surveys) lists your organization's surveys and their results. Under **Data** in the sidebar, [Annotations](/gk-insights/ai-adoption-annotations) marks events such as a tool rollout on your charts, and [Alerts](/gk-insights/ai-adoption-alerts) notifies you when a metric crosses a threshold. Also under **Data**, Owners and Admins can open the [Audit Log](/gk-insights/ai-adoption-audit-log) to see who changed settings, connections, the roster, dashboards, alerts, and surveys, and when. Members without org-wide access get their own page, [GitKraken Insights for Developers](/gk-insights/ai-adoption-insights-for-developers), once an Owner or Admin turns it on.
 
 ## Adjust table columns
 
@@ -157,11 +157,11 @@ The Team filter groups teams by whether they have code activity under the curren
 
 **Claude filter (Claude Cowork orgs).** Once your organization's Claude Code telemetry includes Claude Cowork activity ([connect Cowork](/gk-insights/ai-adoption-connect-otel#claude-cowork)), the **Filters** menu on the Teams and Developers pages also lists **Claude**, with **Claude Code** and **Cowork**. It narrows the expanded developer detail, including its Agent Adoption, Agent Autonomy, and tier scores. Output and the team and developer tables always include all activity. Clear the **Claude** chip to return to all activity.
 
-**Linked to an issue filter (Reporting pages).** On Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality, the **Filters** menu also lists **Linked to an issue**. Select it to count only pull requests linked to an issue, and select it again to turn it off. On GitHub, a pull request that closes a GitHub issue, for example with `Fixes #123` in its description, also counts as linked. Direct commits drop out, so Throughput reads **Count of merged PRs linked to an issue per dev per week**, and the **Direct commits** series leaves the PR volume charts.
+**Linked to an issue filter (reports).** On every report under [Reports](/gk-insights/ai-adoption-reports), such as Executive View or Throughput & Quality, the **Filters** menu also lists **Linked to an issue**. Select it to count only pull requests linked to an issue, and select it again to turn it off. Direct commits drop out, so Throughput reads **Count of merged PRs linked to an issue per dev per week**, and the **Direct commits** series leaves the PR volume charts.
 
-While the **Linked to an issue: Yes** chip is on the bar, the **AI Insight** banner is hidden, and cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
+While the **Linked to an issue: Yes** chip is on the bar, cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
 
-The Linked to an issue filter in the Filters menu on Throughput & Quality.
+The Linked to an issue filter in the Filters menu of the Throughput & Quality report.
 
 ### The team table — column by column
 
@@ -210,7 +210,7 @@ The average Agent Autonomy Score of the team's members: how autonomously they wo
 
 #### Output Score (pts/wk)
 
-Effort-weighted shipping rate, in effort points per working week. A team that ships fewer but bigger PRs can have the same Output Score as a team that ships many small ones. It is not a PR count, so it is not expected to match Throughput. Below the score, the cell shows what it's built from: merged PRs, direct commits, and review credits. A PR reviewed by two teammates earns two review credits, so review credits can exceed the number of merged PRs. Click the breakdown to open the team's Output Score drill-down: the authored PRs, direct commits, and reviews behind the score, with the effort credited to each team member.
+Effort-weighted shipping rate, in effort points per working week. A team that ships fewer but bigger PRs can have the same Output Score as a team that ships many small ones. It is not a PR count, so it is not expected to match Throughput. Below the score, icons with counts show what it's built from: merged PRs, direct commits, and review credits. Hover an icon to see what it counts. A PR reviewed by two teammates earns two review credits, so review credits can exceed the number of merged PRs. Click the icon counts to open the team's Output Score drill-down: the authored PRs, direct commits, and reviews behind the score, with the effort credited to each team member.
 
 → [Output Score](/gk-insights/ai-adoption-output-output-score)
 
@@ -280,10 +280,10 @@ Pick your next page based on what you saw on the Teams page:
 | If you saw … | Go to … |
 | --- | --- |
 | A team with low adoption | **By Developer**, filtered to that team — find the Emerging cohort |
-| A team with slow cycle time | **Team Lead Insights** → **Flow** tab — the Cycle Time chart splits time by phase (**⋯** → **View** → **By Phase**) |
+| A team with slow cycle time | The **Team Lead Insights** report — the Cycle Time chart splits time by phase (**⋯** → **View** → **By Phase**) |
 | A team with high output but low AI | **By AI Tool & Model** — compare that team to a high-AI peer |
 | A team you do not recognize | **Settings** → **Teams** — check the roster |
-| An exec asking "what's the ROI?" | **AI Impact** and **Executive View** |
+| An exec asking "what's the ROI?" | **AI Impact** and the **Executive View** report |
 
 ### What the dashboard does not show you (and why)
 
@@ -309,17 +309,25 @@ Last updated: December 2026
 
 ## For executives
 
-Four numbers on the Executive View in GitKraken Insights tell your AI adoption story: AI Adoption %, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
+Four numbers on the Executive View report in GitKraken Insights tell your AI adoption story: AI Adoption, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
 
-Executive view — hero KPI strip with cycle time, throughput, deploy frequency, AI adoption, and AI-assisted percentage, above the AI Insight banner and the Cycle Time trend and PR Volume by Dimension charts.
+The Executive View report — KPI cards for cycle time, throughput, deploy frequency, AI adoption, and AI-assisted percentage, above the Cycle Time and PR Volume by Dimension charts.
 
 ### The four numbers
 
-Open **Executive View** (**Reporting → Executive View** in the sidebar, `/insights/executive`). Five hero cards stretch across the top. The four that matter most:
+Open the **Executive View** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Executive View** report, create one from the template:
 
-#### 1. AI Adoption %
+1. On the **All reports** page, click the arrow beside **Create new report**.
+2. Under **From template**, click **Create** beside **Executive View**.
+3. Click **Create report**.
 
-Percent of your active developers at Explorer tier or above (score ≥ 25). This is your "how broadly is AI used here?" answer.
+For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Five KPI cards stretch across the top. The four that matter most:
+
+#### 1. AI Adoption
+
+Percent of your working developers, not counting those on PTO, with any AI tool usage in the selected period. This is your "how broadly is AI used here?" answer.
 
 **Read it as:** a leading indicator. Adoption usually moves before output does.
 
@@ -327,11 +335,11 @@ Percent of your active developers at Explorer tier or above (score ≥ 25). This
 
 #### 2. AI-Assisted %
 
-Percent of _changes_ (PRs + direct commits, weighted by lines changed) where the developer used AI in or around the change. Different from Adoption %: a developer can have AI installed (counts toward Adoption) without using it on a given change (does not count toward AI-Assisted).
+Percent of _changes_ (PRs + direct commits, weighted by lines changed) where the developer used AI in or around the change. Different from AI Adoption: a developer can use AI tools during the period (counts toward Adoption) without using them on a given change (does not count toward AI-Assisted).
 
 > **How this is detected — and why it can read low.** AI-Assisted is inferred by _association_: a change counts when it carries an AI co-author trailer **or** the developer had AI activity within the [AI Correlation Window](/gk-insights/ai-adoption-settings#ai-to-commit-correlation-window) of the commit, or of one of the PR's commits. With GitHub Copilot connected, a change also counts when its author accepted or added Copilot code on the commit's UTC day. Teams whose developers use AI without the `Co-authored-by` trailer (or whose AI tool is not connected as a provider) will see AI-Assisted read lower than reality.
 
-**Read it as:** a behavioral indicator. The closer this gets to AI Adoption %, the more thoroughly AI is integrated into actual work.
+**Read it as:** a behavioral indicator. The closer this gets to AI Adoption, the more thoroughly AI is integrated into actual work.
 
 #### 3. Cycle Time
 
@@ -341,7 +349,7 @@ Median time from work start to merge. The start follows the [Cycle Time Start Si
 
 #### 4. Throughput
 
-Merged PRs plus direct commits per week, normalized per active developer. Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, the card counts merged PRs only and reads **Count of merged PRs per dev per week**. The card's sparkline plots the same figure over the window. With **Filters** → **Linked to an issue** on, the card counts only merged PRs linked to an issue and reads **Count of merged PRs linked to an issue per dev per week**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+Merged PRs plus direct commits per week, normalized per active developer. Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, the card counts merged PRs only and reads **Count of merged PRs per dev per week**. The card's sparkline plots the team's total of what the card counts in each period of the selected granularity. With **Filters** → **Linked to an issue** on, the card counts only merged PRs linked to an issue and reads **Count of merged PRs linked to an issue per dev per week**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 **Read it as:** volume of shipped work. Read alongside Output Score (effort-weighted) — Throughput is "how many things"; Output Score is "how much stuff."
 
@@ -349,9 +357,7 @@ The fifth card, **Deploy Freq**, counts releases across the selected period, wit
 
 ### How to read the trend lines
 
-When your organization has GitKraken AI features turned on, an **AI Insight** banner below the hero cards gives a short AI-generated read of the period.
-
-Below the hero cards, the executive view shows Cycle Time, PR Volume, Deployment Frequency, and (when configured) Customer Bugs charts, followed by the AI adoption bar and the team rankings. When a bug tracker is configured, the team rankings include a **CFR Bugs** column: the distinct customer-reported bugs attributed to each team's releases in the period. Teams without releases in the period show a dash. When more than one defect source is connected, a **Definition** picker on the Customer Bugs chart narrows it to one source; **All definitions** is the default.
+Below the KPI cards, the report shows Cycle Time, PR Volume, Deploy Frequency, and Customer Bugs charts, followed by the **Agent Adoption** card and the **Team Rankings** table. The Customer Bugs chart needs a connected issue tracker with defect detection. The team rankings include a **CFR Bugs** column: the distinct customer-reported bugs attributed to each team's releases in the period. Teams without releases in the period show a dash, and every team does until a bug tracker is configured. When more than one bug definition is set up, a picker on the Customer Bugs chart narrows it to one definition; **All definitions** is the default.
 
 The single most useful reading pattern: **look at adoption trend and cycle time trend together.**
 
@@ -391,7 +397,7 @@ If you want one more level of detail:
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-for-engineering-leaders/
 Description: Engineering leaders can scan their teams in GitKraken Insights each week, run a quarterly review, and check the three settings that drift over time.
 
-Last updated: November 2026
+Last updated: December 2026
 
 ## For engineering leaders
 
@@ -413,13 +419,13 @@ A 45-minute structured review using four pages. Do this once per quarter with yo
 
 #### Step 1 — Org-level AI rollout health (5 min)
 
-Open `/insights/executive`. Note: AI Adoption % current vs. last quarter, Power User % current vs. last quarter, AI-Assisted % current vs. last quarter.
+Open the **Executive View** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If you have no **Executive View** report, [create it from the Executive View template](/gk-insights/ai-adoption-reports#create-a-report). Note **AI Adoption** and **AI-Assisted %** for this quarter, then set the timeframe to last quarter to compare them, because these two cards show no change from the previous period. Also note the Power User count on the **Agent Adoption** card.
 
 **Question to answer:** Did we move the rollout forward this quarter? If yes, by how much and on which teams? If no, what's blocking us?
 
 #### Step 2 — Delivery health (10 min)
 
-Stay on `/insights/executive`. Look at Cycle Time, Throughput, Deploy Frequency, and CFR trends.
+Stay on the Executive View report. Look at the Cycle Time, Throughput, and Deploy Frequency trends, and at the **Customer Bugs by Team** chart, which shows Change Failure Rate in its header.
 
 **Question to answer:** Did delivery health improve, hold, or regress alongside AI adoption? You're testing the thesis "AI use should compound into better flow."
 
@@ -480,9 +486,9 @@ Last updated: December 2026
 
 ## For team leads
 
-You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on its flow, blockers, and review health from the Teams page and Team Lead Insights.
+You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on its flow, blockers, and review health from the Teams page and the Team Lead Insights report.
 
-Team Lead Insights — flow KPI cards above the Cycle Time chart by phase and Changes Volume by Dimension, each with a Totals / Trends switch and a ⋯ menu.
+The Team Lead Insights report — flow KPI cards above the Cycle Time chart by phase and Changes Volume by Dimension, each with a Totals / Trends switch.
 
 ### Your weekly home: `/insights/teams`
 
@@ -494,43 +500,49 @@ Open `/insights/teams` with the date range set to the last 14 days. The team tab
 
 Drill into deeper analyses on other pages:
 
-* **Cycle Time breakdown** on `/insights/flow-delivery` (Team Lead Insights) and `/insights/throughput-quality`, with a **Totals / Trends** switch and a phase-by-phase trend. To change the breakdown, open the card's **⋯** menu and choose **View**.
-* **PR Volume** by a dimension such as Author, Category, or AI Tier, on `/insights/throughput-quality`.
-* **WIP** and **PR First Pass** KPI cards on Team Lead Insights.
-* **Customer Bugs & Change Failure Rate** on `/insights/throughput-quality`, once your issue tracker connection has defect detection turned on.
+* **Cycle Time breakdown** on the Team Lead Insights and Throughput & Quality reports, with a **Totals / Trends** switch and a phase-by-phase trend. To change the breakdown, open the card's **⋯** menu and choose **View**.
+* **PR Volume** by a dimension such as Author, Category, or AI Tier, on the Throughput & Quality report.
+* **WIP** and **PR First Pass** KPI cards on the Team Lead Insights report.
+* **Customer Bugs & Change Failure Rate** on the Throughput & Quality report, once your issue tracker connection has defect detection turned on.
 * **Cycle Time by Dimension**, **Changes Volume by AI Tier**, and **Customer Bugs by AI Tier** on `/insights/ai-impact`, to compare AI tiers.
 
-Cycle Time starts when work starts, as set by the [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting. On Team Lead Insights (`/insights/flow-delivery`), when your organization has GitKraken AI features turned on, an **AI Insight** banner below the KPI cards gives a short AI-generated read of the period.
+Cycle Time starts when work starts, as set by the [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting.
 
-### Team Lead Insights tabs
+### The Team Lead Insights report
 
-Team Lead Insights (**Reporting** → **Team Lead Insights** in the sidebar) splits its content across 3 tabs below the KPI cards. The **Flow** tab holds the Cycle Time chart by phase, **Avg Changes / Developer** (**Changes Volume by Dimension** when you switch it to **Totals**), **Work Distribution**, and **Customer Bugs**.
+Open the **Team Lead Insights** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Team Lead Insights** report, create one from the template:
 
-#### Team tab
+1. On the **All reports** page, click the arrow beside **Create new report**.
+2. Under **From template**, click **Create** beside **Team Lead Insights**.
+3. Click **Create report**.
 
-The **Team** tab shows how each developer on your team is shipping and using AI:
+For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Below the KPI cards, the report shows the Cycle Time chart by phase, **Avg Changes / Developer** (**Changes Volume by Dimension** when you switch it to **Totals**), **Work Distribution**, and **Customer Bugs by Team**. Then come the **Agent Adoption**, **Developer Activity**, and **Open PRs** cards.
+
+#### Team activity
+
+Two cards show how your team uses AI and how each developer is shipping:
 
 * **Agent Adoption** — the share of developers actively using AI beside the share of changed lines written with AI, over a bar of developers per AI tier. Click a tier in the legend to list its developers.
 * **Developer Activity** — one row per developer with their **AI Tier**, **Velocity** (merged PRs plus direct commits), **Opened PRs**, and **Reviewed** counts. The **Trend** arrow shows how the developer's composite tier score moved against the previous period; hover it for the points. A dash means there is no earlier score to compare.
 
-**Export CSV** on the page includes the developer activity rows.
+Agent Adoption above the Developer Activity table.
 
-The Team tab: Agent Adoption above the Developer Activity table.
+#### Open PRs
 
-#### Review tab
-
-The **Review** tab lists your team's **Open PRs**: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are stale (open more than 3 days), how many. Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
+The **Open PRs** card lists your team's open pull requests: non-draft pull requests opened in the selected window that are still waiting to merge, oldest first. The header counts how many are open and, when any are stale (open more than 3 days), how many. Each row shows the PR's author, age, size, **Status** (**Awaiting Review**, **In Review**, or **Changes Requested**), **Cycles** (how many times a reviewer requested changes), and category.
 
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 
-The Review tab: open PRs, oldest first, with their review status.
+The Open PRs card: open PRs, oldest first, with their review status.
 
 ### If your view is limited to your teams
 
 An owner or admin can limit what Leads see in GitKraken Insights to the teams assigned to them, with **Limit Leads' data visibility to their assigned teams' activity** in [Settings → Data visibility](/gk-insights/ai-adoption-settings#data-visibility-settings). The setting is off by default. While it is on:
 
 * **Your teams.** A **Viewing:** pill in the page header shows how many teams you see, for example **Viewing: 3 teams**. Click it to open **Your visibility**, which lists those teams, grouped by business unit and department when your organization uses them.
-* **Pages you can open.** The Reporting pages (Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality), the Agent Leaderboard pages, AI Impact, CapEx / OpEx, Surveys, and Data Explorer stay open and show your teams' data. A section that cannot be limited to your teams says so. Annotations also stays open. Other pages, such as Alerts and Settings, are removed from your sidebar, and opening one shows **This page isn't available to Leads**.
+* **Pages you can open.** Reports (including reports made from the Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality templates), the Agent Leaderboard pages, AI Impact, CapEx / OpEx, Surveys, and Data Explorer stay open and show your teams' data. On a report someone else created, a note reads **This shared report shows data for your assigned teams only.** See [If your view is limited to your teams](/gk-insights/ai-adoption-reports#if-your-view-is-limited-to-your-teams) on the Reports page. A section that cannot be limited to your teams says so. Annotations also stays open. Other pages, such as Alerts and Settings, are removed from your sidebar, and opening one shows **This page isn't available to Leads**.
 * **Drill-downs.** A drill-down that can reach beyond one team or developer says **Results are limited to your assigned teams.**
 * **Percentile bands.** When you select **Percentiles** on a trend chart, an **Org-wide** tag beside it shows that the bands cover every developer in your organization, not only your teams.
 
@@ -542,12 +554,12 @@ The metrics that matter most for a team lead, in priority order:
 
 | Metric | Where | Why you care |
 | --- | --- | --- |
-| **Cycle Time phase breakdown** | /insights/teams (expanded) or /insights/flow-delivery (**Flow** tab) | Tells you _which_ phase is your bottleneck. Almost always more useful than the total. |
+| **Cycle Time phase breakdown** | /insights/teams (expanded) or the Team Lead Insights report (Cycle Time chart by phase) | Tells you _which_ phase is your bottleneck. Almost always more useful than the total. |
 | **Review Cycles** | The **Cycles** column in PR drill-downs | More PRs with 2 or more cycles means PRs are getting too big or specs are too thin. |
-| **First-Pass Rate** | /insights/flow-delivery (**PR First Pass** card) | The clean-merge percentage. A rising number is a strong code-quality signal. |
-| **WIP** | /insights/flow-delivery (**WIP** card) | If WIP is rising while Throughput stays flat, your review queue is the constraint. |
+| **First-Pass Rate** | The Team Lead Insights report (**PR First Pass** card) | The clean-merge percentage. A rising number is a strong code-quality signal. |
+| **WIP** | The Team Lead Insights report (**WIP** card) | If WIP is rising while Throughput stays flat, your review queue is the constraint. |
 | **AI Adoption** | /insights/teams (per-team) and /insights/developers (per-person) | Compare to peer teams of similar size and maturity, not to an absolute number. |
-| **CFR** | /insights/flow-delivery (**CFR** card) or /insights/throughput-quality | If your team is shipping fast, watch CFR alongside to make sure quality is not slipping. |
+| **CFR** | The Team Lead Insights report (**CFR** card) or the Throughput & Quality report (**Customer Bugs & Change Failure Rate** card) | If your team is shipping fast, watch CFR alongside to make sure quality is not slipping. |
 
 ### A useful weekly ritual
 
@@ -555,7 +567,7 @@ A 15-minute Monday review:
 
 1. **Open** `/insights/teams` and expand your team. Note anything visibly off — a team Tier that dropped a band, an Output Score down 30% week-over-week, an unfamiliar developer in the roster.
 2. **Open the Cycle Time phase breakdown.** Which phase is biggest? If Pickup dominates, your review queue is the problem and you need a clearing ritual. If Review dominates, your PRs are too big. If Coding dominates, look at WIP and developer-level activity for stalled work.
-3. **Walk your team's open PR queue** on the [Review tab](#review-tab) of Team Lead Insights, or in your repo's PR list for PRs opened before the window. Look at the oldest 5. For each, decide: ship, deadline, or close.
+3. **Walk your team's open PR queue** on the [Open PRs](#open-prs) card of the Team Lead Insights report, or in your repo's PR list for PRs opened before the window. Look at the oldest 5. For each, decide: ship, deadline, or close.
 4. **Spot the outlier.** Did anyone have a noticeably high or low Output Score this week? Five-second mention to yourself, not a public callout. Worth a check-in if it persists into next week.
 
 That is it. Closing 5 stale PRs per week is the single most effective flow improvement most teams can make.
@@ -659,7 +671,7 @@ Roster drift causes more "this number looks weird" tickets than anything else. C
 
 | Setting | Default | Where | When to revisit |
 | --- | --- | --- | --- |
-| **Maturity Factor** | 100% | Settings → General → **Company AI Readiness (%)** (input) | When AI Adoption % plateaus or when your org's actual maturity has clearly outgrown the value you set |
+| **Maturity Factor** | 100% | Settings → General → **Company AI Readiness (%)** (input) | When **AI Adoption** plateaus or when your org's actual maturity has clearly outgrown the value you set |
 | **Developer Hourly Rate** | $75 | Settings → General (input) | Annually, when your finance team updates the loaded rate. Developers with their own rate in Settings → Developers use that instead. |
 | **Working Hours Per Week** | 40 | Settings → General (input, 1 to 80) | When your org's standard work week changes |
 | **Baseline Period** | Detected automatically where possible (about 90 days before your first repository connection) | Settings → General (month picker) | When you launch a new AI tool and want uplift relative to a specific pre-launch month |
@@ -766,12 +778,12 @@ The **All Developers** table has one row per developer. Use **Filter by name** t
 
 | Column | What it shows |
 | --- | --- |
-| **Developer** | The developer's name. When the developer's composite tier score moved against the previous period, a chip beside the name shows the change, such as **↑ 5 pts vs prev**. |
+| **Developer** | The developer's name. When the developer's composite tier score moved against the previous period, a chip under the name shows the change, such as **+5 pts vs prev**. |
 | **Team** | The developer's team. |
 | **Tier** | The developer's [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier), from a weighted blend of Agent Adoption, Agent Autonomy, and Output. |
 | **Agent Adoption Score** | The [Agent Adoption Score](/gk-insights/ai-adoption-agentic-adoption-score), from 0 to 100. |
 | **Agent Autonomy Score** | The [Agent Autonomy Score](/gk-insights/ai-adoption-agentic-autonomy-score), from 0 to 100. |
-| **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**). It weighs work by effort, so it is not a pull request count and is not expected to match Throughput. |
+| **Output Score (pts/wk)** | The [Output Score](/gk-insights/ai-adoption-output-output-score) in effort points per working week (**pts/wk**), weighted by effort, so it is not a pull request count and is not expected to match Throughput. Icons with counts under it show the pull requests the developer opened and merged, their direct commits, and the pull requests they reviewed (hover one for its label); a developer with none of these in the window shows a dash, and a developer on time off for the whole window shows **Not applicable** instead. |
 | **Token Usage Value** | AI API spend across your connected AI coding tools in the selected window, labeled **Copilot Usage** when all of your organization's AI spend is GitHub Copilot. By default, when a developer's Copilot cost is reported through Agent OTel Data, that cost replaces the GitHub Copilot connection's estimate for that developer. |
 | **AI Credits Used** | Copilot premium-model credits in the window, as reported by GitHub, with input and output token counts below when GitHub reports them. The column appears only when your organization uses GitHub Copilot and has credit data. |
 | **$ / Output** | AI API spend per point of output the developer shipped in the window. |
@@ -782,7 +794,7 @@ A row labeled **Automation** collects activity from automated accounts. It has n
 
 Hidden developers are not listed in the table. A note under the table counts them, such as **3 hidden developers not shown. They still count in the metrics.** To hide or show a developer, see [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility).
 
-Hover a score for its breakdown by AI tool. For GitHub Copilot, the breakdown labels which source scored it: **OTEL** or **PAT**. To open the breakdown of the pull requests and commits behind an **Output Score (pts/wk)** value, click it.
+Hover a score for its breakdown by AI tool. For GitHub Copilot, the breakdown labels which source scored it: **OTEL** or **PAT**. To open the breakdown of the pull requests and commits behind an **Output Score (pts/wk)** value, click the icon counts under it.
 
 Read **$ / Output** as cost efficiency: a lower figure means more shipped effort per AI dollar. **$0.00** means the developer shipped output without billed AI usage. A dash means no scored output for the window, for example a developer on time off for the whole window or the Automation row. Very small ratios read **<$0.01**. **$ / Output** is also in the CSV export.
 
@@ -1324,6 +1336,115 @@ Read the comparison as a starting point for a conversation, not a verdict on a t
 
 ---
 
+## Reports in GitKraken Insights
+
+URL: https://help.gitkraken.com/gk-insights/ai-adoption-reports/
+Description: Build reports in GitKraken Insights from a blank page or a template, arrange metric cards on them, and share each report with teams and members.
+
+Last updated: December 2026
+
+A report in GitKraken Insights puts the metrics you follow on one page. You start from a blank report or a template, add and arrange metric cards, and share the report with the people who need it.
+
+> **Who can see it:** Reports are available to Owners, Admins, and Leads. What you can do with a report depends on your permission on it: you own the reports you create, and the people you share a report with can view it. Owners and Admins can also view every report in the organization.
+
+---
+
+## Open Reports
+
+In the Insights sidebar, the **Reports** section lists the 5 newest reports you can open. Click one to open it, or click **View all** to open the **All reports** page.
+
+The All reports page lists every report you can open, with its **Report name**, **Description**, **Last updated**, and your **Permission**: **Owner** on a report you created, **Can view** on the others, such as a report someone shared with you. Use **Search reports** to find one. The icons on each row are the actions your permission allows: an owner gets **Edit**, **Duplicate**, **Manage access**, and **Delete**, and a viewer gets **Duplicate**.
+
+The All reports page, with your permission on each report.
+
+Your organization may already have reports named after the four templates, Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality. They open read-only (**Can view**) for everyone except your organization's Owner, who owns them. To change one, click **Duplicate** in its row and edit your copy.
+
+## Create a report
+
+1. On the All reports page, click **Create new report** to start a blank report. To start from a template instead, click the arrow beside **Create new report**, then click **Create** beside the template you want under **From template**.
+2. In the **Create report** dialog, enter a **Title** and, optionally, a **Description**. A report from a template starts with the template's name as its title.
+3. For a template, **Metrics** lists the template's metrics. Remove any you do not need.
+4. Optionally, choose people in **Share with teams and members**. See [Share a report](#share-a-report).
+5. Click **Create report**. The new report opens.
+
+The **+** beside **Reports** in the sidebar opens the same blank and template options.
+
+Hover a template's info icon to see what it covers:
+
+| Template | What it covers |
+| --- | --- |
+| **Executive View** | Engineering health at a glance for leadership. |
+| **Board Metrics** | Engineering health indicators for leadership reporting. |
+| **Team Lead Insights** | Flow metrics, team health, and the review queue. |
+| **Throughput & Quality** | PR velocity, cycle time, review speed, and change failure rate. |
+
+The Create report dialog for the Executive View template.
+
+## Edit a report
+
+On a report you own, **Manage access** and **Add metric** appear beside the title. Your changes are saved to the report as you make them. On a report you can only view, you can read the cards and change the filters, but not add, move, or remove cards.
+
+* **Add a card.** Click **Add metric**, find a metric by group or with **Search metrics...**, and select it. **Add all** adds the group's metrics that are not on the report yet, up to the limit. A report can hold 15 metrics at most. The picker counts them, such as **6/15 metrics added**.
+* **Arrange cards.** Drag a card by the handle in its top-right corner to move it, and drag its bottom-right corner to resize it. A card shown as a KPI keeps a fixed size.
+* **Change a card.** Open the card's **⋯** menu:
+  * **Chart type** switches between the types the card offers, such as **Trend line**, **Filled trend**, **Columns**, and **KPI**.
+  * **KPI** picks the figure a KPI card shows, when it has more than one.
+  * The chart actions the card supports, such as **Add annotation** and **Export graph data**. See [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+  * **Delete chart** removes the card. A row of KPI cards shows **Remove row** instead.
+
+The filters above the cards, such as the timeframe, granularity, and teams, apply to the cards in the report. A few cards use only some of them, such as Issue Cycle Time, which only the timeframe narrows. Most of those cards say so in their info.
+
+A report you own, with a card's menu open on Chart type.
+
+Only the owner can rename or delete a report. To rename a report:
+
+1. On the All reports page, click **Edit** on the report's row.
+2. Change the title and description, then click **Save report**.
+
+To delete a report:
+
+1. On the All reports page, click **Delete** on the report's row.
+2. Type the report's name, then click **Delete report**. Deleting a report cannot be undone.
+
+To make your own copy of any report you can open:
+
+1. On the All reports page, click **Duplicate** on the report's row.
+2. Adjust the title and description, then click **Make copy**.
+
+## What a card needs to show data
+
+A card shows data once Insights has its source. Most cards read your pull requests, commits, and reviews from a [connected Git provider](/gk-insights/ai-adoption-connect-your-data). Others also need:
+
+* **Releases** for cards such as Change Lead Time and Deployment Frequency. See [release signals](/gk-insights/ai-adoption-dora-deployment-frequency#release-signals-by-provider).
+* **An issue tracker with defect detection** for Customer Bugs and Mean Time to Recover. See [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
+* **Both releases and defect detection** for Change Failure Rate, Bug Escape Rate, and Release Defect Rate.
+* **A connected issue tracker** for Issue Cycle Time and Planned vs Unplanned Work.
+* **Connected AI tools** for AI cards such as Agent Adoption, AI-Assisted Code, and Unique AI Users. See [Connect AI tools](/gk-insights/ai-adoption-connect-ai-tools).
+* **Cursor** for Tab Acceptance Rate and Suggestions.
+* **An AI tool that reports when developers approve or reject its proposed changes and commands** for Prompt Acceptance Rate.
+* **An AI tool that reports skills** for the Skills cards. See [AI Sessions](/gk-insights/ai-adoption-ai-sessions).
+* **Work categories** for the CapEx / OpEx breakdown, which classifies work from its category. See [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex).
+
+## Skills cards
+
+When a report holds a Skills card and you filter it by repository or org, the skills figures count only sessions run inside a Git repository. A note above the cards says so. A workspace filter has the same effect, through its repositories.
+
+With a **Skills — Usage Summary** or **Skills — Top Skills & Mix** card on the report, a second message gives the skill runs and token value that could not be linked to a connected repository, when there are any. When a connected tool records which repository a run happened in, the message also names those tools.
+
+## Share a report
+
+1. Open the report and click **Manage access**, or click **Manage access** on its row on the All reports page.
+2. Choose teams and members. Only Owners, Admins, and Leads are offered as members. Choosing a team shares the report with its current Owners, Admins, and Leads, not with people who join the team later.
+3. Click **Save access**.
+
+Everyone you share a report with gets **Can view**. If a team you choose has no Owners, Admins, or Leads, Insights tells you it has no members who can access reports.
+
+## If your view is limited to your teams
+
+When an owner or admin [limits Leads to their assigned teams](/gk-insights/ai-adoption-settings#limit-leads-to-their-assigned-teams), Leads can still open Reports, and the cards show data for their assigned teams. On a report someone else created, a note under the title reads "This shared report shows data for your assigned teams only."
+
+---
+
 ## Surveys in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-surveys/
@@ -1566,7 +1687,7 @@ The Alerts page, with an alert's metric, threshold, and Enabled toggle on each r
 
 ## Create an alert
 
-1. On the Alerts page, click **New alert**. You can also open **Create alert** from the **⋯** menu on a chart that supports alerts; the dialog then starts with that chart's metric and the page's team and repository filters.
+1. On the Alerts page, click **New alert**. You can also open **Create alert** from the **⋯** menu on a report chart that supports alerts; the dialog then starts with that chart's metric and the report's team and repository filters.
 2. In **Metric**, pick what to watch: **Cycle time**, **Change lead time**, **First response time**, **PRs per developer**, **Reviews per PR**, **Merged without review**, **Abandoned PRs**, **Claude Code spend**, or **Claude Code rate limits**.
 3. Enter a **Title**, and optionally a **Description** that tells recipients what to do when the alert fires.
 4. If the metric has more than one measure, pick it in **Metric dimension**, for example **Review** for the review phase of cycle time.
@@ -1594,7 +1715,7 @@ Both offer only the **Greater than** and **Greater than or equal to** comparison
 
 ## See alerts on charts
 
-Charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review on the Board Metrics and Throughput & Quality pages, draw each alert's threshold as a dashed line. To hide those lines for yourself, open the chart's **⋯** menu and clear **Show alerts**. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+On a [report](/gk-insights/ai-adoption-reports), charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review, draw an alert's threshold as a dashed line; alerts a chart cannot draw are listed from a marker in its top-left corner. To hide those lines, open the chart's **⋯** menu and clear **Show alerts**. This hides that metric's alert lines on every chart, in this browser only. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
 
 When your organization limits Leads to their assigned teams, a Lead still sees the alert lines and can use **Show alerts**. The chart's **⋯** menu has no **Create alert** for them, and an alert's details on the chart have no **Manage alerts** link or edit option.
 
@@ -1816,8 +1937,9 @@ After your git provider has been processing for about 12 hours, open **Settings 
 * **Check visibility.** Each developer is **Included** (appears in lists and counts in metrics), **Hidden** (kept out of lists but still counts in metrics), or **Excluded** (dropped from both). The roster shows Included and Hidden developers by default. To find an excluded developer again, for example a bot you want to re-include, add **Excluded** to the **Visibility** filter.
 * **Spot bots.** The roster marks accounts that are not people with a **Bot** badge: a bot, AI agent, service account, or AI tool activity that could not be attributed to anyone. When the roster has any, a **Type** filter (**All**, **People**, **Bots**) appears beside **Visibility**. **Bots** shows bots of every visibility; set **Type** to **All** to filter by visibility again. Owners and admins can fix a wrong label with **Mark as a bot** or **Mark as not a bot** in the developer's row; automatic detection never changes a label you set. Marking an account as a bot does not exclude it, so exclude it too if its work should not count.
 * **Merge bots and people separately.** A bot account cannot be merged with a person. If the bot account is really that person, mark it as not a bot first, then merge.
+* **Check Agent OTel Data setup.** Once any developer has sent data from an agent through [Agent OTel Data](/gk-insights/ai-adoption-connect-otel), expand a developer's row to see, for each agent someone has sent data from, whether that developer is **Sending data** or **Not set up**, and use the **OTel setup** filter to list who has not set it up yet. Owners and admins can **Dismiss** a **Not set up** line and **Restore** it later.
 
-For details, see [Suggested merges](/gk-insights/ai-adoption-settings#suggested-merges) and [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) in the Settings reference.
+For details, see [Suggested merges](/gk-insights/ai-adoption-settings#suggested-merges), [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility), and [Agent OTel Data setup](/gk-insights/ai-adoption-settings#agent-otel-data-setup) in the Settings reference.
 
 ### Organize your teams
 
@@ -1849,7 +1971,11 @@ From the gk.dev sidebar, open **Users** → **Add users**. Give each person at l
 * **Git data:** the last month typically appears within a few hours, and older history follows within one to two days. How far back the first import reaches depends on your git provider.
 * **AI tool data:** depends on the tool — telemetry starts with each developer's next session, while Cursor, GitHub Copilot, and Devin backfill recent history. See [When your AI tool data appears](#when-your-ai-tool-data-appears).
 * **Sync status:** each connection on Data connections shows health. A degraded status during the first sync is usually normal (API rate limits during backfill).
-* **Applying a saved change:** after someone saves a change to a connection that has already synced, Insights pages show an **Applying your changes** banner and an **Updating data** pill in the header until the change is processed. Your dashboard updates automatically when it finishes. Click the pill to show or hide the banner. If a rate limit pauses the sync, the banner reads **Syncing is paused** with the time it resumes. Its **View in Data Connections** link takes you to Settings → Data connections.
+* **Applying a saved change:** after someone saves a change to a connection that has already synced, Insights pages show an **Applying your changes** banner and an **Updating data** pill in the header until the change is processed (the pill reads **Sync paused** while a rate limit pauses the sync). Your dashboard updates automatically when it finishes. Click the pill to show or hide the banner.
+  * After a release signal other than **Skip** is saved, people who can edit Insights settings also see a **Releases** row in the banner. It stays until Insights has checked those repositories for releases, for up to 3 hours.
+  * A **Categorization** row shows while work is being re-classified after a category change, if you opened Settings → Categorization earlier in the same browser tab, without reloading.
+  * If a rate limit pauses the sync, the connection's row reads **Paused by a rate limit**, with the time it resumes when Insights knows it, and the banner heading reads **Syncing is paused** unless another connection has a bigger problem. Its **View in Data Connections** link takes you to Settings → Data connections.
+  * When nothing is being applied, the header shows **Updated** with the time the latest change finished applying, for a day after it was saved (for a category change, a day after re-classification finished). If the latest change failed to apply, **Updated** does not appear.
 * **Data through dates:** when the data behind a card or table stops short of the range you selected, that card shows a **Data through** date with how far its data reaches. Each card reflects only the sources it reads, so one connection that falls behind flags only the cards that use it. Check that connection's **Status** on **Data connections**.
 * **Named sources:** when a single source holds a card back, some cards name that source instead, for example **Source control data through** a date. These cards include Cycle Time, Change Lead Time, Customer Bugs, Customer Bugs & Change Failure Rate, and the **By project** view of the **CapEx / OpEx breakdown** card. Owners, Admins, and Leads who see the whole organization also get a **View Data Connections** link there.
 * **Ranges ahead of the data:** if the whole range you select is later than the available data, views such as an expanded developer show **This range is ahead of the available data**, with the date the data reaches. Choose an earlier range. The cards that name a source show this message, with the source that is behind, only when the whole range is later than the data and they have no results for it. Otherwise they keep showing their measured results.
@@ -1867,7 +1993,7 @@ Telemetry-based tools report as developers work, so nothing appears until they s
 
 * **Telemetry needs a fresh session.** Claude Code picks up its OpenTelemetry config on the next full restart. A Codex session that was already running when the config was added does not report. Restart VS Code after adding the Copilot settings. If developers have not started a fresh session, nothing is being sent yet — check that first. See [Connect Agent OTel Data](/gk-insights/ai-adoption-connect-otel).
 * **Copilot's lag is expected.** GitKraken waits for GitHub's daily usage report to settle before pulling it, so neither today nor yesterday appears. GitHub also returns no data for a day when the organization had fewer than **five members with active Copilot licenses** — those days are missing by design.
-* **Give it a full 24 hours** before treating an empty dashboard as a problem — a large first backfill can take that long, and for Copilot that's on top of the reporting lag. To check sooner, open the connection's **Status** on **Data connections**: a rate limit or a failed sync shows there right away.
+* **Give it a full 24 hours** before treating an empty dashboard as a problem — a large first backfill can take that long, and for Copilot that's on top of the reporting lag. To check sooner, open the connection's **Status** on **Data connections**: a degraded or failed sync shows there right away.
 * **Still nothing after 24 hours?** For telemetry, confirm developers have actively used the tool since restarting. For Cursor, confirm the key is a **team** key and has not been revoked. For Devin, confirm the API key belongs to a service user with the **Admin** role, and check the organization ID. For Copilot, re-check the usage-metrics policy, the token owner's permission to view Copilot metrics, SAML authorization if your organization uses SSO, and the organization slug. If everything looks right, contact your GitKraken account team.
 
 ## Troubleshooting setup
@@ -2710,7 +2836,7 @@ Azure DevOps and Azure DevOps Server connections can also sync work items from A
    - **Field + value** — a work item field reference name, such as `Custom.CustomerBug`, and the values that mark a defect.
 4. Click **Connect**, or save the connection if you're editing it.
 
-To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same work items.
+To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same work items.
 
 If **Enable defect detection** is cleared, the connection does not count toward Change Failure Rate. See [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate).
 
@@ -3466,7 +3592,7 @@ Insights links a Jira issue to a pull request when the issue key, for example `P
 
 ### Configure Change Failure Rate (CFR)
 
-Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on Throughput & Quality, Board Metrics, and Executive, and the **Customer Bugs by AI Tier** chart on AI Impact.
+Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on the Throughput & Quality, Board Metrics, Team Lead Insights, and Executive View [reports](/gk-insights/ai-adoption-reports), and the **Customer Bugs by AI Tier** chart on AI Impact.
 
 CFR can read customer bugs from any connected issue tracker with defect detection turned on: Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure Boards (an Azure DevOps connection with work-item sync). One configured tracker is enough. For the other trackers, see [Connect Linear and YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack), [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup), and [Sync work items from Azure Boards](/gk-insights/ai-adoption-connect-azure-devops#sync-work-items-from-azure-boards).
 
@@ -3481,7 +3607,7 @@ CFR needs two pieces of configuration: defect detection on an issue tracker (for
    - **Issue types** — one or more issue-type names.
    - **Field + value** — a standard or custom Jira field and the values that mark a defect.
 
-To recognize defects more than one way, click **Add defect rule**. Each Jira instance takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same issues.
+To recognize defects more than one way, click **Add defect rule**. Each Jira instance takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same issues.
 
 If you have more than one Jira instance, each one has its own defect detection setting. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change. Saving a change to the defect rules re-imports the past year of defects. Until the re-import finishes, defect counts and Change Failure Rate read low.
 
@@ -3512,11 +3638,11 @@ CFR is *failing releases ÷ total releases*, so Insights needs to know what coun
 
 To count only some merges, turn on **Only certain branches** and enter a **Branch pattern (regex)**. The pattern is a case-sensitive regular expression on the source branch, not a wildcard. It matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. When a pattern looks like a wildcard or is not anchored, the field shows a warning and a **Use** button that applies a suggested pattern.
 
-When you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After that, confirm that the **# Releases** column shows a non-zero count.
+When you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After that, confirm that the **# Releases** column shows a non-zero count. After you save a signal other than **Skip**, people who can edit Insights settings see a **Releases** row in the **Applying your changes** banner on Insights pages. The row stays until Insights has checked those repositories for releases, for up to 3 hours.
 
 **Push releases from your own tooling.** If your deployments do not produce a signal Insights can detect, you can send releases to Insights yourself with the [Manual Releases API](/gk-insights/ai-adoption-manual-releases-api). For example, use it for an external CI/CD system, a platform GitKraken does not read, or a pipeline that does not tag releases. Create an API key in the **Security** settings of your [gitkraken.dev account](https://gitkraken.dev/account), then POST each release. API keys are available on request; see the Manual Releases API page. Insights tracks manual releases alongside detected ones, and you can backfill historical releases the same way.
 
-**Verify it's working:** on your issue tracker's connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on **Throughput & Quality**, or the CFR tile on **Board Metrics**. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
+**Verify it's working:** on your issue tracker's connection, open **Status** and confirm the **Change Failure Rate** pipeline (**Azure Boards Change Failure Rate** on an Azure DevOps connection) is healthy. Then check the **Customer Bugs & Change Failure Rate** card on the Throughput & Quality report, or the CFR tile on the Board Metrics report. Each should read `N failed / M releases`, not "Change Failure Rate isn't measured yet" on the card or **Not set up** on the tile.
 
 ---
 
@@ -3644,7 +3770,7 @@ To set it up on a connection:
 2. In **Match by**, choose how Insights recognizes a defect.
 3. Enter the values to match, separated by commas. Insights matches values exactly, including case.
 
-To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same issues.
+To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same issues.
 
 The **Match by** options depend on the tracker:
 
@@ -3757,7 +3883,7 @@ Each **Match by** option takes these values:
 | **List** | The lists whose tasks are defects, for example `Bugs` |
 | **Custom field value** | The **Custom field** name as it appears in ClickUp, for example `Type`, and the values that mark a defect, for example `Bug, Defect` |
 
-Each rule matches by one option. To recognize defects more than one way, click **Add defect rule** and add one rule for each way your team files bugs, for example one rule for **Task type** `Bug` and one for **Tag** `bug`. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same tasks.
+Each rule matches by one option. To recognize defects more than one way, click **Add defect rule** and add one rule for each way your team files bugs, for example one rule for **Task type** `Bug` and one for **Tag** `bug`. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same tasks.
 
 On CFR's priority charts, ClickUp priorities map to the priority bands as **Urgent** → **Highest**, **High** → **High**, **Normal** → **Medium**, and **Low** → **Low**. Bugs with no priority show under **Other**.
 
@@ -3818,13 +3944,27 @@ GitKraken Insights tracks 21 metrics across five families. Each family measures 
 
 ## Working with charts
 
-Every chart card in GitKraken Insights has a **⋯** (chart options) menu in its header. The menu lists only the actions that chart supports:
+Chart cards in GitKraken Insights have a **⋯** (chart options) menu in their header. The menu lists only the actions that chart supports:
 
-* **Export graph data** — downloads the chart's data as a CSV file, as the chart displays it. A header block at the top of the file names the chart, the date you exported it, the filters that were active, and the chart's units, for example *bugs per developer*. Units that are a rate per period follow the chart's granularity. Values are rounded to two decimal places. When the chart compares against the previous period, a **Note** row explains that previous-period values are aligned to the current period column by column, so their column headings are current-period dates.
-* **Create alert** — on charts that support alerts, opens the **Create alert** dialog with the chart's metric and the page's team and repository filters already filled in. See [Alerts](/gk-insights/ai-adoption-alerts).
+* **View** — on breakdown charts, picks the dimension the chart is split by, such as Team or Department. The **Totals / Trends** switch beside the menu toggles the same chart between totals and a trend over time.
+* **Create alert** — on charts that support alerts, opens the **Create alert** dialog with the chart's metric and the report's team and repository filters already filled in. When your organization limits Leads to their assigned teams, Leads do not see it. See [Alerts](/gk-insights/ai-adoption-alerts).
 * **Show alerts** — on a chart with alerts, shows or hides each alert's threshold, drawn as a dashed line across the chart. Hiding them affects only your view.
 * **Add annotation** — opens the dialog for creating an annotation: a marker for an event such as a tool rollout. Annotations belong to the whole organization and appear on every time-series chart. You can also hover a chart's date axis and click **+** to add one on that date. See [Annotations](/gk-insights/ai-adoption-annotations).
-* **View** — on breakdown charts, picks the dimension the chart is split by, such as Team or Department. The **Totals / Trends** switch beside the menu toggles the same chart between totals and a trend over time.
+* **Export graph data** — downloads the chart's data as a CSV file, as the chart displays it. A header block at the top of the file names the chart, the date you exported it, the filters that were active, and, when the chart has units, its units, for example *bugs per developer*. Units that are a rate per period follow the chart's granularity. Values are rounded to two decimal places. When the chart compares against the previous period, a **Note** row explains that previous-period values are aligned to the current period column by column, so their column headings are current-period dates.
+
+On a [report](/gk-insights/ai-adoption-reports#edit-a-report) you can edit, a card's menu also has:
+
+* **Chart type** — first in the menu. Switches the card between the chart types it offers, such as **Trend line**, **Filled trend**, **Columns**, or **KPI**.
+* **KPI** — on a card shown as a KPI that can show more than one figure, picks the figure.
+* **Delete chart** — last in the menu, removes the card from the report. On a row of KPI cards it reads **Remove row**.
+
+Charts that open a drill-down when you click them also work from the keyboard:
+
+1. Press Tab to move to the chart.
+2. Use the Left and Right Arrow keys to move between its points or bars, or press Home or End to jump to the first or last.
+3. Press Enter or Space to open the drill-down.
+
+Some charts do not open a drill-down while they are still loading new data after you change the timeframe or filters.
 
 The ⋯ menu on a chart card, with Create alert, Add annotation, and Export graph data.
 
@@ -3917,9 +4057,9 @@ See [How to read scores fairly](/gk-insights/ai-adoption-for-engineering-leaders
 * **/insights/developers** — primary surface. Each row on the [Developers](/gk-insights/ai-adoption-developers) table shows Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value, and $ / Output. **$ / Output** is AI API spend per point of output the developer shipped in the window: lower means more shipped effort per AI dollar, $0.00 means the output shipped without billed AI usage, and a dash means there's no scored output. Expand a developer for the scorecard, the activity heatmap, and one activity-trend card per AI tool on the **Agent Adoption** tab.
 * **/insights/teams** — team averages for each score, plus a team **Tier** from the average of its members' composite tier scores (members on PTO left out).
 * **/insights/ai-tools-comparison** — cohort comparisons (for example, team A vs. team B, or Claude vs. Codex users).
-* **/insights/executive** — hero KPI ("AI Adoption %") and trend lines.
+* **Executive View report** — the **AI Adoption** KPI card and the tier bar on the **Agent Adoption** card. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/ai-impact** — ROI of AI adoption, with cycle time, change volume, customer bugs, and AI spend broken down by AI Tier.
-* Adjacent surfaces in the same nav family: **/insights/board-metrics**, **/insights/capex**, **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.
+* Adjacent surfaces in the same nav family: **/insights/reports**, **/insights/capex**, **/insights/settings/data-connections**, **/insights/data-explorer**, **/insights/settings/\***.
 
 ---
 
@@ -3934,7 +4074,7 @@ Last updated: December 2026
 
 > _The Agent Adoption Score in GitKraken Insights rates, from 0 to 100, how consistently and how deeply a developer uses AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
 
-**Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
+**Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, Executive View report, /insights/ai-impact
 
 ### At a glance
 
@@ -4005,7 +4145,7 @@ A team average of 50 to 65 means a healthy mix with most developers in Explorer/
 * **/insights/developers** — primary surface. The Agent Adoption Score column on the [Developers](/gk-insights/ai-adoption-developers) table; hover a score to see each tool's contribution. Expand a developer to see the four-factor breakdown and the per-provider contribution. The **Agent Adoption** tab shows one activity-trend card per AI tool, benchmarked against the org's developers who use that same tool.
 * **/insights/teams** — the Agent Adoption Score column shows the team average; expand a team to see per-developer scores. The team **Tier** blends Adoption with Autonomy and Output — see [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 * **/insights/ai-tools-comparison** — distribution by cohort (for example, by team, by AI tool, by primary model).
-* **/insights/executive** — hero KPI card "AI Adoption %" (percentage of devs at score ≥ 25) and a trend line.
+* **Executive View report** — the **AI Adoption** KPI card in the **Executive KPIs** row: the percentage of working developers, not counting those on PTO, with any AI tool usage in the selected period. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/ai-impact** — used as the cohort dimension for the productivity uplift analysis.
 
 Developers page — KPI cards and the All Developers table with Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value, and $ / Output columns.
@@ -4182,7 +4322,7 @@ Last updated: December 2026
 
 > _AI Tier in GitKraken Insights is the composite category every developer is sorted into: Power User, Regular, Explorer, Emerging, or On PTO. It blends adoption consistency, autonomous use, and effort-weighted shipping into a single tier._
 
-**Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, /insights/executive, /insights/ai-impact, /insights/ai-tools-comparison
+**Family:** Adoption & Autonomy · **Cadence:** Window-based · **Where it appears:** /insights/developers, /insights/teams, Executive View report, /insights/ai-impact, /insights/ai-tools-comparison
 
 ### At a glance
 
@@ -4264,11 +4404,11 @@ If **On PTO % is unusually high** (>15%), check whether your BambooHR sync is wo
 
 * **/insights/developers** — primary surface. Tier badge on every row, sortable column. Expand a developer on the [Developers](/gk-insights/ai-adoption-developers) page to see the **Overview** scorecard: the Tier panel lists each score, and clicking it shows the Composite Tier math — each normalized score times its weight, with the Output rate against the benchmark it was scaled to.
 * **/insights/teams** — the **Tier** column on every team row, from the average of its members' composite tier scores. Members on PTO are left out. **% Power Teams** is the share of teams whose tier is Power User.
-* **/insights/executive** — the KPI cards and charts (shown below). Further down the page, below the charts, the adoption tier bar breaks active developers down by tier. Click a tier in the bar or its legend, "of N developers actively using AI", or "N on PTO (excluded)" to open the **Developers by adoption tier** sheet: one pill per tier with its count, a **Search developers...** box, and the developers' scores for the selected timeframe and filters. For a single tier, **Open in By Developer** opens /insights/developers filtered to that tier.
+* **Executive View report** — the **Executive KPIs** row and the charts (shown below). Further down the report, below the charts, the tier bar on the **Agent Adoption** card breaks active developers down by tier. Click a tier in the bar or its legend, "of N developers actively using AI", or "N on PTO (excluded)" (shown when someone is on PTO) to open a sheet of those developers, such as **Power User developers** or **Active developers**: an **All active** pill and one pill per tier, each with its count, a **Search developers...** box, and the developers' scores for the selected timeframe and filters. For a single tier, **Open in By Developer** opens /insights/developers filtered to that tier. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/ai-tools-comparison** — cohort comparisons use tier as a key segmentation.
 * **/insights/ai-impact** — productivity analysis uses tier as the primary cohort dimension. The **Stretch Goal** banner compares Power Users' output with everyone else's and estimates the uplift if every developer adopted Power User habits.
 
-Executive View — the KPI cards, the AI Insight banner and the Cycle Time and PR Volume charts. The adoption tier bar is further down the page, below these charts.
+The Executive View report — the Executive KPIs row and the Cycle Time and PR Volume charts. The tier bar on the Agent Adoption card is further down the report, below these charts.
 
 ### Settings that affect it
 
@@ -4328,7 +4468,7 @@ Last updated: December 2026
 
 > _The Maturity Factor is an org-wide setting, labeled Company AI Readiness (%) in Settings with a default of 100%, that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
 
-**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on By Developer, By Team, and Executive View
+**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on By Developer, By Team, and the Executive View report
 
 ### At a glance
 
@@ -4377,7 +4517,7 @@ Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.
 ### Where it appears
 
 * **Settings → General → Scoring baseline → "Company AI Readiness (%)"** — the input that controls it. The value you enter is the maximum possible score: a "perfect" developer scores this percentage, not 100.
-* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** These include By Developer, By Team, Executive View, By AI Tool & Model, and AI Impact.
+* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** These include By Developer, By Team, the Executive View report (see [Create a report](/gk-insights/ai-adoption-reports#create-a-report)), By AI Tool & Model, and AI Impact.
 
 Settings → General — the Scoring baseline group, with Maturity Factor (Company AI Readiness %), Developer Hourly Rate, Baseline Period, and the Cycle Time Start Signal and Cycle Time Unit of Work settings.
 
@@ -4431,7 +4571,7 @@ Last updated: December 2026
 
 > _Provider Weights in GitKraken Insights set how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Each weight runs from 0 to 1 (default 1.0), and together they replace the fixed 25% Cursor Boost._
 
-**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, /insights/executive
+**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers and /insights/teams, and in the **Adoption** column of **Team Rankings** on the Executive View report
 
 ### At a glance
 
@@ -4695,7 +4835,7 @@ Hover a developer's Output Score on the Developers table to see this calculation
 
 **Team aggregate.** For team rows on the Teams page, the score is the team's effort per working week, pooled across its members' PTO-adjusted working weeks. Members who only reviewed count too. This per-week rate is what makes team scores comparable across team sizes.
 
-**The Chore asymmetry.** When the "Exclude Chore" toggle is on (default), Chore-category items are excluded from the **effort sums** — but the **counts shown in the cell stay raw**. So a developer who shipped 5 PRs and 12 direct commits will always show "5 merged · 12 direct" in the breakdown, even if half were chores. Because the counts stay raw, a developer whose window was mostly chores still appears in the developer table.
+**The Chore asymmetry.** When [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) is on (default), Chore-category items are excluded from the **effort sums** — but the **counts shown in the cell stay raw**. So a developer who shipped 5 PRs and 12 direct commits shows 5 merged and 12 direct commits in the breakdown, even if half were chores. Because the counts stay raw, a developer whose window was mostly chores still appears in the developer table.
 
 **Sub-week windows.** For windows shorter than 7 days, each developer's working weeks have a minimum, and the org P90 benchmark widens to the trailing 7 days so the rate keeps meaningful resolution. Output Score is already a per-week rate; the widened benchmark applies to its normalized variant (**Output Norm**, used by AI Tier). The benchmark follows your filters: a team filter makes it that team's P90 (the Output Score tooltip labels it **Team P90**), and filtering by Repositories or Organizations computes it for just that scope.
 
@@ -4724,8 +4864,8 @@ For teams, compare the per-week rate directly. A team averaging an Output Score 
 
 ### Where it appears
 
-* **/insights/developers** — main **Output Score (pts/wk)** column on the [Developers](/gk-insights/ai-adoption-developers) table. Hover the score to see the calculation. The breakdown under it reads "X opened · Y merged · Z direct · W reviewed"; click it to open the Output Score drill-down.
-* **/insights/teams** — **Output Score (pts/wk)** column, sortable. The breakdown under each score reads "from X merged · Y direct · Z review credits". Hover a team's score to see its merged PRs, direct commits, review credits, members, and working weeks. Each reviewer earns one review credit per PR, so a PR reviewed by two teammates counts twice and review credits can exceed the number of merged PRs. Click the breakdown to open the team's Output Score drill-down.
+* **/insights/developers** — main **Output Score (pts/wk)** column on the [Developers](/gk-insights/ai-adoption-developers) table. Hover the score to see the calculation. Under it, icons with counts show the pull requests the developer opened and merged, their direct commits, and the pull requests they reviewed; click them to open the Output Score drill-down.
+* **/insights/teams** — **Output Score (pts/wk)** column, sortable. Under each score, icons with counts show the team's merged PRs, direct commits, and review credits (rounded to one decimal place). Hover a team's score to see its merged PRs, direct commits, review credits, members, and working weeks. Each reviewer earns one review credit per PR, so a PR reviewed by two teammates counts twice and review credits can exceed the number of merged PRs. Click the icon counts to open the team's Output Score drill-down.
 * **/insights/ai-tools-comparison** — cohort comparison uses Output Score as a key metric.
 * **/insights/capex** — Output Score with CapEx vs OpEx classification for the capitalization grid.
 
@@ -4747,7 +4887,7 @@ Output Score drill-down — the Direct Commits tab.
 
 Output Score drill-down — the Reviewed tab, with each review's outcome.
 
-**A team's Output Score drill-down.** On the Teams table, click the "from X merged · Y direct · Z review credits" breakdown under a team's score to open **Output Score —** _team name_. It has the same **Authored PRs**, **Direct Commits**, and **Reviewed** tabs, listing the team's work in the period. The **Effort** column shows the part of each change's effort credited to the team: the authors' share of an authored PR and each reviewer's share of a review. Expand a pull request to see who earned that effort, for example "Sarah Chen: 0.70 credited effort". Work by developers whose visibility is **Hidden** still counts toward the team's score. The drill-down totals it in a **Not listed for privacy** line instead of listing it.
+**A team's Output Score drill-down.** On the Teams table, click the icon counts under a team's score to open **Output Score —** _team name_. It has the same **Authored PRs**, **Direct Commits**, and **Reviewed** tabs, listing the team's work in the period. The **Effort** column shows the part of each change's effort credited to the team: the authors' share of an authored PR and each reviewer's share of a review. Expand a pull request to see who earned that effort, for example "Sarah Chen: 0.70 credited effort". Work by developers whose visibility is **Hidden** still counts toward the team's score. The drill-down totals it in a **Not listed for privacy** line instead of listing it.
 
 A team's Output Score drill-down, with a pull request expanded to show the effort credited to its author.
 
@@ -4797,7 +4937,7 @@ A: Velocity treated all PRs as equal-weight and ignored review work. That worked
 A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
-A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.
+A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and **Exclude Chore from Output Score** is on, or (3) the PR merged outside the window you selected.
 
 **Q: Why are direct commits and reviews weighted lower than authored PRs?**
 A: Empirically, direct commits trend toward smaller, less-reviewed work, and a single review takes less effort than authoring the same PR. The 0.5 defaults reflect those averages. To change them, adjust [Direct Commit Weight](/gk-insights/ai-adoption-settings#direct-commit-weight) and [Review Weight](/gk-insights/ai-adoption-settings#review-weight).
@@ -4818,7 +4958,7 @@ Last updated: December 2026
 
 > _Throughput counts merged PRs in the window, plus direct commits by default, per active developer per week for cross-team comparison._
 
-**Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
+**Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** Team Lead Insights and Executive View reports, /insights/ai-tools-comparison, /insights/ai-impact
 
 ### At a glance
 
@@ -4833,7 +4973,7 @@ Throughput (team total)              = SUM(merged PRs + direct commits in window
 
 Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, Throughput counts merged PRs only. Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out.
 
-The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. Its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
+The **Throughput** KPI card on the Executive View report reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. With **Filters** → **Linked to an issue** on, it reads "Count of merged PRs linked to an issue per dev per week". The **Throughput** KPI card on the Team Lead Insights report and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula. The Executive View card's sparkline shows the team's total of what the card counts in each period of the selected granularity, instead of a per-developer rate.
 
 ### How GitKraken Insights calculates it
 
@@ -4841,7 +4981,7 @@ The Executive View's Throughput tile reads "Count of merged PRs + direct commits
 
 **Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is the count per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
 
-**Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
+**Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** card on the Team Lead Insights report shows it as **Velocity**. On /insights/developers, the Output Score cell shows icons with counts for opened, merged, direct, and reviewed work; click them to open the drill-down sheet.
 
 **Who counts as "active."** An active developer for the window is not [excluded](/gk-insights/ai-adoption-settings#developer-visibility), was not fully on PTO across the window, and contributed at least one merged PR, direct commit, or formal review.
 
@@ -4860,14 +5000,16 @@ Throughput tells you 2 things that Output Score does not:
 | **2 to 3** | Solid — typical mainstream pattern |
 | **Below 2** | Low — investigation worthwhile (big PRs in flight? review bottleneck? infra work?). Below 1 often means a stalled team or a deep-work team that is mid-feature. |
 
-The **Throughput** card on Team Lead Insights and the Executive View's **Throughput** tile use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.
+The **Throughput** KPI cards on the Team Lead Insights and Executive View reports use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.
 
 The "right" number depends on PR size discipline. A team shipping 0.5-effort PRs comfortably runs at 4 per dev per week. A team shipping 0.9-effort PRs may live at 1 per dev per week and be just as effective.
 
 ### Where it appears
 
-* **/insights/flow-delivery** (Team Lead Insights) — the **Throughput** KPI card, with the change from the previous period and a weekly sparkline.
-* **/insights/executive** — the **Throughput** tile, one of the headline trend lines.
+The first two surfaces are reports that come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Team Lead Insights report** — the **Throughput** KPI card in the **Team Lead KPIs** row, with the change from the previous period and a weekly sparkline.
+* **Executive View report** — the **Throughput** KPI card in the **Executive KPIs** row, with its sparkline.
 * **/insights/ai-tools-comparison** — **Changes / Dev / Week** on each cohort card, and the **Total Changes / Developer** chart (merged PRs plus direct commits) by cohort over time.
 * **/insights/ai-impact** — the **Changes Volume by AI Tier** chart shows opened and merged PRs for each AI tier, with a total that includes direct commits.
 
@@ -4957,7 +5099,7 @@ The 0.5 default reflects empirical reality: direct commits skew smaller and less
 
 ### How to read it
 
-Read direct commits as part of the Output Score breakdown, not in isolation. The /insights/developers cell shows the count as part of "X opened · Y merged · Z direct · W reviewed."
+Read direct commits as part of the Output Score breakdown, not in isolation. On /insights/developers, the Output Score cell shows the count beside a commit icon, next to the opened, merged, and reviewed counts.
 
 | Pattern | What it suggests |
 | --- | --- |
@@ -4972,7 +5114,7 @@ Read direct commits as part of the Output Score breakdown, not in isolation. The
 * **/insights/teams** — per-team direct-commit counts inside the developer sub-table.
 * **/insights/capex** — direct commits carry CapEx vs OpEx categorization the same as PRs.
 * **/insights/data-explorer** — Direct Commits tab shows every commit with full metadata.
-* **/insights/executive** — while **Count direct commits in PRs / Dev / Week** is on (the default), direct commits count toward the Throughput tile ("Count of merged PRs + direct commits per dev per week") and its sparkline.
+* **Executive View report** — while **Count direct commits in PRs / Dev / Week** is on (the default) and **Linked to an issue** is off in **Filters**, direct commits count toward the **Throughput** KPI card ("Count of merged PRs + direct commits per dev per week") and its sparkline. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 ### Settings that affect it
 
@@ -5159,13 +5301,21 @@ Three common patterns:
 
 ---
 
-## Throughput & Quality page
+## Throughput & Quality report
 
-**Throughput & Quality** (`/insights/throughput-quality`, under **Reporting** in the sidebar) brings this family's charts together with PR volume and change-failure trends. The filter bar at the top sets the timeframe, granularity, and scope for every card, and **Export CSV** exports the page. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+The **Throughput & Quality** report brings Cycle Time together with review speed, PR volume, and change-failure trends. Open the **Throughput & Quality** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Throughput & Quality** report, create one from the template:
 
-The top of Throughput & Quality: the two Cycle Time cards and Issue Cycle Time.
+1. On the **All reports** page, click the arrow beside **Create new report**.
+2. Under **From template**, click **Create** beside **Throughput & Quality**.
+3. Click **Create report**.
 
-From top to bottom, the page shows these cards:
+For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+The filter bar at the top sets the timeframe, granularity, and scope for the cards; **Issue Cycle Time** takes the timeframe and granularity but not the scope filters. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+
+The top of the Throughput & Quality report: the two Cycle Time cards and Issue Cycle Time.
+
+From top to bottom, the report shows these cards:
 
 | Card | What it shows |
 | --- | --- |
@@ -5175,8 +5325,7 @@ From top to bottom, the page shows these cards:
 | **First Response Time** | Median hours from PR open to its first review (a comment, approval, or change request), leaving out PRs not yet reviewed. Lower means faster review pickup. |
 | **Avg Changes / Developer** | Average PRs opened and merged per active developer per bucket, with direct commits as a separate series while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General (the default) and **Linked to an issue** is off. With **Linked to an issue** on, only linked PRs count. |
 | **PR Volume** (breakdown) | PR volume split by a dimension you choose, with a **Totals / Trends** switch. |
-| **Customer Bugs & Change Failure Rate** | The [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) trend with the customer bugs behind it. |
-| **Customer Bugs by dimension** | Customer bug counts grouped by a dimension you pick on the card, with a **Totals / Trends** switch. |
+| **Customer Bugs** | A **Totals / Trends** switch. **Totals** shows **Customer Bugs & Change Failure Rate**: the [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) trend with the customer bugs behind it. **Trends** shows customer bug counts over time, grouped by a dimension you pick on the card. |
 | **PR Review Count** | Average reviews per PR per bucket, over non-draft PRs, leaving out PRs by excluded developers (most bot accounts are excluded automatically). Percentile bands show how the trend compares to the full window. |
 | **Merged Without Review** | Share of PRs merged in the window without an approval or a request for changes (comments alone do not count as a review). Higher is worse. |
 
@@ -5194,11 +5343,11 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 
 ## Where this family shows up
 
-* **/insights/throughput-quality** — the Throughput & Quality page.
-* **/insights/flow-delivery** — Team Lead Insights: flow KPI cards and, on the Flow tab, the Cycle Time chart by phase. The **Team** tab lists each developer's activity, AI tier, and tier trend, and the **Review** tab lists open pull requests, oldest first; see [Team Lead Insights tabs](/gk-insights/ai-adoption-for-team-leads#team-lead-insights-tabs). When GitKraken AI features are on for your organization, an **AI Insight** banner with a generated summary sits above the page content. The **Linked to an issue** filter narrows the PR-based cards to linked PRs and hides the banner.
+* **Throughput & Quality report** — the cards described above.
+* **Team Lead Insights report** — flow KPI cards and the Cycle Time chart by phase, then the **Developer Activity** card with each developer's activity, AI tier, and tier trend, and the **Open PRs** card with open pull requests, oldest first; see [The Team Lead Insights report](/gk-insights/ai-adoption-for-team-leads#the-team-lead-insights-report). The **Linked to an issue** filter narrows the PR-based cards to linked PRs, except **Developer Activity**, which it leaves unchanged.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
-* **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.
+* **Executive View report** — Cycle Time as a KPI card and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
 * **PR drill-down tables** — selecting a Cycle Time or PR Volume chart point opens a table with per-PR **Effort**, **Coding**, **Pickup**, **Review**, **Unattributed**, **Cycles** (review cycles), and **Total** columns. A Cycle Time drill-down adds a scatterplot of each PR's cycle time, and a PR Volume drill-down adds a Lead time column. PRs a coding agent created carry an **Agent** badge; hover it to see which agent created the PR. Expand a GitHub or Bitbucket PR to change its **Category**, or set **Report** to **Included** or **Excluded** to keep it in or out of reports. From a Cycle Time card's PR count or a point on its trend, the list holds only the PRs Cycle Time counts: merged in the period, within [Cycle Time Max Days](/gk-insights/ai-adoption-settings#cycle-time-max-days), and not set to **Report** → **Excluded**. Select the history button beside **Report** to open **PR decision history**: who changed whether the PR counts in reports or in [Output Score](/gk-insights/ai-adoption-output-output-score#settings-that-affect-it), when, and their comment.
 
@@ -5226,7 +5375,7 @@ Last updated: December 2026
 
 > _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. It is the headline operational health metric._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
+**Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics reports, /insights/ai-impact, /insights/teams, /insights/developers
 
 ### At a glance
 
@@ -5300,18 +5449,20 @@ Median industry numbers for typical web and services engineering teams:
 
 ### Where it appears
 
-* **/insights/throughput-quality** — two side-by-side Cycle Time cards: left = trend stacked by phase, right = breakdown. The Issue Cycle Time card sits below them.
-* **/insights/flow-delivery** — Team Lead Insights: Cycle Time as a KPI card, and the Cycle Time chart by phase on the Flow tab.
-* **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card.
-* **/insights/board-metrics** — the Cycle Time trend card. Its header shows the median and the number of PRs Cycle Time counts; select that count to list those PRs.
+The Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics reports come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Throughput & Quality report** — two side-by-side Cycle Time cards: left = trend stacked by phase, right = breakdown. The Issue Cycle Time card sits below them.
+* **Team Lead Insights report** — Cycle Time as a KPI card, and the Cycle Time chart by phase.
+* **Executive View report** — Cycle Time in the **Executive KPIs** row, and the Cycle Time breakdown card.
+* **Board Metrics report** — the Cycle Time trend card. Its header shows the median and the number of PRs Cycle Time counts; select that count to list those PRs.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the trend with phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
-* **PR drill-down** — click the PR count in a Cycle Time card's header, or a point on its trend, to open the PRs Cycle Time counts: merged in the period, within Cycle Time Max Days, and not set to **Report** → **Excluded**. **Report** is the field in an expanded PR row that keeps a PR in or out of reports. The drill-down shows a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed. To see the rest, narrow the dashboard filters or date range.
+* **PR drill-down** — click the PR count in a Cycle Time card's header, or a point on its trend, to open the PRs Cycle Time counts: merged in the period, within Cycle Time Max Days, and not set to **Report** → **Excluded**. **Report** is the field in an expanded PR row that keeps a PR in or out of reports. The drill-down shows a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed. To see the rest, narrow the filters or date range.
 
 On the breakdown cards, the **Totals / Trends** switch in the card header toggles between totals and a trend over time. To change what the card breaks Cycle Time down by, open the card's **⋯** menu and choose **View**. Besides Team, Department, Business Unit, Change Size, Author, Repo, and Category, the picker offers **By Day Opened**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, so you can compare Cycle Time across AI adoption levels.
 
-Team Lead Insights — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Totals / Trends switch.
+The Team Lead Insights report — the Cycle Time chart by phase beside the PR volume card switched to Totals (Changes Volume by Dimension), each with a Totals / Trends switch.
 
 ### Settings that affect it
 
@@ -5346,14 +5497,14 @@ Listed by impact, highest first:
 ### Limitations and gotchas
 
 * **The median can hide a long tail.** PRs longer than Cycle Time Max Days (default 30 days) are excluded, and the median keeps any one long-running PR from dominating the number. A handful of stuck PRs can still sit behind a healthy median, so open the PR drill-down to see them.
-* **PRs merged without review have no Pickup or Review time.** Their open-to-merge time shows under Unattributed in the PR drill-down instead. Pair Cycle Time with [Review Cycles](/gk-insights/ai-adoption-flow-review-cycles) and the Merged Without Review card on Throughput & Quality before you read a short Pickup phase as fast review.
+* **PRs merged without review have no Pickup or Review time.** Their open-to-merge time shows under Unattributed in the PR drill-down instead. Pair Cycle Time with [Review Cycles](/gk-insights/ai-adoption-flow-review-cycles) and the Merged Without Review card on the Throughput & Quality report before you read a short Pickup phase as fast review.
 * **Cycle Time cannot see commits before the PR is opened that are not on a tracked branch.** If a developer codes for three days on a local branch with no pushes, their Coding phase reads as \~0.
 * **The In progress start signal requires discipline.** If your team marks issues "In Progress" inconsistently, the Coding phase becomes noisy. In that case, ask your admin to set the start signal to **First commit**.
 * **Drafts and PRs by excluded developers are left out.** Most bot accounts are excluded automatically, so auto-merged dependency upgrades from bots do not pull down the median.
 
 ### Issue Cycle Time
 
-The **Issue Cycle Time** card on Throughput & Quality measures the same journey from your issue tracker's side. It shows the median time from an issue's creation to its resolution, split into two phases:
+The **Issue Cycle Time** card on the Throughput & Quality report measures the same journey from your issue tracker's side. It shows the median time from an issue's creation to its resolution, split into two phases:
 
 * **Backlog** — from issue creation to its first In Progress transition.
 * **Active** — from the first In Progress transition to resolution.
@@ -5395,7 +5546,7 @@ Last updated: December 2026
 
 > _Review Cycles is the number of "changes requested" reviews a PR receives before it gets merged, shown per PR in the Cycles column of GitKraken Insights PR tables._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, /insights/flow-delivery
+**Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, Team Lead Insights report
 
 ### At a glance
 
@@ -5440,7 +5591,7 @@ The spread matters as much as the typical value. A team with 60% at 0 cycles, 30
 ### Where it appears
 
 * **PR drill-down tables** — every PR drill-down has a **Cycles** column.
-* **/insights/flow-delivery** — on Team Lead Insights, the Review tab's **Open PRs** table has a **Cycles** column, and the **PR First Pass** KPI card shows the share of merged PRs with 0 cycles.
+* **Team Lead Insights report** — the **Open PRs** card has a **Cycles** column, and the **PR First Pass** KPI card shows the share of merged PRs with 0 cycles. The report comes from the **Team Lead Insights** template under **Reports**; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 ### Settings that affect it
 
@@ -5492,7 +5643,7 @@ Last updated: December 2026
 
 > _First-Pass Rate is the percent of PRs merged with zero "changes requested" reviews, the inverse view of Review Cycles._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** /insights/flow-delivery
+**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** Team Lead Insights report, and any report with the **PR First Pass (KPI)** card
 
 ### At a glance
 
@@ -5524,13 +5675,13 @@ It is especially valuable as a leading indicator for AI adoption ROI. When teams
 | **60 – 80%** | Healthy — typical for high-functioning engineering teams. |
 | **Below 60%** | Needs attention — many PRs need a revision round, and review may be doing design or spec work. Investigate PR size and spec clarity. |
 
-The **PR First Pass** card on Team Lead Insights uses the same bands: the value is green above 80%, amber from 60% to 80%, and red below 60%.
+The **PR First Pass** card on the Team Lead Insights report uses the same bands: the value is green above 80%, amber from 60% to 80%, and red below 60%.
 
 **One nuance:** rates above \~85% can also signal _rubber-stamping_. If a team's First-Pass Rate is 95% _and_ CFR is rising, your reviewers may not be looking hard enough. Read First-Pass Rate alongside [CFR](/gk-insights/ai-adoption-dora-change-failure-rate).
 
 ### Where it appears
 
-* **/insights/flow-delivery** (Team Lead Insights) — the **PR First Pass** KPI card.
+* **Team Lead Insights report** — the **PR First Pass** KPI card. The report comes from the **Team Lead Insights** template under **Reports**; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report). You can also add **PR First Pass (KPI)** to a report you own with **Add metric**, under **Team Lead KPIs**.
 
 ### Settings that affect it
 
@@ -5581,7 +5732,7 @@ Last updated: December 2026
 
 > _WIP counts the non-draft pull requests opened in the selected window that are still open, and GitKraken Insights flags those open longer than 3 days as stale._
 
-**Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** /insights/flow-delivery
+**Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** Team Lead Insights report, and any report with the **WIP (KPI)** card
 
 ### At a glance
 
@@ -5625,9 +5776,9 @@ For org-level WIP, check the card at the same point each week and compare. Sudde
 
 ### Where it appears
 
-* **/insights/flow-delivery** — Team Lead Insights: the **WIP** KPI card shows how many PRs opened in the selected window are still open and how many of them are older than 3 days, and the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) lists the open PRs, oldest first.
+* **Team Lead Insights report** — the **WIP** KPI card shows how many PRs opened in the selected window are still open and how many of them are older than 3 days, and the **Open PRs** card further down lists the open PRs, oldest first. The report comes from the **Team Lead Insights** template under **Reports**; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report). You can also add **WIP (KPI)** to a report you own with **Add metric**, under **Team Lead KPIs**.
 
-The WIP card on Team Lead Insights, beside the other flow KPI cards.
+The WIP card on the Team Lead Insights report, beside the other flow KPI cards.
 
 ### Settings that affect it
 
@@ -5665,7 +5816,7 @@ A: Yes — every open PR counts. If your team uses stacking heavily, your WIP ru
 A: Almost certainly yes. PRs older than \~30 days are vanishingly likely to merge. They distort WIP and waste reviewer mental bandwidth.
 
 **Q: How do I see _which_ PRs are in WIP?**
-A: Open the [Review tab](/gk-insights/ai-adoption-for-team-leads#review-tab) of Team Lead Insights. Its **Open PRs** table lists the non-draft PRs opened in the selected window, oldest first, with each PR's age and review status. For PRs opened before the window, use your repo's PR list or the [Data Explorer](/gk-insights/ai-adoption-data-explorer).
+A: The **Open PRs** card on the Team Lead Insights report lists the non-draft PRs opened in the selected window, oldest first, with each PR's age and review status. For PRs opened before the window, use your repo's PR list or the [Data Explorer](/gk-insights/ai-adoption-data-explorer).
 
 ---
 
@@ -5691,7 +5842,7 @@ DORA emerged from the DevOps Research & Assessment program at Google and is the 
 | [**Deployment Frequency**](/gk-insights/ai-adoption-dora-deployment-frequency) | Velocity | How often you ship to production. |
 | [**Lead Time for Changes**](/gk-insights/ai-adoption-dora-lead-time) | Velocity | How long it takes from when work on a change starts to that change reaching production. |
 | [**Change Failure Rate (CFR)**](/gk-insights/ai-adoption-dora-change-failure-rate) | Stability | What percent of releases produce a customer-reported bug. |
-| [**Mean Time to Recovery (MTTR)**](/gk-insights/ai-adoption-dora-mttr) | Stability | How long it takes to recover from a production incident. MTTR is not shown on the standard Insights pages. |
+| [**Mean Time to Recovery (MTTR)**](/gk-insights/ai-adoption-dora-mttr) | Stability | How long it takes to recover from a production incident. MTTR is not on the standard Insights pages, but you can add it to a report you own. |
 
 DORA splits these into two velocity metrics and two stability metrics. A high-performing team scores well on **both** sides — fast and reliable. A team that is fast but unreliable, or reliable but slow, has unfinished work to do.
 
@@ -5704,7 +5855,7 @@ GitKraken Insights adapts the original DORA definitions in these ways:
 * **Deployment Frequency** counts release events per window, using each repo's configured [release signal](/gk-insights/ai-adoption-dora-deployment-frequency#release-signals-by-provider). You need release detection configured for each repo — without it, the metric shows an empty state.
 * **Lead Time** measures from _work start_ to _delivering release_. The [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting decides when work starts, for Lead Time and Cycle Time alike. While it is not set, Lead Time starts at the first commit, not at issue creation. An admin can choose **In progress** to start the clock when the linked issue moves to in progress, if that comes before the first commit.
 * **CFR** is the rate of _releases that produced a customer-reported bug_, not the rate of all bugs. The signal is the customer bugs from your connected issue tracker — Jira, Linear, YouTrack, Azure Boards, or [ClickUp](/gk-insights/ai-adoption-connect-clickup) — identified by that connection's defect detection. Internal bugs caught in QA do not count, so CFR reflects only bugs that shipped and reached customers.
-* **MTTR** measures median hours from a customer bug being opened to resolved. It uses the same customer bugs from your connected issue tracker as CFR. MTTR is not shown on the standard Insights pages.
+* **MTTR** measures median hours from a customer bug being opened to resolved. It uses the same customer bugs from your connected issue tracker as CFR. MTTR is not on the standard Insights pages; to see it, add **Mean Time to Recover** to a report you own with **Add metric**. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
 
 ---
 
@@ -5724,31 +5875,40 @@ If Deployment Frequency rises while CFR also rises, AI is enabling faster but wo
 
 ## Where this family shows up
 
-* **/insights/board-metrics** — Deployment Frequency, Change Lead Time, and CFR in one leadership view. See [Board Metrics page](#board-metrics-page).
-* **/insights/throughput-quality** — the Customer Bugs & Change Failure Rate card and the Customer Bugs breakdown card.
+* **Board Metrics report** — Deployment Frequency, Change Lead Time, and CFR in one leadership view. See [Board Metrics report](#board-metrics-report).
+* **Throughput & Quality report** — the **Customer Bugs** card, with Customer Bugs & Change Failure Rate under **Totals** and the Customer Bugs breakdown under **Trends**.
 * **/insights/ai-impact** — Customer Bugs by AI Tier.
-* **/insights/executive** — Deployment Frequency and CFR as hero trend lines.
+* **Executive View report** — the **Deploy Freq** KPI card, the **Deploy Frequency** chart, and the customer bugs chart (**Customer Bugs by Team** by default).
+* **A report you own** — add these metrics, or **Mean Time to Recover**, with **Add metric**. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
 
 ---
 
-## Board Metrics page
+## Board Metrics report
 
-Board Metrics (**Reporting → Board Metrics** in the sidebar, `/insights/board-metrics`) collects engineering health indicators for leadership reporting on one page. Set **Timeframe**, **Granularity**, and **Filters** (including **Team**) at the top, or select **Export CSV** to download the figures. **Filters** → **Linked to an issue** counts only pull requests linked to an issue and leaves direct commits out; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+The **Board Metrics** report collects engineering health indicators for leadership reporting in one place. Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create one from the template:
+
+1. On the **All reports** page, click the arrow beside **Create new report**.
+2. Under **From template**, click **Create** beside **Board Metrics**.
+3. Click **Create report**.
+
+For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Set **Timeframe**, **Granularity**, and **Filters** (including **Team**) at the top. **Filters** → **Linked to an issue** counts only pull requests linked to an issue and leaves direct commits out; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 The KPI tiles across the top show **Cycle Time**, **Change Lead Time**, **Deployment Frequency**, **CFR** (with "N failed / M releases"), **Agent Adoption**, and **PRs / Dev / Week**, each against the previous period. Several tiles open the data behind them: select the **Deployment Frequency** value to list every release in the period, the **CFR** value to list the failed releases, or the **Agent Adoption** subtitle to list the developers actively using AI.
 
 The charts below show:
 
 * **Cycle Time** (**PR Cycle Time** when [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) is set to **Issue**) — the median of each PR's own cycle time, from work start to merge. The header shows the median and the PR count; select the PR count, or a point on the chart, to open the PRs behind it. A previous-period point opens that period's PRs.
-* **Deployment Frequency** — production releases per week, against the previous period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
-* **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). On Board Metrics this card always shows all defect definitions, so it matches the CFR tile. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
+* **Change Lead Time** — the median time from a change's work start to the release that delivered it. Select a point to see the changes behind it, with each change's merge and release dates and lead time. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases behind it instead.
+* **Deployment Frequency** — production releases in each period of the selected granularity, against the previous period. Select a bar to list the releases in that period, or a **Previous Period** bar to list the releases of the matching earlier period.
+* **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). When your organization has more than one defect definition, a definition picker (**All definitions** by default) narrows the card to one; the CFR tile always counts them all. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
 * **Avg Changes / Developer** — average merged PRs plus direct commits per active developer per week, compared against the previous period. With [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) off in Settings → General (it is on by default), it counts merged PRs only. The **PRs / Dev / Week** tile follows the same setting. With **Linked to an issue** on, the chart counts only merged PRs linked to an issue. Select the counts in the header, or a bar, to open the changes behind it.
-* **Agent Adoption** — how many developers fall in each AI tier. Select a tier to open **Developers by adoption tier**, which lists the developers in that tier and links on to By Developer.
-* **Change Lead Time** — the full-width chart at the bottom of the page. It shows the median time from a change's work start to the release that delivered it. Select a point to see the changes behind it, with each change's merge and release dates and lead time. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases behind it instead.
+* **Agent Adoption** — how many developers fall in each AI tier. Select a tier to open a list of that tier's developers, such as **Power User developers**, which links on to By Developer.
 
-MTTR is not on Board Metrics.
+MTTR is not on the Board Metrics report. To see it beside these charts, add **Mean Time to Recover** to a report you own with **Add metric**.
 
-Board Metrics — KPI tiles, then the Cycle Time, Deployment Frequency, Customer Bugs & Change Failure Rate, Avg Changes / Developer, and Agent Adoption charts, with Change Lead Time at the bottom.
+The Board Metrics report — KPI tiles, then the Cycle Time, Change Lead Time, Deployment Frequency, Customer Bugs & Change Failure Rate, Avg Changes / Developer, and Agent Adoption charts.
 
 ---
 
@@ -5772,7 +5932,7 @@ Last updated: December 2026
 
 > _Deployment Frequency is how often your team ships to production, which GitKraken Insights counts as release events per window. It is one of the two DORA velocity metrics._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** /insights/board-metrics, /insights/executive
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Board Metrics and Executive View reports
 
 ### At a glance
 
@@ -5816,7 +5976,7 @@ Release detection is set per repository in **Settings → Releases**. Leave it o
 - **Bitbucket Pipelines** and **Bitbucket Deployments (Production)** need no workflow entry. Pipelines counts every successful run on the default branch; Deployments (Production) counts every successful deployment to a Production-type environment.
 - **Git tags** can be narrowed with an optional tag pattern. **Release branch merge** needs a base branch and is set one repo at a time.
 - **Branch pattern (regex)** optionally narrows **Release branch merge** to merges whose source branch matches a case-sensitive regular expression, not a wildcard. The pattern matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. If a pattern looks like a wildcard or is not anchored, the field warns you and offers a corrected pattern.
-- After you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours.
+- After you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After you save a signal other than **Skip**, people who can edit Insights settings see a **Releases** row in the **Applying your changes** banner on Insights pages. The row stays until Insights has checked those repositories for releases, for up to 3 hours.
 - **Skip** turns off release detection for a repo — its deployments do not count toward Deployment Frequency, Lead Time, or CFR.
 
 ### Why it matters
@@ -5842,8 +6002,10 @@ Read the trend, not the band. A team that moved from Medium to High in six month
 
 ### Where it appears
 
-* **/insights/board-metrics** — primary surface for DORA. The Deployment Frequency tile and chart, against the previous period. Select the tile's value to list every release in the period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
-* **/insights/executive** — the Deploy Frequency card, by team or repository as bars, or as a trend line. Select the card's value to list every release in the period, or select a bar or a point on the overall trend line to see the releases behind it. While the previous period is showing, select a **Previous Period** point to list that earlier period's releases.
+The Board Metrics and Executive View reports come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Board Metrics report** — primary surface for DORA. The Deployment Frequency tile and chart, against the previous period. Select the tile's value to list every release in the period. Select a bar to list the releases in that period, or a **Previous Period** bar to list the releases of the matching earlier period.
+* **Executive View report** — the Deploy Frequency card, by team or repository as bars, or as a trend line. Select the **Deploy Freq** value in the Executive KPIs row to list every release in the period, or select a bar or a point on the card's overall trend line to see the releases behind it. While the previous period is showing, select a **Previous Period** point to list that earlier period's releases.
 * **Release list** — the drill-down shows each release's **Repo**, **Triggering rule** (the release type, with the source and workflow name that detected it), **Deployed at** time, and **Tag / Branch**.
 
 ### Settings that affect it
@@ -5882,7 +6044,7 @@ A: Only if each deploy also produces a release artifact Insights can read. If yo
 A: Yes — the revert ships and is captured as a release event. Some teams find this over-counts; the metric keeps it because reverts genuinely are deploys (they go through the same pipeline).
 
 **Q: How do I see deploys per team?**
-A: Apply a team filter on /insights/board-metrics, or set the team scope on /insights/executive.
+A: Apply a team filter on the Board Metrics report, or show the Executive View report's Deploy Frequency card by team.
 
 ---
 
@@ -5897,7 +6059,7 @@ Last updated: December 2026
 
 > _Lead Time for Changes in GitKraken Insights counts the hours from when work on a change starts to the release that delivered it to production. It is the DORA velocity metric paired with Deployment Frequency._
 
-**Family:** DORA & Quality · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/board-metrics, /insights/ai-impact
+**Family:** DORA & Quality · **Cadence:** Per PR, aggregated for views · **Where it appears:** Board Metrics report, /insights/ai-impact
 
 ### At a glance
 
@@ -5954,7 +6116,7 @@ For most product engineering teams, High is the target. Elite requires fully aut
 
 ### Where it appears
 
-* **/insights/board-metrics** — the Change Lead Time tile and chart. Select a point on the chart to see the changes behind that period's median, with each change's title and PR, repo, first commit, merge and release dates, and lead time. A change merged in the period but not yet released carries a **Not released** badge and is not part of the median. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases delivered in that period instead.
+* **Board Metrics report** — the Change Lead Time tile and chart. Select a point on the chart to see the changes behind that period's median, with each change's title and PR, repo, first commit, merge and release dates, and lead time. A change merged in the period but not yet released carries a **Not released** badge and is not part of the median. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases delivered in that period instead. The report comes from the **Board Metrics** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/ai-impact** — the **Lead time** column in the pull request list that opens from the **Changes Volume by AI Tier** chart.
 
 ### Settings that affect it
@@ -6004,7 +6166,7 @@ Last updated: December 2026
 
 > _GitKraken Insights measures Change Failure Rate, the DORA stability metric, as the percent of releases that produce a customer-reported bug._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, Executive View (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, and Executive View reports (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
 
 ### At a glance
 
@@ -6057,23 +6219,25 @@ A rising CFR trend is more concerning than a high baseline. Some teams have a le
 
 ### Where it appears
 
-* **Throughput & Quality** — primary surface. The **Customer Bugs & Change Failure Rate** card shows the rate with "N failed / M releases", then **Customer Bugs by Priority**: Highest, High, Medium, Low, and Other counts above a trend stacked by priority, with the previous period alongside. Use the legend under the counts to turn priorities on or off in the trend. The **Customer Bugs by** breakdown card groups bugs by Team, Department, Business Unit, Priority, or Assignee, as bars or trend lines.
-* **Board Metrics** — the CFR tile, plus the same Customer Bugs & Change Failure Rate card, always for all definitions.
-* **Team Lead Insights** — CFR in the KPI strip.
-* **Executive View** — the Customer Bugs chart with its CFR readout, as a stability indicator. When a bug tracker is configured, the team rankings add a **CFR Bugs** column: the distinct customer bugs attributed to each team's releases in the period, with a dash for teams that had no releases.
+The Throughput & Quality, Board Metrics, Team Lead Insights, and Executive View reports come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Throughput & Quality report** — primary surface. The **Customer Bugs** card has a **Totals / Trends** switch. **Totals** shows the **Customer Bugs & Change Failure Rate** card: the rate with "N failed / M releases", then **Customer Bugs by Priority**: Highest, High, Medium, Low, and Other counts above a trend stacked by priority, with the previous period alongside. Use the legend under the counts to turn priorities on or off in the trend. **Trends** shows the **Customer Bugs by** card, which groups bugs over time by Team (the default), Department, Business Unit, Priority, or Assignee; set its **⋯** menu → **View** to **None** for the total alone, titled **Customer Bugs**.
+* **Board Metrics report** — the CFR tile, plus the same Customer Bugs & Change Failure Rate card.
+* **Team Lead Insights report** — CFR in the KPI strip.
+* **Executive View report** — the Customer Bugs chart with its CFR readout, as a stability indicator. The team rankings include a **CFR Bugs** column: the distinct customer bugs attributed to each team's releases in the period, with a dash for teams that had no releases. Until CFR is set up, every team shows a dash.
 * **AI Impact** — Customer Bugs by AI Tier.
 * **Failed releases drill-down** — select the CFR value on the Customer Bugs & Change Failure Rate card, the Board Metrics CFR tile, the Executive View readout, or the Team Lead Insights KPI strip to open **Change Failure Rate — Failed releases**: each failed release's repo, team, release date, and bug count. Expand a release to see the customer bugs that failed it. Select a priority count to see the bugs in that priority instead.
 * **Customer bug list** — on the **Customer Bugs by** card and the Customer Bugs chart, select a bar or a trend point to list the bugs behind it, with each bug's key, title, severity, team, created date, and release. Bars open a list when the card groups by Team, Department, Business Unit, or Priority, not Assignee. Bugs that could not be matched to a team appear under **Unknown**.
 
 When an issue tracker project (a Jira project or ClickUp space, for example) is assigned to a team, every customer bug from that project belongs to that team, whoever the bug is assigned to. Outside those projects, a bug whose assignee does not match a developer has no team. CFR counts it only when it is linked to a fix or a repo not assigned to any team released before it. Otherwise the CFR readouts (the Customer Bugs & Change Failure Rate card, the Board Metrics tile, the Executive View readout, and the Team Lead Insights KPI strip) show a note such as "3 bugs not attributed to a team".
 
-When more than one defect rule is set up, a **Definition** picker on the Throughput & Quality bug cards and the Customer Bugs chart narrows them to one rule; **All definitions** is the default. Board Metrics always shows all definitions.
+When your organization has more than one defect definition, a definition picker on the Customer Bugs & Change Failure Rate card, the **Customer Bugs by** card, and the Customer Bugs chart narrows them to one; it shows **All definitions** by default. The CFR tile on the Board Metrics report always counts them all.
 
 The Customer Bugs & Change Failure Rate card — the rate with failed and total releases, then the same bugs by priority. The gray bar to the left of each week's stack is the previous period.
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**. Name each rule so you can tell them apart in the **Definition** picker; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — how the connection identifies customer bugs; for Jira, for example, a custom field such as "Customer Bug = Yes." Required for CFR to populate at all. Select **Add defect rule** to add up to 5 named rules per connection (per Jira instance on a Jira connection), each with its own **Match by**. Name each rule so you can tell them apart in the definition picker on bug charts; two rules cannot match exactly the same issues. Changing **Enable defect detection** or **Match by** recalculates that connection's Change Failure Rate history, so past figures can change.
 * **More than one defect source** — each tracker connection, and each Jira instance, has its own defect rules.
 * **Release tracking** (Settings → Releases, or the Manual Releases API) — CFR is failing releases ÷ total releases, so it needs releases to divide by.
 * [**Issue tracker projects**](/gk-insights/ai-adoption-connect-your-data#organize-your-teams) (Settings → Teams → edit a team) — bugs from a project assigned to a team belong to that team, whoever they are assigned to, in the **Customer Bugs by Team** breakdown and when a bug with no linked pull request is matched to its team's release. A bug linked to a fix counts against the release of the fix's repo instead. A project belongs to one team at a time.
@@ -6092,7 +6256,7 @@ The Customer Bugs & Change Failure Rate card — the rate with failed and total 
 
 * **Increase test coverage on high-risk code paths.** Code Climate, coverage tools, and other quality tools live alongside Insights, not inside it — but the rising CFR signal is what should send you there.
 * **Slow down on high-risk changes.** A team whose CFR is rising should not be sprinting — they should be tightening review on architecturally sensitive PRs.
-* **Investigate the bug → PR mapping.** The Customer Bugs by Team, Priority, or Assignee breakdown on Throughput & Quality shows where the bugs cluster. Select a Team or Priority bar to list its bugs and the release each one failed, then open them in your tracker and walk through them. Are they hitting one repo? One team? One developer's PRs? Patterns tell you where to intervene.
+* **Investigate the bug → PR mapping.** The Customer Bugs by Team, Priority, or Assignee breakdown (the **Trends** view of the Customer Bugs card on the Throughput & Quality report) shows where the bugs cluster. Select a Team or Priority bar to list its bugs and the release each one failed, then open them in your tracker and walk through them. Are they hitting one repo? One team? One developer's PRs? Patterns tell you where to intervene.
 * **Pair CFR with First-Pass Rate.** If both are high, your reviews are not catching real problems. Calibrate reviewer expectations.
 * **Do not trade velocity for stability blindly.** A team with elite Deployment Frequency and elite CFR is the goal — not high stability through low velocity.
 
@@ -6124,7 +6288,7 @@ A: It tells you whether AI adoption is changing your stability profile. The char
 ## Mean Time to Recovery (MTTR) in GitKraken Insights
 
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-dora-mttr/
-Description: GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it.
+Description: GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, and you can add it to a report you own to see it.
 
 Last updated: December 2026
 
@@ -6132,7 +6296,7 @@ Last updated: December 2026
 
 > _MTTR is the DORA recovery metric: the median hours from incident open to incident close, with customer bugs from your connected issue tracker as the incidents._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** not currently shown on the standard Insights pages
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** a report card you add with **Add metric**; not on the standard Insights pages
 
 ### At a glance
 
@@ -6176,11 +6340,16 @@ For most product engineering teams, **High** is the realistic target. Elite requ
 
 ### Where it appears
 
-MTTR is not currently shown on the standard Insights pages, including Board Metrics and Throughput & Quality.
+MTTR is not on the standard Insights pages or the template reports, such as Board Metrics and Throughput & Quality. To see it, add it to a report you own:
+
+1. Open the report and click **Add metric**.
+2. Under **DORA**, select **Mean Time to Recover**.
+
+The **Mean Time to Recover** card shows the median recovery time with the incident count, as bars by team or as a KPI. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection (per Jira instance on a Jira connection), each with its own **Match by**.
 
 ### Related metrics
 
@@ -6209,7 +6378,7 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 A: MTTR includes everything from the bug being opened to closed in your tracker. If your tracker workflow distinguishes "acknowledged" from "open," you would need a custom view, and the dashboard does not offer one.
 
 **Q: Where can I see MTTR?**
-A: MTTR is not currently shown on the standard Insights pages — not on Board Metrics, Throughput & Quality, or AI Impact. CFR, the broader stability metric most leaders watch, is on Board Metrics, Throughput & Quality, and Team Lead Insights. AI Impact shows **Customer Bugs by AI Tier** instead.
+A: Add the **Mean Time to Recover** card to a report you own with **Add metric**; see [Where it appears](#where-it-appears). MTTR is not on the standard Insights pages or the template reports. CFR, the broader stability metric most leaders watch, is on the Board Metrics, Throughput & Quality, and Team Lead Insights reports. AI Impact shows **Customer Bugs by AI Tier** instead.
 
 ---
 
@@ -6218,7 +6387,7 @@ A: MTTR is not currently shown on the standard Insights pages — not on Board M
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-metrics/
 Description: Estimate what AI returns and costs in GitKraken Insights with Productivity Uplift, AI-Assisted Percentage, the CapEx / OpEx Split, and Spend by Tier.
 
-Last updated: November 2026
+Last updated: December 2026
 
 AI Impact & Cost metrics in GitKraken Insights show whether AI is actually paying off: the estimated productivity gain, how much shipped work had AI help, which work counts as capitalizable, and where AI spend lands.
 
@@ -6269,7 +6438,7 @@ Three rules:
 ## Where this family shows up
 
 * **/insights/ai-impact** — the dedicated home for this family. Productivity hero cards, the AI Insight banner, and the **Cycle Time by Dimension**, **Changes Volume by AI Tier**, **AI Spend by Tier**, **AI Spend by Developer**, and **Customer Bugs by AI Tier** charts. Click a bar on **AI Spend by Tier** to list that tier's developers and their spend. Open **Filters** and choose **Developer** to scope the whole page to specific people. AI Impact measures productivity from pull requests and commits, so it needs a connected git provider; without one, the page shows **No git provider connected** instead of its charts.
-* **/insights/executive** — Productivity Uplift in the hero KPI strip and the **AI Insight** banner. The banner appears only when your organization has AI features enabled.
+* **Executive View report** — **AI-Assisted %** in the **Executive KPIs** row, and the AI-assisted share ("% of code written with AI") on the **Agent Adoption** card. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/capex** — CapEx / OpEx split as the primary surface.
 * **/insights/teams**, **/insights/developers** — AI-Assisted % appears in trend lines and breakdowns.
 
@@ -6288,7 +6457,7 @@ Last updated: December 2026
 
 > _Productivity Uplift estimates the productivity gain attributable to AI adoption in three ways: volume speedup against a baseline period, Regular+ adopters against developers below Regular, and Power Users against the rest._
 
-**Family:** AI Impact & Cost · **Cadence:** Window vs. baseline comparison · **Where it appears:** /insights/ai-impact, /insights/executive
+**Family:** AI Impact & Cost · **Cadence:** Window vs. baseline comparison · **Where it appears:** /insights/ai-impact
 
 ### At a glance
 
@@ -6350,8 +6519,7 @@ Do not quote the dollar value to 2 decimal places. "About $50K per week in produ
 
 ### Where it appears
 
-* **/insights/ai-impact** — the Productivity hero (4 cards: **Change in Productivity**, **Additional Hours / Dev**, **Additional $ / Week**, **AI-Assisted Changes**), plus a banner below it with the **Opportunity** and **Stretch Goal** comparisons.
-* **/insights/executive** — Productivity Uplift is one of the executive view's headline indicators and shows up in the AI-generated **AI Insight** banner, which appears only when your organization has AI features enabled.
+* **/insights/ai-impact** — the Productivity hero (**Change in Productivity**, **Additional Hours / Dev**, and **Additional $ / Week**, plus **AI-Assisted Changes** when there is AI-assisted change data), plus a banner below it with the **Opportunity** and **Stretch Goal** comparisons, each shown when there is enough data and its uplift is above zero.
 
 Change in Productivity on /insights/ai-impact — the calculation breakdown, with the current and baseline-month rates in effort points per week.
 
@@ -6415,13 +6583,13 @@ A: "This is our directional estimate of productivity gain attributable to AI ado
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-impact-cost-ai-assisted-percentage/
 Description: AI-Assisted Percentage in GitKraken Insights is the share of shipped lines that had AI help, detected from co-author trailers and nearby AI activity.
 
-Last updated: November 2026
+Last updated: December 2026
 
 ## AI-Assisted Percentage
 
 > _AI-Assisted Percentage is the share of your team's shipped changes that had AI assistance, measured as a percentage of lines changed in AI-assisted PRs and commits._
 
-**Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** AI Impact, Executive View, drill-downs
+**Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** AI Impact, Executive View report, drill-downs
 
 ### At a glance
 
@@ -6478,7 +6646,7 @@ The right target for your team depends on what you ship. Heavy infrastructure an
 ### Where it appears
 
 * **AI Impact** — AI-Assisted Changes % card in the Productivity hero, which shows AI-assisted changed lines alongside total changed lines so you can see the ratio the percentage comes from. Also shows up in the AI Insight banner narrative.
-* **Executive View** — AI-Assisted % is one of the headline KPIs.
+* **Executive View report** — **AI-Assisted %** is one of the KPI cards in the **Executive KPIs** row, and the **Agent Adoption** card below shows it as "% of code written with AI". The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **PR drill-down tables** — each AI-assisted PR shows an **AI** badge. In [Data Explorer](/gk-insights/ai-adoption-data-explorer)'s PR data, hover the **AI** badge to see the reason: an AI co-author in a commit message, AI tool activity near the commit or one of the PR's commits, Cursor activity near the commit or one of the PR's commits, or GitHub Copilot code the author accepted or added on the same UTC day as the commit or one of the PR's commits. PRs that a coding agent created also carry an **Agent** badge next to the AI badge; hover it to see which agent, for example "Created by the Claude Code coding agent." A PR counts as agent-created when Copilot or Devin opened it on GitHub, or when its branch starts with `cursor/`, `claude/`, or `codex/` — then the author is the developer who ran the agent. The open pull requests table shows the same badge, and Data Explorer's PR data shows which agent created each PR. Devin is available on request — contact your GitKraken account team.
 
 ### Settings that affect it
@@ -6594,6 +6762,14 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 * **/insights/capex** — primary surface. The **CapEx / OpEx breakdown** card charts changed lines, split CapEx and OpEx, in two views: **By team** groups merged PRs by team, and **By project** groups merged PRs and direct commits by the issue tracker projects they link to. The card opens on **By team** and remembers the view you pick. It replaces the earlier Team CapEx / OpEx Breakdown and CapEx / OpEx by Project cards. Below it, the **Developer Breakdown** grid has monthly columns and developer rows. Expandable rows show per-PR detail and a CapEx / OpEx chart. The chart follows the period you set in **Granularity** (**Auto**, **Daily**, **Weekly**, or **Monthly**), and the grid stays monthly. Each item's linked issue keys appear beside its repository and number. Work not linked to any developer is grouped in an **Unattributed** row, always listed last; it has no per-developer breakdown, so it does not expand. **Items** counts each developer's PRs and direct commits. A developer set to **Hidden** in [Developer visibility](/gk-insights/ai-adoption-settings#developer-visibility) appears as a **Hidden** row that keeps its numbers. The row has no per-developer breakdown: it does not expand, and its **Items** count does not open a list. In the item list for a team's or project's CapEx or OpEx segment, a hidden developer's PRs show **Hidden** as the developer and are still counted. Direct commits in a project's list show no developer. **Export CSV** downloads the page's figures, including a **By project** section.
 
 **CapEx by project.** The **By project** view of the **CapEx / OpEx breakdown** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. Changed lines classified **Mixed** are left out of the bar but still count toward the percentage, so a label can be lower than the bar suggests. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
+
+**Map unmatched issue keys to a project.** Owners and admins can choose the project an unmatched issue key counts under. A key is unmatched when it has a project-key shape, such as PLAT-123, but does not match an issue in a connected tracker. For owners and admins, these keys show a dotted underline in the **Developer Breakdown** rows and item lists. To map a key:
+
+1. Click the underlined key.
+2. Pick a project in **Search projects**.
+3. Click **Map**.
+
+Every unmatched key with that prefix then counts under that project in the **By project** view, in past and future work. Mapping changes only the **By project** grouping. To remove a mapping, click a mapped key and click **Undo mapping**. While at least one mapping exists, **Mapped keys (N)** in the **By project** view opens **Mapped issue keys**, which lists each prefix with its project and an **Undo** button.
 
 The CapEx / OpEx breakdown card's By project view on /insights/capex, with each project's CapEx share.
 
@@ -6795,15 +6971,17 @@ Start by placing your org in one of 4 rollout states.
 
 ### Step 1 — Diagnose your current state (10 min)
 
-Open `/insights/executive`. Look at 3 numbers:
+Open the **Executive View** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Executive View** report, create one from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Look at 3 numbers, 2 on the report and 1 on `/insights/ai-impact`:
 
 | Number | What it tells you |
 | --- | --- |
-| **AI Adoption %** (devs at Explorer+) | How broad your rollout is |
-| **Power User %** | How deep your rollout is |
-| **Productivity Uplift %** | Whether breadth and depth are converting to value |
+| **AI Adoption %** (working developers with any AI tool usage), the **AI Adoption** KPI on the report | How broad your rollout is |
+| **Power User %**: the **Power User** count in the legend under the tier bar on the report's **Agent Adoption** card, divided by the card's working developers | How deep your rollout is |
+| **Productivity Uplift %**, the **Change in Productivity** card on `/insights/ai-impact` | Whether breadth and depth are converting to value |
 
-Also open `/insights/ai-impact` and look at **AI-Assisted % of changes**.
+On `/insights/ai-impact`, also look at **AI-Assisted Changes**.
 
 Together, these 4 numbers place your org in one of 4 states:
 
@@ -6911,7 +7089,7 @@ Three operational views — each has a different cadence:
 | --- | --- | --- |
 | **Weekly** | /insights/developers, sorted by Adoption Score ascending | The Emerging cohort. Who's stuck? Who's ramping? |
 | **Bi-weekly** | /insights/teams tier mix bars | Team-level momentum. Which teams are pulling ahead, which are stalled? |
-| **Monthly** | /insights/executive trend lines | The headline rollout health story. What goes in the leadership update? |
+| **Monthly** | **Executive View** report trend lines, under [Reports](/gk-insights/ai-adoption-reports) | The headline rollout health story. What goes in the leadership update? |
 
 ## What to do — the 6-month rollout playbook
 
@@ -6923,7 +7101,7 @@ Work through the months in order.
 
 1. **Set Maturity Factor to 65% in Settings → General** (the **Company AI Readiness (%)** field). Lower than the 100% default. In the first 3 months, you want the tier ladder to feel achievable. A dev who picks up Claude this month and uses it consistently for 4 weeks should land in Regular, not get stuck in Explorer because the org P90 has not shifted yet. Raise it to 75% in month 4.
 2. **Keep Tier Weights at defaults** (0.5 / 0.2 / 0.3). Adoption-heavy is right for early rollouts.
-3. **Take a baseline snapshot.** Note the org's Adoption %, Power User %, AI Adoption %. Write them in your rollout doc. You'll cite these in month 3 and month 6.
+3. **Take a baseline snapshot.** Note the org's **Avg Adoption** and **% Power Users** on `/insights/developers`, and **AI Adoption** on the Executive View report. Write them in your rollout doc. You'll cite these in month 3 and month 6.
 4. **Roll out licenses to your launch cohort.** A pilot team or two is usually the right scope. Do not try org-wide on day 1.
 
 ### Month 2 — Activate the pilot
@@ -6961,7 +7139,7 @@ Work through the months in order.
 
 **Goal:** Decide what's next.
 
-1. **Pull the 6-month report.** Org Adoption %, Power User %, Productivity Uplift, AI-Assisted %. Compare to month 1 baseline.
+1. **Pull the 6-month report.** Org **Avg Adoption** and **% Power Users**, **Change in Productivity**, and **AI-Assisted %**. Compare to month 1 baseline.
 2. **If the rollout worked:** Consider shifting Tier Weights toward Output (for example, 0.4 / 0.2 / 0.4). You're now in the Maturing phase. To change them, edit **Tier Weights** under **Tier and provider weights** in Settings → General.
 3. **If parts did not work:** Identify the laggard teams. They usually share a root cause (one team lead who's skeptical, one repo with bad CI, one process gap). Address structurally rather than per-developer.
 4. **Plan the next quarter:** Is the focus broadening adoption (still teams to onboard), deepening adoption (Power User % to grow), or extracting value (Output Score / Productivity Uplift to push)?
@@ -7020,9 +7198,11 @@ Three views, in order:
 
 ### Step 1 — Phase breakdown (5 min)
 
-Open **Team Lead Insights** (`/insights/flow-delivery`). Set the timeframe to the period that triggered the concern (typically the last 14 days).
+Open the **Team Lead Insights** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Team Lead Insights** report, create it from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
-On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
+Set the timeframe to the period that triggered the concern (typically the last 14 days).
+
+Below the KPI cards, the **Cycle Time** chart (**PR Cycle Time** when [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) is set to **Issue**) splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 
@@ -7106,7 +7286,7 @@ A reasonable expectation, having intervened on the dominant phase:
 URL: https://help.gitkraken.com/gk-insights/ai-adoption-playbook-high-cfr/
 Description: When Change Failure Rate spikes in GitKraken Insights, check the trend, priorities, bugs, and AI Tier breakdown to tell a real quality problem from an artifact.
 
-Last updated: November 2026
+Last updated: December 2026
 
 > _Your Change Failure Rate spiked. Before you sound the alarm, work through 4 steps in GitKraken Insights to find out whether it's a real quality problem or an artifact._
 
@@ -7122,7 +7302,9 @@ Work through these 4 steps in order.
 
 ### Step 1 — Look at the trend, not the snapshot (3 min)
 
-Open `/insights/board-metrics`. Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
+Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create it from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
 
 * **If the spike is one week and CFR is back to baseline before and after**, you have a localized incident, not a trend.
 * **If CFR has been climbing for 3+ weeks**, you have a real quality drift.
@@ -7139,7 +7321,7 @@ Same card, look at the priority stack. The headline CFR % counts releases with a
 
 ### Step 3 — Pull the customer bugs themselves (10 min)
 
-On `/insights/throughput-quality`, the **Customer Bugs by** card groups customer bugs by Team, Department, Business Unit, Priority, or Assignee. Select the bar or trend point where the spike sits to list its bugs, with each bug's key, title, severity, team, created date, and release. Bars open a list for Team, Department, Business Unit, and Priority; for Assignee, select a trend point. To see every failed release with the bugs behind it, select the CFR value on the **Customer Bugs & Change Failure Rate** card instead. Open the bugs that drove the spike in your tracker for the full detail.
+Open the **Throughput & Quality** report from **Reports** in the sidebar (or **View all**), or create it from its template the same way. Above the **Customer Bugs & Change Failure Rate** card, set the **Totals / Trends** switch to **Trends**. The **Customer Bugs by** chart groups customer bugs by Team, Department, Business Unit, Priority, or Assignee. Select the trend point where the spike sits to list its bugs, with each bug's key, title, severity, team, created date, and release. To see every failed release with the bugs behind it, switch back to **Totals** and select the CFR value on **Customer Bugs & Change Failure Rate** instead. Open the bugs that drove the spike in your tracker for the full detail.
 
 Patterns to spot:
 
@@ -7249,7 +7431,7 @@ For product-wide administration — loading the developer roster, defining teams
 
 The rest are on other pages in the Settings sidebar:
 
-* **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, and unmatched names
+* **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, unmatched names, and Agent OTel Data setup
 * **Settings → Departments** — your organization structure and the default department
 * **Settings → Data visibility** — limiting each Lead to the teams you assign them
 * **Settings → Categorization** — work categories
@@ -7564,7 +7746,7 @@ _In Settings UI: yes._ Settings → General, under **Scoring baseline**. Only us
 
 With the [**Linked to an issue**](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first) filter on, they count merged PRs only either way. The change applies when you click **Save changes**.
 
-**Affects:** [Throughput](/gk-insights/ai-adoption-output-throughput), and the **PRs / Dev / Week** tile and **Avg Changes / Developer** chart on [Board Metrics](/gk-insights/ai-adoption-dora-metrics).
+**Affects:** [Throughput](/gk-insights/ai-adoption-output-throughput), and the **PRs / Dev / Week** tile and **Avg Changes / Developer** chart on the [Board Metrics report](/gk-insights/ai-adoption-dora-metrics), which comes from a template under [Reports](/gk-insights/ai-adoption-reports).
 
 ---
 
@@ -7761,7 +7943,7 @@ Until you choose, each developer's Copilot cost comes from OpenTelemetry when th
 
 ## Developers settings
 
-On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, and map unmatched names.
+On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, map unmatched names, and check who has set up Agent OTel Data.
 
 ### Per-developer hourly rate
 
@@ -7808,7 +7990,7 @@ _In Settings UI: yes._ Settings → Developers, in the **Visibility** column —
 
 **Filtering by type.** When the roster has any bot accounts, a **Type** filter appears beside **Visibility**, with **All**, **People**, and **Bots**. **Bots** lists bot accounts of every visibility, so the **Visibility** filter is turned off while it's selected; set **Type** back to **All** to filter by visibility again.
 
-**Affects:** Every list and metric that includes developers — the developer table, team rosters, and the scores and team metrics built from them.
+**Affects:** Every list and metric that includes developers — the developer table, team rosters, and the scores and team metrics built from them. A visibility change applies to dashboards right away.
 
 ---
 
@@ -7870,6 +8052,25 @@ Some names from your connected sources match no developer on your roster. Settin
 
 ---
 
+### Agent OTel Data setup
+
+_In Settings UI: yes._ Settings → Developers, in each developer's expanded row. Shown to anyone who can view the roster. Only owners and admins can dismiss or restore a line.
+
+Once any developer on the roster has sent data from an agent through [Agent OTel Data](/gk-insights/ai-adoption-connect-otel), the roster shows who has set that agent up. Expand a developer's row, or click **Expand all**, to see one line per agent, such as **Claude Code OTel**, with its status:
+
+* **Sending data** — the developer has sent data from this agent.
+* **Not set up** — no data from this agent for this developer yet. Bot accounts never show this status.
+* **Dismissed** — an owner or admin dismissed the **Not set up** status.
+* **Dismissed, but sending data** — the status was dismissed, and the developer has since sent data from this agent.
+
+**Filtering by setup.** An **OTel setup** filter appears beside **Visibility**, with a **Set up** and a **Not set up** option for each agent the roster has data from, such as **Claude Code · Set up**. **Set up** lists developers who have sent data from the agent, including those with a dismissed line. **Not set up** lists those still showing **Not set up**.
+
+**Dismissing and restoring.** Owners and admins see **Dismiss** on a **Not set up** line and **Restore** on a dismissed line. Each change is recorded in the [Audit Log](/gk-insights/ai-adoption-audit-log).
+
+**Affects:** Only what the roster shows. Dismissing or restoring a line does not change any metric.
+
+---
+
 ## Departments settings
 
 Settings → Departments shows your organization structure in three columns: **Business units**, the **Departments** in the selected business unit, and the **Teams** in the selected department. Use **Search departments or teams** to find one. The Team filter on Insights pages follows this structure: it groups teams by business unit, then by department.
@@ -7913,7 +8114,7 @@ _In Settings UI: yes._ Settings → Departments, in a department's menu. Owners 
 
 **When to set it.** Use this to anchor the dashboard to the largest, most-watched department in your org. Engineering leadership usually picks "Engineering" or the equivalent rolled-up group.
 
-**Affects:** The initial view on **By Team**, **By Developer**, **Executive View**, and every page with a team filter.
+**Affects:** The initial view on **By Team**, **By Developer**, [reports](/gk-insights/ai-adoption-reports), and every other page with a team filter.
 
 ---
 
@@ -7988,7 +8189,7 @@ In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is 
 
 **Changing the list.** Rename or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
 
-**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish.
+**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish. Until it finishes, the **Applying your changes** banner on Insights pages also lists **Categorization** if you opened Settings → Categorization earlier in the same browser tab, without reloading. If re-classification stalls, only the Categorization page shows it.
 
 **Affects:** [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex), [Output Score](/gk-insights/ai-adoption-output-output-score) (through the Chore flag), and the category shown on PRs and commits throughout the dashboard.
 

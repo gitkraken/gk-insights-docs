@@ -38,7 +38,7 @@ Three operational views — each has a different cadence:
 | --- | --- | --- |
 | **Weekly** | /insights/developers, sorted by Adoption Score ascending | The Emerging cohort. Who's stuck? Who's ramping? |
 | **Bi-weekly** | /insights/teams tier mix bars | Team-level momentum. Which teams are pulling ahead, which are stalled? |
-| **Monthly** | /insights/executive trend lines | The headline rollout health story. What goes in the leadership update? |
+| **Monthly** | **Executive View** report trend lines, under [Reports](/gk-insights/ai-adoption-reports) | The headline rollout health story. What goes in the leadership update? |
 
 ## What to do — the 6-month rollout playbook
 
@@ -50,7 +50,7 @@ Work through the months in order.
 
 1. **Set Maturity Factor to 65% in Settings → General** (the **Company AI Readiness (%)** field). Lower than the 100% default. In the first 3 months, you want the tier ladder to feel achievable. A dev who picks up Claude this month and uses it consistently for 4 weeks should land in Regular, not get stuck in Explorer because the org P90 has not shifted yet. Raise it to 75% in month 4.
 2. **Keep Tier Weights at defaults** (0.5 / 0.2 / 0.3). Adoption-heavy is right for early rollouts.
-3. **Take a baseline snapshot.** Note the org's Adoption %, Power User %, AI Adoption %. Write them in your rollout doc. You'll cite these in month 3 and month 6.
+3. **Take a baseline snapshot.** Note the org's **Avg Adoption** and **% Power Users** on `/insights/developers`, and **AI Adoption** on the Executive View report. Write them in your rollout doc. You'll cite these in month 3 and month 6.
 4. **Roll out licenses to your launch cohort.** A pilot team or two is usually the right scope. Do not try org-wide on day 1.
 
 ### Month 2 — Activate the pilot
@@ -88,7 +88,7 @@ Work through the months in order.
 
 **Goal:** Decide what's next.
 
-1. **Pull the 6-month report.** Org Adoption %, Power User %, Productivity Uplift, AI-Assisted %. Compare to month 1 baseline.
+1. **Pull the 6-month report.** Org **Avg Adoption** and **% Power Users**, **Change in Productivity**, and **AI-Assisted %**. Compare to month 1 baseline.
 2. **If the rollout worked:** Consider shifting Tier Weights toward Output (for example, 0.4 / 0.2 / 0.4). You're now in the Maturing phase. To change them, edit **Tier Weights** under **Tier and provider weights** in Settings → General.
 3. **If parts did not work:** Identify the laggard teams. They usually share a root cause (one team lead who's skeptical, one repo with bad CI, one process gap). Address structurally rather than per-developer.
 4. **Plan the next quarter:** Is the focus broadening adoption (still teams to onboard), deepening adoption (Power User % to grow), or extracting value (Output Score / Productivity Uplift to push)?
