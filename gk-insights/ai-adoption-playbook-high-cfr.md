@@ -36,7 +36,7 @@ Work through these 4 steps in order.
 
 ### Step 1 — Look at the trend, not the snapshot (3 min)
 
-Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create it from the template: on the **All reports** page, select the arrow beside **Create new report**, then **Create** beside **Board Metrics** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create it from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
 
