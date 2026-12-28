@@ -26,7 +26,7 @@ custom_fields:
 
 > _Review Cycles is the number of "changes requested" reviews a PR receives before it gets merged, shown per PR in the Cycles column of GitKraken Insights PR tables._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, /insights/flow-delivery
+**Family:** Flow & Cycle Time · **Cadence:** Per PR · **Where it appears:** PR drill-down tables, Team Lead Insights report
 
 ### At a glance
 
@@ -71,7 +71,7 @@ The spread matters as much as the typical value. A team with 60% at 0 cycles, 30
 ### Where it appears
 
 * **PR drill-down tables** — every PR drill-down has a **Cycles** column.
-* **/insights/flow-delivery** — on Team Lead Insights, the Review tab's **Open PRs** table has a **Cycles** column, and the **PR First Pass** KPI card shows the share of merged PRs with 0 cycles.
+* **Team Lead Insights report** — the **Open PRs** card has a **Cycles** column, and the **PR First Pass** KPI card shows the share of merged PRs with 0 cycles. The report comes from the **Team Lead Insights** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 ### Settings that affect it
 

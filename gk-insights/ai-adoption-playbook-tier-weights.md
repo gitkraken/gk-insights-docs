@@ -38,15 +38,17 @@ Start by placing your org in one of 4 rollout states.
 
 ### Step 1 — Diagnose your current state (10 min)
 
-Open `/insights/executive`. Look at 3 numbers:
+Open the **Executive View** report under **Reports** in the sidebar. If one is already in the list with your permission as **Can view**, select **Duplicate** for a copy you can edit. If the list has none, create it from the template: select the arrow beside **Create new report**, then **Create** beside **Executive View** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Look at 3 numbers, 2 on the report and 1 on `/insights/ai-impact`:
 
 | Number | What it tells you |
 | --- | --- |
-| **AI Adoption %** (devs at Explorer+) | How broad your rollout is |
-| **Power User %** | How deep your rollout is |
-| **Productivity Uplift %** | Whether breadth and depth are converting to value |
+| **AI Adoption %** (devs at Explorer+), the **AI Adoption** KPI on the report | How broad your rollout is |
+| **Power User %**, from the tier bar on the report's **Agent Adoption** card | How deep your rollout is |
+| **Productivity Uplift %**, the **Change in Productivity** card on `/insights/ai-impact` | Whether breadth and depth are converting to value |
 
-Also open `/insights/ai-impact` and look at **AI-Assisted % of changes**.
+On `/insights/ai-impact`, also look at **AI-Assisted % of changes**.
 
 Together, these 4 numbers place your org in one of 4 states:
 

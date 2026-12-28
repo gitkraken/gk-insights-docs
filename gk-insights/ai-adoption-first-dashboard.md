@@ -52,13 +52,13 @@ If you pick an option with no activity, a note under the filter bar reads **No m
 
 **Claude filter (Claude Cowork orgs).** Once your organization's Claude Code telemetry includes Claude Cowork activity ([connect Cowork](/gk-insights/ai-adoption-connect-otel#claude-cowork)), the **Filters** menu on the Teams and Developers pages also lists **Claude**, with **Claude Code** and **Cowork**. It narrows the expanded developer detail, including its Agent Adoption, Agent Autonomy, and tier scores. Output and the team and developer tables always include all activity. Clear the **Claude** chip to return to all activity.
 
-**Linked to an issue filter (Reporting pages).** On Executive View, Board Metrics, Team Lead Insights, and Throughput & Quality, the **Filters** menu also lists **Linked to an issue**. Select it to count only pull requests linked to an issue, and select it again to turn it off. On GitHub, a pull request that closes a GitHub issue, for example with `Fixes #123` in its description, also counts as linked. Direct commits drop out, so Throughput reads **Count of merged PRs linked to an issue per dev per week**, and the **Direct commits** series leaves the PR volume charts.
+**Linked to an issue filter (reports).** On every report under [Reports](/gk-insights/ai-adoption-reports), such as Executive View or Throughput & Quality, the **Filters** menu also lists **Linked to an issue**. Select it to count only pull requests linked to an issue, and select it again to turn it off. On GitHub, a pull request that closes a GitHub issue, for example with `Fixes #123` in its description, also counts as linked. Direct commits drop out, so Throughput reads **Count of merged PRs linked to an issue per dev per week**, and the **Direct commits** series leaves the PR volume charts.
 
-While the **Linked to an issue: Yes** chip is on the bar, the **AI Insight** banner is hidden, and cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
+While the **Linked to an issue: Yes** chip is on the bar, cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
 
 <figure>
-  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v3@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page's filter bar with the Filters menu open: Linked to an issue, a plain item with no submenu, above Team, Org, Workspace, Repositories and Annotation Type, each with a submenu arrow" />
-  <figcaption>The Linked to an issue filter in the Filters menu on Throughput & Quality.</figcaption>
+  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v3@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report's filter bar with the Filters menu open: Linked to an issue, a plain item with no submenu, above Team (checked), Org, Workspace, Repositories and Annotation Type, each with a submenu arrow." />
+  <figcaption>The Linked to an issue filter in the Filters menu of the Throughput & Quality report.</figcaption>
 </figure>
 
 ### The team table — column by column
@@ -71,7 +71,7 @@ The main view is one row per team, under a strip of four KPI cards:
 * **% Power Teams** — the share of teams whose tier is Power User. Teams with every member on PTO are left out.
 
 <figure>
-  <img src="/wp-content/uploads/gki-teams-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with its merged, direct and review-credit breakdown, Speed, Releases and Token Usage Value" />
+  <img src="/wp-content/uploads/gki-teams-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with icon counts for merged pull requests, direct commits and review credits, Speed, Releases and Token Usage Value." />
   <figcaption>The Teams page: the KPI strip above the team table.</figcaption>
 </figure>
 
@@ -111,7 +111,7 @@ The average Agent Autonomy Score of the team's members: how autonomously they wo
 
 #### Output Score (pts/wk)
 
-Effort-weighted shipping rate, in effort points per working week. A team that ships fewer but bigger PRs can have the same Output Score as a team that ships many small ones. It is not a PR count, so it is not expected to match Throughput. Below the score, the cell shows what it's built from: merged PRs, direct commits, and review credits. A PR reviewed by two teammates earns two review credits, so review credits can exceed the number of merged PRs. Click the breakdown to open the team's Output Score drill-down: the authored PRs, direct commits, and reviews behind the score, with the effort credited to each team member.
+Effort-weighted shipping rate, in effort points per working week. A team that ships fewer but bigger PRs can have the same Output Score as a team that ships many small ones. It is not a PR count, so it is not expected to match Throughput. Below the score, icons with counts show what it's built from: merged PRs, direct commits, and review credits. Hover an icon to see what it counts. A PR reviewed by two teammates earns two review credits, so review credits can exceed the number of merged PRs. Click the icon counts to open the team's Output Score drill-down: the authored PRs, direct commits, and reviews behind the score, with the effort credited to each team member.
 
 → [Output Score](/gk-insights/ai-adoption-output-output-score)
 
@@ -181,10 +181,10 @@ Pick your next page based on what you saw on the Teams page:
 | If you saw … | Go to … |
 | --- | --- |
 | A team with low adoption | **By Developer**, filtered to that team — find the Emerging cohort |
-| A team with slow cycle time | **Team Lead Insights** → **Flow** tab — the Cycle Time chart splits time by phase (**⋯** → **View** → **By Phase**) |
+| A team with slow cycle time | The **Team Lead Insights** report — the Cycle Time chart splits time by phase (**⋯** → **View** → **By Phase**) |
 | A team with high output but low AI | **By AI Tool & Model** — compare that team to a high-AI peer |
 | A team you do not recognize | **Settings** → **Teams** — check the roster |
-| An exec asking "what's the ROI?" | **AI Impact** and **Executive View** |
+| An exec asking "what's the ROI?" | **AI Impact** and the **Executive View** report |
 
 ### What the dashboard does not show you (and why)
 

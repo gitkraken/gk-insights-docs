@@ -24,16 +24,24 @@ custom_fields:
 
 ## For executives
 
-Four numbers on the Executive View in GitKraken Insights tell your AI adoption story: AI Adoption %, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
+Four numbers on the Executive View report in GitKraken Insights tell your AI adoption story: AI Adoption %, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
 
 <figure>
-  <img src="/wp-content/uploads/gki-executive-view-01-v7@2x.png" class="help-center-img img-bordered" alt="Executive View in GitKraken Insights with KPI cards for Cycle Time (median work start to merge), Throughput (a count of merged PRs and direct commits per dev per week), Deploy Freq, AI Adoption and AI-Assisted %, an AI Insight banner summarizing AI-assisted work and delivery, and the Cycle Time trend beside PR Volume by Dimension by team." />
-  <figcaption>Executive view — hero KPI strip with cycle time, throughput, deploy frequency, AI adoption, and AI-assisted percentage, above the AI Insight banner and the Cycle Time trend and PR Volume by Dimension charts.</figcaption>
+  <img src="/wp-content/uploads/gki-executive-view-01-v7@2x.png" class="help-center-img img-bordered" alt="The Executive View report in GitKraken Insights with KPI cards for Cycle Time, Throughput, Deploy Freq, AI Adoption and AI-Assisted %, above a Cycle Time chart and a PR Volume by Dimension chart by team." />
+  <figcaption>The Executive View report — KPI cards for cycle time, throughput, deploy frequency, AI adoption, and AI-assisted percentage, above the Cycle Time and PR Volume by Dimension charts.</figcaption>
 </figure>
 
 ### The four numbers
 
-Open **Executive View** (**Reporting → Executive View** in the sidebar, `/insights/executive`). Five hero cards stretch across the top. The four that matter most:
+Open the **Executive View** report under **Reports** in the sidebar. If your permission on it is **Can view**, click **Duplicate** to make a copy you can edit. If your list has no Executive View report, create one from the template:
+
+1. On the **All reports** page, click the arrow beside **Create new report**.
+2. Under **From template**, click **Create** beside **Executive View**.
+3. Click **Create report**.
+
+For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Five KPI cards stretch across the top. The four that matter most:
 
 #### 1. AI Adoption %
 
@@ -67,9 +75,7 @@ The fifth card, **Deploy Freq**, counts releases across the selected period, wit
 
 ### How to read the trend lines
 
-When your organization has GitKraken AI features turned on, an **AI Insight** banner below the hero cards gives a short AI-generated read of the period.
-
-Below the hero cards, the executive view shows Cycle Time, PR Volume, Deployment Frequency, and (when configured) Customer Bugs charts, followed by the AI adoption bar and the team rankings. When a bug tracker is configured, the team rankings include a **CFR Bugs** column: the distinct customer-reported bugs attributed to each team's releases in the period. Teams without releases in the period show a dash. When more than one defect source is connected, a **Definition** picker on the Customer Bugs chart narrows it to one source; **All definitions** is the default.
+Below the KPI cards, the report shows Cycle Time, PR Volume, Deployment Frequency, and Customer Bugs charts, followed by the **Agent Adoption** card and the **Team Rankings** table. The Customer Bugs chart needs a connected issue tracker with defect detection. When a bug tracker is configured, the team rankings include a **CFR Bugs** column: the distinct customer-reported bugs attributed to each team's releases in the period. Teams without releases in the period show a dash. When more than one defect source is connected, a **Definition** picker on the Customer Bugs chart narrows it to one source; **All definitions** is the default.
 
 The single most useful reading pattern: **look at adoption trend and cycle time trend together.**
 

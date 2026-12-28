@@ -34,9 +34,11 @@ Three views, in order:
 
 ### Step 1 — Phase breakdown (5 min)
 
-Open **Team Lead Insights** (`/insights/flow-delivery`). Set the timeframe to the period that triggered the concern (typically the last 14 days).
+Open the **Team Lead Insights** report under **Reports** in the sidebar. If one is already in the list with your permission as **Can view**, select **Duplicate** for a copy you can edit. If the list has none, create it from the template: select the arrow beside **Create new report**, then **Create** beside **Team Lead Insights** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
-On the **Flow** tab, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
+Set the timeframe to the period that triggered the concern (typically the last 14 days).
+
+Below the KPI cards, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 

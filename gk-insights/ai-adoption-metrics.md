@@ -29,13 +29,27 @@ GitKraken Insights tracks 21 metrics across five families. Each family measures 
 
 ## Working with charts
 
-Every chart card in GitKraken Insights has a **⋯** (chart options) menu in its header. The menu lists only the actions that chart supports:
+Chart cards in GitKraken Insights have a **⋯** (chart options) menu in their header. The menu lists only the actions that chart supports:
 
-* **Export graph data** — downloads the chart's data as a CSV file, as the chart displays it. A header block at the top of the file names the chart, the date you exported it, the filters that were active, and the chart's units, for example *bugs per developer*. Units that are a rate per period follow the chart's granularity. Values are rounded to two decimal places. When the chart compares against the previous period, a **Note** row explains that previous-period values are aligned to the current period column by column, so their column headings are current-period dates.
-* **Create alert** — on charts that support alerts, opens the **Create alert** dialog with the chart's metric and the page's team and repository filters already filled in. See [Alerts](/gk-insights/ai-adoption-alerts).
+* **View** — on breakdown charts, picks the dimension the chart is split by, such as Team or Department. The **Totals / Trends** switch beside the menu toggles the same chart between totals and a trend over time.
+* **Create alert** — on charts that support alerts, opens the **Create alert** dialog with the chart's metric and the report's team and repository filters already filled in. See [Alerts](/gk-insights/ai-adoption-alerts).
 * **Show alerts** — on a chart with alerts, shows or hides each alert's threshold, drawn as a dashed line across the chart. Hiding them affects only your view.
 * **Add annotation** — opens the dialog for creating an annotation: a marker for an event such as a tool rollout. Annotations belong to the whole organization and appear on every time-series chart. You can also hover a chart's date axis and click **+** to add one on that date. See [Annotations](/gk-insights/ai-adoption-annotations).
-* **View** — on breakdown charts, picks the dimension the chart is split by, such as Team or Department. The **Totals / Trends** switch beside the menu toggles the same chart between totals and a trend over time.
+* **Export graph data** — downloads the chart's data as a CSV file, as the chart displays it. A header block at the top of the file names the chart, the date you exported it, the filters that were active, and the chart's units, for example *bugs per developer*. Units that are a rate per period follow the chart's granularity. Values are rounded to two decimal places. When the chart compares against the previous period, a **Note** row explains that previous-period values are aligned to the current period column by column, so their column headings are current-period dates.
+
+On a [report](/gk-insights/ai-adoption-reports#edit-a-report) you can edit, a card's menu also has:
+
+* **Chart type** — first in the menu. Switches the card between the chart types it offers, such as **Trend line**, **Filled trend**, **Columns**, or **KPI**.
+* **KPI** — on a card shown as a KPI that can show more than one figure, picks the figure.
+* **Delete chart** — last in the menu, removes the card from the report. On a row of KPI cards it reads **Remove row**.
+
+Charts that open a drill-down when you click them also work from the keyboard:
+
+1. Press Tab to move to the chart.
+2. Use the Left and Right Arrow keys to move between its points or bars, or press Home or End to jump to the first or last.
+3. Press Enter or Space to open the drill-down.
+
+Some charts do not open a drill-down while they are still loading new data after you change the timeframe or filters.
 
 <figure>
   <img src="/wp-content/uploads/gki-chart-options-menu-01-v4@2x.png" class="help-center-img img-bordered" alt="The Cycle Time chart card in GitKraken Insights, comparing the current and previous period in hours, with its more-options menu open listing Create alert, Add annotation and Export graph data" />

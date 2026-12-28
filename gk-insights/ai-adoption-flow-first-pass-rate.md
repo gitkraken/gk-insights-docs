@@ -26,7 +26,7 @@ custom_fields:
 
 > _First-Pass Rate is the percent of PRs merged with zero "changes requested" reviews, the inverse view of Review Cycles._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** /insights/flow-delivery
+**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** Team Lead Insights report
 
 ### At a glance
 
@@ -58,13 +58,13 @@ It is especially valuable as a leading indicator for AI adoption ROI. When teams
 | **60 – 80%** | Healthy — typical for high-functioning engineering teams. |
 | **Below 60%** | Needs attention — many PRs need a revision round, and review may be doing design or spec work. Investigate PR size and spec clarity. |
 
-The **PR First Pass** card on Team Lead Insights uses the same bands: the value is green above 80%, amber from 60% to 80%, and red below 60%.
+The **PR First Pass** card on the Team Lead Insights report uses the same bands: the value is green above 80%, amber from 60% to 80%, and red below 60%.
 
 **One nuance:** rates above \~85% can also signal _rubber-stamping_. If a team's First-Pass Rate is 95% _and_ CFR is rising, your reviewers may not be looking hard enough. Read First-Pass Rate alongside [CFR](/gk-insights/ai-adoption-dora-change-failure-rate).
 
 ### Where it appears
 
-* **/insights/flow-delivery** (Team Lead Insights) — the **PR First Pass** KPI card.
+* **Team Lead Insights report** — the **PR First Pass** KPI card. The report comes from the **Team Lead Insights** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 ### Settings that affect it
 

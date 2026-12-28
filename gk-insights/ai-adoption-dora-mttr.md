@@ -1,8 +1,8 @@
 ---
 title: "Mean Time to Recovery (MTTR) in GitKraken Insights"
-description: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it."
+description: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, and you can add it to a report you own to see it."
 post_date: "2026-09-01 22:19:44"
-post_excerpt: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it."
+post_excerpt: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, and you can add it to a report you own to see it."
 product: GitKraken Insights
 content_type: reference
 audience: all
@@ -18,7 +18,7 @@ custom_fields:
     nav_order: 44
     nav_parent: ai-adoption-dora-metrics
     page_type: content
-    rank_math_description: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, though no standard Insights page currently shows it."
+    rank_math_description: "GitKraken Insights computes MTTR as the median hours from a customer bug's creation to its resolution, and you can add it to a report you own to see it."
 ---
 <kbd>Last updated: December 2026</kbd>
 
@@ -26,7 +26,7 @@ custom_fields:
 
 > _MTTR is the DORA recovery metric: the median hours from incident open to incident close, with customer bugs from your connected issue tracker as the incidents._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** not currently shown on the standard Insights pages
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** a report card you add with **Add metric**; not on the standard Insights pages
 
 ### At a glance
 
@@ -70,7 +70,12 @@ For most product engineering teams, **High** is the realistic target. Elite requ
 
 ### Where it appears
 
-MTTR is not currently shown on the standard Insights pages, including Board Metrics and Throughput & Quality.
+MTTR is not on the standard Insights pages or the template reports, such as Board Metrics and Throughput & Quality. To see it, add it to a report you own:
+
+1. Open the report and click **Add metric**.
+2. Under **DORA**, select **Mean Time to Recover**.
+
+The card shows the **Median MTTR** with the incident count, as bars by team or as a KPI. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
 
 ### Settings that affect it
 
@@ -103,4 +108,4 @@ MTTR is not currently shown on the standard Insights pages, including Board Metr
 A: MTTR includes everything from the bug being opened to closed in your tracker. If your tracker workflow distinguishes "acknowledged" from "open," you would need a custom view, and the dashboard does not offer one.
 
 **Q: Where can I see MTTR?**
-A: MTTR is not currently shown on the standard Insights pages — not on Board Metrics, Throughput & Quality, or AI Impact. CFR, the broader stability metric most leaders watch, is on Board Metrics, Throughput & Quality, and Team Lead Insights. AI Impact shows **Customer Bugs by AI Tier** instead.
+A: Add the **Mean Time to Recover** card to a report you own with **Add metric**; see [Where it appears](#where-it-appears). MTTR is not on the standard Insights pages or the template reports. CFR, the broader stability metric most leaders watch, is on the Board Metrics, Throughput & Quality, and Team Lead Insights reports. AI Impact shows **Customer Bugs by AI Tier** instead.

@@ -27,7 +27,7 @@ custom_fields:
 
 > _Provider Weights in GitKraken Insights set how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Each weight runs from 0 to 1 (default 1.0), and together they replace the fixed 25% Cursor Boost._
 
-**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, /insights/executive
+**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, and the Executive View report
 
 ### At a glance
 
@@ -79,7 +79,7 @@ The 15-point difference between the first two cases is the effect of the Cursor 
 * **Behind the scenes** in every Adoption and Autonomy Score on the dashboard.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />
+  <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with icon counts for opened, merged, direct and reviewed work, Token Usage Value and $ / Output." />
   <figcaption>Developers page — KPI cards and the All Developers table with Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value, and $ / Output columns.</figcaption>
 </figure>
 

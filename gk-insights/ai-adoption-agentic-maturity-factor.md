@@ -26,7 +26,7 @@ custom_fields:
 
 > _The Maturity Factor is an org-wide setting, labeled Company AI Readiness (%) in Settings with a default of 100%, that adjusts the ceiling on every P90-based score so the tier distribution fits your organization's actual AI maturity._
 
-**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on By Developer, By Team, and Executive View
+**Family:** Adoption & Autonomy (org-level setting) · **Where it appears:** Settings → General; affects every score on By Developer, By Team, and the Executive View report
 
 ### At a glance
 
@@ -75,7 +75,7 @@ Settings takes these values as percentages (0.75 = 75%). The default is 100% (1.
 ### Where it appears
 
 * **Settings → General → Scoring baseline → "Company AI Readiness (%)"** — the input that controls it. The value you enter is the maximum possible score: a "perfect" developer scores this percentage, not 100.
-* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** These include By Developer, By Team, Executive View, By AI Tool & Model, and AI Impact.
+* **Affects every page that displays Adoption, Autonomy, or Output Norm scores.** These include By Developer, By Team, the Executive View report (see [Create a report](/gk-insights/ai-adoption-reports#create-a-report)), By AI Tool & Model, and AI Impact.
 
 <figure>
   <img src="/wp-content/uploads/gki-settings-general-01-v4@2x.png" class="help-center-img img-bordered" alt="The General settings page, showing the Scoring baseline fields: Company AI Readiness (%), Developer Hourly Rate ($), Working Hours Per Week, Baseline Period, Cycle Time Max Days, Cycle Time Start Signal (Not set), Cycle Time Unit of Work (Pull request), AI Correlation Window (minutes), Ignore reviews from bot accounts, and, last, Count direct commits in PRs / Dev / Week with Direct commits counted checked." />

@@ -20,13 +20,13 @@ custom_fields:
     page_type: content
     rank_math_description: "AI-Assisted Percentage in GitKraken Insights is the share of shipped lines that had AI help, detected from co-author trailers and nearby AI activity."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## AI-Assisted Percentage
 
 > _AI-Assisted Percentage is the share of your team's shipped changes that had AI assistance, measured as a percentage of lines changed in AI-assisted PRs and commits._
 
-**Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** AI Impact, Executive View, drill-downs
+**Family:** AI Impact & Cost · **Cadence:** Per window · **Where it appears:** AI Impact, Executive View report, drill-downs
 
 ### At a glance
 
@@ -83,7 +83,7 @@ The right target for your team depends on what you ship. Heavy infrastructure an
 ### Where it appears
 
 * **AI Impact** — AI-Assisted Changes % card in the Productivity hero, which shows AI-assisted changed lines alongside total changed lines so you can see the ratio the percentage comes from. Also shows up in the AI Insight banner narrative.
-* **Executive View** — AI-Assisted % is one of the headline KPIs.
+* **Executive View report** — **AI-Assisted %** is one of the KPI cards in the **Executive KPIs** row. The report comes from the **Executive View** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **PR drill-down tables** — each AI-assisted PR shows an **AI** badge. In [Data Explorer](/gk-insights/ai-adoption-data-explorer)'s PR data, hover the **AI** badge to see the reason: an AI co-author in a commit message, AI tool activity near the commit or one of the PR's commits, Cursor activity near the commit or one of the PR's commits, or GitHub Copilot code the author accepted or added on the same UTC day as the commit or one of the PR's commits. PRs that a coding agent created also carry an **Agent** badge next to the AI badge; hover it to see which agent, for example "Created by the Claude Code coding agent." A PR counts as agent-created when Copilot or Devin opened it on GitHub, or when its branch starts with `cursor/`, `claude/`, or `codex/` — then the author is the developer who ran the agent. The open pull requests table shows the same badge, and Data Explorer's PR data shows which agent created each PR. Devin is available on request — contact your GitKraken account team.
 
 ### Settings that affect it

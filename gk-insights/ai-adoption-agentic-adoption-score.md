@@ -26,7 +26,7 @@ custom_fields:
 
 > _The Agent Adoption Score in GitKraken Insights rates, from 0 to 100, how consistently and how deeply a developer uses AI coding tools (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI) over the selected window._
 
-**Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, /insights/executive, /insights/ai-impact
+**Family:** Adoption & Autonomy · **Cadence:** Window-based (refreshes with date range) · **Where it appears:** /insights/developers, /insights/teams, /insights/ai-tools-comparison, Executive View report, /insights/ai-impact
 
 ### At a glance
 
@@ -97,11 +97,11 @@ A team average of 50 to 65 means a healthy mix with most developers in Explorer/
 * **/insights/developers** — primary surface. The Agent Adoption Score column on the [Developers](/gk-insights/ai-adoption-developers) table; hover a score to see each tool's contribution. Expand a developer to see the four-factor breakdown and the per-provider contribution. The **Agent Adoption** tab shows one activity-trend card per AI tool, benchmarked against the org's developers who use that same tool.
 * **/insights/teams** — the Agent Adoption Score column shows the team average; expand a team to see per-developer scores. The team **Tier** blends Adoption with Autonomy and Output — see [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 * **/insights/ai-tools-comparison** — distribution by cohort (for example, by team, by AI tool, by primary model).
-* **/insights/executive** — hero KPI card "AI Adoption %" (percentage of devs at score ≥ 25) and a trend line.
+* **Executive View report** — the **AI Adoption** KPI card in the **Executive KPIs** row: the percentage of working developers, not counting those on PTO, with any AI tool usage in the selected period. The report comes from the **Executive View** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/ai-impact** — used as the cohort dimension for the productivity uplift analysis.
 
 <figure>
-  <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with its opened, merged, direct and reviewed breakdown, Token Usage Value and $ / Output." />
+  <img src="/wp-content/uploads/gki-developers-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Developers page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Users, each with its change from the previous period and the first three with their Org P90 scoring thresholds, and a banner with Opportunity, Risers and Fallers. Below them, the first five rows of the All Developers table, each name with a pts vs prev chip, show Team, Tier, score bars for Agent Adoption and Agent Autonomy, Output Score (pts/wk) with icon counts for opened, merged, direct and reviewed work, Token Usage Value and $ / Output." />
   <figcaption>Developers page — KPI cards and the All Developers table with Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk), Token Usage Value, and $ / Output columns.</figcaption>
 </figure>
 

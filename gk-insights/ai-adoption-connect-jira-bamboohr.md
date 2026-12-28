@@ -74,7 +74,7 @@ Insights links a Jira issue to a pull request when the issue key, for example `P
 
 ### Configure Change Failure Rate (CFR)
 
-Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on Throughput & Quality, Board Metrics, and Executive, and the **Customer Bugs by AI Tier** chart on AI Impact.
+Change Failure Rate (CFR) is a DORA stability metric — see [Change Failure Rate (CFR)](/gk-insights/ai-adoption-dora-change-failure-rate) for what it measures and how to read it. The setup in this section fills the CFR cards on the Throughput & Quality, Board Metrics, and Executive View [reports](/gk-insights/ai-adoption-reports), and the **Customer Bugs by AI Tier** chart on AI Impact.
 
 CFR can read customer bugs from any connected issue tracker with defect detection turned on: Jira, Jira Data Center, Linear, YouTrack, ClickUp, or Azure Boards (an Azure DevOps connection with work-item sync). One configured tracker is enough. For the other trackers, see [Connect Linear and YouTrack](/gk-insights/ai-adoption-connect-linear-youtrack), [Connect ClickUp](/gk-insights/ai-adoption-connect-clickup), and [Sync work items from Azure Boards](/gk-insights/ai-adoption-connect-azure-devops#sync-work-items-from-azure-boards).
 
@@ -120,11 +120,11 @@ CFR is *failing releases ÷ total releases*, so Insights needs to know what coun
 
 To count only some merges, turn on **Only certain branches** and enter a **Branch pattern (regex)**. The pattern is a case-sensitive regular expression on the source branch, not a wildcard. It matches anywhere in the branch name unless you anchor it with `^` and `$`, for example `^release/[0-9]+\.[0-9]+\.[0-9]+$`. When a pattern looks like a wildcard or is not anchored, the field shows a warning and a **Use** button that applies a suggested pattern.
 
-When you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After that, confirm that the **# Releases** column shows a non-zero count.
+When you save a change to release detection, metrics switch to the new signal right away. Releases the new signal matches for the first time are counted within about 2 hours. After that, confirm that the **# Releases** column shows a non-zero count. After you save a signal other than **Skip**, owners and admins see a **Releases** row in the **Applying your changes** banner on Insights pages. The row stays until Insights has checked those repositories for releases, for up to 3 hours.
 
 **Push releases from your own tooling.** If your deployments do not produce a signal Insights can detect, you can send releases to Insights yourself with the [Manual Releases API](/gk-insights/ai-adoption-manual-releases-api). For example, use it for an external CI/CD system, a platform GitKraken does not read, or a pipeline that does not tag releases. Create an API key in the **Security** settings of your [gitkraken.dev account](https://gitkraken.dev/account), then POST each release. API keys are available on request; see the Manual Releases API page. Insights tracks manual releases alongside detected ones, and you can backfill historical releases the same way.
 
-**Verify it's working:** on your issue tracker's connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on **Throughput & Quality**, or the CFR tile on **Board Metrics**. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
+**Verify it's working:** on your issue tracker's connection, open **Status** and confirm the **Change Failure Rate** pipeline is healthy. Then check the **Customer Bugs & Change Failure Rate** card on the Throughput & Quality report, or the CFR tile on the Board Metrics report. It should read `N failed / M releases` rather than "Change Failure Rate isn't measured yet."
 
 ---
 

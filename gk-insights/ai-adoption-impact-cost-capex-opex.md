@@ -85,6 +85,14 @@ The ratio shifts predictably with team type. SRE teams are mostly OpEx by design
 
 **CapEx by project.** The **By project** view of the **CapEx / OpEx breakdown** card charts each project's CapEx and OpEx changed lines and labels each bar with its CapEx percentage. Changed lines classified **Mixed** are left out of the bar but still count toward the percentage, so a label can be lower than the bar suggests. A PR or direct commit linked to several projects counts in each, with its changed lines split evenly across them. Work with no linked issue is grouped in **No linked issue**, and issue keys that cannot be matched to one project are grouped in **Unmatched issue links**. Select a project to list all its items, or one segment of its bar to list the items with that classification.
 
+**Map unmatched issue keys to a project.** Owners and admins can choose the project an unmatched issue key counts under. A key is unmatched when it has a project-key shape, such as PLAT-123, but does not match an issue in a connected tracker. For owners and admins, these keys show a dotted underline in the **Developer Breakdown** rows and item lists. To map a key:
+
+1. Click the underlined key.
+2. Pick a project in **Search projects**.
+3. Click **Map**.
+
+Every unmatched key with that prefix then counts under that project in the **By project** view, in past and future work. Mapping changes only the **By project** grouping. To remove a mapping, click a mapped key and click **Undo mapping**. While at least one mapping exists, **Mapped keys (N)** in the **By project** view opens **Mapped issue keys**, which lists each prefix with its project and an **Undo** button.
+
 <figure>
   <img src="/wp-content/uploads/gki-capex-project-rollup-01-v3@2x.png" class="help-center-img img-bordered" alt="The CapEx / OpEx breakdown card with By project selected, noting that 98% of merged PRs and direct commits have a classification. A stacked bar of CapEx and OpEx changed lines with its % CapEx for each Jira project (PLAT Platform, GRO Growth, MOB Mobile, PAY Payments) is followed by Unmatched issue links and No linked issue rows." />
   <figcaption>The CapEx / OpEx breakdown card's By project view on /insights/capex, with each project's CapEx share.</figcaption>

@@ -26,7 +26,7 @@ custom_fields:
 
 > _Cycle Time in GitKraken Insights is the hours from when work on a PR starts to its merge, split into Coding, Pickup, and Review. It is the headline operational health metric._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** /insights/throughput-quality, /insights/flow-delivery, /insights/executive, /insights/board-metrics, /insights/ai-impact, /insights/teams, /insights/developers
+**Family:** Flow & Cycle Time · **Cadence:** Per PR, aggregated for views · **Where it appears:** Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics reports, /insights/ai-impact, /insights/teams, /insights/developers
 
 ### At a glance
 
@@ -103,20 +103,22 @@ Median industry numbers for typical web and services engineering teams:
 
 ### Where it appears
 
-* **/insights/throughput-quality** — two side-by-side Cycle Time cards: left = trend stacked by phase, right = breakdown. The Issue Cycle Time card sits below them.
-* **/insights/flow-delivery** — Team Lead Insights: Cycle Time as a KPI card, and the Cycle Time chart by phase on the Flow tab.
-* **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card.
-* **/insights/board-metrics** — the Cycle Time trend card. Its header shows the median and the number of PRs Cycle Time counts; select that count to list those PRs.
+The Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics reports come from the templates under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Throughput & Quality report** — two side-by-side Cycle Time cards: left = trend stacked by phase, right = breakdown. The Issue Cycle Time card sits below them.
+* **Team Lead Insights report** — Cycle Time as a KPI card, and the Cycle Time chart by phase.
+* **Executive View report** — Cycle Time in the **Executive KPIs** row, and the Cycle Time breakdown card.
+* **Board Metrics report** — the Cycle Time trend card. Its header shows the median and the number of PRs Cycle Time counts; select that count to list those PRs.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the trend with phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
-* **PR drill-down** — click the PR count in a Cycle Time card's header, or a point on its trend, to open the PRs Cycle Time counts: merged in the period, within Cycle Time Max Days, and not set to **Report** → **Excluded**. **Report** is the field in an expanded PR row that keeps a PR in or out of reports. The drill-down shows a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed. To see the rest, narrow the dashboard filters or date range.
+* **PR drill-down** — click the PR count in a Cycle Time card's header, or a point on its trend, to open the PRs Cycle Time counts: merged in the period, within Cycle Time Max Days, and not set to **Report** → **Excluded**. **Report** is the field in an expanded PR row that keeps a PR in or out of reports. The drill-down shows a scatterplot of each PR's cycle time, and a table with Coding, Pickup, Review, Unattributed, and Total columns. Use **Columns** to show or hide the rest. From a point on the trend line, the drill-down header also shows a small Cycle Time trend with that point marked. When the chart shows the previous period, a previous-period point opens that period's PRs. If a period has more PRs than the list can show, a note says how many are listed. To see the rest, narrow the filters or date range.
 
 On the breakdown cards, the **Totals / Trends** switch in the card header toggles between totals and a trend over time. To change what the card breaks Cycle Time down by, open the card's **⋯** menu and choose **View**. Besides Team, Department, Business Unit, Change Size, Author, Repo, and Category, the picker offers **By Day Opened**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, so you can compare Cycle Time across AI adoption levels.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-flow-01-v7@2x.png" class="help-center-img img-bordered" alt="Team Lead Insights in GitKraken Insights with Timeframe, Granularity and Filters controls, Export CSV, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and an AI Insight banner. Below the Flow, Team and Review tabs, the Flow tab shows the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with Opened, Merged and Direct commits bars per team, each card with a Totals / Trends switch and a more-options menu" />
-  <figcaption>Team Lead Insights — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Totals / Trends switch.</figcaption>
+  <img src="/wp-content/uploads/gki-team-lead-flow-01-v7@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with bars per team, each with a Totals / Trends switch." />
+  <figcaption>The Team Lead Insights report — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Totals / Trends switch.</figcaption>
 </figure>
 
 ### Settings that affect it
@@ -152,14 +154,14 @@ Listed by impact, highest first:
 ### Limitations and gotchas
 
 * **The median can hide a long tail.** PRs longer than Cycle Time Max Days (default 30 days) are excluded, and the median keeps any one long-running PR from dominating the number. A handful of stuck PRs can still sit behind a healthy median, so open the PR drill-down to see them.
-* **PRs merged without review have no Pickup or Review time.** Their open-to-merge time shows under Unattributed in the PR drill-down instead. Pair Cycle Time with [Review Cycles](/gk-insights/ai-adoption-flow-review-cycles) and the Merged Without Review card on Throughput & Quality before you read a short Pickup phase as fast review.
+* **PRs merged without review have no Pickup or Review time.** Their open-to-merge time shows under Unattributed in the PR drill-down instead. Pair Cycle Time with [Review Cycles](/gk-insights/ai-adoption-flow-review-cycles) and the Merged Without Review card on the Throughput & Quality report before you read a short Pickup phase as fast review.
 * **Cycle Time cannot see commits before the PR is opened that are not on a tracked branch.** If a developer codes for three days on a local branch with no pushes, their Coding phase reads as \~0.
 * **The In progress start signal requires discipline.** If your team marks issues "In Progress" inconsistently, the Coding phase becomes noisy. In that case, ask your admin to set the start signal to **First commit**.
 * **Drafts and PRs by excluded developers are left out.** Most bot accounts are excluded automatically, so auto-merged dependency upgrades from bots do not pull down the median.
 
 ### Issue Cycle Time
 
-The **Issue Cycle Time** card on Throughput & Quality measures the same journey from your issue tracker's side. It shows the median time from an issue's creation to its resolution, split into two phases:
+The **Issue Cycle Time** card on the Throughput & Quality report measures the same journey from your issue tracker's side. It shows the median time from an issue's creation to its resolution, split into two phases:
 
 * **Backlog** — from issue creation to its first In Progress transition.
 * **Active** — from the first In Progress transition to resolution.

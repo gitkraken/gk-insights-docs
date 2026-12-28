@@ -39,7 +39,7 @@ For product-wide administration — loading the developer roster, defining teams
 
 The rest are on other pages in the Settings sidebar:
 
-* **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, and unmatched names
+* **Settings → Developers** — per-developer hourly rates, developer visibility, suggested merges, unmatched names, and Agent OTel Data setup
 * **Settings → Departments** — your organization structure and the default department
 * **Settings → Data visibility** — limiting each Lead to the teams you assign them
 * **Settings → Categorization** — work categories
@@ -357,7 +357,7 @@ _In Settings UI: yes._ Settings → General, under **Scoring baseline**. Only us
 
 With the [**Linked to an issue**](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first) filter on, they count merged PRs only either way. The change applies when you click **Save changes**.
 
-**Affects:** [Throughput](/gk-insights/ai-adoption-output-throughput), and the **PRs / Dev / Week** tile and **Avg Changes / Developer** chart on [Board Metrics](/gk-insights/ai-adoption-dora-metrics).
+**Affects:** [Throughput](/gk-insights/ai-adoption-output-throughput), and the **PRs / Dev / Week** tile and **Avg Changes / Developer** chart on the [Board Metrics report](/gk-insights/ai-adoption-dora-metrics), which comes from a template under [Reports](/gk-insights/ai-adoption-reports).
 
 ---
 
@@ -554,7 +554,7 @@ Until you choose, each developer's Copilot cost comes from OpenTelemetry when th
 
 ## Developers settings
 
-On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, and map unmatched names.
+On Settings → Developers, set per-developer hourly rates, choose each developer's visibility, review suggested merges, map unmatched names, and check who has set up Agent OTel Data.
 
 ### Per-developer hourly rate
 
@@ -601,7 +601,7 @@ _In Settings UI: yes._ Settings → Developers, in the **Visibility** column —
 
 **Filtering by type.** When the roster has any bot accounts, a **Type** filter appears beside **Visibility**, with **All**, **People**, and **Bots**. **Bots** lists bot accounts of every visibility, so the **Visibility** filter is turned off while it's selected; set **Type** back to **All** to filter by visibility again.
 
-**Affects:** Every list and metric that includes developers — the developer table, team rosters, and the scores and team metrics built from them.
+**Affects:** Every list and metric that includes developers — the developer table, team rosters, and the scores and team metrics built from them. A visibility change applies to dashboards right away.
 
 ---
 
@@ -663,6 +663,25 @@ Some names from your connected sources match no developer on your roster. Settin
 
 ---
 
+### Agent OTel Data setup
+
+_In Settings UI: yes._ Settings → Developers, in each developer's expanded row. Shown to anyone who can view the roster. Only owners and admins can dismiss or restore a line.
+
+Once any developer on the roster has sent data from an agent through [Agent OTel Data](/gk-insights/ai-adoption-connect-otel), the roster shows who has set that agent up. Expand a developer's row, or click **Expand all**, to see one line per agent, such as **Claude Code OTel**, with its status:
+
+* **Sending data** — the developer has sent data from this agent.
+* **Not set up** — no data from this agent for this developer yet. Bot accounts never show this status.
+* **Dismissed** — an owner or admin dismissed the **Not set up** status.
+* **Dismissed, but sending data** — the status was dismissed, and the developer has since sent data from this agent.
+
+**Filtering by setup.** An **OTel setup** filter appears beside **Visibility**, with a **Set up** and a **Not set up** option for each agent the roster has data from, such as **Claude Code · Set up**. **Set up** lists developers who have sent data from the agent, including those with a dismissed line. **Not set up** lists those still showing **Not set up**.
+
+**Dismissing and restoring.** Owners and admins see **Dismiss** on a **Not set up** line and **Restore** on a dismissed line. Each change is recorded in the [Audit Log](/gk-insights/ai-adoption-audit-log).
+
+**Affects:** Only what the roster shows. Dismissing or restoring a line does not change any metric.
+
+---
+
 ## Departments settings
 
 Settings → Departments shows your organization structure in three columns: **Business units**, the **Departments** in the selected business unit, and the **Teams** in the selected department. Use **Search departments or teams** to find one. The Team filter on Insights pages follows this structure: it groups teams by business unit, then by department.
@@ -706,7 +725,7 @@ _In Settings UI: yes._ Settings → Departments, in a department's menu. Owners 
 
 **When to set it.** Use this to anchor the dashboard to the largest, most-watched department in your org. Engineering leadership usually picks "Engineering" or the equivalent rolled-up group.
 
-**Affects:** The initial view on **By Team**, **By Developer**, **Executive View**, and every page with a team filter.
+**Affects:** The initial view on **By Team**, **By Developer**, [reports](/gk-insights/ai-adoption-reports), and every other page with a team filter.
 
 ---
 
@@ -781,7 +800,7 @@ In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is 
 
 **Changing the list.** Rename or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
 
-**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish.
+**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish. Until it finishes, the **Applying your changes** banner on Insights pages also lists **Categorization** for anyone who has opened Settings → Categorization.
 
 **Affects:** [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex), [Output Score](/gk-insights/ai-adoption-output-output-score) (through the Chore flag), and the category shown on PRs and commits throughout the dashboard.
 

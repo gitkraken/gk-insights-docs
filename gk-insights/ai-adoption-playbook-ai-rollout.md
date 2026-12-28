@@ -38,7 +38,7 @@ Three operational views — each has a different cadence:
 | --- | --- | --- |
 | **Weekly** | /insights/developers, sorted by Adoption Score ascending | The Emerging cohort. Who's stuck? Who's ramping? |
 | **Bi-weekly** | /insights/teams tier mix bars | Team-level momentum. Which teams are pulling ahead, which are stalled? |
-| **Monthly** | /insights/executive trend lines | The headline rollout health story. What goes in the leadership update? |
+| **Monthly** | **Executive View** report trend lines, under [Reports](/gk-insights/ai-adoption-reports) | The headline rollout health story. What goes in the leadership update? |
 
 ## What to do — the 6-month rollout playbook
 

@@ -153,7 +153,7 @@ To see the sessions behind a pull request, click its row. Each session shows its
 With a team, developer, AI tool, or AI tier filter set, a pull request that developers outside the filter also worked on shows its **Sessions** and **Usage value** for this view beside the whole, such as **$12.40 / $48.30**. To see both amounts spelled out, hover the usage value. The contributors list counts the developers outside this view without naming them, and the expanded row ends with one **Outside this view** line that totals their sessions, developers, and usage value.
 
 <figure>
-  <img src="/wp-content/uploads/gki-ai-sessions-pull-requests-01-v3@2x.png" class="help-center-img img-bordered" alt="The Pull Requests tab of AI Sessions, under a Many-to-many note explaining that a pull request can be built by several sessions and that usage value is allocated per pull request by each session's commit share. The table lists pull requests with repository, contributors, state, sessions, commits, usage value and merge date, sorted by usage value, with an All states filter and a Columns menu." />
+  <img src="/wp-content/uploads/gki-ai-sessions-pull-requests-01-v3@2x.png" class="help-center-img img-bordered" alt="The Pull Requests tab of AI Sessions, under a Many-to-many note explaining that a pull request can be built by several sessions and that usage value is allocated per pull request by each session's commit share. The table lists pull requests with repository, contributors, state, sessions, commits, usage value and merge date with the year, sorted by usage value, with an All states filter and a Columns menu." />
   <figcaption>The Pull Requests tab of AI Sessions.</figcaption>
 </figure>
 

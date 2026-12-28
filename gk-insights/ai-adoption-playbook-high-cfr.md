@@ -20,7 +20,7 @@ custom_fields:
     page_type: content
     rank_math_description: "When Change Failure Rate spikes in GitKraken Insights, check the trend, priorities, bugs, and AI Tier breakdown to tell a real quality problem from an artifact."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 > _Your Change Failure Rate spiked. Before you sound the alarm, work through 4 steps in GitKraken Insights to find out whether it's a real quality problem or an artifact._
 
@@ -36,7 +36,9 @@ Work through these 4 steps in order.
 
 ### Step 1 — Look at the trend, not the snapshot (3 min)
 
-Open `/insights/board-metrics`. Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
+Open the **Board Metrics** report under **Reports** in the sidebar. If one is already in the list with your permission as **Can view**, select **Duplicate** for a copy you can edit. If the list has none, create it from the template: select the arrow beside **Create new report**, then **Create** beside **Board Metrics** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
 
 * **If the spike is one week and CFR is back to baseline before and after**, you have a localized incident, not a trend.
 * **If CFR has been climbing for 3+ weeks**, you have a real quality drift.
@@ -53,7 +55,7 @@ Same card, look at the priority stack. The headline CFR % counts releases with a
 
 ### Step 3 — Pull the customer bugs themselves (10 min)
 
-On `/insights/throughput-quality`, the **Customer Bugs by** card groups customer bugs by Team, Department, Business Unit, Priority, or Assignee. Select the bar or trend point where the spike sits to list its bugs, with each bug's key, title, severity, team, created date, and release. Bars open a list for Team, Department, Business Unit, and Priority; for Assignee, select a trend point. To see every failed release with the bugs behind it, select the CFR value on the **Customer Bugs & Change Failure Rate** card instead. Open the bugs that drove the spike in your tracker for the full detail.
+Open the **Throughput & Quality** report under **Reports** in the sidebar, or create it from its template the same way. Set the **Customer Bugs** card's switch to **Trends**. The **Customer Bugs by** chart groups customer bugs by Team, Department, Business Unit, Priority, or Assignee. Select the trend point where the spike sits to list its bugs, with each bug's key, title, severity, team, created date, and release. To see every failed release with the bugs behind it, switch back to **Totals** and select the CFR value on **Customer Bugs & Change Failure Rate** instead. Open the bugs that drove the spike in your tracker for the full detail.
 
 Patterns to spot:
 

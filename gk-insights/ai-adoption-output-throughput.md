@@ -26,7 +26,7 @@ custom_fields:
 
 > _Throughput counts merged PRs in the window, plus direct commits by default, per active developer per week for cross-team comparison._
 
-**Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** /insights/flow-delivery, /insights/executive, /insights/ai-tools-comparison, /insights/ai-impact
+**Family:** Output & Throughput · **Cadence:** Window-based · **Where it appears:** Team Lead Insights and Executive View reports, /insights/ai-tools-comparison, /insights/ai-impact
 
 ### At a glance
 
@@ -41,7 +41,7 @@ Throughput (team total)              = SUM(merged PRs + direct commits in window
 
 Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, Throughput counts merged PRs only. Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out.
 
-The Executive View's Throughput tile reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. Its sparkline, the **Throughput** KPI card on Team Lead Insights, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
+The **Throughput** KPI card on the Executive View report reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. Its sparkline, the **Throughput** KPI card on the Team Lead Insights report, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
 
 ### How GitKraken Insights calculates it
 
@@ -49,7 +49,7 @@ The Executive View's Throughput tile reads "Count of merged PRs + direct commits
 
 **Step 2.** For team-level views, divide by the count of active developers and by the number of weeks in the window. The result is the count per active dev per week — the comparison-ready rate. For a team, department, or business unit, only its members' own work counts. One exception: a team's **Average Changes per Developer** chart, broken down by a dimension, also includes everyone's work in repositories assigned only to that team.
 
-**Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** table on the **Team** tab of Team Lead Insights shows it as **Velocity**. On /insights/developers, the Output Score cell shows the counts as a clickable breakdown (X opened · Y merged · Z direct · W reviewed); clicking opens the drill-down sheet.
+**Step 3.** Per developer, the count is that developer's merged PRs plus direct commits in the window. The **Developer Activity** card on the Team Lead Insights report shows it as **Velocity**. On /insights/developers, the Output Score cell shows icons with counts for opened, merged, direct, and reviewed work; click them to open the drill-down sheet.
 
 **Who counts as "active."** An active developer for the window is not [excluded](/gk-insights/ai-adoption-settings#developer-visibility), was not fully on PTO across the window, and contributed at least one merged PR, direct commit, or formal review.
 
@@ -68,14 +68,16 @@ Throughput tells you 2 things that Output Score does not:
 | **2 to 3** | Solid — typical mainstream pattern |
 | **Below 2** | Low — investigation worthwhile (big PRs in flight? review bottleneck? infra work?). Below 1 often means a stalled team or a deep-work team that is mid-feature. |
 
-The **Throughput** card on Team Lead Insights and the Executive View's **Throughput** tile use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.
+The **Throughput** KPI cards on the Team Lead Insights and Executive View reports use the same bands: the value is green above 3, amber from 2 to 3, and red below 2.
 
 The "right" number depends on PR size discipline. A team shipping 0.5-effort PRs comfortably runs at 4 per dev per week. A team shipping 0.9-effort PRs may live at 1 per dev per week and be just as effective.
 
 ### Where it appears
 
-* **/insights/flow-delivery** (Team Lead Insights) — the **Throughput** KPI card, with the change from the previous period and a weekly sparkline.
-* **/insights/executive** — the **Throughput** tile, one of the headline trend lines.
+The first two surfaces are reports that come from the templates under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Team Lead Insights report** — the **Throughput** KPI card in the **Team Lead KPIs** row, with the change from the previous period and a weekly sparkline.
+* **Executive View report** — the **Throughput** KPI card in the **Executive KPIs** row, with its sparkline.
 * **/insights/ai-tools-comparison** — **Changes / Dev / Week** on each cohort card, and the **Total Changes / Developer** chart (merged PRs plus direct commits) by cohort over time.
 * **/insights/ai-impact** — the **Changes Volume by AI Tier** chart shows opened and merged PRs for each AI tier, with a total that includes direct commits.
 

@@ -22,7 +22,7 @@ custom_fields:
     page_type: index
     rank_math_description: "Estimate what AI returns and costs in GitKraken Insights with Productivity Uplift, AI-Assisted Percentage, the CapEx / OpEx Split, and Spend by Tier."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 AI Impact & Cost metrics in GitKraken Insights show whether AI is actually paying off: the estimated productivity gain, how much shipped work had AI help, which work counts as capitalizable, and where AI spend lands.
 
@@ -73,7 +73,7 @@ Three rules:
 ## Where this family shows up
 
 * **/insights/ai-impact** — the dedicated home for this family. Productivity hero cards, the AI Insight banner, and the **Cycle Time by Dimension**, **Changes Volume by AI Tier**, **AI Spend by Tier**, **AI Spend by Developer**, and **Customer Bugs by AI Tier** charts. Click a bar on **AI Spend by Tier** to list that tier's developers and their spend. Open **Filters** and choose **Developer** to scope the whole page to specific people. AI Impact measures productivity from pull requests and commits, so it needs a connected git provider; without one, the page shows **No git provider connected** instead of its charts.
-* **/insights/executive** — Productivity Uplift in the hero KPI strip and the **AI Insight** banner. The banner appears only when your organization has AI features enabled.
+* **Executive View report** — **AI-Assisted %** in the **Executive KPIs** row. The report comes from the **Executive View** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/capex** — CapEx / OpEx split as the primary surface.
 * **/insights/teams**, **/insights/developers** — AI-Assisted % appears in trend lines and breakdowns.
 

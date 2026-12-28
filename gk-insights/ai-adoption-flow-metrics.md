@@ -65,16 +65,24 @@ Three common patterns:
 
 ---
 
-## Throughput & Quality page
+## Throughput & Quality report
 
-**Throughput & Quality** (`/insights/throughput-quality`, under **Reporting** in the sidebar) brings this family's charts together with PR volume and change-failure trends. The filter bar at the top sets the timeframe, granularity, and scope for every card, and **Export CSV** exports the page. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+The **Throughput & Quality** report brings this family's charts together with PR volume and change-failure trends. Open it under **Reports** in the sidebar. If your permission on it is **Can view**, click **Duplicate** to make a copy you can edit. If your list has no Throughput & Quality report, create one from the template:
+
+1. On the **All reports** page, click the arrow beside **Create new report**.
+2. Under **From template**, click **Create** beside **Throughput & Quality**.
+3. Click **Create report**.
+
+For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+The filter bar at the top sets the timeframe, granularity, and scope for every card. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 <figure>
-  <img src="/wp-content/uploads/gki-throughput-quality-page-01-v4@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality page in GitKraken Insights with Timeframe, Granularity and Filters controls and Export CSV, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Totals / Trends switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers" />
-  <figcaption>The top of Throughput & Quality: the two Cycle Time cards and Issue Cycle Time.</figcaption>
+  <img src="/wp-content/uploads/gki-throughput-quality-page-01-v4@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report in GitKraken Insights with Timeframe, Granularity and Filters controls, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Totals / Trends switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers." />
+  <figcaption>The top of the Throughput & Quality report: the two Cycle Time cards and Issue Cycle Time.</figcaption>
 </figure>
 
-From top to bottom, the page shows these cards:
+From top to bottom, the report shows these cards:
 
 | Card | What it shows |
 | --- | --- |
@@ -84,8 +92,7 @@ From top to bottom, the page shows these cards:
 | **First Response Time** | Median hours from PR open to its first review (a comment, approval, or change request), leaving out PRs not yet reviewed. Lower means faster review pickup. |
 | **Avg Changes / Developer** | Average PRs opened and merged per active developer per bucket, with direct commits as a separate series while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General (the default) and **Linked to an issue** is off. With **Linked to an issue** on, only linked PRs count. |
 | **PR Volume** (breakdown) | PR volume split by a dimension you choose, with a **Totals / Trends** switch. |
-| **Customer Bugs & Change Failure Rate** | The [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) trend with the customer bugs behind it. |
-| **Customer Bugs by dimension** | Customer bug counts grouped by a dimension you pick on the card, with a **Totals / Trends** switch. |
+| **Customer Bugs** | A **Totals / Trends** switch. **Totals** shows **Customer Bugs & Change Failure Rate**: the [Change Failure Rate](/gk-insights/ai-adoption-dora-change-failure-rate) trend with the customer bugs behind it. **Trends** shows customer bug counts over time, grouped by a dimension you pick on the card. |
 | **PR Review Count** | Average reviews per PR per bucket, over non-draft PRs, leaving out PRs by excluded developers (most bot accounts are excluded automatically). Percentile bands show how the trend compares to the full window. |
 | **Merged Without Review** | Share of PRs merged in the window without an approval or a request for changes (comments alone do not count as a review). Higher is worse. |
 
@@ -109,11 +116,11 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 
 ## Where this family shows up
 
-* **/insights/throughput-quality** — the Throughput & Quality page.
-* **/insights/flow-delivery** — Team Lead Insights: flow KPI cards and, on the Flow tab, the Cycle Time chart by phase. The **Team** tab lists each developer's activity, AI tier, and tier trend, and the **Review** tab lists open pull requests, oldest first; see [Team Lead Insights tabs](/gk-insights/ai-adoption-for-team-leads#team-lead-insights-tabs). When GitKraken AI features are on for your organization, an **AI Insight** banner with a generated summary sits above the page content. The **Linked to an issue** filter narrows the PR-based cards to linked PRs and hides the banner.
+* **Throughput & Quality report** — the cards described above.
+* **Team Lead Insights report** — flow KPI cards and the Cycle Time chart by phase, then the **Developer Activity** card with each developer's activity, AI tier, and tier trend, and the **Open PRs** card with open pull requests, oldest first; see [The Team Lead Insights report](/gk-insights/ai-adoption-for-team-leads#the-team-lead-insights-report). The **Linked to an issue** filter narrows the PR-based cards to linked PRs.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
-* **/insights/executive** — Cycle Time as a hero KPI and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.
+* **Executive View report** — Cycle Time as a KPI card and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.
 * **/insights/developers** — per-developer cycle time in the expanded developer detail.
 * **PR drill-down tables** — selecting a Cycle Time or PR Volume chart point opens a table with per-PR **Effort**, **Coding**, **Pickup**, **Review**, **Unattributed**, **Cycles** (review cycles), and **Total** columns. A Cycle Time drill-down adds a scatterplot of each PR's cycle time, and a PR Volume drill-down adds a Lead time column. PRs a coding agent created carry an **Agent** badge; hover it to see which agent created the PR. Expand a GitHub or Bitbucket PR to change its **Category**, or set **Report** to **Included** or **Excluded** to keep it in or out of reports. From a Cycle Time card's PR count or a point on its trend, the list holds only the PRs Cycle Time counts: merged in the period, within [Cycle Time Max Days](/gk-insights/ai-adoption-settings#cycle-time-max-days), and not set to **Report** → **Excluded**. Select the history button beside **Report** to open **PR decision history**: who changed whether the PR counts in reports or in [Output Score](/gk-insights/ai-adoption-output-output-score#settings-that-affect-it), when, and their comment.
 

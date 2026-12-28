@@ -26,7 +26,7 @@ custom_fields:
 
 > _GitKraken Insights measures Change Failure Rate, the DORA stability metric, as the percent of releases that produce a customer-reported bug._
 
-**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, Executive View (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
+**Family:** DORA & Quality · **Cadence:** Per window, per team or org · **Where it appears:** Throughput & Quality, Board Metrics, Team Lead Insights, and Executive View reports (AI Impact shows the related **Customer Bugs by AI Tier** chart, not CFR)
 
 ### At a glance
 
@@ -79,17 +79,19 @@ A rising CFR trend is more concerning than a high baseline. Some teams have a le
 
 ### Where it appears
 
-* **Throughput & Quality** — primary surface. The **Customer Bugs & Change Failure Rate** card shows the rate with "N failed / M releases", then **Customer Bugs by Priority**: Highest, High, Medium, Low, and Other counts above a trend stacked by priority, with the previous period alongside. Use the legend under the counts to turn priorities on or off in the trend. The **Customer Bugs by** breakdown card groups bugs by Team, Department, Business Unit, Priority, or Assignee, as bars or trend lines.
-* **Board Metrics** — the CFR tile, plus the same Customer Bugs & Change Failure Rate card, always for all definitions.
-* **Team Lead Insights** — CFR in the KPI strip.
-* **Executive View** — the Customer Bugs chart with its CFR readout, as a stability indicator. When a bug tracker is configured, the team rankings add a **CFR Bugs** column: the distinct customer bugs attributed to each team's releases in the period, with a dash for teams that had no releases.
+The Throughput & Quality, Board Metrics, Team Lead Insights, and Executive View reports come from the templates under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+
+* **Throughput & Quality report** — primary surface. The **Customer Bugs** card has a **Totals / Trends** switch. **Totals** shows the **Customer Bugs & Change Failure Rate** card: the rate with "N failed / M releases", then **Customer Bugs by Priority**: Highest, High, Medium, Low, and Other counts above a trend stacked by priority, with the previous period alongside. Use the legend under the counts to turn priorities on or off in the trend. **Trends** shows the **Customer Bugs by** card, which groups bugs over time by Team, Department, Business Unit, Priority, or Assignee.
+* **Board Metrics report** — the CFR tile, plus the same Customer Bugs & Change Failure Rate card.
+* **Team Lead Insights report** — CFR in the KPI strip.
+* **Executive View report** — the Customer Bugs chart with its CFR readout, as a stability indicator. When a bug tracker is configured, the team rankings add a **CFR Bugs** column: the distinct customer bugs attributed to each team's releases in the period, with a dash for teams that had no releases.
 * **AI Impact** — Customer Bugs by AI Tier.
 * **Failed releases drill-down** — select the CFR value on the Customer Bugs & Change Failure Rate card, the Board Metrics CFR tile, the Executive View readout, or the Team Lead Insights KPI strip to open **Change Failure Rate — Failed releases**: each failed release's repo, team, release date, and bug count. Expand a release to see the customer bugs that failed it. Select a priority count to see the bugs in that priority instead.
 * **Customer bug list** — on the **Customer Bugs by** card and the Customer Bugs chart, select a bar or a trend point to list the bugs behind it, with each bug's key, title, severity, team, created date, and release. Bars open a list when the card groups by Team, Department, Business Unit, or Priority, not Assignee. Bugs that could not be matched to a team appear under **Unknown**.
 
 When an issue tracker project (a Jira project or ClickUp space, for example) is assigned to a team, every customer bug from that project belongs to that team, whoever the bug is assigned to. Outside those projects, a bug whose assignee does not match a developer has no team. CFR counts it only when it is linked to a fix or a repo not assigned to any team released before it. Otherwise the CFR readouts (the Customer Bugs & Change Failure Rate card, the Board Metrics tile, the Executive View readout, and the Team Lead Insights KPI strip) show a note such as "3 bugs not attributed to a team".
 
-When more than one defect rule is set up, a **Definition** picker on the Throughput & Quality bug cards and the Customer Bugs chart narrows them to one rule; **All definitions** is the default. Board Metrics always shows all definitions.
+When your organization has more than one defect definition, a **Definition** picker on the Customer Bugs & Change Failure Rate card, the **Customer Bugs by** card, and the Customer Bugs chart narrows them to one; **All definitions** is the default. The CFR tile on the Board Metrics report always counts them all.
 
 <figure>
   <img src="/wp-content/uploads/gki-cfr-customer-bugs-card-01-v5@2x.png" class="help-center-img img-bordered" alt="The Customer Bugs & Change Failure Rate card in GitKraken Insights: a Change Failure Rate section reading 7.8% with 5 failed / 64 releases, and a Customer Bugs by Priority section with Highest 2, High 9, Medium 9, Low 3 and Other 0 pills above weekly stacked bars of bugs by priority from Jun 1 to Jun 22, each beside a grey previous-period bar, crossed by a Claude Code rolled out to Mobile annotation, with a Highest, High, Medium, Low and Other legend below" />
@@ -117,7 +119,7 @@ When more than one defect rule is set up, a **Definition** picker on the Through
 
 * **Increase test coverage on high-risk code paths.** Code Climate, coverage tools, and other quality tools live alongside Insights, not inside it — but the rising CFR signal is what should send you there.
 * **Slow down on high-risk changes.** A team whose CFR is rising should not be sprinting — they should be tightening review on architecturally sensitive PRs.
-* **Investigate the bug → PR mapping.** The Customer Bugs by Team, Priority, or Assignee breakdown on Throughput & Quality shows where the bugs cluster. Select a Team or Priority bar to list its bugs and the release each one failed, then open them in your tracker and walk through them. Are they hitting one repo? One team? One developer's PRs? Patterns tell you where to intervene.
+* **Investigate the bug → PR mapping.** The Customer Bugs by Team, Priority, or Assignee breakdown (the **Trends** view of the Customer Bugs card on the Throughput & Quality report) shows where the bugs cluster. Select a Team or Priority bar to list its bugs and the release each one failed, then open them in your tracker and walk through them. Are they hitting one repo? One team? One developer's PRs? Patterns tell you where to intervene.
 * **Pair CFR with First-Pass Rate.** If both are high, your reviews are not catching real problems. Calibrate reviewer expectations.
 * **Do not trade velocity for stability blindly.** A team with elite Deployment Frequency and elite CFR is the goal — not high stability through low velocity.
 
