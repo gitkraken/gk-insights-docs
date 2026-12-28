@@ -103,7 +103,7 @@ Median industry numbers for typical web and services engineering teams:
 
 ### Where it appears
 
-The Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics reports come from the templates under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+The Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics reports come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 * **Throughput & Quality report** — two side-by-side Cycle Time cards: left = trend stacked by phase, right = breakdown. The Issue Cycle Time card sits below them.
 * **Team Lead Insights report** — Cycle Time as a KPI card, and the Cycle Time chart by phase.
@@ -118,7 +118,7 @@ On the breakdown cards, the **Totals / Trends** switch in the card header toggle
 
 <figure>
   <img src="/wp-content/uploads/gki-team-lead-flow-01-v8@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with bars per team, each with a Totals / Trends switch and a more-options menu." />
-  <figcaption>The Team Lead Insights report — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Totals / Trends switch.</figcaption>
+  <figcaption>The Team Lead Insights report — the Cycle Time chart by phase beside the PR volume card switched to Totals (Changes Volume by Dimension), each with a Totals / Trends switch.</figcaption>
 </figure>
 
 ### Settings that affect it

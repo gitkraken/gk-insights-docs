@@ -26,7 +26,7 @@ custom_fields:
 
 > _First-Pass Rate is the percent of PRs merged with zero "changes requested" reviews, the inverse view of Review Cycles._
 
-**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** Team Lead Insights report
+**Family:** Flow & Cycle Time · **Cadence:** Per window, percent across all merged PRs · **Where it appears:** Team Lead Insights report, and any report with the **PR First Pass (KPI)** card
 
 ### At a glance
 
@@ -64,7 +64,7 @@ The **PR First Pass** card on the Team Lead Insights report uses the same bands:
 
 ### Where it appears
 
-* **Team Lead Insights report** — the **PR First Pass** KPI card. The report comes from the **Team Lead Insights** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+* **Team Lead Insights report** — the **PR First Pass** KPI card. The report comes from the **Team Lead Insights** template under **Reports**; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report). You can also add **PR First Pass (KPI)** to a report you own with **Add metric**, under **Team Lead KPIs**.
 
 ### Settings that affect it
 

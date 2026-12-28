@@ -67,6 +67,6 @@ Both offer only the **Greater than** and **Greater than or equal to** comparison
 
 ## See alerts on charts
 
-On a [report](/gk-insights/ai-adoption-reports), charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review, draw each alert's threshold as a dashed line. To hide those lines for yourself, open the chart's **⋯** menu and clear **Show alerts**. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
+On a [report](/gk-insights/ai-adoption-reports), charts that support alerts, such as Cycle Time, Change Lead Time, First Response Time, and Merged Without Review, draw an alert's threshold as a dashed line; alerts a chart cannot draw are listed from a marker in its top-left corner. To hide those lines, open the chart's **⋯** menu and clear **Show alerts**. This hides that metric's alert lines on every chart, in this browser only. For more on the chart menu, see [Working with charts](/gk-insights/ai-adoption-metrics#working-with-charts).
 
 When your organization limits Leads to their assigned teams, a Lead still sees the alert lines and can use **Show alerts**. The chart's **⋯** menu has no **Create alert** for them, and an alert's details on the chart have no **Manage alerts** link or edit option.

@@ -27,7 +27,7 @@ custom_fields:
 
 > _Provider Weights in GitKraken Insights set how much each AI tool's score counts toward a developer's headline Agent Adoption and Agent Autonomy Scores. Each weight runs from 0 to 1 (default 1.0), and together they replace the fixed 25% Cursor Boost._
 
-**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers, /insights/teams, and the Executive View report
+**Family:** Adoption & Autonomy · **Where it appears:** Settings → General → Tier and provider weights; behind the scenes in the Adoption and Autonomy Scores on /insights/developers and /insights/teams, and in the **Adoption** column of **Team Rankings** on the Executive View report
 
 ### At a glance
 

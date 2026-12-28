@@ -34,7 +34,7 @@ Three views, in order:
 
 ### Step 1 — Phase breakdown (5 min)
 
-Open the **Team Lead Insights** report under **Reports** in the sidebar. If one is already in the list with your permission as **Can view**, select **Duplicate** for a copy you can edit. If the list has none, create it from the template: select the arrow beside **Create new report**, then **Create** beside **Team Lead Insights** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+Open the **Team Lead Insights** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Team Lead Insights** report, create it from the template: on the **All reports** page, select the arrow beside **Create new report**, then **Create** beside **Team Lead Insights** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 Set the timeframe to the period that triggered the concern (typically the last 14 days).
 

@@ -86,7 +86,7 @@ Roster drift causes more "this number looks weird" tickets than anything else. C
 
 | Setting | Default | Where | When to revisit |
 | --- | --- | --- | --- |
-| **Maturity Factor** | 100% | Settings → General → **Company AI Readiness (%)** (input) | When AI Adoption % plateaus or when your org's actual maturity has clearly outgrown the value you set |
+| **Maturity Factor** | 100% | Settings → General → **Company AI Readiness (%)** (input) | When **AI Adoption** plateaus or when your org's actual maturity has clearly outgrown the value you set |
 | **Developer Hourly Rate** | $75 | Settings → General (input) | Annually, when your finance team updates the loaded rate. Developers with their own rate in Settings → Developers use that instead. |
 | **Working Hours Per Week** | 40 | Settings → General (input, 1 to 80) | When your org's standard work week changes |
 | **Baseline Period** | Detected automatically where possible (about 90 days before your first repository connection) | Settings → General (month picker) | When you launch a new AI tool and want uplift relative to a specific pre-launch month |

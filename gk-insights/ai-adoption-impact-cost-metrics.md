@@ -73,7 +73,7 @@ Three rules:
 ## Where this family shows up
 
 * **/insights/ai-impact** — the dedicated home for this family. Productivity hero cards, the AI Insight banner, and the **Cycle Time by Dimension**, **Changes Volume by AI Tier**, **AI Spend by Tier**, **AI Spend by Developer**, and **Customer Bugs by AI Tier** charts. Click a bar on **AI Spend by Tier** to list that tier's developers and their spend. Open **Filters** and choose **Developer** to scope the whole page to specific people. AI Impact measures productivity from pull requests and commits, so it needs a connected git provider; without one, the page shows **No git provider connected** instead of its charts.
-* **Executive View report** — **AI-Assisted %** in the **Executive KPIs** row. The report comes from the **Executive View** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+* **Executive View report** — **AI-Assisted %** in the **Executive KPIs** row, and the AI-assisted share ("% of code written with AI") on the **Agent Adoption** card. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/capex** — CapEx / OpEx split as the primary surface.
 * **/insights/teams**, **/insights/developers** — AI-Assisted % appears in trend lines and breakdowns.
 

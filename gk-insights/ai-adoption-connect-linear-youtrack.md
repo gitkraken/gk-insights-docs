@@ -86,7 +86,7 @@ To set it up on a connection:
 2. In **Match by**, choose how Insights recognizes a defect.
 3. Enter the values to match, separated by commas. Insights matches values exactly, including case.
 
-To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same issues.
+To recognize defects more than one way, click **Add defect rule**. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same issues.
 
 The **Match by** options depend on the tracker:
 

@@ -75,11 +75,11 @@ MTTR is not on the standard Insights pages or the template reports, such as Boar
 1. Open the report and click **Add metric**.
 2. Under **DORA**, select **Mean Time to Recover**.
 
-The card shows the **Median MTTR** with the incident count, as bars by team or as a KPI. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
+The **Mean Time to Recover** card shows the median recovery time with the incident count, as bars by team or as a KPI. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
 
 ### Settings that affect it
 
-* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection, each with its own **Match by**.
+* **Enable defect detection** and **Match by** (Settings → Data connections → the tracker connection) — required for MTTR to populate (same as CFR). Select **Add defect rule** to add up to 5 named rules per connection (per Jira instance on a Jira connection), each with its own **Match by**.
 
 ### Related metrics
 

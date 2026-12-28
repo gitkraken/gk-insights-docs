@@ -41,7 +41,7 @@ Throughput (team total)              = SUM(merged PRs + direct commits in window
 
 Direct commits count only while [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) is on in Settings → General, which is the default. With it off, Throughput counts merged PRs only. Drafts and PRs by [excluded developers](/gk-insights/ai-adoption-settings#developer-visibility) (most bot accounts are excluded automatically) are left out.
 
-The **Throughput** KPI card on the Executive View report reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. Its sparkline, the **Throughput** KPI card on the Team Lead Insights report, and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula.
+The **Throughput** KPI card on the Executive View report reads "Count of merged PRs + direct commits per dev per week", or "Count of merged PRs per dev per week" with the setting off. With **Filters** → **Linked to an issue** on, it reads "Count of merged PRs linked to an issue per dev per week". The **Throughput** KPI card on the Team Lead Insights report and the **Average Changes per Developer** chart in a team's **System Metrics** use the same formula. The Executive View card's sparkline shows the team's total of what the card counts in each period of the selected granularity, instead of a per-developer rate.
 
 ### How GitKraken Insights calculates it
 
@@ -74,7 +74,7 @@ The "right" number depends on PR size discipline. A team shipping 0.5-effort PRs
 
 ### Where it appears
 
-The first two surfaces are reports that come from the templates under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+The first two surfaces are reports that come from templates under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 * **Team Lead Insights report** — the **Throughput** KPI card in the **Team Lead KPIs** row, with the change from the previous period and a weekly sparkline.
 * **Executive View report** — the **Throughput** KPI card in the **Executive KPIs** row, with its sparkline.

@@ -44,14 +44,14 @@ Drill into deeper analyses on other pages:
 * **Cycle Time breakdown** on the Team Lead Insights and Throughput & Quality reports, with a **Totals / Trends** switch and a phase-by-phase trend. To change the breakdown, open the card's **⋯** menu and choose **View**.
 * **PR Volume** by a dimension such as Author, Category, or AI Tier, on the Throughput & Quality report.
 * **WIP** and **PR First Pass** KPI cards on the Team Lead Insights report.
-* **Customer Bugs** on the Throughput & Quality report, once your issue tracker connection has defect detection turned on.
+* **Customer Bugs & Change Failure Rate** on the Throughput & Quality report, once your issue tracker connection has defect detection turned on.
 * **Cycle Time by Dimension**, **Changes Volume by AI Tier**, and **Customer Bugs by AI Tier** on `/insights/ai-impact`, to compare AI tiers.
 
 Cycle Time starts when work starts, as set by the [Cycle Time Start Signal](/gk-insights/ai-adoption-settings#cycle-time-start-signal) setting.
 
 ### The Team Lead Insights report
 
-Open the **Team Lead Insights** report under **Reports** in the sidebar. If your permission on it is **Can view**, click **Duplicate** to make a copy you can edit. If your list has no Team Lead Insights report, create one from the template:
+Open the **Team Lead Insights** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Team Lead Insights** report, create one from the template:
 
 1. On the **All reports** page, click the arrow beside **Create new report**.
 2. Under **From template**, click **Create** beside **Team Lead Insights**.
@@ -59,11 +59,11 @@ Open the **Team Lead Insights** report under **Reports** in the sidebar. If your
 
 For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
-Below the KPI cards, the report shows the Cycle Time chart by phase, **Avg Changes / Developer** (**Changes Volume by Dimension** when you switch it to **Totals**), **Work Distribution**, and **Customer Bugs**. Then come the **Agent Adoption**, **Developer Activity**, and **Open PRs** cards.
+Below the KPI cards, the report shows the Cycle Time chart by phase, **Avg Changes / Developer** (**Changes Volume by Dimension** when you switch it to **Totals**), **Work Distribution**, and **Customer Bugs by Team**. Then come the **Agent Adoption**, **Developer Activity**, and **Open PRs** cards.
 
 #### Team activity
 
-Two cards show how each developer on your team is shipping and using AI:
+Two cards show how your team uses AI and how each developer is shipping:
 
 * **Agent Adoption** — the share of developers actively using AI beside the share of changed lines written with AI, over a bar of developers per AI tier. Click a tier in the legend to list its developers.
 * **Developer Activity** — one row per developer with their **AI Tier**, **Velocity** (merged PRs plus direct commits), **Opened PRs**, and **Reviewed** counts. The **Trend** arrow shows how the developer's composite tier score moved against the previous period; hover it for the points. A dash means there is no earlier score to compare.
@@ -106,7 +106,7 @@ The metrics that matter most for a team lead, in priority order:
 | **First-Pass Rate** | The Team Lead Insights report (**PR First Pass** card) | The clean-merge percentage. A rising number is a strong code-quality signal. |
 | **WIP** | The Team Lead Insights report (**WIP** card) | If WIP is rising while Throughput stays flat, your review queue is the constraint. |
 | **AI Adoption** | /insights/teams (per-team) and /insights/developers (per-person) | Compare to peer teams of similar size and maturity, not to an absolute number. |
-| **CFR** | The Team Lead Insights report (**CFR** card) or the Throughput & Quality report (**Customer Bugs** card) | If your team is shipping fast, watch CFR alongside to make sure quality is not slipping. |
+| **CFR** | The Team Lead Insights report (**CFR** card) or the Throughput & Quality report (**Customer Bugs & Change Failure Rate** card) | If your team is shipping fast, watch CFR alongside to make sure quality is not slipping. |
 
 ### A useful weekly ritual
 

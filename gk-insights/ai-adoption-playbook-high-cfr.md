@@ -36,7 +36,7 @@ Work through these 4 steps in order.
 
 ### Step 1 — Look at the trend, not the snapshot (3 min)
 
-Open the **Board Metrics** report under **Reports** in the sidebar. If one is already in the list with your permission as **Can view**, select **Duplicate** for a copy you can edit. If the list has none, create it from the template: select the arrow beside **Create new report**, then **Create** beside **Board Metrics** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create it from the template: on the **All reports** page, select the arrow beside **Create new report**, then **Create** beside **Board Metrics** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
 
@@ -55,7 +55,7 @@ Same card, look at the priority stack. The headline CFR % counts releases with a
 
 ### Step 3 — Pull the customer bugs themselves (10 min)
 
-Open the **Throughput & Quality** report under **Reports** in the sidebar, or create it from its template the same way. Set the **Customer Bugs** card's switch to **Trends**. The **Customer Bugs by** chart groups customer bugs by Team, Department, Business Unit, Priority, or Assignee. Select the trend point where the spike sits to list its bugs, with each bug's key, title, severity, team, created date, and release. To see every failed release with the bugs behind it, switch back to **Totals** and select the CFR value on **Customer Bugs & Change Failure Rate** instead. Open the bugs that drove the spike in your tracker for the full detail.
+Open the **Throughput & Quality** report from **Reports** in the sidebar (or **View all**), or create it from its template the same way. Above the **Customer Bugs & Change Failure Rate** card, set the **Totals / Trends** switch to **Trends**. The **Customer Bugs by** chart groups customer bugs by Team, Department, Business Unit, Priority, or Assignee. Select the trend point where the spike sits to list its bugs, with each bug's key, title, severity, team, created date, and release. To see every failed release with the bugs behind it, switch back to **Totals** and select the CFR value on **Customer Bugs & Change Failure Rate** instead. Open the bugs that drove the spike in your tracker for the full detail.
 
 Patterns to spot:
 

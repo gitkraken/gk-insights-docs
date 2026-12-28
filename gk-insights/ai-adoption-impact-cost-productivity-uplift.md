@@ -88,7 +88,7 @@ Do not quote the dollar value to 2 decimal places. "About $50K per week in produ
 
 ### Where it appears
 
-* **/insights/ai-impact** — the Productivity hero (4 cards: **Change in Productivity**, **Additional Hours / Dev**, **Additional $ / Week**, **AI-Assisted Changes**), plus a banner below it with the **Opportunity** and **Stretch Goal** comparisons.
+* **/insights/ai-impact** — the Productivity hero (**Change in Productivity**, **Additional Hours / Dev**, and **Additional $ / Week**, plus **AI-Assisted Changes** when there is AI-assisted change data), plus a banner below it with the **Opportunity** and **Stretch Goal** comparisons, each shown when there is enough data and its uplift is above zero.
 <figure>
   <img src="/wp-content/uploads/gki-productivity-hero-01-v5@2x.png" class="help-center-img img-bordered" alt="The Change in Productivity calculation breakdown for Jun 1–28, 2026: the Output Score formula (PR effort x 1.0, plus direct-commit effort x 0.5, plus review effort x 0.5, divided by working weeks excluding PTO), the current rate of 2.3 pts/wk against 1.8 pts/wk in Jan 2026, and a change of +30%, 1.30x the Jan 2026 rate" />
   <figcaption>Change in Productivity on /insights/ai-impact — the calculation breakdown, with the current and baseline-month rates in effort points per week.</figcaption>

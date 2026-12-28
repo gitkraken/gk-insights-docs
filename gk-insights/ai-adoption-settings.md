@@ -800,7 +800,7 @@ In the defaults, Feature, Enhancement, and Refactor are flagged CapEx; Chore is 
 
 **Changing the list.** Rename or reword categories, change their flags, or add new ones, then save. Deleting a category may ask you to choose another category to move its items to. Every save creates a new version; the **History** table lists each version, who saved it, and its categories, and you can open any version to see it.
 
-**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish. Until it finishes, the **Applying your changes** banner on Insights pages also lists **Categorization** for anyone who has opened Settings → Categorization.
+**Changing a description re-classifies existing work.** When you save a changed description, GitKraken Insights re-classifies existing pull requests and commits against the new descriptions. A banner on the page shows how many items are still being re-classified, and charts update as items finish. Until it finishes, the **Applying your changes** banner on Insights pages also lists **Categorization** if you opened Settings → Categorization earlier in the same browser tab, without reloading. If re-classification stalls, only the Categorization page shows it.
 
 **Affects:** [CapEx / OpEx Split](/gk-insights/ai-adoption-impact-cost-capex-opex), [Output Score](/gk-insights/ai-adoption-output-output-score) (through the Chore flag), and the category shown on PRs and commits throughout the dashboard.
 

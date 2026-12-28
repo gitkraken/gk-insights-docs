@@ -67,7 +67,7 @@ Three common patterns:
 
 ## Throughput & Quality report
 
-The **Throughput & Quality** report brings this family's charts together with PR volume and change-failure trends. Open it under **Reports** in the sidebar. If your permission on it is **Can view**, click **Duplicate** to make a copy you can edit. If your list has no Throughput & Quality report, create one from the template:
+The **Throughput & Quality** report brings Cycle Time together with review speed, PR volume, and change-failure trends. Open the **Throughput & Quality** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Throughput & Quality** report, create one from the template:
 
 1. On the **All reports** page, click the arrow beside **Create new report**.
 2. Under **From template**, click **Create** beside **Throughput & Quality**.
@@ -75,7 +75,7 @@ The **Throughput & Quality** report brings this family's charts together with PR
 
 For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
-The filter bar at the top sets the timeframe, granularity, and scope for every card. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
+The filter bar at the top sets the timeframe, granularity, and scope for the cards; **Issue Cycle Time** takes the timeframe and granularity but not the scope filters. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 <figure>
   <img src="/wp-content/uploads/gki-throughput-quality-page-01-v5@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report in GitKraken Insights with Timeframe, Granularity and Filters controls, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Totals / Trends switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers." />
@@ -117,7 +117,7 @@ Every chart card has a **⋯** menu for exporting its data and adding annotation
 ## Where this family shows up
 
 * **Throughput & Quality report** — the cards described above.
-* **Team Lead Insights report** — flow KPI cards and the Cycle Time chart by phase, then the **Developer Activity** card with each developer's activity, AI tier, and tier trend, and the **Open PRs** card with open pull requests, oldest first; see [The Team Lead Insights report](/gk-insights/ai-adoption-for-team-leads#the-team-lead-insights-report). The **Linked to an issue** filter narrows the PR-based cards to linked PRs.
+* **Team Lead Insights report** — flow KPI cards and the Cycle Time chart by phase, then the **Developer Activity** card with each developer's activity, AI tier, and tier trend, and the **Open PRs** card with open pull requests, oldest first; see [The Team Lead Insights report](/gk-insights/ai-adoption-for-team-leads#the-team-lead-insights-report). The **Linked to an issue** filter narrows the PR-based cards to linked PRs, except **Developer Activity**, which it leaves unchanged.
 * **/insights/ai-impact** — the **Cycle Time by Dimension** chart, broken down by AI tier.
 * **/insights/teams** — expanded team rows show the Cycle Time trend and phase breakdown on the System Metrics tab. The team table itself has no Cycle Time column.
 * **Executive View report** — Cycle Time as a KPI card and the Cycle Time breakdown card, with its **Totals / Trends** switch and **⋯** → **View** picker. The picker includes AI dimensions: **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, plus **By Day Opened**.

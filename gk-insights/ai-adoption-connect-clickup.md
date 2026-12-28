@@ -84,7 +84,7 @@ Each **Match by** option takes these values:
 | **List** | The lists whose tasks are defects, for example `Bugs` |
 | **Custom field value** | The **Custom field** name as it appears in ClickUp, for example `Type`, and the values that mark a defect, for example `Bug, Defect` |
 
-Each rule matches by one option. To recognize defects more than one way, click **Add defect rule** and add one rule for each way your team files bugs, for example one rule for **Task type** `Bug` and one for **Tag** `bug`. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the **Definition** picker on bug charts. Two rules cannot match exactly the same tasks.
+Each rule matches by one option. To recognize defects more than one way, click **Add defect rule** and add one rule for each way your team files bugs, for example one rule for **Task type** `Bug` and one for **Tag** `bug`. Each connection takes up to 5 rules, and the counter beside the button shows how many you've added. With two or more rules, give each one a **Name**, for example `Customer bug`, so you can tell them apart in the definition picker on bug charts. Two rules cannot match exactly the same tasks.
 
 On CFR's priority charts, ClickUp priorities map to the priority bands as **Urgent** → **Highest**, **High** → **High**, **Normal** → **Medium**, and **Low** → **Low**. Bugs with no priority show under **Other**.
 

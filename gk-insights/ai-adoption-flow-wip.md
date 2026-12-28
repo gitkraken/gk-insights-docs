@@ -26,7 +26,7 @@ custom_fields:
 
 > _WIP counts the non-draft pull requests opened in the selected window that are still open, and GitKraken Insights flags those open longer than 3 days as stale._
 
-**Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** Team Lead Insights report
+**Family:** Flow & Cycle Time · **Cadence:** Current count for the selected window · **Where it appears:** Team Lead Insights report, and any report with the **WIP (KPI)** card
 
 ### At a glance
 
@@ -70,7 +70,7 @@ For org-level WIP, check the card at the same point each week and compare. Sudde
 
 ### Where it appears
 
-* **Team Lead Insights report** — the **WIP** KPI card shows how many PRs opened in the selected window are still open and how many of them are older than 3 days, and the **Open PRs** card further down lists the open PRs, oldest first. The report comes from the **Team Lead Insights** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+* **Team Lead Insights report** — the **WIP** KPI card shows how many PRs opened in the selected window are still open and how many of them are older than 3 days, and the **Open PRs** card further down lists the open PRs, oldest first. The report comes from the **Team Lead Insights** template under **Reports**; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report). You can also add **WIP (KPI)** to a report you own with **Add metric**, under **Team Lead KPIs**.
 
 <figure>
   <img src="/wp-content/uploads/gki-ai-adoption-wip-trend-01-v3@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls and KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, the WIP card showing 31 open pull requests, 18 of them older than 3 days." />

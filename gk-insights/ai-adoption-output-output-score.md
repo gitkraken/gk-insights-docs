@@ -86,7 +86,7 @@ Hover a developer's Output Score on the Developers table to see this calculation
 
 **Team aggregate.** For team rows on the Teams page, the score is the team's effort per working week, pooled across its members' PTO-adjusted working weeks. Members who only reviewed count too. This per-week rate is what makes team scores comparable across team sizes.
 
-**The Chore asymmetry.** When the "Exclude Chore" toggle is on (default), Chore-category items are excluded from the **effort sums** — but the **counts shown in the cell stay raw**. So a developer who shipped 5 PRs and 12 direct commits will always show 5 merged and 12 direct commits in the breakdown, even if half were chores. Because the counts stay raw, a developer whose window was mostly chores still appears in the developer table.
+**The Chore asymmetry.** When [**Exclude Chore from Output Score**](/gk-insights/ai-adoption-settings#exclude-chore-from-output-score) is on (default), Chore-category items are excluded from the **effort sums** — but the **counts shown in the cell stay raw**. So a developer who shipped 5 PRs and 12 direct commits shows 5 merged and 12 direct commits in the breakdown, even if half were chores. Because the counts stay raw, a developer whose window was mostly chores still appears in the developer table.
 
 **Sub-week windows.** For windows shorter than 7 days, each developer's working weeks have a minimum, and the org P90 benchmark widens to the trailing 7 days so the rate keeps meaningful resolution. Output Score is already a per-week rate; the widened benchmark applies to its normalized variant (**Output Norm**, used by AI Tier). The benchmark follows your filters: a team filter makes it that team's P90 (the Output Score tooltip labels it **Team P90**), and filtering by Repositories or Organizations computes it for just that scope.
 
@@ -203,7 +203,7 @@ A: Velocity treated all PRs as equal-weight and ignored review work. That worked
 A: An AI model assigns one of five effort values to each PR or commit from its title, its description text, its work-type category, line counts, and the list of changed file names. Line counts are one input, but a larger change does not automatically score higher: the model judges the change's apparent scope and complexity. See [Effort Score](/gk-insights/ai-adoption-output-effort-score).
 
 **Q: Why is my Output Score 0 even though I shipped a big PR?**
-A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and the "Exclude Chore" toggle is on, or (3) the PR merged outside the window you selected.
+A: Three common causes: (1) the PR has not been given an effort score yet, (2) the PR's category is Chore and **Exclude Chore from Output Score** is on, or (3) the PR merged outside the window you selected.
 
 **Q: Why are direct commits and reviews weighted lower than authored PRs?**
 A: Empirically, direct commits trend toward smaller, less-reviewed work, and a single review takes less effort than authoring the same PR. The 0.5 defaults reflect those averages. To change them, adjust [Direct Commit Weight](/gk-insights/ai-adoption-settings#direct-commit-weight) and [Review Weight](/gk-insights/ai-adoption-settings#review-weight).

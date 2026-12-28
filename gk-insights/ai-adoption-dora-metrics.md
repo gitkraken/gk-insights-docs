@@ -75,14 +75,14 @@ If Deployment Frequency rises while CFR also rises, AI is enabling faster but wo
 * **Board Metrics report** — Deployment Frequency, Change Lead Time, and CFR in one leadership view. See [Board Metrics report](#board-metrics-report).
 * **Throughput & Quality report** — the **Customer Bugs** card, with Customer Bugs & Change Failure Rate under **Totals** and the Customer Bugs breakdown under **Trends**.
 * **/insights/ai-impact** — Customer Bugs by AI Tier.
-* **Executive View report** — the **Deploy Freq** KPI card and the Deployment Frequency and Customer Bugs charts.
+* **Executive View report** — the **Deploy Freq** KPI card, the **Deploy Frequency** chart, and the customer bugs chart (**Customer Bugs by Team** by default).
 * **A report you own** — add these metrics, or **Mean Time to Recover**, with **Add metric**. See [Edit a report](/gk-insights/ai-adoption-reports#edit-a-report).
 
 ---
 
 ## Board Metrics report
 
-The **Board Metrics** report collects engineering health indicators for leadership reporting in one place. Open it under **Reports** in the sidebar. If your permission on it is **Can view**, click **Duplicate** to make a copy you can edit. If your list has no Board Metrics report, create one from the template:
+The **Board Metrics** report collects engineering health indicators for leadership reporting in one place. Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create one from the template:
 
 1. On the **All reports** page, click the arrow beside **Create new report**.
 2. Under **From template**, click **Create** beside **Board Metrics**.
@@ -98,10 +98,10 @@ The charts below show:
 
 * **Cycle Time** (**PR Cycle Time** when [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) is set to **Issue**) — the median of each PR's own cycle time, from work start to merge. The header shows the median and the PR count; select the PR count, or a point on the chart, to open the PRs behind it. A previous-period point opens that period's PRs.
 * **Change Lead Time** — the median time from a change's work start to the release that delivered it. Select a point to see the changes behind it, with each change's merge and release dates and lead time. When Cycle Time Unit of Work is set to **Issue**, a point opens the releases behind it instead.
-* **Deployment Frequency** — production releases per week, against the previous period. Select a week's bar to list its releases, or a **Previous Period** bar to list the releases of the matching earlier week.
-* **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). When your organization has more than one defect definition, a **Definition** picker narrows the card to one; the CFR tile always counts them all. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
+* **Deployment Frequency** — production releases in each period of the selected granularity, against the previous period. Select a bar to list the releases in that period, or a **Previous Period** bar to list the releases of the matching earlier period.
+* **Customer Bugs & Change Failure Rate** — the change failure rate with failed and total releases, then Customer Bugs by Priority (Highest, High, Medium, Low, and Other). When your organization has more than one defect definition, a definition picker (**All definitions** by default) narrows the card to one; the CFR tile always counts them all. Select the rate to see the failed releases and the customer bugs behind each, or a priority count to see those bugs.
 * **Avg Changes / Developer** — average merged PRs plus direct commits per active developer per week, compared against the previous period. With [**Count direct commits in PRs / Dev / Week**](/gk-insights/ai-adoption-settings#count-direct-commits-in-prs-dev-week) off in Settings → General (it is on by default), it counts merged PRs only. The **PRs / Dev / Week** tile follows the same setting. With **Linked to an issue** on, the chart counts only merged PRs linked to an issue. Select the counts in the header, or a bar, to open the changes behind it.
-* **Agent Adoption** — how many developers fall in each AI tier. Select a tier to open **Developers by adoption tier**, which lists the developers in that tier and links on to By Developer.
+* **Agent Adoption** — how many developers fall in each AI tier. Select a tier to open a list of that tier's developers, such as **Power User developers**, which links on to By Developer.
 
 MTTR is not on the Board Metrics report. To see it beside these charts, add **Mean Time to Recover** to a report you own with **Add metric**.
 

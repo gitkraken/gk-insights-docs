@@ -97,7 +97,7 @@ A team average of 50 to 65 means a healthy mix with most developers in Explorer/
 * **/insights/developers** — primary surface. The Agent Adoption Score column on the [Developers](/gk-insights/ai-adoption-developers) table; hover a score to see each tool's contribution. Expand a developer to see the four-factor breakdown and the per-provider contribution. The **Agent Adoption** tab shows one activity-trend card per AI tool, benchmarked against the org's developers who use that same tool.
 * **/insights/teams** — the Agent Adoption Score column shows the team average; expand a team to see per-developer scores. The team **Tier** blends Adoption with Autonomy and Output — see [AI Tier](/gk-insights/ai-adoption-agentic-ai-tier).
 * **/insights/ai-tools-comparison** — distribution by cohort (for example, by team, by AI tool, by primary model).
-* **Executive View report** — the **AI Adoption** KPI card in the **Executive KPIs** row: the percentage of working developers, not counting those on PTO, with any AI tool usage in the selected period. The report comes from the **Executive View** template under **Reports** → **Create new report** → **From template**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+* **Executive View report** — the **AI Adoption** KPI card in the **Executive KPIs** row: the percentage of working developers, not counting those on PTO, with any AI tool usage in the selected period. The report comes from the **Executive View** template under **Reports**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 * **/insights/ai-impact** — used as the cohort dimension for the productivity uplift analysis.
 
 <figure>
