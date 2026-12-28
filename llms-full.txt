@@ -6971,14 +6971,14 @@ Start by placing your org in one of 4 rollout states.
 
 ### Step 1 — Diagnose your current state (10 min)
 
-Open the **Executive View** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Executive View** report, create one from the template: on the **All reports** page, select the arrow beside **Create new report**, then **Create** beside **Executive View** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+Open the **Executive View** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Executive View** report, create one from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 Look at 3 numbers, 2 on the report and 1 on `/insights/ai-impact`:
 
 | Number | What it tells you |
 | --- | --- |
 | **AI Adoption %** (working developers with any AI tool usage), the **AI Adoption** KPI on the report | How broad your rollout is |
-| **Power User %**: the **Power User** count in the tier bar on the report's **Agent Adoption** card, divided by the card's working developers | How deep your rollout is |
+| **Power User %**: the **Power User** count in the legend under the tier bar on the report's **Agent Adoption** card, divided by the card's working developers | How deep your rollout is |
 | **Productivity Uplift %**, the **Change in Productivity** card on `/insights/ai-impact` | Whether breadth and depth are converting to value |
 
 On `/insights/ai-impact`, also look at **AI-Assisted Changes**.
@@ -7198,11 +7198,11 @@ Three views, in order:
 
 ### Step 1 — Phase breakdown (5 min)
 
-Open the **Team Lead Insights** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Team Lead Insights** report, create it from the template: on the **All reports** page, select the arrow beside **Create new report**, then **Create** beside **Team Lead Insights** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+Open the **Team Lead Insights** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Team Lead Insights** report, create it from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 Set the timeframe to the period that triggered the concern (typically the last 14 days).
 
-Below the KPI cards, the **Cycle Time** chart splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
+Below the KPI cards, the **Cycle Time** chart (**PR Cycle Time** when [Cycle Time Unit of Work](/gk-insights/ai-adoption-settings#cycle-time-unit-of-work) is set to **Issue**) splits Cycle Time into Coding, Pickup, and Review. If it shows another breakdown, set the card's **Totals / Trends** switch to **Trends**, open the card's **⋯** menu, choose **View**, and pick **By Phase**.
 
 **Find the dominant phase.** Whichever phase is the biggest chunk of the stack is your starting point.
 
@@ -7302,7 +7302,7 @@ Work through these 4 steps in order.
 
 ### Step 1 — Look at the trend, not the snapshot (3 min)
 
-Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create it from the template: on the **All reports** page, select the arrow beside **Create new report**, then **Create** beside **Board Metrics** under **From template**, and **Create report**. See [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
+Open the **Board Metrics** report from **Reports** in the sidebar, or click **View all** if it is not among the reports listed there. If its permission is **Can view**, click **Duplicate** in its row on the **All reports** list, then **Make copy**, to get a copy you can edit. If you have no **Board Metrics** report, create it from the template; see [Create a report](/gk-insights/ai-adoption-reports#create-a-report).
 
 Look at the **Customer Bugs & Change Failure Rate** card: the change failure rate with failed and total releases, then **Customer Bugs by Priority**, a trend stacked by priority with the previous period for comparison.
 
