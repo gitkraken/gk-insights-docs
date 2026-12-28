@@ -57,7 +57,7 @@ If you pick an option with no activity, a note under the filter bar reads **No m
 While the **Linked to an issue: Yes** chip is on the bar, cards the filter does not change, such as Change Failure Rate and AI Adoption, say **The Linked to an issue filter does not narrow this metric.** in their info. Clear the chip to count all changes again.
 
 <figure>
-  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v3@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report's filter bar with the Filters menu open: Linked to an issue, a plain item with no submenu, above Team (checked), Org, Workspace, Repositories and Annotation Type, each with a submenu arrow." />
+  <img src="/wp-content/uploads/gki-linked-issue-filter-01-v4@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report's filter bar with the Filters menu open: Linked to an issue, a plain item with no submenu, above Team (checked), Org, Workspace, Repositories and Annotation Type, each with a submenu arrow." />
   <figcaption>The Linked to an issue filter in the Filters menu of the Throughput & Quality report.</figcaption>
 </figure>
 
@@ -71,7 +71,7 @@ The main view is one row per team, under a strip of four KPI cards:
 * **% Power Teams** — the share of teams whose tier is Power User. Teams with every member on PTO are left out.
 
 <figure>
-  <img src="/wp-content/uploads/gki-teams-table-01-v6@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with icon counts for merged pull requests, direct commits and review credits, Speed, Releases and Token Usage Value." />
+  <img src="/wp-content/uploads/gki-teams-table-01-v7@2x.png" class="help-center-img img-bordered" alt="The Teams page in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Avg Adoption, Avg Autonomy, Avg Output and % Power Teams, and the All Teams table listing Platform, Payments, Growth and Mobile with their Repos, AI Readiness, Tier, Agent Adoption Score, Agent Autonomy Score, Output Score (pts/wk) with its merged, direct and review-credit breakdown, Speed, Releases and Token Usage Value" />
   <figcaption>The Teams page: the KPI strip above the team table.</figcaption>
 </figure>
 

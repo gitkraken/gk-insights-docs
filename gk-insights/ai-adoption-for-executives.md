@@ -27,7 +27,7 @@ custom_fields:
 Four numbers on the Executive View report in GitKraken Insights tell your AI adoption story: AI Adoption %, AI-Assisted %, Cycle Time, and Throughput. Turn them into a three-line monthly report.
 
 <figure>
-  <img src="/wp-content/uploads/gki-executive-view-01-v7@2x.png" class="help-center-img img-bordered" alt="The Executive View report in GitKraken Insights with KPI cards for Cycle Time, Throughput, Deploy Freq, AI Adoption and AI-Assisted %, above a Cycle Time chart and a PR Volume by Dimension chart by team." />
+  <img src="/wp-content/uploads/gki-executive-view-01-v8@2x.png" class="help-center-img img-bordered" alt="The Executive View report in GitKraken Insights with KPI cards for Cycle Time, Throughput, Deploy Freq, AI Adoption and AI-Assisted %, above Cycle Time by dimension and PR Volume by Dimension charts by team." />
   <figcaption>The Executive View report — KPI cards for cycle time, throughput, deploy frequency, AI adoption, and AI-assisted percentage, above the Cycle Time and PR Volume by Dimension charts.</figcaption>
 </figure>
 

@@ -113,7 +113,7 @@ If **On PTO % is unusually high** (>15%), check whether your BambooHR sync is wo
 * **/insights/ai-impact** — productivity analysis uses tier as the primary cohort dimension. The **Stretch Goal** banner compares Power Users' output with everyone else's and estimates the uplift if every developer adopted Power User habits.
 
 <figure>
-  <img src="/wp-content/uploads/gki-executive-view-01-v7@2x.png" class="help-center-img img-bordered" alt="The Executive View report in GitKraken Insights with KPI cards for Cycle Time, Throughput, Deploy Freq, AI Adoption and AI-Assisted %, above a Cycle Time chart and a PR Volume by Dimension chart by team." />
+  <img src="/wp-content/uploads/gki-executive-view-01-v8@2x.png" class="help-center-img img-bordered" alt="The Executive View report in GitKraken Insights with KPI cards for Cycle Time, Throughput, Deploy Freq, AI Adoption and AI-Assisted %, above Cycle Time by dimension and PR Volume by Dimension charts by team." />
   <figcaption>The Executive View report — the Executive KPIs row and the Cycle Time and PR Volume charts. The tier bar on the Agent Adoption card is further down the report, below these charts.</figcaption>
 </figure>
 

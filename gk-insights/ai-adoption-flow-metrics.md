@@ -78,7 +78,7 @@ For the dialog's other options, see [Create a report](/gk-insights/ai-adoption-r
 The filter bar at the top sets the timeframe, granularity, and scope for every card. To count only pull requests linked to an issue, choose **Filters** → **Linked to an issue**; see [Set the scope first](/gk-insights/ai-adoption-first-dashboard#set-the-scope-first).
 
 <figure>
-  <img src="/wp-content/uploads/gki-throughput-quality-page-01-v4@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report in GitKraken Insights with Timeframe, Granularity and Filters controls, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Totals / Trends switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers." />
+  <img src="/wp-content/uploads/gki-throughput-quality-page-01-v5@2x.png" class="help-center-img img-bordered" alt="The Throughput & Quality report in GitKraken Insights with Timeframe, Granularity and Filters controls, a Cycle Time chart stacked by Coding, Pickup and Review beside a Cycle Time trend against the previous period with a Totals / Trends switch, and the Issue Cycle Time chart of Backlog and Active time with All trackers and All issue types pickers." />
   <figcaption>The top of the Throughput & Quality report: the two Cycle Time cards and Issue Cycle Time.</figcaption>
 </figure>
 

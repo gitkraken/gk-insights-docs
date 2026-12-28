@@ -39,7 +39,7 @@ In the Insights sidebar, the **Reports** section lists your 5 newest reports. Cl
 The All reports page lists every report you can open, with its **Report name**, **Description**, **Last updated**, and your **Permission**: **Owner** on a report you created, **Can view** on a report someone shared with you. Use **Search reports** to find one. The icons on each row are the actions your permission allows: an owner gets **Edit**, **Duplicate**, **Manage access**, and **Delete**, and a viewer gets **Duplicate**.
 
 <figure>
-  <img src="/wp-content/uploads/gki-reports-list-01.png" class="help-center-img img-bordered" alt="The All reports page in GitKraken Insights with Create new report, Search reports and a list of six reports showing each one's name, description, last update, Permission (Owner or Can view) and action icons, including Executive View, Board Metrics, Team Lead Insights and Throughput & Quality." />
+  <img src="/wp-content/uploads/gki-reports-list-01-v2@2x.png" class="help-center-img img-bordered" alt="The All reports page in GitKraken Insights with Create new report, Search reports and a list of six reports showing each one's name, description, last update, Permission (Owner or Can view) and action icons, including Executive View, Board Metrics, Team Lead Insights and Throughput & Quality." />
   <figcaption>The All reports page, with your permission on each report.</figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ Hover a template's info icon to see what it covers:
 | **Throughput & Quality** | PR velocity, cycle time, review speed, and change failure rate. |
 
 <figure>
-  <img src="/wp-content/uploads/gki-report-create-01.png" class="help-center-img img-bordered" alt="The Create report dialog with Title set to Executive View, an empty Description, Metrics listing the template's seven metrics as removable chips (Executive KPIs, Cycle Time by dimension, PR Volume by dimension, Deployment Frequency by dimension, Customer Bugs Trend, AI-Assisted Code, Team Ranking), Share with teams and members, and Cancel and Create report buttons." />
+  <img src="/wp-content/uploads/gki-report-create-01-v2@2x.png" class="help-center-img img-bordered" alt="The Create report dialog with Title set to Executive View, an empty Description, Metrics listing the template's seven metrics as removable chips (Executive KPIs, Cycle Time by dimension, PR Volume by dimension, Deployment Frequency by dimension, Customer Bugs Trend, AI-Assisted Code, Team Ranking), Share with teams and members, and Cancel and Create report buttons." />
   <figcaption>The Create report dialog for the Executive View template.</figcaption>
 </figure>
 
@@ -84,7 +84,7 @@ On a report you own, **Add metric** and **Manage access** appear beside the titl
 The filters above the cards, such as the timeframe, granularity, and teams, apply to every card in the report.
 
 <figure>
-  <img src="/wp-content/uploads/gki-report-view-01.png" class="help-center-img img-bordered" alt="The Weekly delivery review report in GitKraken Insights with Manage access and Add metric beside its title, the filter bar, and Deployment Frequency, Avg Changes / Developer, Cycle Time and First Response Time cards. The Deployment Frequency card's more-options menu is open on Chart type: Columns, with Trend line, Columns and KPI in the submenu, above Add annotation, Export graph data and Delete chart." />
+  <img src="/wp-content/uploads/gki-report-view-01-v2@2x.png" class="help-center-img img-bordered" alt="The Weekly delivery review report in GitKraken Insights with Manage access and Add metric beside its title, the filter bar, and Deployment Frequency, Avg Changes / Developer, Cycle Time and First Response Time cards. The Deployment Frequency card's more-options menu is open on Chart type: Columns, with Trend line, Columns and KPI in the submenu, above Add annotation, Export graph data and Delete chart." />
   <figcaption>A report you own, with a card's menu open on Chart type.</figcaption>
 </figure>
 

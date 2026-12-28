@@ -106,7 +106,7 @@ The charts below show:
 MTTR is not on the Board Metrics report. To see it beside these charts, add **Mean Time to Recover** to a report you own with **Add metric**.
 
 <figure>
-  <img src="/wp-content/uploads/gki-board-metrics-page-01-v5@2x.png" class="help-center-img img-bordered" alt="The Board Metrics report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI tiles for Cycle Time, Change Lead Time, Deployment Frequency, CFR, Agent Adoption and PRs / Dev / Week, then the Cycle Time, Change Lead Time (with a dashed alert line) and Deployment Frequency charts, and a row with Customer Bugs & Change Failure Rate, Avg Changes / Developer and Agent Adoption." />
+  <img src="/wp-content/uploads/gki-board-metrics-page-01-v6@2x.png" class="help-center-img img-bordered" alt="The Board Metrics report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI tiles for Cycle Time, Change Lead Time, Deployment Frequency, CFR, Agent Adoption and PRs / Dev / Week, then the Cycle Time, Change Lead Time (with a dashed alert line) and Deployment Frequency charts, and a row with Customer Bugs & Change Failure Rate, Avg Changes / Developer and Agent Adoption (5 Power User, 5 Regular)." />
   <figcaption>The Board Metrics report — KPI tiles, then the Cycle Time, Change Lead Time, Deployment Frequency, Customer Bugs & Change Failure Rate, Avg Changes / Developer, and Agent Adoption charts.</figcaption>
 </figure>
 

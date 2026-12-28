@@ -117,7 +117,7 @@ The Throughput & Quality, Team Lead Insights, Executive View, and Board Metrics 
 On the breakdown cards, the **Totals / Trends** switch in the card header toggles between totals and a trend over time. To change what the card breaks Cycle Time down by, open the card's **⋯** menu and choose **View**. Besides Team, Department, Business Unit, Change Size, Author, Repo, and Category, the picker offers **By Day Opened**, **By AI Tier**, **By Agent Adoption Score**, **By Agent Autonomy Score**, and **By AI Provider**, so you can compare Cycle Time across AI adoption levels.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-flow-01-v7@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with bars per team, each with a Totals / Trends switch." />
+  <img src="/wp-content/uploads/gki-team-lead-flow-01-v8@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with bars per team, each with a Totals / Trends switch and a more-options menu." />
   <figcaption>The Team Lead Insights report — the Cycle Time chart by phase beside Changes Volume by Dimension, each with a Totals / Trends switch.</figcaption>
 </figure>
 

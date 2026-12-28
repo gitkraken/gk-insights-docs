@@ -27,7 +27,7 @@ custom_fields:
 You run one team day-to-day, and GitKraken Insights gives you a weekly pulse on its flow, blockers, and review health from the Teams page and the Team Lead Insights report.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-flow-01-v7@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with bars per team, each with a Totals / Trends switch." />
+  <img src="/wp-content/uploads/gki-team-lead-flow-01-v8@2x.png" class="help-center-img img-bordered" alt="The Team Lead Insights report in GitKraken Insights with Timeframe, Granularity and Filters controls, KPI cards for Throughput, Cycle Time, Review Speed, PR First Pass, WIP, CFR and AI Adoption, and the Cycle Time chart by Coding, Pickup and Review beside Changes Volume by Dimension with bars per team, each with a Totals / Trends switch and a more-options menu." />
   <figcaption>The Team Lead Insights report — flow KPI cards above the Cycle Time chart by phase and Changes Volume by Dimension, each with a Totals / Trends switch.</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ Two cards show how each developer on your team is shipping and using AI:
 * **Developer Activity** — one row per developer with their **AI Tier**, **Velocity** (merged PRs plus direct commits), **Opened PRs**, and **Reviewed** counts. The **Trend** arrow shows how the developer's composite tier score moved against the previous period; hover it for the points. A dash means there is no earlier score to compare.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-team-tab-01-v2@2x.png" class="help-center-img img-bordered" alt="An Agent Adoption card showing the share of developers actively using AI and of code written with AI over a Power User, Regular, Explorer and Emerging tier bar, above the Developer Activity table listing each developer's AI Tier, Velocity (merged pull requests and direct commits), Opened PRs, Reviewed and a Trend arrow." />
+  <img src="/wp-content/uploads/gki-team-lead-team-tab-01-v3@2x.png" class="help-center-img img-bordered" alt="An Agent Adoption card showing the share of developers actively using AI and of code written with AI over a Power User, Regular, Explorer and Emerging tier bar, above the Developer Activity table listing each developer's AI Tier, Velocity (merged pull requests and direct commits), Opened PRs, Reviewed and a Trend arrow." />
   <figcaption>Agent Adoption above the Developer Activity table.</figcaption>
 </figure>
 
@@ -80,7 +80,7 @@ The **Open PRs** card lists your team's open pull requests: non-draft pull reque
 To see PRs opened before the window, widen the timeframe or check your repository's PR list.
 
 <figure>
-  <img src="/wp-content/uploads/gki-team-lead-review-tab-01-v2@2x.png" class="help-center-img img-bordered" alt="The Open PRs card with its open and stale (>3d) counts and a Columns menu, listing non-draft pull requests oldest first with their PR title and repository, Author, Age, Size, Status, Cycles and Category." />
+  <img src="/wp-content/uploads/gki-team-lead-review-tab-01-v3@2x.png" class="help-center-img img-bordered" alt="The Open PRs card with its open and stale (>3d) counts and a Columns menu, listing non-draft pull requests oldest first with their PR title and repository, Author, Age, Size, Status, Cycles and Category." />
   <figcaption>The Open PRs card: open PRs, oldest first, with their review status.</figcaption>
 </figure>
 
